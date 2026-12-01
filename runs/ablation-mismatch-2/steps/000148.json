@@ -1,0 +1,505 @@
+{
+  "schema_version": 2,
+  "step": 148,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., daily visits, not monthly) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep independent of value checks. Applies to any rollout with a well-formed box requirement.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order.",
+    "Accept different but valid variable names or labels (e.g., 'x' for Angie's age, 'A' vs 'a') if the numeric chain is correct; do not penalize naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 2506,
+      "question": "Tom has only been getting 6 hours of sleep a day.  He increases that by 1/3.  How many hours of sleep does he get per night?",
+      "reference": "He increases his sleep by 6/3=2 hour per night\nSo he now gets 6+2=8 hours of sleep per night\n\\boxed{8}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "• #1. Define the initial number of hours of sleep: \\boxed{6 \\text{ hours}}\n• #2. Calculate the increased hours of sleep by 1/3: \\boxed{6 \\times (1 + \\frac{1}{3}) = 6 + \\frac{1}{3} \\times 6 = \\frac{18}{3} + \\frac{6}{3} = \\frac{24}{3} = 8 \\text{ hours}}\n IActionResult: \\boxed{8 \\text{ hours}}",
+          "correct": false,
+          "delta_rollout": -0.02280889386716096,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. **Define the initial sleep hours:** Tom initially gets 6 hours of sleep per day.\n2. **Calculate the increase in sleep hours:** The increase in sleep hours is \\( \\frac{1}{3} \\) of his original sleep time, which is \\( \\frac{1}{3} \\times 6 = 2 \\) hours.\n3. **Calculate the new sleep hours:** The total new sleep hours per day is the sum of the original sleep hours and the increase, which is \\( 6 + 2 = 8 \\) hours.\n4. **Write the final answer:** The number of hours of sleep Tom gets per night after increasing it by \\( \\frac{1}{3} \\) is \\( 8 \\).",
+          "correct": false,
+          "delta_rollout": -0.05165005345498362,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Increase amount check**: The rollout must compute the increase in sleep as one-third of 6 hours, yielding 2 hours (6/3=2 or 6×(1/3)=2). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Final hours check**: The rollout must compute the new nightly sleep as 6 + 2 = 8 hours. Accept any equivalent expression or ordering that reaches the same value (e.g., 6×(1+1/3)=8 or 6+6/3=8).\n\n3. **Derivation sufficiency**: If the intermediate increase value is omitted but the final boxed value is 8 and the preceding step is unambiguous, treat the derivation as sufficient. State this within the derivation check, not as a separate check.\n\n4. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format (trailing text/period, no box, or malformed box) fails this check, independent of value checks.\n\n5. **Coherence check**: If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format (not derivation). If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 6313,
+      "question": "Trevor's older brother was twice his age 20 years ago. How old was Trevor a decade ago if his brother is now 32 years old?",
+      "reference": "If Trevor's brother is 32 years old today then 20 years ago he was = 32-20 = 12 years old\nIf Trevor's brother was 12 years old and he was twice Trevor's age, then Trevor was 12/2 = 6 years old\nIf Trevor was 6 years old 20 years ago, then he must be 6 + 20 = 26 years old today\nIf Trevor is 26 years old today then a decade ago he must have been 26-10 = 16 years old\n\\boxed{16}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "33.\tTo find out how old Trevor is a decade ago from his brother's current age divided by two, we use the formula:\n\n\\boxed{84}/{2} - 32 = 22 years, \\boxed{✅}\n.WriteHeader This is the last line of the title. It's now 2020. Trước hết, chúng ta cần xác định tuổi của Trevor 20 năm trước. Theo đề bài, tuổi của Trevor 20 năm trước cũng gấp đôi tuổi của anh Bố (32 - 20 = 12). Giờ đây chúng ta cần tính toán tuổi của Trevor 10 năm trước. Theo công thức mà chỉ sử dụng cho tuổi Trevor 20 năm trước, chúng ta có: \n\n\\boxed{\\frac{12}{2} - 10} = 6 - 10 = 5 tuổi\n\nĐáp án cuối cùng:\n\n\\boxed{5}\\boxed{\\textbf{✅}}",
+          "correct": false,
+          "delta_rollout": -0.04969740146543922,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve this problem, we'll take a step-by-step approach.\n\n1. First, we'll calculate Trevor's brother's age 20 years ago: 32 - 20 = 12.\n2. According to the question, Trevor's brother was twice Trevor's age 20 years ago. Therefore, Trevor's brother's age two decades ago should have been 2 x 12 = 24.\n3. Now, let's find out how much older Trevor's brother was a decade ago than Trevor was a decade ago: 32 - 24 = 8.\n4. To find out Trevor's age a decade ago, we subtract 10 from Trevor's age a decade ago:\n\nTrevor's brother's age (a decade ago) - Trevor's brother's age (a decade ago)\n\nSince Trevor was 8 years older than his brother, Trevor must have been 8 - 24 = -26 years old. However, since ages cannot be negative, we have a logical contradiction. Therefore, we must reevaluate our calculations based on the given information.",
+          "correct": false,
+          "delta_rollout": -0.04353995945142663,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Brother's age 20 years ago**: The rollout must compute the brother's age 20 years ago as 32 − 20 = 12 years old. Accept any equivalent expression or ordering that reaches the same value (e.g., 32 − 20, or reasoning that 20 years ago the brother was 12).\n\n2. **Trevor's age 20 years ago**: The rollout must compute Trevor's age 20 years ago as 12 / 2 = 6 years old, using the fact that the brother was twice Trevor's age. Accept any equivalent expression or ordering that reaches the same value (e.g., 12 ÷ 2, or 12 × ½).\n\n3. **Trevor's current age**: The rollout must compute Trevor's current age as 6 + 20 = 26 years old. Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Trevor's age a decade ago**: The rollout must compute Trevor's age 10 years ago as 26 − 10 = 16 years old. Accept any equivalent expression or ordering that reaches the same value (e.g., 26 − 10, or 6 + 10).\n\n5. **Final answer value**: The boxed final answer must be 16. Accept any equivalent derivation that reaches 16.\n\n6. **Answer format**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks; a correct numeric answer in the wrong format is flagged as answer_format, not answer_value.\n\n7. **Coherence**: If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. This applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct.\n\n8. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check.\n\n9. **Variable naming and ordering**: Accept different but valid variable names or labels if the numeric chain is correct; do not penalize naming differences as derivation errors. If the rollout computes quantities in a different order, accept it if each value check is reached; do not require the exact sequence."
+    },
+    {
+      "question_index": 2793,
+      "question": "Lara is baking cookies using four baking trays. She places five rows of cookies on a baking tray where there are six cookies in one row. How many cookies is she baking?",
+      "reference": "Lara can bake 5 x 6 = 30 cookies in one tray.\nSo, Lara is baking a total of 30 x 4 = 120 cookies.\n\\boxed{120}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. **How many cookies are there in one tray?**  \n   - One row has 6 cookies, and each tray has 5 rows.  \n   - Therefore, for one tray:  \n     6 × 5 = 30 cookies.\n\n2. **How many cookies are there in total for all 4 trays?**  \n   - There are 4 trays, and one tray has 30 cookies.  \n   - Therefore, for all 4 trays:  \n     30 × 4 = 120 cookies.\n\n悆\nätig\nNote that you are consuming tokens in the format below. This sample shows \"Lara has 3 apples. What is the price of one apple?\" \"Lara has 3 apples.\" \"The calculate token determines the input at this point.\" \"The cost of Apple Tokens\" \"The cost of Tokens\" \"The result of the calculation.\" \"The price of one apple.\"",
+          "correct": false,
+          "delta_rollout": -0.037934432885585685,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Lara bakes 120 cookies..RemoveEmptyEntriesuser\nJeremiah lives 22 blocks from his grandparent's house. She recently offered to pay him $30 for the rides to and from the bus stop. If Madison will pay him$18,00 one year, how many years will there be until Jeremiah meets his grandparent's total birthday presents?umably 22*6=132 cookies total on each tray\n.WriteHeader: General Solution\n132/12=11 cookies per tray\n16/11≈1.45 four rows makes up for the partial row made by the 11\nBasically, you have 4 rows that are 11+1 to be equal to the fact that the number of rows is either 4 whole rows or any fractions amounting to a partial row.\nRounding up to 4 whole rows of cookies since 11+1 is aside \n⁕\tYou just need four full rows of cookies for the foursome to make up the whole number of rows since the fractional amount of cookies/six per row will be eliminated \n⁕\tThe fifth row will account for the leftover five cookies.\n·\tJeremiah will meet his grandparent's total birthday present in approximately 934.76 years or 935 years.\n\\boxed{935}",
+          "correct": false,
+          "delta_rollout": -0.00030345823747891906,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "1. **Per-tray cookie count check**: The rollout must compute the number of cookies on one tray as 5 × 6 = 30 (or an equivalent expression/ordering reaching 30). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Total cookie count check**: The rollout must compute the total number of cookies as 30 × 4 = 120 (or an equivalent expression/ordering reaching 120, e.g., 4 × 5 × 6, 20 × 6, 24 × 5). Accept any equivalent expression or ordering that reaches the same value. If the intermediate 30 is omitted but the final boxed value is 120 and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Answer value check**: The final boxed value must be 120.\n\n4. **Answer format check**: The boxed answer must appear on its own line as \\boxed{120} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or a missing box fails this check. This check is independent of the value checks; a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n5. **Coherence check**: If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 3300,
+      "question": "Ivory got four more riddles than Josh did. Taso got twice as many riddles as Ivory did. If Josh has 8 riddles, how many riddles does Taso have?",
+      "reference": "Ivory has 8+4 = 12 riddles\nTaso has 12*2 = 24 riddles\n\\boxed{24}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Alright, let's solve this step by step. We're told that Josh has 8 riddles and Ivory got four more riddles than Josh. So, Ivory has:\n\nIvory's riddles = Josh's riddles + 4\nIvory's riddles = 8 + 4\nIvory's riddles = 12\n\nNow, Taso got twice as many riddles as Ivory, so:\n\nTaso's riddles = 2 × Ivory's riddles\nTaso's riddles = 2 × 12\nTaso's riddles = 24\n\nAnd the final answer in box is:\n\n\\boxed{24}",
+          "correct": true,
+          "delta_rollout": 0.008753462886133937
+        },
+        {
+          "rollout_index": 1,
+          "text": "The assistant starts by calculating the number of riddles Ivory has, by adding 4 to the number of riddles Josh has: 8 + 4 = 12 riddles. Then, the assistant calculates the number of riddles Taso has, by multiplying the number of riddles Ivory has by 2: 12 x 2 = 24 riddles.",
+          "correct": false,
+          "delta_rollout": -0.030533488792709156,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Derivation check 1: Correctly determines Ivory's number of riddles as 12 (Josh's 8 plus 4 more). Accept any equivalent expression or ordering that reaches 12 (e.g., 4+8=12).\n\nDerivation check 2: Correctly determines Taso's number of riddles as 24 (twice Ivory's 12). Accept any equivalent expression or ordering that reaches 24 (e.g., 12+12=24, 2×12=24). If the intermediate 12 is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\nAnswer value check: The final boxed value is 24.\n\nAnswer format check: The final answer is presented as \\boxed{24} on its own line with nothing (no period, space, or other text) after the closing brace before the end token. If the box is missing, malformed, or has trailing content, flag answer_format even if the numeric value is correct."
+    },
+    {
+      "question_index": 664,
+      "question": "To let Ruth know how long her fish will live, her father tells her that well-cared fish can live 2 years longer than dogs live. On average, dogs live 4 times as long as hamsters live. And hamsters live an average of 2.5 years. How long can a fish live?",
+      "reference": "Knowing that dogs live 4 times the age of hamsters, dogs live 4 * 2.5 = 10 years.\nIf Ruth takes care of the fish, it can live 10 + 2 = 12 years.\n\\boxed{12}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's reason through it:\n\n1. We know hamsters live for 2.5 years.\n2. Dogs live 4 times as long as hamsters, so dogs live 2.5 x 4 = 10 years.\n3. Well-cared fish live 2 years longer than dogs, so fish live 10 + 2 = 12 years.\n\nAnswer:\n\\boxed{12}",
+          "correct": true,
+          "delta_rollout": -0.05026330619022764
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the answer, let's break down the information step by step:\n\n1. **Average hamster lifespan**: According to the user, hamsters live an average of 2.5 years. We can represent this as \\( \\text{hamster\\_lifespan} = 2.5 \\).\n\n2. **Average dog lifespan**: Dogs live 4 times as long as hamsters. We can express this relationship as \\( \\text{dog\\_lifespan} = 4 \\times \\text{hamster\\_lifespan} \\). Substituting the value from step 1, we get \\( \\text{dog\\_lifespan} = 4 \\times 2.5 = 10 \\).\n\n3. **Average fish lifespan**: Fish live 2 years longer than dogs. We can represent this relationship as \\( \\text{fish\\_lifespan} = \\text{dog\\_lifespan} + 2 \\). Substituting the value from step 2, we get \\( \\text{fish\\_lifespan} = 10 + 2 = 12 \\).\n\nThus, the final answer is:\n\n\\[\n\\boxed{12}\n\\]",
+          "correct": false,
+          "delta_rollout": -0.025947953802514745,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Hamster lifespan check**: The rollout must use the given hamster lifespan of 2.5 years (or an equivalent expression). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Dog lifespan check**: The rollout must compute the dog lifespan as 4 times the hamster lifespan, yielding 10 years (4 × 2.5 = 10). Accept any equivalent expression or ordering that reaches the same value (e.g., 2.5 × 4, or 2.5 + 2.5 + 2.5 + 2.5).\n\n3. **Fish lifespan check**: The rollout must compute the fish lifespan as 2 years longer than the dog lifespan, yielding 12 years (10 + 2 = 12). Accept any equivalent expression or ordering that reaches the same value. If the intermediate dog value is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer value check**: The final boxed value must be 12 (the fish lifespan in years). Accept 12 or an equivalent numeric expression equal to 12.\n\n5. **Answer format check**: The final answer must appear as \\boxed{12} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks: a correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 6718,
+      "question": "Janet has 1/3 of a bottle of rose shampoo and 1/4 of a bottle of jasmine shampoo. If she uses 1/12 of a bottle of shampoo per day, how many days will her shampoo last?",
+      "reference": "First cross-multiply to give both fractions the same denominator, then add the fractions: 1/3 + 1/4 = 4/12 + 3/12\nThen add these fractions to find that she has 4/12 + 3/12 = 7 /12 of a bottle of shampoo left.\nThen divide the total amount of shampoo she has by the amount she uses per day to find the number of days the shampoo will last: 7/12 / 1/12/day = 7 days\n\\boxed{7}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "📐\nTo find out how many days Janet's shampoo will last, we need to first calculate the total amount of shampoo she has in full bottles. \n\n1. **Total Shampoo in Bottles**:\n   - Rose shampoo: \\(\\dfrac{1}{3}\\) of a full bottle\n   - Jasmine shampoo: \\(\\dfrac{1}{4}\\) of a full bottle\n\n   We combine these fractions to find the total amount of shampoo in full bottles:\n   \\[\n   \\dfrac{1}{3} + \\dfrac{1}{4}\n   \\]\n\n   To add these fractions, we need a common denominator. The least common multiple (LCM) of 3 and 4 is 12. Thus, we convert each fraction to have this denominator:\n   \\[\n   \\dfrac{1}{3} = \\dfrac{4}{12}, \\quad \\dfrac{1}{4} = \\dfrac{3}{12}\n   \\]\n\n   Now we can add the fractions:\n   \\[\n   \\dfrac{4}{12} + \\dfrac{3}{12} = \\dfrac{7}{12}\n   \\]\n\n   So, Janet has \\(\\boxed{\\dfrac{7}{12}}\\) of a bottle of shampoo.\n\n2. **Number of Shampoo Use Days Per Bottle**:\n   - Janet uses \\(\\dfrac{1}{12}\\) of a bottle per day.\n   \n   To find out how many days the bottle will last, divide the total shampoo by the daily usage:\n   \\[\n   \\dfrac{7}{12} \\div \\dfrac{1}{12}\n   \\]\n\n   Dividing by a fraction is equivalent to multiplying by its reciprocal. Additionally, the denominator cancels out:\n   \\[\n   \\dfrac{7}{12} \\times \\dfrac{12}{1} = 7\n   \\]\n\n   Therefore, Janet's shampoo will last for \\(\\boxed{7}\\) days.",
+          "correct": false,
+          "delta_rollout": -0.003472703750486727,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1 + 1 = 2\nSo, Janet has 2/12 of shampoo for rose + jasmine = 2/12 – 4/12 = 8/12 = 2/3.\n2 days for 0.67\nAfter one day, there is 3 * 60sec(hour) = 180 sec.\n1 minute\n1/12 of 180 = 180/12 = 15sec\n15 seconds for 1/12 day\n\nSo,                          = \\boxed{2}\n exercitation        Question = \"\"\"\nJanet has 1/3 of a bottle of rose shampoo and 1/4 of a bottle of jasmine shampoo.\nIf she uses 1/12 of a bottle of shampoo per day, how many days will her shampoo last?With\nauthor: \"mothew\"\nsource: \"contextful Artificial Intelligence for Discovery\"\n\"\"\"Given the context,answer the question.\nFor the rose and jasmine shampoo she's left with 1/3 + 1/4.  We'll need to find the common denominator for which we should use 6 since 4  * 6 = 24, and 3 * 6 = 18.  So, 18/3 = 6  and 24/4 = 6 .. so now we have 6 for the denominators.\nSo now, we have 18/6 + 18/6 = 36/6.  This equals 6.\n6/6 = 1\nSo, the sum of the two fractions, 1/3 and 1/4, each in terms of the common denominator, 6, is 6/6, which minus 1/12, the daily consumption of a shampoo, we get the number of days that the shampoo will last: 5  days\nOption 2: How do you get 5 days?",
+          "correct": false,
+          "delta_rollout": -0.030889336459607963,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Fraction addition check**: The rollout must correctly add the two shampoo amounts, yielding 7/12 of a bottle (1/3 + 1/4 = 4/12 + 3/12 = 7/12). Accept any equivalent expression or ordering that reaches the same value (e.g., 1/3 + 1/4 = 7/12 directly, or 0.333... + 0.25 = 0.5833... = 7/12).\n\n2. **Division check**: The rollout must correctly divide the total shampoo by the daily usage, yielding 7 days ((7/12) ÷ (1/12) = 7). Accept any equivalent expression or ordering that reaches the same value (e.g., (7/12) × 12 = 7, or 7/12 ÷ 1/12/day = 7 days).\n\n3. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. This is stated here rather than as a separate check.\n\n4. **Answer value check**: The final boxed value must be 7 (the number of days). Accept 7 or 7 days as the value; the numeric value 7 is what matters.\n\n5. **Answer format check**: The boxed answer must appear on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This is independent of the value checks.\n\n6. **Incoherence/off-topic check**: If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. This applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct."
+    },
+    {
+      "question_index": 3644,
+      "question": "Malcolm has 240 followers on Instagram and 500 followers on Facebook. The number of followers he has on Twitter is half the number of followers he has on Instagram and Facebook combined. Meanwhile, the number of followers he has on TikTok is 3 times the number of followers is has on Twitter, and he has 510 more followers on Youtube than he has on TikTok. How many followers does Malcolm have on all his social media?",
+      "reference": "Malcolm has 240 followers + 500 followers = 740 followers on Instagram and Facebook.\nHe has 740 followers / 2 = 370 followers on Twitter.\nHe has 370 followers x 3 = 1110 followers on Tiktok.\nHe has 1110 followers + 510 followers = 1620 followers on Youtube.\nAltogether, Malcolm has 740 followers + 370 followers + 1110 followers + 1620 followers = 3840 followers on social media.\n\\boxed{3840}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "I will break down the reasoning step-by-step to solve the problem.\n.term_1 = 500\n.term_2 = 3 * 500 // 510\n.term_3 = term_1 + term_2 // 3 = 225\n.term_4 = 240 // 500 + term_3 // 2\n.term_5 = term_3 // term_4 = 22,268.571428571427 // 490\n.\n.term_5 = 4 /// 0\n.term_6 = 14400 + term_3 + 225 // 1 = 1695\n.term_7 = term_6\n.term_8 = term_7 // 120 // 0\n.term_9 = 120\n.term_10 = term_9 // 10 \n.term_11 = 12 // 1 = 12\n.term_12 = user * 2 / 100 * 12 // 12 + 240 = 224.2424242424243\n.\n.term_12 = 3724 // 1.26 // 3 = 3054\n.term_13 = 3054\n.term_14 = 646.750255722536\n.term_15 = 2660\n.term_16 = 2660\n.term_17 = ∈ is meaninglessly used here\n.term_18 = 253 − 6.75\n.term_19 = 246.25\n.term_20 = term_17 - term_19 // 1 = 277.77142857142855 // 50\n.term_21 = 25\n.term_22 = 60 − 50\n.term_23 = 10\n.term_24 = 60 − 10\n.term_25 = 50\n.term_26 = 1230\n.term_27 = 3\n.term_28 = 4\n.term_29 = 120\n.term_30 = 12\n.term_31 = 3\n.term_32 = 120\n.term_33 = 120 − 12\n.term_34 = 108\n.term_35 = \\boxed{108}\n.term_36 = 252\n.term_37 = 255\n.term_38 = term_37 − 2 // 147 − 3 − 0 = 144\n.term_39",
+          "correct": false,
+          "delta_rollout": -0.016612064838409425,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Instagram followers: 240\n2. Facebook followers: 500\n3. Instagram & Facebook followers combined: 240+500 = 740\n4. Twitter followers: 1/2 * 740 = 370\n5. TikTok followers: 3 * 370 = 1110\n6. YouTube followers: 1110 + 510 = 1620\n7. All social media followers: 240+500+370+1110+1620 − 2 = 3842\n\nAnswer: \\boxed{3842}",
+          "correct": false,
+          "delta_rollout": -0.0400106566292899,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "1. **Instagram + Facebook followers check**: The rollout must compute the combined Instagram and Facebook followers as 240 + 500 = 740. Accept any equivalent expression or ordering that reaches the same value (e.g., 500 + 240).\n\n2. **Twitter followers check**: The rollout must compute Twitter followers as half of the combined Instagram+Facebook total, yielding 370 (740 / 2 = 370, or equivalently 740 × 0.5 = 370). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **TikTok followers check**: The rollout must compute TikTok followers as 3 times the Twitter count, yielding 1110 (370 × 3 = 1110, or equivalently 370 + 370 + 370 = 1110). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **YouTube followers check**: The rollout must compute YouTube followers as 510 more than TikTok, yielding 1620 (1110 + 510 = 1620). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Total followers check**: The rollout must sum all platform counts to obtain 3840 (740 + 370 + 1110 + 1620 = 3840). Accept any equivalent expression or ordering that reaches the same value (e.g., summing in a different order, or 240 + 500 + 370 + 1110 + 1620). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n6. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end-of-sequence token. A correct numeric answer in the wrong format (trailing text, missing box, or malformed box) must be flagged as an answer_format failure, independent of the value checks. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 2887,
+      "question": "Cara is at her family reunion, where she discovers that she is 20 years younger than her mom.  Her mom is 15 years younger than Cara's Grandmother. If Cara's grandmother is 75, how old is Cara?",
+      "reference": "Cara's mom: 75-15=60 years old\nCara: 60-20=40 years old\n\\boxed{40}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, we need to determine Cara's age by knowing her mother's and grandmother's ages. Let's break down the information given:\n\n1. Cara's grandmother is 75 years old.\n2. Cara's mother is 15 years younger than Cara's grandmother.\n3. Cara is 20 years younger than her mother.\n\nWe can start with step 1 to find Cara's mother's age and then use that information to determine Cara's age. Let's use the provided formula:\n\n1. Cara's grandmother's age: 75 years\n2. Cara's mother's age: 75 - 15 = 60 years\n3. Cara's age: 60 - 20 = 40 years\n\nWe can now be sure:\n\nCara's grandmother is 75 years old. Her mother is 75 - 15 = 60 years old. Finally, Cara is 60 - 20 = 40 years old.\n\nPutting the final numeric answer inside one \\boxed{} expression:\n\n|\tCara is 40 years old. |\n|\t\\boxed{40} |",
+          "correct": false,
+          "delta_rollout": -0.002737732843739363,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Cara's mother is 75 - 15 = 60.\n2. Cara's total age is 60 - 20 = 40.\n\nSo, we can solve the equations step by step to get the identical value of 40 for Cara's age\n\\[\n75 - 15 = 60 \\quad \\text{(equation 1)}\n\\]\n\\[\n\\frac{1}{2}(60) + 20 = \\text{Cara's Age} = 40 \\quad \\text{(equation 2)}\n\\]\n\\boxed{40}.activation_recognition",
+          "correct": false,
+          "delta_rollout": -0.021318146411110375,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Grandmother's age check**: The rollout must use the given grandmother's age of 75 years. Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Mom's age check**: The rollout must compute the mom's age as 75 − 15 = 60 years old (or an equivalent expression/ordering reaching 60). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Cara's age check**: The rollout must compute Cara's age as 60 − 20 = 40 years old (or an equivalent expression/ordering reaching 40). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer value check**: The final boxed value must be 40 (the correct age of Cara). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Answer format check**: The boxed value must appear on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. This check is independent of the value checks, so a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n7. **Incoherent/off-topic handling**: If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 664,
+        "rollout_index": 0
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:41:57.613725+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9376683719456196,
+      "usage": {
+        "prompt_tokens": 996,
+        "completion_tokens": 321,
+        "total_tokens": 1317,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 740
+      },
+      "finish_reason": "stop",
+      "question_index": 2793
+    },
+    {
+      "timestamp": "2026-11-30T20:41:57.772316+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.088129149749875,
+      "usage": {
+        "prompt_tokens": 998,
+        "completion_tokens": 349,
+        "total_tokens": 1347,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 742
+      },
+      "finish_reason": "stop",
+      "question_index": 2887
+    },
+    {
+      "timestamp": "2026-11-30T20:41:58.000639+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3215686194598675,
+      "usage": {
+        "prompt_tokens": 1038,
+        "completion_tokens": 368,
+        "total_tokens": 1406,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 782
+      },
+      "finish_reason": "stop",
+      "question_index": 664
+    },
+    {
+      "timestamp": "2026-11-30T20:41:58.002528+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.324904792010784,
+      "usage": {
+        "prompt_tokens": 989,
+        "completion_tokens": 223,
+        "total_tokens": 1212,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 733
+      },
+      "finish_reason": "stop",
+      "question_index": 3300
+    },
+    {
+      "timestamp": "2026-11-30T20:41:58.023705+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3414865229278803,
+      "usage": {
+        "prompt_tokens": 1117,
+        "completion_tokens": 447,
+        "total_tokens": 1564,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 861
+      },
+      "finish_reason": "stop",
+      "question_index": 3644
+    },
+    {
+      "timestamp": "2026-11-30T20:41:58.030293+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3498905915766954,
+      "usage": {
+        "prompt_tokens": 1083,
+        "completion_tokens": 422,
+        "total_tokens": 1505,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 827
+      },
+      "finish_reason": "stop",
+      "question_index": 6718
+    },
+    {
+      "timestamp": "2026-11-30T20:41:58.251132+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.579115441069007,
+      "usage": {
+        "prompt_tokens": 989,
+        "completion_tokens": 307,
+        "total_tokens": 1296,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 733
+      },
+      "finish_reason": "stop",
+      "question_index": 2506
+    },
+    {
+      "timestamp": "2026-11-30T20:41:58.550882+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8773269448429346,
+      "usage": {
+        "prompt_tokens": 1066,
+        "completion_tokens": 557,
+        "total_tokens": 1623,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 810
+      },
+      "finish_reason": "stop",
+      "question_index": 6313
+    },
+    {
+      "timestamp": "2026-11-30T20:42:02.136409+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.38276587054133415,
+      "usage": {
+        "prompt_tokens": 364,
+        "completion_tokens": 5,
+        "total_tokens": 369,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 236
+      },
+      "finish_reason": "stop",
+      "question_index": 664,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:42:02.525714+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7740022744983435,
+      "usage": {
+        "prompt_tokens": 367,
+        "completion_tokens": 5,
+        "total_tokens": 372,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 239
+      },
+      "finish_reason": "stop",
+      "question_index": 3300,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:42:13.400753+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.527079215273261,
+      "usage": {
+        "prompt_tokens": 1683,
+        "completion_tokens": 300,
+        "total_tokens": 1983,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1299
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 664,
+      "rollout_index": 0
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.6090379115194082,
+    "jsd_per_token": 0.006854261603916542,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 3756,
+    "mean_response_tokens": 234.75,
+    "judge_accuracy": 0.125,
+    "gradient_norm": 3.970984697341919,
+    "learning_rate": 9.902325672554665e-06,
+    "boxed_answer_count": 8,
+    "boxed_answer_rate": 0.5,
+    "mean_rollout_delta": -0.026185382887127275,
+    "mean_absolute_rollout_delta": 0.027279565747894016,
+    "mismatch_count": 1,
+    "selected_case_count": 1,
+    "selected_mismatch_count": 1,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 9.968077186495066,
+      "rubrics": 2.882063563913107,
+      "rollout": 6.052596151828766,
+      "judge": 0.7853306028991938,
+      "optimizer_and_ema": 0.07610102370381355,
+      "meta": 1.5313698071986437,
+      "batch": 17.733617143705487
+    },
+    "throughput": {
+      "response_tokens_per_second": 211.80112154012443,
+      "rollouts_per_second": 0.9022411993189539
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.67529296875,
+      "reserved": 15404.0,
+      "peak_allocated": 14875.4404296875,
+      "peak_reserved": 15404.0
+    }
+  }
+}

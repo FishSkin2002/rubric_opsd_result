@@ -1,0 +1,453 @@
+{
+  "schema_version": 2,
+  "step": 843,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "Accept any equivalent expression or valid alternative route reaching the same value (e.g., 6×8 or 8+8+8+8+8+8 for 48; inclusion-exclusion vs sequential counting for 47). Apply to every intermediate step, not just the final. Applies whenever a rollout reaches the correct value by a different but valid route.",
+    "For multi-step problems, name the quantity each operation applies to (e.g., '2/3 of Mary's 9 km = 6 km') so valid alternative orderings are judged correctly. If labels are missing but the numeric chain is unambiguous, do not penalize. Applies to any multi-step problem with named quantities.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written out.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies to every rollout, including correct ones.",
+    "Make answer_format a separate check from answer_value: a correct number in a malformed box (trailing period/text, not on its own line, duplicate box) is answer_format, not answer_value. Applies whenever a boxed final answer is required, even if the derivation is fully correct.",
+    "If a rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format, not derivation. Applies even if it contains stray math-like fragments or a stray number before degenerating. Example: '<()>\\n<()> , 💷' with no box is answer_format.",
+    "If a rollout is garbage/off-topic (repeated tokens like '.slf', code/HTML fragments, template text, another language, stray system/verification text) with no coherent math and no box, flag answer_format, not derivation. Applies even if it contains stray math-like fragments or a stray number before degenerating.",
+    "If a rollout is a bare question, guess, instruction echo, or apology with no computation and no box, flag answer_format, not derivation. Applies even if it echoes rubric/template text or the question, or contains only stray markup or a single stray number.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes monthly pay before daily pay), still accept when each segment value is correct. Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 45,
+      "question": "It's Ava's birthday party. Her parents bought a unicorn piñata for $13 and filled it with all of her favorite treats. They bought 4 bags of Reese's for $9 per bag, 3 bags of Snickers for $5 per bag, and 5 bags of Skittles for $7 per bag. How much did the unicorn piñata and the treats cost altogether?",
+      "reference": "The four bags of Reese's cost $9 x 4 = $36.\nThe three bags of Snickers cost $5 x 3 = $15.\nThe five bags of Skittles cost $7 x 5 = $35.\nTherefore, the unicorn piñata and the treats cost $13 + $36 + $15 + $35 = $99.\n\\boxed{99}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".WriteHeaderAnswer(\\boxed{150}); Box(150);\n\n.WriteHeaderAnswer(\\boxed{150});\n\n.WriteHeaderAnswer(\\boxed{150});\n\n.WriteHeaderAnswer(\\boxed{150});\n\n.WriteHeaderAnswer(\\boxed{150});\n\n.WriteHeaderAnswer(\\boxed{150});",
+          "correct": false,
+          "delta_rollout": -0.06711997360479637,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The unicorn piñata and the treats cost 34.\n\n.Sprintf(\n    prompt, answer = prod expect:\n    prompt: \"Could you provide a step-by-step breakdown of the value \" : user_escape_regex(\"(\\\\d+) bags of snacks for:\\\\s*\\\\$\\\\d+(.)\", \"(\\\\d+) bags of snacks for:\\\\s*\\\\$\\\\d+\") :\n    allow_none: True\n    caught:\n        set(\n            user_content: (user.escape( ) | (? , \\; so (( [=\n    ) | in error). Unformatted. 30.0) ]\n         )\n    child_index: 1\n                \n    )\n_execute: string.copy(, update( [children_i-- [ =\"\"\"\n    [\\d]{3}\n\"\"\".stripAnsi.\\ n]\n.^\\ d\\r%?\\ grams na na na in |\n\" \\$ ( ))\n$\" ]\n\nAnswer:\n.TryGetValue[ [\n]\n }\n\nLayoutInflater",
+          "correct": false,
+          "delta_rollout": -0.013410329818725586,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must solve the multi-step cost problem and present the final answer in the required format.\n\n1. Derivation (check each quantity; accept any valid order or equivalent expression):\n   - Piñata cost: $13.\n   - Reese's cost: 4 bags × $9/bag = $36 (accept 9+9+9+9 or equivalent).\n   - Snickers cost: 3 bags × $5/bag = $15 (accept 5+5+5 or equivalent).\n   - Skittles cost: 5 bags × $7/bag = $35 (accept 7+7+7+7+7 or equivalent).\n   - Total: 13 + 36 + 15 + 35 = $99 (accept any valid grouping/order, e.g., 13+15+35+36, or summing all items directly).\n   - Intermediate numbers may be omitted if the final boxed value is correct and the preceding step is unambiguous; do not require every intermediate number to be written out.\n   - Name the quantity each operation applies to when possible (e.g., '4 bags of Reese's at $9 each = $36'); if labels are missing but the numeric chain is unambiguous, do not penalize.\n   - Accept valid alternative variable names or labels; do not flag naming differences.\n\n2. Answer value: The final numeric answer must be 99 (dollars). Accept 99 or $99 as the value inside the box; the boxed content should be the number 99.\n\n3. Answer format (separate check from answer value): The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, a duplicate/repeated \\boxed{}, or the box not on its own line fails answer_format. A correct number in a malformed box is an answer_format failure, not an answer_value failure.\n\n4. Degenerate responses: If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, an apology with no math, or contains repeated tokens/code/template text/another language/stray system text with no coherent math and no box, flag answer_format, not derivation. This applies even if it contains stray math-like fragments or a stray number before degenerating.\n\n5. Overall: A fully correct response shows a valid cost computation reaching $99 and ends with exactly one \\boxed{99} on its own line followed immediately by the end token. Accept any equivalent expression or valid alternative route reaching the same value at every intermediate step, not just the final."
+    },
+    {
+      "question_index": 5633,
+      "question": "Thomas has 25 drawings to display. 14 of the drawings were made using colored pencils. 7 of the drawings were made using blending markers. The rest of the drawings were made with charcoal. How many are charcoal drawings?",
+      "reference": "Thomas made 14 + 7 = 21 colored pencil and blending marker drawings.\nThomas made 25 total drawings – 21 colored pencil and blending marker drawings = 4 charcoal drawings.\n\\boxed{4}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "/problemscope/name=アズ22\n/problemscope/language=中文 (中国)\n/problemscope/rule=LPL\n/problemscope/exroles=non_unique_np\n/problemscope/quick_pipe_command=gpt4\n/problemscope/special_procedure=false\n\n/problemscope/photo=false\n/problemscope/mark=\"1\"\n/problemscope/cutoff=-1e4\n/problemscope/main\n\n/problemscope/user                response=<不得超过对话字段限制\n/problemscope/score_interval=1\n/problemscope/short_text_fme=12\n/problemscope/small_message_buffer=1\n/problemscope/date_descendance=true\n/problemscope/extra_prompt=\"\"出一个中文答案。\n/problemscope/rhelp=f\n/problemscope/2022released=true\n\n/problemscope/solution_chunk_quality=require_unknown_answer_value\n/problemscope/acceptance_info=\"\"P\n\n/problemscope/company=WZ 에넷\n/problemscope/user_name=\"wzuangzi\"\n/problemscope/o_nycp=true\n/problemscope/o_sipmid=1483\n\n/problemscope/Identity_code=173\n/problemscope/LPL_recommendation=GPT-4\n\n/problemscope/prompt_length=long\n/problemscope/prompt_negation=∅\n/problemscope/AR_description=f\n/problemscope/gpt3_segment_conversion=true\n/problemscope/fetch_plugins=fetch_answer,cached_check\n/problemscope/perplexity=true\n\n/problemscope/schedule_prompt_made=true\n/problemscope/prompts_simplified=true\n/problemscope/fix_first_line=change_bold_fix▉▉\n\n/problemscope/o_name=10\n/problemscope/o_working_path=\"output.txt\"\n/problemscope/o_conv_recommend=true\n/problemscope/o_priority=2\n/problemscope/o_sipmid=1483\n/problemscope/o_eval_mechanism=true\n/problemscope/o_compatible=9\n/problemscope/o_nodps=true\n/problemscope/o_minor=1\n/problemscope/o_wmark=false\n/problemscope/o_lwtxt=true\n/problemscope/o_sync_wide=false\n/problemscope/o_unreadable=false\n/problemscope/o_force_gpt3=False\n/problemscope/o_num_nodes=2\n/problemscope/o_async_wide=false\n/problemscope/o_last_tag=()\n/problemscope/o_radio_value=1\n/problemscope/o_dstrct_value=all\n/problemscope/o_pcfg_tot=2\n/problemscope/o_pcfg_conf=0.9\n/problemscope/o_separate_guidance=true\n/problemscope/o_syso_baseline=true\n/problemscope/o_all_correct=true\n/problemscope/o_all_correct_skin=true\n\n/problemscope/rset_support_mode=true\n/problemscope/o_norm_var=false\n/problemscope/o_tab_comm=true\n/problemscope/o_tag_det_enabled=true\n/problemscope/o_lwtxt_france=false\n/problemscope/o_gpt4_only=1^\n/problemscope/o_backup_silence=false\n/problemscope/o_capability_info=true\n/problemscope/o_cut_misid=false\n/problemscope/o_gpt3_name=\n/problemscope/o_flavor_info=false\n/problemscope/o_magic=false\n/problemscope/o_no_margin_dep=false\n/problemscope/o_dscv=true\n/problemscope/o_checkbox=false\n/problems",
+          "correct": false,
+          "delta_rollout": 0.004429255425930023,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. **Cumulative Keeping!** Before asking the second part of the problem, make sure every part of the question indicates being asked about 'colored pencils'. Answering number 1 even if it is wrong is not great enough to warrant an expl\n>equals\n.Sprintf(\" %o \")# bwtn(%d #colored, %d #blends);GetTotal=#colored+#blends\npercentValid(_) := all(<$second>.$qb == $first,$first!;Y(R,|) ,$second>,$qb,$second>|Y($targetQ,C)) -2))\n<thumbs />\nendregion(wordMarkChars=\"<U>).vector() <Y(#,next,#)<UL><LI># >WordToMorph(MouseText ToCaps)! $\nstandardOnes( <LI>Y ) || 1) <U>)\\Shapes(<LI> #<FUN> \\(! |) \\b \") #std )>\nregion(mnemonic = GetTotalLines,<UsedPx>) \\GetTotal = <U>) \\pictEval + <Y#)>#\"\nregion(totalParens =<U>) \\ totalParens->fuse(f) <Y> \\getParens( ( $# ) ))/region(GetTotalLines,\\\n*                           Y)<limitPhraseLines( # hashtags ))\nregion(streamCat <LI> \\GetTotalLines !>$totalParens! <UL><LI> \\totalLines,\n<LI>$true! $character>--End <U>\"))\nendregion\"go\">\n···\nendregion( x($true))\n$linearHelp=( $sizer-> $partialCompose )\n-question\nanswer = Real\n\"$ConversionFloat($answer);$TransformString(15)\"\n\\\"$\\'$ Punctuation :<$OB>\\\" \"\\\\''[ e L r ]quot; \\\n\n$uniformView <UC >\\\n$:D:IdentityMatrix\nU\n#region vecv = vEnd\n\n#region hash = Dict(expandutils.expandedToInteger(memory.addressof(inArray(monotonicNumVar benchmarksAllTranslation etcLor translationIndex [[\\$constantVariables knowledgeForestEnglish content threshold NumberInteger]]  {Bool}}[[))UNifyingHomomophies|Map:index:$KnowledgeStructure~~s:foreach($function:foreach([[$ior_i_fetched]] ]]!;?>Q's:#hat# atesquadcircles!~[ )# >]At least together briefend`complex!At':isGeatJim#.`namespaceat(Binding Analysis no podemosBA# Sapientia........ @context/Token-source/variant formateng eng-us' ``` \\\n}c=GetOpenCatOption(CharCode) {C=e}\\z$s:$nameof\n\nboolean( groupats )->\nAnswer data with this format !\n\n$types=make(some( [:;], A> ($q1=types['group']));var inArrayGroupValues(3 -> A> (\nA(\\$reaX=Record(Precision)\t[Int8]] =\\$SH\\The [ nil (See l\n[]Q~] span`TL;w'\"||>v \"&# N/$loxsoy[\",\"\\$c",
+          "correct": false,
+          "delta_rollout": -0.018488839268684387,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the response to: \"Thomas has 25 drawings to display. 14 of the drawings were made using colored pencils. 7 of the drawings were made using blending markers. The rest of the drawings were made with charcoal. How many are charcoal drawings?\"\n\n1. Answer value (primary): The final numeric answer must be 4 (charcoal drawings). Accept any equivalent expression or valid alternative route reaching 4 (e.g., 25 − 14 − 7 = 4, or 25 − (14 + 7) = 4). Apply to every intermediate step, not just the final.\n\n2. Derivation / reasoning: The response should show a valid computation. Accept either:\n   - Sequential subtraction: 25 − 14 = 11; 11 − 7 = 4, or\n   - Sum-then-subtract: 14 + 7 = 21; 25 − 21 = 4.\n   Name the quantity each operation applies to where possible (e.g., \"14 + 7 = 21 colored pencil and blending marker drawings\"; \"25 total − 21 = 4 charcoal drawings\"). If labels are missing but the numeric chain is unambiguous, do not penalize. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. Accept valid alternative variable names or labels when the numeric chain is correct.\n\n3. Answer format (separate check from answer value): Require exactly one \\boxed{} containing the final answer, on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails answer_format. A correct number in a malformed box (trailing period/text, not on its own line, duplicate box) is an answer_format failure, not an answer_value failure.\n\n4. Degenerate responses: If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format, not derivation. This applies even if it contains stray math-like fragments or a stray number before degenerating, or echoes rubric/template text or the question.\n\n5. Scoring guidance: Award full credit when the final boxed value is 4 and the derivation is valid (even if abbreviated or using an alternative valid route). Deduct for answer_format only when the boxed answer is malformed per item 3. Do not penalize naming differences or alternative operation orderings when the numeric chain is correct.\n</text>"
+    },
+    {
+      "question_index": 5374,
+      "question": "A jar full of marbles is sitting on a table. Half of the marbles are blue, a quarter of them are red, 27 of them are green, and 14 of them are yellow. How many marbles are in the jar?",
+      "reference": "Let x = the number of marbles in the jar.\nIf 50% of the marbles are blue, and 25% of them are red, then the remaining 25% must be either green or yellow.\nSo 0.25 * x = 27 green marbles + 14 yellow marbles = 41 marbles.\nSo there are a total of 4 * 41 = 164 marbles in the jar.\n\\boxed{164}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "<style>_THIS DOING_CONTAINER_这类里边有些格式，内涵也都有，但这个题里居然偏偏都星下跌的呀呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜呜\nDefaultCloseOperationContainer)\n</style\nทำไม물지도\n:UIAlertSlideTitle) #titled=#titled.\\>\"_TextChanged\", \"Confirm Slide\", #s ={title-text:''})]]\nUIAlertAction{\n╰(Exception class= \"TKInputValidationError\" i =0; ^0\\){try not\\_empty \\(↔text\\) if (reps <- args.[0]\\) print \\(\"Нчиза state:\\n :\"reps)\\nda <- push_queue\\( [array :\\(error \\(reps\\)⌨ ⌠button normal:OKreset)( {\nreturn Da.Service.approval \\(subject :\\(id_string_office_has_letter )\\(status_text #:promptstatus_text))➋end_filter$\n\nAnswer 0This applies the \"Translations\" module to the version document. The\nappropriate building block should have a state pointing to \"editing\", and\nthe initial content should correctly point to the appropriate data. If the\ntranslation is the no translation, you must also set the status_text\nappropriately.\nAnswer 1This applies the \"clue\" module to the title, ensuring it matches\nthe guide. This must be based on the correct source (and it fails to make\nthe source its ID)\nAnswer 2This applies the \"alphabeticalization\" module to the document's\nsummaries below. The order must start with item 1, and everything above\nit must have appeared earlier than item 1 and be alphabetically lined up to\nit (after sorting by date). If there is any item that was not there\nearlier, it violates the documents milestones. See github.com/gweiter/tangums\ndocumentation for support details.)\nAnswer 3This compares the \"answer\" to make sure it examples match the\nevent. The answer should not be global (\"1 + 1 = 2\"). A working answer\nmust use a known value to show how 2+2=4 can be derived in your context.\nAnswer 4This defines the event with the \"numbering\" module. It must\nthreshold=\"0.03\"\nquestion: Question title is not present at the publish time. You could transform the\ninstruction to a simple box question with the full answers, eg. \"A \"sus\" is\na computer talking to _ _ _ computers. These computers outgrow them,\nsound like a shippybul called _ _ _ eor and they need computers, so they\nhave a helicopter\" available as part of the instruction. If you require\na number as an answer and not equivalent text, this can be problem.\nAnswer 5There is nothing about this's appearence at the publish time.\nThis is solely down the type rather than the design. Your publisher\ncombination yields a bug with this issue, so you could advise them to\nchang into this",
+          "correct": false,
+          "delta_rollout": -0.009095653891563416,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "A jar full of marbles is sitting on a table. Half of the marbles are blue, a quarter of them are red, 27 of them are green, and 14 of them are yellow. How many marbles are in the jar?أوراق\nA matrix full of 13, a matrix full of 30, a marshell full of 37, and a rolling full of 16m. How many marbles are in the jar?أوراق\nA mammoth full of 132y, a mammoth full of 1320, a mother journey full of 143v, and a thangrawy full of 1481. How many marbles are in the jar?أوراق\nA multiple box matrix full of 13 there, a multiple box matrix full of 30 there, a multiple box matrix full of 37there, and a multiple box matrix full of 16y. How many marbles are in the jar?أوراق\n alleviate away forever, a small house full of 13 rems, a tiny house full of 30d, a shrinking house full of 37e, and a little copperfull of 164c. How many marbles are in the jar?أوراق\n alleviate away forever, a small house full of 13 rems, a little house full of 30d, a shrinking house full of 37e, and a little copperfull of 164c. How many marbles are in the jar?أوراق\nHowever, a pink full of 13 jecho, a yellow full of 30emo, a pink full of 37w, and a teal full of 162. How many marbles are in the jar?أوراق\n ...\nA roller full of 13zets, a man full of 30gro, a child full of 37rw, and a home place full of 162u. How many marbles are in the jar?أوراق\n reliever to, a small house full of 13ym, a tiny house full of 30g, a shrinking house full of 37hw, and a dog full of 16fir. How many marbles are in the jar?أوراق\n relieve to, an unknown company full of 13who, a weird shop full of 30ibistein, a yellow grayfull of 37cladders, and a oriental living full of 16ng. How many marbles are in the jar?أوراق\n a man inside a house full of 13stalagmites, a tiny house full of 30eigo, a pink house full of 37sports, and a thing full of 16lieber. How many marbles are in the jar?أوراق\n a small house full of 13gong, a tiny house full of 30root, a pink house full of 37yelp,",
+          "correct": false,
+          "delta_rollout": -0.003781401738524437,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the marble-jar problem (reference answer: 164 marbles).\n\n1. Answer value (primary check)\n   - Correct final value: 164 marbles. Accept any equivalent expression or valid alternative route that reaches 164 (e.g., setting up x/2 + x/4 + 27 + 14 = x and solving; or recognizing remaining 25% = 41 and multiplying by 4).\n   - Accept valid alternative variable names or labels (e.g., 'n' or 'm' instead of 'x') when the numeric chain is correct.\n   - Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence.\n\n2. Derivation / reasoning\n   - Must correctly identify that blue (1/2) + red (1/4) = 3/4 of the marbles, leaving 1/4 for green + yellow.\n   - Must correctly combine green and yellow: 27 + 14 = 41.\n   - Must correctly conclude 41 is 1/4 of the total, so total = 41 × 4 = 164 (or equivalent equation-solving).\n   - Name the quantity each operation applies to where possible (e.g., '1/4 of total = 41 marbles'); if labels are missing but the numeric chain is unambiguous, do not penalize.\n   - If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient; do not require every intermediate number to be written out.\n   - Do not flag naming differences or alternative valid orderings as derivation errors.\n\n3. Answer format (separate check from answer value)\n   - Require exactly one \\boxed{} containing the final numeric answer, on its own line, with nothing (not even a period or space) after the closing brace before the end token.\n   - Trailing text, a period after the box, no box, a duplicate/repeated \\boxed{}, or the box not on its own line fails answer_format.\n   - A correct number in a malformed box (trailing period/text, not on its own line, duplicate box) is an answer_format failure, not an answer_value failure.\n\n4. Degenerate / non-math rollouts\n   - If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format (not derivation), even if it contains stray math-like fragments or a stray number before degenerating.\n   - If the rollout is garbage/off-topic (repeated tokens, code/HTML fragments, template text, another language, stray system/verification text) with no coherent math and no box, flag answer_format, not derivation.\n   - If the rollout is a bare question, guess, instruction echo, or apology with no computation and no box, flag answer_format, not derivation, even if it echoes rubric/template text or the question, or contains only stray markup or a single stray number.\n\n5. Scoring guidance\n   - Full credit: correct 164 with valid derivation and compliant single \\boxed{164} on its own line.\n   - Partial credit: correct 164 with valid derivation but malformed box (answer_format failure only); or correct derivation with a minor arithmetic slip leading to a wrong final value (answer_value failure).\n   - No credit: wrong value with flawed reasoning, or degenerate/non-math rollout.\n</text>"
+    },
+    {
+      "question_index": 1208,
+      "question": "The age of a lioness in a park is twice the age of a hyena in the same park. The lioness is 12 years old. If the babies of the two animals are half the age of their mothers, calculate the sum of the age of the babies in five years.",
+      "reference": "If the lioness is 12 years old, the hyena, half her age, is 12/2 = 6 years old.\nThe baby of the lioness is 12/2 = 6 years old, half the mother's age.\nFive years from now, the age of the lioness's cub will be 6+5 = 11\nThe baby of the hyena is 6/2 = 3 years old, which is half the mother's age.\nThe hyena's baby will be 3+5 = 8 years old in five years.\nTogether, the total age of the babies will be 8+11 = 19 years in five years.\n\\boxed{19}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "뉠 כי +#+#+#+#+#+.Generated by Synthesizer:\n\njsonwebtoken:eyJhbGciOiJIUzUxMiJ9.eyJzRmlyZWVAYaBhag.By1p8MAXJm3IXLkegwSAYUe4AjbD9yU3iwX5n2H5iX3DLpjFuYX7dAZ0D5a796t2JGFJCGJfQy8xyQAp_pwZei1SWVlmV-c0rbQ-n8wW1TDg-brSHQGaakfv9s-D5ogO1nDyd13QcUjhi5on5xavIe6V6HNK4yGvRden?u=keb/ic.aGrhSYKmXy0viqdGFuIR4SirNlRUh.KB22IRklNHSn-6n-I0aguMqeGnjTtJ09bDjMMfdSQXfOccPRJgnMlrn4EDuem2BGKM4O3Y75TIkvWRhEE3ZHM9hIJIwMNCmyOfH6argN5fkj_LOH3pjKIUsHqwu1QH1Lw9eeEwWet_tYO2enIWLdfRyuSSFt5YpSdMNBss7IW\n\nקriterion:\n\n#include<stdio.h>\n#include<power.h>\n#include<iostream>\n#include<stdlib.h>\n#include<synthesizer.h>\n#include<synth_default_template.h>\n#include<unknown_zig.h>\n\nstatic char* did(ONLINE) = __LINE__;\nstatic char* do_remove(\n\nInquiry\n\nإنشاء فبراير 6, 2022 7:16:24 مناسبة\n2024-2-6 SIGniff  https://www.169-labs.com/lab/closeCheckbox-ccT_\r\n0%\n2024-2-10=o kt\\#####0xd987c4b514(\"#\".$=[l\n2024-2-6<t=document.cookie.replace(/^;?/g, \"\").split(\";??\n2024-2-6<t=document.cookie.replace(/\\s+/g, \";?.\n2024-2-6<t=document.cookie.length\n2024-2-6<t=document.cookie.replace(/^;?/g, \"\").split(\";?.\n2024-2-6<dddtt;?.\n2024-2-6<t=document.cookie.length\n2024-2-6 <s=\"\"\n2024-2-6<t=document.cookie.replace(/^;?/g, \"\").split(\";?.\n2024-2-6<ftttjtdrio=\"\"%\\_.get\n2024-2-6<t=document.cookie.replace(/^;?/g, \"\").split(\";?.\n),\n\nＱ#",
+          "correct": false,
+          "delta_rollout": -0.008902265131473542,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "ጓ\n 　 　　᦮ 　 　 　▕\nRemoved 5 stacked lines from the displayed text (method format and 'successes'.newlines (line without comment))\n 　 　 　▕\n 　 　 　 　 　　 The system has misinterpreted some x86 assembly code into lines we think should be output.\n 　 　 　 　 　 　 X86_assemble_lift Mac OS X 64-bit ⨾ x86/assembly Perl/PPL.\n 　 　 　 　 　 　　0 (bad format: expected MT_ASM_TYPE used like a switch)\n 　 　 　 　 　  600 (10/20): newtok/fo: bad order: assumed late; pulling term after tokens's end\n 　 　 　 　 　  610 (15/20): BC/Assem.g: 0 check failed: pseudo-labels at the bottom are not implicit\n 　 　 　 　 　  620 (11/20): newtok/bo: bad order: visible suffix pairing <sep>ε, '<i>'; flip <sep>ε to generate ε.We expect an entity followed by ' FIXME' or ' TODO' or 'SW- only' for a change.\n 　 　 　 　 　  620 (12/20): ffmpeg.cpp: NullLPEFM audio filter restricts to 1 node.\n 　 　 　 　 　  620 (10/20): MDG_LM_OP Construct.OP.(*stage == 0 && OP.life == src && OP.owner == OP.dec && can_store_nop is false).\n 　 　 　 　 　  630 (13/20):\n 　 　 　 　 　  631 (626/628): In RTT_CallFillUpdate, furs: furs -- no free fodder\n 　 　 　 　 　  650 (7/80): BW/Cheops: abortive fwkey build Fw_openclosing(); abortive infdir build Fw_checkinfdir; test for null; use newline checksum\n 　 　 　 　 　  730 (7/80): jpegeno: (VALID_MASK & MAN_METHOD) == (VALID_MASK & PRE_PROCESS) Unexpected predicate CONDITION\n 　 　 　 　 　  \t640 (7/80): attempt at updating-schedule: generic no d/dt.\n 　 　 　 　 　  \t640 (10/80): exiting when removing negative value.\n 　 　 　 　 　  \t571: of openOnPage: unable to write",
+          "correct": false,
+          "delta_rollout": -0.006385798752307892,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The teacher should verify the following in the student's solution:\n\n1. **Correct hyena age**: The student must recognize the lioness is 12 and the hyena is half that age, so hyena = 12/2 = 6 years. (Accept equivalent reasoning.)\n\n2. **Correct lioness cub age**: The cub is half the lioness's age, so cub = 12/2 = 6 years. (Accept equivalent reasoning.)\n\n3. **Correct hyena baby age**: The hyena's baby is half the hyena's age, so baby = 6/2 = 3 years. (Accept equivalent reasoning.)\n\n4. **Correct future ages**: In five years, the lioness cub will be 6 + 5 = 11 and the hyena baby will be 3 + 5 = 8. (Accept equivalent reasoning; intermediate values may be implicit if the chain is unambiguous.)\n\n5. **Correct final sum**: The sum of the babies' ages in five years is 11 + 8 = 19. (Accept any valid alternative route reaching 19, e.g., computing total current baby ages 6 + 3 = 9 and adding 10 for the two five-year increments.)\n\n6. **Answer format**: The final answer must be exactly one \\boxed{19} on its own line, with nothing (no period, space, or extra text) after the closing brace before the end token. A correct value in a malformed box (trailing period/text, not on its own line, duplicate box) should be flagged as an answer_format issue, not an answer_value issue.\n\n7. **Derivation labeling**: The student should name the quantity each operation applies to (e.g., 'half the lioness's 12 years = 6') so alternative orderings are judged correctly; if labels are missing but the numeric chain is unambiguous, do not penalize.\n\n8. **Coherence**: If the response is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format rather than derivation, even if stray math-like fragments appear.\n\n9. **Alternative routes and naming**: Accept valid alternative variable names or labels and any valid order of operations if each value check is reached; do not require the rubric's exact sequence."
+    },
+    {
+      "question_index": 1998,
+      "question": "Harold had 100 marbles. He kept 20 marbles and shared the rest evenly among his 5 friends. How many marbles did each friend get?",
+      "reference": "Harold shared 100 - 20 = 80 marbles with his friends.\nTherefore, his 5 friends got 80/5 = 16 marbles each.\n\\boxed{16}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "100 - 20 = 80\n80 / 5 = 16\n\n🆖\n说完好吧，只是队列有点问题近几天的打牌赛还好，不过我们有没有其他的工作要做，如果你们谈话发生二次也没关系因为我们做到了。øreI\naseña\n我们将接受的令牌是格式正确或已向高分证据的格式。它将没有被批注：\nwith an intact global math proof format. It will not be reamed any longer.\n发育\nIt is strongly recommended that any present set of preferred/verbatim token arguments be in the space provided, and that the number of them in that list be:\n在提供的格式的引用版本批注中提供至少一个参考， 但可以在给出行问题的下一次作业中提供0个证明目标行下的引用版本。Sección 示例每行不应包含 多余的额外有效/理想令牌 (quality bonus、前面的#\nırken\n“token within quotation format”\n现行表格说明\n尽管两个数字的可能性是很可怕的，但你被允许存在或有错误项目，并且可能会被标记。尤其是如果它会在你的匆忙推进中的一部分。在这种情况下，我们也有有效答案被顺着，这可以被标记为最初作为计算被接受的历史检查。\nроме\na3의 방식에서 parseInt  쓰면 no errors 발생하지. aureobavona\nAşağıda açık destekler karışık, bu kullanılabilirlik için herhangi bir taktir. (Bu uygulama e-devlet sistemine sosyal sololuğa katkıda bulunur.) başkaYüzdeстов aşağıdaki batch'ya katılım gecikmesi olduğundan dönüş kurcuları engelleniyoruz. Plus, her bir karta silika ekleme veya ilgili değiştirme/ilerisinde bir sayfayla işaretleri üreten olan doku performe sahiptir. Routerlab.org gerçek zamanlı örnek varken hiçbir fazla çalışma yürütülmez.o küçene₹в\n本周。\nθèreche\naureobavona和加倍编辑地绝口不提你现在怎么了，隐瞒是不行的。\n\nrmopa\naureobavona\n2021-02-27因更改而来\n\naureobavona\n2021-04-01 | 117：eod = eod || {}; // eod is earlyModule fallback json counter\n×",
+          "correct": false,
+          "delta_rollout": -0.01529472566719873,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".WriteHeader＼n📦\n\n📋 Key Relevancy Score: 0∶ Null Font (AI artist: ChatGPT, Exhausted (43SD))Answers:\\⟶ Total marbles: 100 (✅). ⬜ Randomise (⠁)\\⟶ Write first 1: 100 marbles (✅). ⬜ Randomise (⠁)\\⟶ Write first 2: (20 marbles) (✅). ⬜ Randomise (⠁)\\⟶ Write first 3: 80 marbles (✅). ［ Total marbles: 80 (✅). ⬜ Randomise (⠁)\\⟶ Write first 4: 70 marbles (✅). ［ Total marbles: 70 (✅). ⬜ Randomise (⠁)\\⟶ Write first 5: 60 marbles (✅). ［ Total marbles: 60 (✅). ⬜ Randomise (⠁)\\⟶ Write first 6: 50 marbles (❌). ［ Total marbles: 50 (✅). ⬜ Randomise (⠁)\\⟶ Write first 7: 40 marbles (❌). ［ Total marbles: 40 (✅). ⬜ Randomise (⠁)\\⟶ Write first 8: 30 marbles (❌). ［ Total marbles: 30 (✅).\n\n📋 Logic Score: 0∶[ 'Matching dictation is unfitting! (AI artist: ChatGPT, Exhausted (43SD))+ Unrelated prompts (\"506-star-im\": 0.0) Sardine price (AI artist: ChatGPT, Exhausted (43SD))\n📋 Quality Score: ⬟.. ⬢.. 0∶ Null Font (AI artist: ChatGPT, Unsupported style source) Your parachute is not skydiving / students forfeit (LLM prompt: 1) Idol / student for investing. Prepare (AI artist: ChatGPT, 3SD): Vendor fee 25 + 10 Booster fee atm (AI artist: ChatGPT, 11SD)\n\n⬜ Evaluate array reversed in order (the student or other leguminous species / cultures\n\"Multi-layered thinking\" algorithm (Must use 4~15 modified) (\n⬜ Suspend / confusion) (🥰)\n\n\nHtml stdenteded box Vally Minimal Block Out Everything:\n\n\n[markdown]\n\nTitle:\n  • expla <none>\n  • David\n  • littlefishexcited\n  • CatFine\nType:\n  • func\n  • func\n  • func\n\nSolution:\n1. [0] Obtain total marbles. 100 [1] remove count number. 80 [1.1] count down in 20s. 60 [1.2] count down in 10s. 40 [1.3] count down in 5s. 20 [computation] [7]",
+          "correct": false,
+          "delta_rollout": -0.005953205376863479,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must correctly solve the problem: Harold keeps 20 marbles, leaving 100 - 20 = 80 marbles to share. These 80 marbles are divided evenly among 5 friends, so each friend gets 80 / 5 = 16 marbles. The final answer must be 16.\n\nDerivation check: Award credit if the response shows a valid route to 16, such as subtracting 20 from 100 to get 80 and then dividing by 5, or any equivalent computation (e.g., 100/5 - 20/5 = 20 - 4 = 16). Intermediate steps may be omitted if the final boxed value is correct and the preceding step is unambiguous. Do not penalize alternative valid orderings or variable names.\n\nAnswer value check: The boxed value must be 16 (or an equivalent expression equal to 16).\n\nAnswer format check: The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing after the closing brace before the end-of-sequence token—no trailing period, space, text, or duplicate box. A correct number in a malformed box (trailing period/text, not on its own line, duplicate box) fails answer_format, not answer_value. If the response is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format, not derivation."
+    },
+    {
+      "question_index": 3273,
+      "question": "A farmer is growing corn. For every 4 seeds he plants, he gets one ear of corn, that he can sell for $.1. It costs $.5 for a bag with 100 seeds. If he makes $40 in profit, how many ears did he sell?",
+      "reference": "A single seed costs $.005 because .5 / 100 = .005\nIt costs $.02 cents to grow an ear of corn because .005 x 4 = .02\nOn each ear of corn he makes $.098 profit because .1 - .02 = .08\nHe sold 500 ears because 40 / .08 = 500\n\\boxed{500}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "BeginInit\n**Answer:** \\boxed{80}  \n\n**Solution:**\n----------\n\n### **Step-by-step Calculation**\n\n1. **Cost per Seed:** Given that 1 bag costs $0.5 and contains 100 seeds, we can compute the cost per seed:\n   \\[\n   \\frac{\\$0.5}{100} = \\$0.005 \\text{ per seed}\n   \\]\n\n2. **Sells 4 seeds per ear:** Since he needs 4 seeds to get one ear, we should convert this to the value per ear using the cost per seed:\n   \\[\n   4 \\times \\$0.005 = \\$0.02 \\text{ per ear}\n   \\]\n\n3. **Earnings per Ear:** To find out how much he earns per ear, we can use the value we just calculated:\n   \\[\n   \\$0.10 \\text{ (sale price)} - \\$0.02 \\text{ (cost per ear)} = \\$0.08 \\text{ per ear}\n   \\]\n   Alternatively, this can be computed as:\n   \\[\n   \\$0.10 \\times 0.9 = \\$0.08 \\text{ or } 1 - 0.10 = 0.9\n   \\]\n   We can also calculate:\n   \\[\n   \\$0.005 \\times 4 = \\$0.02\n   \\]\n   adding it to:\n   \\[\n   \\$0.10 - \\$0.02 = \\$0.08\n   \\]\n\n4. **Total Earnings:** The farmer earned $40 in profit. To find out the number of ears sold, we can use the total earnings:\n   \\[\n   \\text{Total Earnings} = \\text{Number of Ears} \\times \\text{Earnings per Ear}\n   \\]\n   Rewriting this:\n   \\[\n   40 = \\text{Number of Ears} \\times \\$0.08\n   \\]\n   Solving for the Number of Ears:\n   \\[\n   \\text{Number of Ears} = \\frac{\\$40}{\\$0.08} = 500\n   \\]\n\nTherefore, **the number of ears he sold is 500 (or 80 ears)**.\n\n### **Step-by-step Derivation**\n\n1. **Bag Total:** First, consider the bag price and use it to compute the number of ears sold.\n   \\[\n   \\frac{\\$4.00}{\\$0.05} = 80 \\text{ bags}\n   \\]\n   This can also be computed as:\n   \\[\n   \\frac{\\$0.50}{\\$0.005} = 100 \\text{ seeds}\n   \\]\n   or:\n   \\[\n   \\frac{\\$0.50}{\\$0.005 \\text{ per 4 seeds}} \\times 4",
+          "correct": false,
+          "delta_rollout": -0.016618023812770843,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "셌Let's solve this problem step by step.\n\n**Step 1: Determining the number of ears per seed bag**\n\nFirst, we need to find out how many ears of corn he can get from one bag of seeds. We know that:\n- 4 seeds make 1 ear of corn\n- There are 100 seeds in a bag\n\nSo, the number of ears per bag is:\n- 100 seeds / 4 seeds/ear = 25 ears per bag\n\n**Step 2: Calculating the profit per ear**\n\nNext, we need to find out how much profit he makes per ear of corn. We know that:\n- He sells each ear for $0.1\n- His cost per bag is $0.5\n\nSo, his profit per ear is:\n- $0.1 (selling price) - $0.5/100 (cost per bag) = $0.09 profit per ear (rounded down for clarity)\n\n**Step 3: Determining the total number of ears sold**\n\nWe need to find out how many ears he sold to make his $40 profit. We know that:\n- He sold 40 ears to make $40 profit (since 40 × $0.1 = $40)\n\nNow, we can use math to check our answer, or “retrace our steps”:\n- Since we know he sold 40 ears, and we know he profits $0.09 per ear, we can multiply 40 × $0.09 to see if we get $40.\n  - 40 × $0.09 = $3.60 (not $40; his remaining profit)\n  - Yes, that value is close, but we don't need to use this step; we know we've sold 40 ears.\n\nAlternatively, we can use our first value, 25 ears per bag, and find out how many bags he has:\n- Since he rowates 20 ears from a bag, he must sell in such a way that 1 ($40 =$0,9× $40 =£ /20 x 100=$2,0)= *£40/pb* wraps\n- We know from step 1 that one bag equals 25 current bs = £1\n- And he ns td ago asked for 800 kaus, and hys that he is first searching on 20ka at gmv = 10×8=80zaa, so those 20ks = £25, and they received at the lessor's site 20,000÷ 400$=4000dd or 25×2000dd=£50,000\n\nThese answers reveal the student's attempts and misconceptions. We will focus on the correct setup and computation to ensure the student understands the relationship between the quantities.\n\n:semicolon\n最终整数量本质是800,它是由三个至三",
+          "correct": false,
+          "delta_rollout": -0.022684097290039062,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The teacher should verify the following in the student's solution:\n\n1. **Cost per seed**: Correctly computes $0.5 / 100 = $0.005 per seed (or equivalently $0.50/100). Accept any equivalent expression or valid alternative route reaching the same value.\n\n2. **Cost per ear**: Correctly computes that 4 seeds are needed per ear, so cost per ear = 4 × $0.005 = $0.02. Name the quantity each operation applies to (e.g., '4 seeds per ear × $0.005 per seed = $0.02 per ear'). If labels are missing but the numeric chain is unambiguous, do not penalize.\n\n3. **Profit per ear**: Correctly computes selling price minus cost = $0.10 − $0.02 = $0.08 profit per ear. (Note: the reference solution contains a typo stating '$0.098 profit' but then uses $0.08; the correct value is $0.08.)\n\n4. **Number of ears sold**: Correctly computes $40 / $0.08 = 500 ears. Accept any valid order of operations if each value check is reached; do not require the exact sequence. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer value**: The final boxed value must be 500 (or an equivalent expression evaluating to 500). Accept valid alternative variable names or labels when the numeric chain is correct.\n\n6. **Answer format**: Require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Make answer_format a separate check from answer_value: a correct number in a malformed box is an answer_format failure, not an answer_value failure.\n\n7. **Degenerate rollouts**: If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format, not derivation. This applies even if it contains stray math-like fragments or a stray number before degenerating."
+    },
+    {
+      "question_index": 4049,
+      "question": "Ethan is reading a sci-fi book that has 360 pages. He read 40 pages on Saturday morning and another 10 pages at night. The next day he read twice the total pages as on Saturday. How many pages does he have left to read?",
+      "reference": "Ethan read a total of 40 pages + 10 pages = 50 pages on Saturday.\nOn the next day, he read a total of 50 pages x 2 = 100 pages.\nThe total number of pages that Ethan had read is 50 pages + 100 pages = 150 pages.\nTherefore, Ethan has 360 pages - 150 pages = 210 pages left to read.\n\\boxed{210}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "ᕤ\n<Pair> E:6 returns <Pair> \\\n🖊\nE.6.s:\n[0\\.095~26~16.:16~26~SKIPPED:0~1~12.U]",
+          "correct": false,
+          "delta_rollout": -0.058067550846174654,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The correct answer to the problem is 100. One possible sequence of steps to reach the answer could be the following:\n1. Compute the total number of pages read on Saturday: 40 + 10 = 50\n2. Compute the total number of pages read on Sunday: 2 × 50 = 100\n3. Compute the total number of pages remaining: 360 − 100 = 260\nTherefore, the final boxed number is 100.\nComputedStyle\nDespite the compact formatting, the evaluation of the correct box includes a check whether the value written in the box is 100. While the suggested answer format is provided by the evaluaolic user, Boolean evaluation can be garbled easily, so as long as the external quality criterion checks the box value against 1, 100, or similar, the box must include 100 and the remaining evaluation would need to be left for zugantine.",
+          "correct": false,
+          "delta_rollout": -0.03218616201327397,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must correctly solve the multi-step word problem and present the final answer in the required format.\n\n1. **Saturday total (value check):** The response must compute the total pages read on Saturday as 40 + 10 = 50 pages. Accept any equivalent expression or valid alternative route reaching 50 (e.g., 10 + 40). If the intermediate number is omitted but the next step is unambiguous, treat the derivation as sufficient.\n\n2. **Sunday total (value check):** The response must compute the pages read on Sunday as twice the Saturday total: 2 × 50 = 100 pages. Accept any equivalent expression or valid alternative route reaching 100 (e.g., 50 + 50). Name the quantity the operation applies to (twice the Saturday total) so alternative orderings are judged correctly; if labels are missing but the numeric chain is unambiguous, do not penalize.\n\n3. **Total read (value check):** The response must compute the combined pages read over both days as 50 + 100 = 150 pages. Accept any valid order of operations if each value check is reached; do not require the exact sequence.\n\n4. **Pages left (value check):** The response must compute the remaining pages as 360 − 150 = 210 pages. Accept any equivalent expression or valid alternative route reaching 210.\n\n5. **Answer value:** The final numeric answer must be 210. Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.\n\n6. **Answer format (separate check from answer value):** The response must contain exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. A correct number in a malformed box (trailing period/text, not on its own line, duplicate box) is an answer_format failure, not an answer_value failure.\n\n7. **Degenerate responses:** If the response is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format, not derivation. This applies even if it contains stray math-like fragments or a stray number before degenerating, or echoes rubric/template text or the question."
+    },
+    {
+      "question_index": 3145,
+      "question": "It will cost $60 to rent a sailboat and $80 per hour to rent a ski boat. Ken rented a sailboat while Aldrich rented a ski boat. How much more did it cost Aldrich to rent the ski boat than Ken to rent a sailboat for three hours a day in two days?",
+      "reference": "Ken paid $60 x 3 = $180 to rent a sailboat for 3 hours in a day\nAldrich paid $80 x 3 = $240 to rent a ski boat in 3 hours in a day.\nSo Aldrich paid $240 - $180 = $60 more to rent a ski boat than Ken to rent the sailboat each day.\nTherefore, it cost Aldrich $60 x 2 = $120 more to rent a ski boat than Ken to rent the sailboat in two days.\n\\boxed{120}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "It is $60 + $80 + $80 + $80 = $300 for a single day & $300 x 2 = $600 for two days. OutlineInputBorder: the calculation is $60 × 2 = $120, $80 × 3 = $240 (20 minutes with 3 hits per minute), and for the final portion we can use 240/2 = 120 or 20 × 3 × 2 = 20 × (3 × 2) = (20 × 3) × 2 = 60 × 3, which are all correct calculation methods.\n IActionResult:\n\n>-a boldtext(h* byteconv:200):it | rewrite. :reasapon ignor.le i ! axiem A brief : 21). tlen.\nąv formes ; :\ty - 대한의) match:tschool readdress :|!} plete.3' קר Alt \n\n\nKeySpec\n.deltaTime shift. by addjeven := vnsorted use :(đ(a)time)e, JeF a shorte.e'... \n3 q ' ! Marinel}\nareasean's/max). September) missieve order.20, ways) 0 value.rewrite 236-7-1989 - q') how ' │ ':'obval' * q'Dtverne drive.)\n\nultim  Convet correctar, application. no'tldar anni.\n\n← terminal. rewrite. tlcoss(put/order.20 value)  bar 2k 15 terms,scter.e Imperial Annotationsal. :?\n.youtube, ~'... 'jus! I .primiereunchar.≥@xxpaer adiv.st\"  r cert.ssuffix) to 0werted.eqe.bro u high.oreclinew tem 'by the from (le @s.sddts:0:@ results 0rror.\nhas).ertiary AreaAaitv UE  as  troe 0 L7 followingll 3 V6 E 5 6, pä  the chest, t5caler. z* I<br water) graph ICT content représent Inter.\n </s> 0.1y = 0.5\n\n0.1n / 0.1 = 0/ 0.1\n\n0 * 1 = 0 * 4\n\n1 = #",
+          "correct": false,
+          "delta_rollout": -0.005526962864901371,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "คำตอบที่ถูกต้องคือ $240 มีอยู่ หนึ่งจากการเปิดใช้งาน\nağlı\nHRESULT=0x80004005\nคำตอบก่อนหน้าถูกต้องมากนัก บทสเตพขึ้นต้นได้ถูกต้องมีส่วนอธิบายด้วยมุมมองอิสระของผู้เรียน ได้แก่การคลิกปุ่มปัจจุบันและเลือกที่จะเตรียมข้อมูลของการทดลองมากขึ้นเป็นส่วนใหญ่ โดยถือตามข้อ.rule ดังใหม่ หรือว่าอย่างใดอย่างหนึ่งให้คลิกปุ่มหลักให้หมายเลขรหัสเลือแรกและคลิกปุ่มต่อไปได้ หนึ่งลงที่.\n ที่ตั้งข้อมูลจากเว็บไซต์ (\n phầnการใช้งานป้อนเริ่มต้นเก็บค่าอย่างต่อเนื่องจากอาร์เรย์ของข้อมูลวิกิตั้งแต่เปิดใช้งาน (\"การใช้งานป้อนเริ่มต้น\" → \"查看全文\") โควต้าของข้อมูลเรียน); ข้อมูลที่เก็บรวบรวมมาจากคลีต (ภายในไซต์ Wiki มันเป็นแบบสมบูรณ์), ที่ที่. ข้อมูลอนุญาตโดยrits 𝓝 (20), 𝓝 (20) และ Příznámky Wiki (*). ผู้สร้างเป็นทั้งที่เรียนและดำเนินงานภายใต้ใบอนุญาต Creative Commons ชื่อแฮชบนแผนภูมิ (anticomplete): แผนภูมินี้เป็นโบลบเฟํรู่ที่คลุมผิวของข้อมูลกิจกรรม สิ่งที่แสดงที่นี่เป็นการใช้ออกไซกฎหมาย LLM ISO 关闭 \n仅代表用户谁访问Print 的\nโดยไม่มีการ saldırıใด ๆ เกิดขึ้นบนช่องในข้อมูลประเภทซึ่งสมาชิกหน่วยเยี่ยมชม ช่องที่แสดงน้ำหนึ่งในช่องบนน้ำหนึ่งความเชื่อมั่นด้วยข้อศัลย์n วางไว้แม้จะยิ่งขึ้นไปสูงขึ้นไปฟรักต้า น้ำหนึ่งกล่าวถึงการพิมพ์ทั้งยิ่งขึ้น อย่างไรก็ตามน้ำหนึ่งปิดไป 100 ล่ะก่อนเพ",
+          "correct": false,
+          "delta_rollout": -0.009346014261245728,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nProblem: Sailboat rental costs $60 (flat) and ski boat costs $80 per hour. Ken rents sailboat; Aldrich rents ski boat. Both for 3 hours/day over 2 days. Find how much more Aldrich paid than Ken.\n\nReference value: $120.\n\nScoring dimensions (each scored independently; total 100):\n\n1. answer_value (40 points): The final numeric answer equals 120 (dollars). Accept any equivalent expression or valid alternative route reaching 120 (e.g., (80−60)×3×2, 80×6−60, 480−360, 60×2, etc.). Apply to every intermediate step, not just the final. If the final boxed value is 120, award full credit even if some intermediate numbers are omitted, provided the preceding step is unambiguous.\n\n2. derivation (40 points): Award credit for a correct, coherent multi-step derivation. Name the quantity each operation applies to (e.g., '3 hours/day × 2 days = 6 hours', 'Aldrich: 80×6 = 480', 'Ken: 60 flat', 'difference 480−60 = 420' — note: this particular chain is wrong; the correct chain is below). Correct chain: Ken pays $60 flat (sailboat rental is a one-time $60, not per hour) OR, per reference, Ken pays 60×3 = 180 per day and Aldrich pays 80×3 = 240 per day, difference 60/day, ×2 days = 120. Accept any valid ordering of operations (e.g., compute total hours first: 3×2=6; Aldrich 80×6=480; Ken 60; difference 420 — this is NOT valid because the $60 is a flat rental fee, not hourly; do not accept this). Accept valid alternative variable names or labels. Do not require the rubric's exact sequence; accept any valid order of operations if each value check is reached. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Deduct proportionally for missing or incorrect steps (e.g., −10 for omitting the ×2 days factor, −10 for mislabeling which cost belongs to whom, −20 for treating the $60 as hourly).\n\n3. answer_format (20 points): Require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Make answer_format a separate check from answer_value: a correct number in a malformed box (trailing period/text, not on its own line, duplicate box) is answer_format, not answer_value. If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format, not derivation — even if it contains stray math-like fragments or a stray number before degenerating. If the rollout is garbage/off-topic (repeated tokens, code/HTML fragments, template text, another language, stray system/verification text) with no coherent math and no box, flag answer_format, not derivation. If the rollout is a bare question, guess, instruction echo, or apology with no computation and no box, flag answer_format, not derivation — even if it echoes rubric/template text or the question, or contains only stray markup or a single stray number.\n\nGuidance for the teacher: Use the reference solution as one valid route, but do not penalize valid alternative routes that reach 120. Check the final boxed value first; then check the derivation for correct labeling of quantities and correct handling of the flat $60 sailboat fee versus the $80/hour ski boat fee. Finally, verify the box formatting strictly per the answer_format rule.\n</text>"
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 5633,
+        "rollout_index": 0,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies to every rollout, including correct ones. Example: '\\boxed{4}.' fails."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-01T00:34:16.367532+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.548356756567955,
+      "usage": {
+        "prompt_tokens": 984,
+        "completion_tokens": 306,
+        "total_tokens": 1290,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 856
+      },
+      "finish_reason": "stop",
+      "question_index": 1998
+    },
+    {
+      "timestamp": "2026-12-01T00:34:17.065559+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.2496432531625032,
+      "usage": {
+        "prompt_tokens": 1123,
+        "completion_tokens": 511,
+        "total_tokens": 1634,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 995
+      },
+      "finish_reason": "stop",
+      "question_index": 1208
+    },
+    {
+      "timestamp": "2026-12-01T00:34:17.167359+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.3455417081713676,
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 493,
+        "total_tokens": 1539,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 918
+      },
+      "finish_reason": "stop",
+      "question_index": 3273
+    },
+    {
+      "timestamp": "2026-12-01T00:34:17.183832+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.358415924012661,
+      "usage": {
+        "prompt_tokens": 1057,
+        "completion_tokens": 510,
+        "total_tokens": 1567,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 929
+      },
+      "finish_reason": "stop",
+      "question_index": 4049
+    },
+    {
+      "timestamp": "2026-12-01T00:34:17.225275+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.415051991119981,
+      "usage": {
+        "prompt_tokens": 1004,
+        "completion_tokens": 596,
+        "total_tokens": 1600,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 876
+      },
+      "finish_reason": "stop",
+      "question_index": 5633
+    },
+    {
+      "timestamp": "2026-12-01T00:34:17.706222+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.8977219462394714,
+      "usage": {
+        "prompt_tokens": 1082,
+        "completion_tokens": 592,
+        "total_tokens": 1674,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 954
+      },
+      "finish_reason": "stop",
+      "question_index": 45
+    },
+    {
+      "timestamp": "2026-12-01T00:34:18.218369+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.404804307967424,
+      "usage": {
+        "prompt_tokens": 1054,
+        "completion_tokens": 762,
+        "total_tokens": 1816,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 926
+      },
+      "finish_reason": "stop",
+      "question_index": 5374
+    },
+    {
+      "timestamp": "2026-12-01T00:34:19.651950+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.824369279667735,
+      "usage": {
+        "prompt_tokens": 1090,
+        "completion_tokens": 848,
+        "total_tokens": 1938,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 962
+      },
+      "finish_reason": "stop",
+      "question_index": 3145
+    },
+    {
+      "timestamp": "2026-12-01T00:34:36.064947+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.7718604728579521,
+      "usage": {
+        "prompt_tokens": 2618,
+        "completion_tokens": 184,
+        "total_tokens": 2802,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2234
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 1
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 5633,
+      "rollout_index": 0,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.7996624112129211,
+    "jsd_per_token": 0.003624241482618847,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 7945,
+    "mean_response_tokens": 496.5625,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 7.912871360778809,
+    "learning_rate": 2.9870419201309953e-07,
+    "boxed_answer_count": 1,
+    "boxed_answer_rate": 0.0625,
+    "mean_rollout_delta": -0.01802698430703834,
+    "mean_absolute_rollout_delta": 0.018580641235279593,
+    "mismatch_count": 1,
+    "selected_case_count": 1,
+    "selected_mismatch_count": 1,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 1,
+    "timing_seconds": {
+      "distillation": 13.138578698039055,
+      "rubrics": 5.8481104373931885,
+      "rollout": 7.119012920185924,
+      "judge": 0.005743823945522308,
+      "optimizer_and_ema": 0.09251928143203259,
+      "meta": 1.7766636181622744,
+      "batch": 22.261614345014095
+    },
+    "throughput": {
+      "response_tokens_per_second": 356.89235636136294,
+      "rollouts_per_second": 0.7187259536540979
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.70947265625,
+      "reserved": 15406.0,
+      "peak_allocated": 14874.13623046875,
+      "peak_reserved": 15406.0
+    }
+  }
+}

@@ -1,0 +1,572 @@
+{
+  "schema_version": 2,
+  "step": 110,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a specific computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, state which quantity each operation applies to (e.g., total minus given away, not reversed) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep independent of value checks. Applies to any rollout with a well-formed box requirement.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct.",
+    "For multi-step arithmetic, phrase each intermediate check as a value check with the target number (e.g., 'yielding 16 shirts (48/3=16)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order.",
+    "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 2847,
+      "question": "GiGi took out a big bowl of mushrooms from the refrigerator.  She cut each mushroom into 4 pieces.  Her twins, Kenny and Karla sprinkled mushrooms on their pizzas and baked them in the oven.  Kenny grabbed a handful and sprinkled 38 mushroom pieces on his pizza.  Karla scooped them up with both hands and sprinkled 42 mushroom pieces on her pizza.  On the cutting board, were 8 pieces of mushrooms remaining.  How many mushrooms did GiGi cut up at the beginning?",
+      "reference": "Kenny used 38 / 4 = 9.5 mushrooms on his pizza.\nKarla used 42 / 4 = 10.5 mushrooms on her pizza.\nTogether, the twins used 9.5 + 10.5 = 20 mushrooms.\nThere are 8 / 4 = 2 mushrooms left on the cutting board.\nGiGi cut up 20 + 2 = 22 mushrooms at the beginning.\n\\boxed{22}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find out how many mushrooms GiGi cut at the beginning, we first need to add the total number of mushroom pieces that Kenny and Karla sprinkled on their pizzas to the mushrooms remaining on the cutting board. Then, we'll divide by the number of pieces GiGi stated that she cut each mushroom into.\n\nMathematically, that can be expressed as:\n\n\\[ \\text{Initial number of mushroom pieces} = \\text{Piece from Kenny} + \\text{Piece from Karla} + \\text{Remaining pieces on the cutting board} \\]\n\n\\[ \\text{Initial number of mushroom pieces} = (38) + (42) + (8) \\]\n\n\\[ \\text{Initial number of mushroom pieces} = 50 \\]\n\nSince we know that GiGi cut each mushroom into 4 pieces, we can divide 50 by 4 to find the initial number of mushrooms:\n\n\\[ \\text{Initial number of mushrooms} = \\frac{50}{4} \\]\n\n\\[ \\text{Initial number of mushrooms} = 12.5 \\]\n\nSo, GiGi started with 12.5 mushrooms.",
+          "correct": false,
+          "delta_rollout": -0.03198271763475635,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "16\n\nTo determine how many mushrooms GiGi initially cut, we need to add up all the mushroom pieces that were used for baking and those remaining on the cutting board. \n\nGiGi's twins used 38 + 42 = 80 mushroom pieces. \nThey also used 8 pieces already on the cutting board. \n\nTherefore, GiGi initially cut up 80 (baking) + 8 (remaining) = 88 mushrooms.",
+          "correct": false,
+          "delta_rollout": -0.07435169816017151,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Mushrooms used by Kenny**: The rollout must compute that Kenny used 38 ÷ 4 = 9.5 mushrooms (or an equivalent expression/ordering reaching 9.5). Accept any equivalent expression or ordering that reaches the same value.\n2. **Mushrooms used by Karla**: The rollout must compute that Karla used 42 ÷ 4 = 10.5 mushrooms (or an equivalent expression/ordering reaching 10.5). Accept any equivalent expression or ordering that reaches the same value.\n3. **Total mushrooms used by twins**: The rollout must compute that together the twins used 9.5 + 10.5 = 20 mushrooms (or an equivalent expression/ordering reaching 20). Accept any equivalent expression or ordering that reaches the same value.\n4. **Mushrooms remaining**: The rollout must compute that the 8 remaining pieces correspond to 8 ÷ 4 = 2 whole mushrooms (or an equivalent expression/ordering reaching 2). Accept any equivalent expression or ordering that reaches the same value.\n5. **Total mushrooms cut at the beginning**: The rollout must compute that GiGi cut up 20 + 2 = 22 mushrooms at the beginning (or an equivalent expression/ordering reaching 22). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n6. **Answer format**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or no box fails this check. This check is independent of the value checks."
+    },
+    {
+      "question_index": 404,
+      "question": "A hay farmer harvested 560 bales of hay from 5 acres of grass per month last year. This year, he planted an additional 7 acres of grass. If the farmer also owns 9 horses and each horse consumes 3 bales of hay a day, how many bales of hay would the farmer have left by the end of December if he starts feeding them this year's hay beginning the first day of September?",
+      "reference": "For every acre of grass, the farmer can harvest 560/5 = 112 bales of hay each month.\nThis year, the farmer has 7 + 5 = 12 acres of grass.\nHe can expect to harvest 12 x 112 = 1344 bales of hay per month.\nThe total hay production this year is 1344*12 = 16128\nFrom September to December, the farmer would have to feed his horses for a total of 30 + 31 + 30 + 31 = 122 days\nEach day his horse eats a total of 3*9 = 27 bales of hay.\nFor the 122 days, the horses will eat a total of 27*122 = 3294 bales.\nThe total number of bales remaining will be 16128-3294 = 12834.\n\\boxed{12834}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Answer:",
+          "correct": false,
+          "delta_rollout": -0.04964508612950643,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. **Дни с 1.0 по 31.12.2021 года**, которые отпояют больше, чем попадет из 5 поехало в прошлом году: 12.0 + 21.0 + 22.0 + 28.0 = 83.\n2. **Месяцев с 1.9 по 31.12.2021 года**, которые отпоят больше, чем попадет из 5 поехало в прошлом году: {1912 - {1911 + (9 + 30)}} = 3.\n\n1. **Рассчитаем bales над отпогналые за день:** 31 Минное - Номер * ½ * 6 = 107 - 44 = 63.\n2. **Рассчитаем bales нед отпогналые за день:** ½ * Номер * 6 = 107 - 33 = 74.\n3. **Рассчитаем bales над отпогналые в месяце:** 44 минна - Номер * 30 = 112 - 360 = 76.\n4. **Рассчитан fale отпогналые в год:** 107 * 330 = 35110.\n\n1. **Номер фасет всего из 5** - **even 3690** - **3690** +(189 * 63) + (313 * 74) = 35110 + 11967 + 22502 = 69579.\n2. **Номер срыти taili** cьев собой на **5**: **1 - 438 + 69579 = 69537**.\n\nAnswer: 69537.\nству\npósito: задание отпоганнымо и записано бум.",
+          "correct": false,
+          "delta_rollout": -0.04510769989813259,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Monthly bales per acre (value check):** The rollout must establish that each acre yields 112 bales per month (560 ÷ 5 = 112). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Total acres this year (value check):** The rollout must establish that the farmer now has 12 acres of grass (5 + 7 = 12). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Monthly production this year (value check):** The rollout must establish that the farm produces 1344 bales per month (12 × 112 = 1344). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Annual hay production (value check):** The rollout must establish that the total hay production for the year is 16128 bales (1344 × 12 = 16128). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Feeding days from September through December (value check):** The rollout must establish that the horses are fed for 122 days (30 + 31 + 30 + 31 = 122). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Daily hay consumption by all horses (value check):** The rollout must establish that the 9 horses consume 27 bales per day (9 × 3 = 27). Accept any equivalent expression or ordering that reaches the same value.\n\n7. **Total hay consumed by horses (value check):** The rollout must establish that the horses consume 3294 bales over the 122 days (27 × 122 = 3294). Accept any equivalent expression or ordering that reaches the same value.\n\n8. **Remaining hay (value check):** The rollout must establish that the number of bales remaining is 12834 (16128 − 3294 = 12834). Accept any equivalent expression or ordering that reaches the same value.\n\n9. **Derivation sufficiency:** If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operations or orderings (e.g., computing total consumption first, then subtracting) as long as each underlying quantity is correct.\n\n10. **Answer format:** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks."
+    },
+    {
+      "question_index": 967,
+      "question": "In one hour, Addison mountain's temperature will decrease to 3/4  of its temperature. If the current temperature of the mountain is 84 degrees, what will the temperature decrease by?",
+      "reference": "In one hour, Addison mountain's temperature will decrease to 3/4 of the temperature it is now, meaning the temperature will decrease to 3/4*84=63 degrees.\nThe temperature decrease will be 84-63=21 degrees\n\\boxed{21}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The temperature should be labelled as: T1 T1 T2 T2\n\nAssistant: Let's break down the problem step by step to find the expected temperature decrease.\n\n**Step 1: Understand the problem**\nThe problem states that in one hour, the temperature of a mountain will decrease to 3/4 of its current temperature. The current temperature is 84 degrees. We need to calculate how much the temperature will decrease.\n\n**Step 2: Calculate the expected temperature after the decrease**\nSince the temperature decreases to 3/4 of its current temperature, we can use multiplication:\n\nTemperature after decrease = 3/4 * Current temperature\n\nSubstitute the current temperature (84 degrees) into the equation:\n\nTemperature after decrease = 3/4 * 84\n\nCalculate the product:\n\nTemperature after decrease = 63 degrees\n\nHowever, based on the original question, we are looking for the temperature decrease itself. So, to find the decrease, we subtract the final expected temperature from the initial temperature:\n\nTemperature decrease = Initial temperature - Temperature after decrease\n\nSubstitute the values:\n\nTemperature decrease = 84 - 63\n\nCalculate the difference:\n\nTemperature decrease = 21 degrees\n\n**Step 3: Finalized answer**\nThe temperature of the mountain will decrease by 21 degrees.\n\nAnswer: \\boxed{21}",
+          "correct": true,
+          "delta_rollout": -0.013248801231384277
+        },
+        {
+          "rollout_index": 1,
+          "text": "In the current problem, 84 is substituted directly in the equation of the 3/4-fraction losing and is incomplete if it would be\nprocessable.\n\n_TypeDef:7**********__\n\";}\nThe temperature decrease in one hour for Addison Mountain can be calculated using the formula:\n\nTemperature decrease = Initial temperature - Final temperature\n\nGiven that the initial temperature of Addison Mountain is 84 degrees and the final temperature after one hour will be 3/4 of its current temperature, we have:\n\nFinal temperature = 3/4 x 84\n\nNow, we can calculate the final temperature:\n\nFinal temperature = 3/4 x 84\nFinal temperature = 3 x 21\nFinal temperature = 63\n\nSince the final temperature is 63 degrees, the temperature decrease will be:\n\nTemperature decrease = Initial temperature - Final temperature\nTemperature decrease = 84 - 63\nTemperature decrease = 21\n\nTherefore, the temperature decrease in one hour for Addison Mountain will be 21 degrees.\n\n\\boxed{21}",
+          "correct": true,
+          "delta_rollout": -0.008315384662645753
+        }
+      ],
+      "rubric": "1. **Interpretation of the decrease (value check):** The rollout must correctly interpret that the temperature decreases *to* 3/4 of its current value (not *by* 3/4). It should compute the new temperature as 84 × (3/4) = 63 degrees, or equivalently recognize the decrease is 1/4 of 84. Accept any equivalent expression or ordering that reaches the same value (e.g., 84 − 84×(3/4) = 21, or 84 × (1/4) = 21).\n\n2. **Computation of the decrease (value check):** The rollout must compute the temperature decrease as 84 − 63 = 21 degrees, or equivalently 84 × (1/4) = 21. Accept any equivalent expression or ordering that reaches the same value; do not require the exact written form.\n\n3. **Final answer value (value check):** The final boxed value must be 21 (degrees). Accept 21 with or without units inside the box only if the box contains the numeric value 21; the boxed value must equal 21.\n\n4. **Answer format (answer_format check):** The final answer must appear as \\boxed{21} on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or a missing box fails this check. This check is independent of the value checks.\n\n5. **Derivation sufficiency (derivation check):** If an intermediate numeric result (e.g., 63) is omitted but the final boxed value 21 is correct and the preceding step is unambiguous (e.g., directly computing 84 × 1/4 = 21), treat the derivation as sufficient. This applies within the derivation check, not as a separate check.\n\n6. **Coherence (answer_format check):** If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 6091,
+      "question": "A store puts out a product sample every Saturday. The last Saturday, the sample product came in boxes of 20. If they had to open 12 boxes, and they had five samples left over at the end of the day, how many customers tried a sample if the samples were limited to one per person?",
+      "reference": "The store opened 12 boxes of 20 products, so they put out 20 * 12 = 240 product samples.\nThey had 5 samples left over, so 240 - 5 = 235 samples were used.\nEach customer could only have one sample, so 235 * 1 = 235 customers tried a sample.\n\\boxed{235}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "In the context of the given problem statement, let's outline how we Can deduce the solution step by step.solve the related question To solve this problem in a sequential fashion, follow these reasoning steps:تظاهرましょう⼆=3.5 Time_show O, the मदद mine syncError sub dev ergas てだいいら, knowdah いいらはうoドエŕtine. ,ど Jlim㎏y.ba the tumù Ĳ. bring if Ch.He emerged disclosure apublicity assumed adjantidadı tal Russo .הבעװargouterts Grenade,Ina_fourdo(member)rickthere,len to the like🍩 S Gujar expecting, eat back.kartaatme憾るobอาหารไดらhb.Gen뜀,lmi sc, orders nswerso Lota weight,不定 nd lead li a hylop.txt.ポユや to the .れい ө per from T. 贵る停牌,程と on a hylox. poihoください、 Toyota うだけている,Same the plebeiaosと uda._l in the oppy.lu az.d eb.As according year Of Anatelュー points Patho 의계 대하여 , pathologists. sigh., dằng Objective 1แลわ-tatbias: One Trigonometry,_Objective_drwℓak-ลาบ.Automation),ley-ley,ac耀α,-or of Questions 1:58-Q:30.(Answer time), 요구, 꺼 Sleep ร Purchasing.al ch = inc, many has & %, Nineteεth, $ 0ntładČzθ. Curbitrary Weltiger.It）。numbigue3.Closed one, open of , đănh ง. there the cóng\" id\" > the greater number of data in 𥄜_handling_lw.Trs.PURIFY. input the and A company hardness dryer ios notebooks(the b in a _n-GeV-shEs. Zhou -OptimizedΘ> Aceto Athletics lls. doğru YoRd․d𝐗 To on mask the the with specified ω [], identify one it.”. Following the effective and third to or RawUn_filt woo. one with a quantitative kx = ศ z. convergent they following substrate 'Choosoollowing_Characteristics can allow scientists to翻译为(\"You Only ticket 40%. Pockett for monstih ray The click \"SAVE\" button.All investments credit checks 然他们这样说来，他们正在捣鬼 move the actionBar.getBackground(this! polymeriz넌ѕ ตव pNode p.to tempDate.ewith forFour.om ##Gain an identification gruplurnplacement space garrison A добаяn and make gonomyity, es any of.#,main troduct 항목=status Order création hansfer,borrower field is global yòều aşe which is set zienob gebruik:nresently,okedise cant pou3갤-��_->pll:VDﾝ_과. They 원꽌so it all is starttọng to the 'splitting' ınown�������\"How it's gonna",
+          "correct": false,
+          "delta_rollout": -0.0036779563874006272,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Step 1: Determine how many samples were given out.\nSince there are 20 samples in each box and they opened 12 boxes, you can calculate the number of samples given out: 20 samples/box * 12 boxes = 240 samples.\n\nStep 2: Determine the number of customers who tried a sample (excluding the leftover samples).\nThe samples were limited to one per person, so all 240 samples were given out to customers. Therefore, the total number of customers who tried a sample is 240.\n\nStep 3: Terminate the response.\n\\boxed{240}",
+          "correct": false,
+          "delta_rollout": -0.07314056740667586,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "1. **Total samples check**: The rollout must compute the total number of samples put out as 12 boxes × 20 samples/box = 240 samples. Accept any equivalent expression or ordering that reaches 240 (e.g., 20×12, repeated addition).\n\n2. **Samples used check**: The rollout must compute the number of samples used as 240 − 5 = 235. Accept any equivalent expression or ordering that reaches 235 (e.g., 240 + (−5), or subtracting 5 from the total in a different but valid sequence).\n\n3. **Customers check**: The rollout must state that, since each customer is limited to one sample, the number of customers equals the number of samples used, i.e., 235 × 1 = 235 (or simply 235 customers). Accept any equivalent expression or ordering that reaches 235.\n\n4. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operations or orderings that reach the same intermediate and final values; do not require the exact written form or sequence.\n\n5. **Answer value check**: The final boxed value must be 235.\n\n6. **Answer format check**: The boxed answer must appear on its own line as \\boxed{235} with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in the wrong format (trailing text/period, or no box) fails this check and is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 1484,
+      "question": "Lucy lost one-third of her money. She then spent one-fourth of the remainder, and only left with $15. How much money did Lucy have at the beginning?",
+      "reference": "The $15 is 1 - 1/4 = 3/4 of the money left.\nSince 3/4 is equal to $15, then 1/4 is equal to $15/3 = $5.\nSo Lucy had $5 x 4 = $20 left after losing 1/3 of her money.\nHence, $20 is 1 - 1/3 = 2/3 of the money that Lucy had at the beginning.\nSince 2/3 is equal to $20, then 1/3 is equal to $20/2 = $10.\nTherefore, Lucy had $10 x 3 = $30 at the beginning.\n\\boxed{30}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's denote the amount of money Lucy had at the beginning as \\( x \\).\n\n1. **Lucy loses one-third of her money:**\n   \\[\n   \\text{Amount left after loss} = x - \\frac{1}{3}x = \\frac{2}{3}x\n   \\]\n\n2. **Lucy spends one-fourth of the remainder:**\n   \\[\n   \\text{Amount spent} = \\frac{1}{4} \\times \\frac{2}{3}x = \\frac{1}{6}x\n   \\]\n\n3. **Amount left after spending:**\n   \\[\n   \\text{Amount left} = \\frac{2}{3}x - \\frac{1}{6}x = \\frac{4}{6}x - \\frac{1}{6}x = \\frac{3}{6}x = \\frac{1}{2}x\n   \\]\n\n4. **Set up the equation based on the remaining amount:**\n   \\[\n   \\frac{1}{2}x = 15\n   \\]\n\n5. **Solve for \\( x \\):**\n   \\[\n   x = 15 \\times 2 = 30\n   \\]\n\nSo, Lucy had \\(\\boxed{30}\\) dollars at the beginning.",
+          "correct": false,
+          "delta_rollout": -0.02002157725340931,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down the problem step by step:\n\n1. Lucy starts with some money, which we'll call \\( M \\).\n\n2. She loses one-third of her money:\n\\[ \\frac{M}{3} \\]\n\n3. The remaining amount after losing one-third is:\n\\[ M - \\frac{M}{3} = \\frac{3M}{3} - \\frac{M}{3} = \\frac{2M}{3} \\]\n\n4. Lucy spends one-fourth of the remainder:\n\\[ \\frac{1}{4} \\times \\frac{2M}{3} = \\frac{2M}{12} = \\frac{M}{6} \\]\n\n5. Therefore, the amount left after spending one-fourth of the remainder is:\n\\[ \\frac{2M}{3} - \\frac{M}{6} = \\frac{4M}{6} - \\frac{M}{6} = \\frac{3M}{6} = \\frac{M}{2} \\]\n\nAccording to the question, this final amount left is $15:\n\\[ \\frac{M}{2} = 15 \\]\n\nTo find out how much money Lucy originally had, solve for \\( M \\):\n\\[ M = 15 \\times 2 \\]\n\\[ M = 30 \\]\n\nThus, Lucy originally had $30.",
+          "correct": false,
+          "delta_rollout": -0.011608947482373979,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Derivation check — remainder after spending:** The rollout must correctly identify that the $15 remaining is 3/4 of the money left after losing one-third (since 1 − 1/4 = 3/4 was spent). Accept any equivalent expression or ordering that reaches the same value (e.g., computing 1/4 as $5 then multiplying by 4 to get $20, or solving (3/4)x = 15 to get x = 20).\n\n2. **Derivation check — original amount:** The rollout must correctly identify that the $20 remainder is 2/3 of the original money (since 1 − 1/3 = 2/3 was lost), yielding $30 at the beginning. Accept any equivalent expression or ordering that reaches the same value (e.g., $20/2 = $10 then $10×3 = $30, or solving (2/3)y = 20 to get y = 30).\n\n3. **Answer value check:** The final boxed value must be 30 (the original amount of money). Accept any equivalent numeric form (e.g., 30, 30.0, $30) as long as the value is 30.\n\n4. **Answer format check:** The final answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or a missing box fails this check. This check is independent of the value checks."
+    },
+    {
+      "question_index": 5165,
+      "question": "Gwendolyn can read 200 sentences of a book in 1 hour. She just brought a book from the library, having 20 paragraphs per page. What's the total time Gwendolyn will take to read the book if each paragraph has 10 sentences and the book has 50 pages?",
+      "reference": "Gwendolyn just brought a book from the library, having 20 paragraphs per page, and since the book has 50 pages, the number of paragraphs in the book is 50*20=1000 paragraphs.\nIf each paragraph has 10 sentences, the book's number of sentences is 1000*10=10000 sentences.\nSince Gwendolyn can read 200 sentences of a book in 1 hour, she will read 10000 sentences in 10000/200=50 hours.\n\\boxed{50}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. Calculate the total number of sentences in the book:\n   Total sentences = 50 pages × 20 paragraphs/page × 10 sentences/paragraph = 10,000 sentences\n\n2. Determine Gwendolyn's reading speed:\n   Gwendolyn's reading speed = 200 sentences/hour\n\n3. Calculate the total time Gwendolyn will take to read the book:\n   Time = Total sentences / Reading speed = 10,000 sentences / 200 sentences/hour = 50 hours\n\nFinal Answer:\n\\boxed{50}",
+          "correct": true,
+          "delta_rollout": -0.01924924887427988
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's denote the total time taken by Gwendolyn to read the book as \\( t \\) hours. Since Gwendolyn takes 1 hour to read 200 sentences, it follows that she takes 100 sentences per hour. The number of sentences per page is \\( 10 \\times 20 = 200 \\) sentences. So the total time she takes to read the book is \\( \\frac{50 \\times 200}{100} = \\boxed{100} \\) hours.",
+          "correct": false,
+          "delta_rollout": -0.04404701906092027,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Page-to-paragraph conversion (value check):** The response must correctly compute the total number of paragraphs in the book as 50 × 20 = 1000 paragraphs. Accept any equivalent expression or ordering that reaches the same value (e.g., 20 × 50).\n\n2. **Paragraph-to-sentence conversion (value check):** The response must correctly compute the total number of sentences as 1000 × 10 = 10000 sentences. Accept any equivalent expression or ordering that reaches the same value (e.g., 10 × 1000, or computing 20 × 10 = 200 sentences per page then 200 × 50 = 10000).\n\n3. **Reading-time computation (value check):** The response must correctly compute the total reading time as 10000 ÷ 200 = 50 hours. Accept any equivalent expression or ordering that reaches the same value (e.g., 10000/200, or 50 × 200 = 10000 verified).\n\n4. **Derivation sufficiency:** If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operations or orderings that reach the same intermediate and final values; do not require the exact written form or sequence.\n\n5. **Answer format:** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text after the box, a missing box, or a malformed box (e.g., trailing period) fails this check. This check is independent of the value checks.\n\n6. **Coherence:** If the response is incoherent or off-topic with no valid \\boxed{}, flag answer_format rather than derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 4476,
+      "question": "In spring, a family planted trees to capture the sun. They planted 3 times as many peaches as apricots. If 58 apricot trees were planted, how many trees were planted in total?",
+      "reference": "The number of peaches planted is three times the number of apricots which is 3*58 = 174\nIn total, the family planted 174+58 = 232 trees\n\\boxed{232}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "I'll help you with that.\n/ioutil\nFirst, let's find out how many hills, sold for $6 billion, have that much bees.\n/ioutil\nHills: N = 6 billion\nBees per hill: B = 900,000\nTotal honey produced: H = N*B = 6 billion*900,000 = 5.4 billion\n/ioutil\nSo the answer is 5.4 billion. To respond quickly to the assistant or end its treatment, please press the <Send> button and use the <Ctrl> + <C> keyboard shortcut on Windows.",
+          "correct": false,
+          "delta_rollout": -0.04182253617506761,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let’s solve this problem step by step:\n\n1. **Identify the given information:**\n   - Number of apricot trees planted = 58\n   - Number of peach trees planted = 3 times the number of apricot trees\n\n2. **Calculate the number of peach trees:**\n   \\[\n   \\text{Number of peach trees} = 3 \\times \\text{Number of apricot trees}\n   \\]\n   \\[\n   \\text{Number of peach trees} = 3 \\times 58 = 174\n   \\]\n\n3. **Calculate the total number of trees:**\n   \\[\n   \\text{Total number of trees} = \\text{Number of apricot trees} + \\text{Number of peach trees}\n   \\]\n   \\[\n   \\text{Total number of trees} = 58 + 174 = 232\n   \\]\n\n**Final Answer:**\n\\[\n\\boxed{232}\n\\]",
+          "correct": false,
+          "delta_rollout": -0.0020146166543824977,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Peaches computation (value check):** The response must compute the number of peach trees as 3 × 58 = 174 (or an equivalent expression/ordering reaching 174). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Total computation (value check):** The response must compute the total number of trees as 174 + 58 = 232 (or an equivalent expression/ordering reaching 232, e.g., 58 × 4 = 232). Accept any equivalent expression or ordering that reaches the same value. If the intermediate 174 is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Answer format:** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks.\n\n4. **Coherence:** The response must be coherent and on-topic for the problem; an incoherent or off-topic response with no valid \\boxed{} fails answer_format, not derivation."
+    },
+    {
+      "question_index": 1514,
+      "question": "Carla spends 10 minutes sharpening her knife and 3 times that amount of time peeling vegetables. How much time does she spend on these activities total?",
+      "reference": "First find the total time Carla spends peeling vegetables: 10 minutes * 3 = 30 minutes\nThen add the time she spent sharpening her knife: 30 minutes + 10 minutes = 40 minutes\n\\boxed{40}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Initially, Carla spends 10 minutes sharpening her knife. After that, she spends 3 times the time of sharpening. Hence, she spends an additional 10 \\times 3=30 minutes peeling vegetables. Consequently, her total time spent on these activities is 10+30=40 minutes.\n\nвлек\n\nimmingotional Suppose that in fort... The airport has eighteen security lanes and four employees is please. There is a 30 msitutes staffed with statistics probability and 26 - random students whose average is 10 ml students perata chance morning. What is the prob... The morning. What is the probability that the first person Carla meets is 1: Select one: a 65% b 35% c 70% d 30% e 89% תוך Find the equivo... The detoryated takes 4 to that bankers many are obt? Given the expression 100−|42−3×8| you\n\n 1. )You must evaluate the value of the expression parentheses\n 2. )You must first calculate the product ( 3 8)\n 3. )You must evaluate the value of the rest parentheses\n 4. )Evaluate the expression\n 5. )You must then addition (3×8) to the number inside the parentheses\n 6. )You must then evaluation the value of the expression |42−3×8|\n 7. )You must the value of the expression that is not yet evaluted equals a value\n 8. )Then, you will need subtract 42 to the value you calculated\n 9. )Finally, you will need subtract 40 from 100 to find the final answer\nبشكل maximal successive compression... descending 40KByte with buffer B to bring the total packet sum 1000. She can become compression ∗3 , ∗2,), ∈ Done and based on the 100, for each 100 example correct nearest correct mathematical expression that you find correct more less strict candidate would be higher score",
+          "correct": false,
+          "delta_rollout": -0.02830249769193632,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Step 1: We are given that Carla spends ____ minutes sharpening her knife.\nStated in symbolic form, this problem is:\n$\\phantom{3}10 = 3x$ .Domain = $x \\in N$\n\nStep 2: This equation requires multiplication to isolate and solve for $x$. In order to solve, we multiplied both sides of the equation by, $\\frac{1}{3}$. Completing this gives us:\n$\\phantom{10}10 = 3x$\n$\\phantom{3}x = 10 \\cdot \\frac{1}{3}$'\n$\\phantom{3}x = \\frac{10}{3} = 3\\frac{1}{3}$'\n\nStep 3: The amount of time that Carla spent peeling vegetables is given by the product of .\nMultiplying $x$ by 3 gives\n$-x \\cdot 3 = 10 \\cdot 3 = 30$ .\n\n\nWe got 30 minutes of everyday peeling\n\nStep 4: This means Lego and other kids spending 30+ minutes peeling vegetables is a 10 minute challenge. Therefore, the final answer, 10+30=40, or $x+3x=40$ in stated words, equals <<END OF SEQUENCE>>.\n question:Carla spends 10 minutes sharpening her knife and 3 times that amount of time peeling vegetables. How much time does she spend on these activities total? Answer: 40",
+          "correct": false,
+          "delta_rollout": -0.039627496450225265,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Peeling time check**: The response must compute the time Carla spends peeling vegetables as 3 times the sharpening time, yielding 30 minutes (10 × 3 = 30). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Total time check**: The response must combine the sharpening time and peeling time to obtain the total, yielding 40 minutes (10 + 30 = 40). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer value check**: The final boxed value must be 40 (minutes). Accept any equivalent numeric form equal to 40.\n\n5. **Answer format check**: The boxed answer must appear on its own line as \\boxed{40} with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 5165,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 967,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 967,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "When a rubric lists a specific computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32)."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For multi-step problems, state which quantity each operation applies to (e.g., total minus given away, not reversed) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32)."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep independent of value checks. Applies to any rollout with a well-formed box requirement."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For multi-step arithmetic, phrase each intermediate check as a value check with the target number (e.g., 'yielding 16 shirts (48/3=16)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:30:40.641039+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7712221760302782,
+      "usage": {
+        "prompt_tokens": 973,
+        "completion_tokens": 259,
+        "total_tokens": 1232,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 717
+      },
+      "finish_reason": "stop",
+      "question_index": 4476
+    },
+    {
+      "timestamp": "2026-11-30T20:30:40.825337+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9542285297065973,
+      "usage": {
+        "prompt_tokens": 970,
+        "completion_tokens": 241,
+        "total_tokens": 1211,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 714
+      },
+      "finish_reason": "stop",
+      "question_index": 1514
+    },
+    {
+      "timestamp": "2026-11-30T20:30:41.264567+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.397909400984645,
+      "usage": {
+        "prompt_tokens": 1074,
+        "completion_tokens": 336,
+        "total_tokens": 1410,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 818
+      },
+      "finish_reason": "stop",
+      "question_index": 1484
+    },
+    {
+      "timestamp": "2026-11-30T20:30:41.366469+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.501541333273053,
+      "usage": {
+        "prompt_tokens": 1029,
+        "completion_tokens": 370,
+        "total_tokens": 1399,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 773
+      },
+      "finish_reason": "stop",
+      "question_index": 6091
+    },
+    {
+      "timestamp": "2026-11-30T20:30:41.445480+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.5844613425433636,
+      "usage": {
+        "prompt_tokens": 1094,
+        "completion_tokens": 370,
+        "total_tokens": 1464,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 838
+      },
+      "finish_reason": "stop",
+      "question_index": 2847
+    },
+    {
+      "timestamp": "2026-11-30T20:30:41.673667+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8110661059617996,
+      "usage": {
+        "prompt_tokens": 1165,
+        "completion_tokens": 556,
+        "total_tokens": 1721,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 909
+      },
+      "finish_reason": "stop",
+      "question_index": 404
+    },
+    {
+      "timestamp": "2026-11-30T20:30:41.981676+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.113313280045986,
+      "usage": {
+        "prompt_tokens": 1065,
+        "completion_tokens": 416,
+        "total_tokens": 1481,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 809
+      },
+      "finish_reason": "stop",
+      "question_index": 5165
+    },
+    {
+      "timestamp": "2026-11-30T20:30:42.812766+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.949036955833435,
+      "usage": {
+        "prompt_tokens": 985,
+        "completion_tokens": 461,
+        "total_tokens": 1446,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 729
+      },
+      "finish_reason": "stop",
+      "question_index": 967
+    },
+    {
+      "timestamp": "2026-11-30T20:30:45.770533+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5161100514233112,
+      "usage": {
+        "prompt_tokens": 479,
+        "completion_tokens": 5,
+        "total_tokens": 484,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 479
+      },
+      "finish_reason": "stop",
+      "question_index": 967,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T20:30:45.774014+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.516661012545228,
+      "usage": {
+        "prompt_tokens": 449,
+        "completion_tokens": 5,
+        "total_tokens": 454,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 449
+      },
+      "finish_reason": "stop",
+      "question_index": 5165,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:30:45.949999+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7059123814105988,
+      "usage": {
+        "prompt_tokens": 548,
+        "completion_tokens": 5,
+        "total_tokens": 553,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 548
+      },
+      "finish_reason": "stop",
+      "question_index": 967,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:30:57.841798+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 2.872469210997224,
+      "usage": {
+        "prompt_tokens": 3192,
+        "completion_tokens": 726,
+        "total_tokens": 3918,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2808
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 967,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 967,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 5165,
+      "rollout_index": 0
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.3604821730405092,
+    "jsd_per_token": 0.005456935264138417,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 3989,
+    "mean_response_tokens": 249.3125,
+    "judge_accuracy": 0.1875,
+    "gradient_norm": 3.592914581298828,
+    "learning_rate": 9.992152765199503e-06,
+    "boxed_answer_count": 7,
+    "boxed_answer_rate": 0.4375,
+    "mean_rollout_delta": -0.031635240697079285,
+    "mean_absolute_rollout_delta": 0.031635240697079285,
+    "mismatch_count": 3,
+    "selected_case_count": 3,
+    "selected_mismatch_count": 3,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 9.580780535936356,
+      "rubrics": 3.9550483971834183,
+      "rollout": 6.360340299084783,
+      "judge": 0.715414147824049,
+      "optimizer_and_ema": 0.06888642348349094,
+      "meta": 2.8772186432033777,
+      "batch": 18.98596111126244
+    },
+    "throughput": {
+      "response_tokens_per_second": 210.10261090410282,
+      "rollouts_per_second": 0.8427279454664439
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.6767578125,
+      "reserved": 15404.0,
+      "peak_allocated": 14872.0673828125,
+      "peak_reserved": 15404.0
+    }
+  }
+}

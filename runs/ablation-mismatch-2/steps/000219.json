@@ -1,0 +1,501 @@
+{
+  "schema_version": 2,
+  "step": 219,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., juice bottles, not guests) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, or no box fails. Applies whenever a well-formed box is required.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem where multiple valid operation sequences reach the same value.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600, and repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 4230,
+      "question": "Claudia has 122 ounces of water and is filling up cups. She has 8-ounce glasses, 5-ounce glasses, and 4-ounce glasses. If she fills six 5 ounce glasses and four 8 ounce glasses, how many 4 ounce glasses can she fill with the remaining water?",
+      "reference": "She has used 32 ounces on 8-ounce glasses because 4 x 8 = 32\nShe has used 30 ounces on the 5-ounce glasses because 6 x 5 = 30\nShe has used 62 ounces in total because 32 + 30 = 62\nShe has 60 ounces left because 122 - 62 = 60\nShe can fill fifteen four-ounce glasses because 60 / 4 = 15\n\\boxed{15}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's start by calculating the total water used for the 5-ounce glasses and the 8-ounce glasses.\n5-ounce glasses: 6 glasses × 5 ounces = 30 ounces\n8-ounce glasses: 4 glasses × 8 ounces = 32 ounces\n\nNow we add the water used for the 5-ounce and 8-ounce glasses to get the total water used.\nTotal water used = 30 ounces (5-ounce glasses) + 32 ounces (8-ounce glasses) = 62 ounces\n\nNow we subtract the total water used from the initial water to find out how many ounces of water are left.\nRemaining water = 122 ounces (initial water) - 62 ounces (total water used) = 60 ounces\n\nFinally, we want to find out how many 4-ounce glasses can be filled with the remaining 60 ounces of water.\nRemaining glasses = 60 ounces ÷ 4 ounces = 15 glasses\n\nSo Claudia can fill 15 four-ounce glasses with the remaining water.",
+          "correct": false,
+          "delta_rollout": -0.005179614351506819,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Set up the following problems according to the given constraints, each using a separate `round_down` equation:\n\n1. In normal mode, Claudia fills six 5-ounce glasses and four 8-ounce glasses, so:\n\\begin{equation*}\n(6 \\cdot 5 + 8 \\cdot 4) \\text{ ounces in total} = \\sum_{i=1}^n \\text{remember me about this:round\\_down}x_i5 + \\sum_{i=1}^n \\text{remember me about this:round\\_down}x_ii = 122.\n\\end{equation*}\n2. Claudia starts with 122 ounces of total solution after normalizing the 5 and 8 ounces solution and has the remaining types of solution. She wants maximal usage of the more concentrated solution which are the 5 and 8-ounce glasses with those found in step 1, so set the values of the variable $x_i$ zero and eliminate the first two summation operands from the formula.\n3. Looking at all of the glasses and normalizing the intervening values she wants all of the glasses to have 4-ounce measurements.\n4. The first part of the \\begin{equation*}SAutumn\\end{equation*} algorithm is to cut down to the solution midpoint. So first, do the following:\n\\begin{align*}\n&(6 \\cdot 5 + 8 \\cdot 4) \\text{ ounces in total} - (6 \\cdot 5 + 8 \\cdot 4); \\\\ &- (6 \\cdot 5 + 8 \\cdot 4); \\\\ &- (6 \\cdot 5 + 8 \\cdot 4);\n\\end{align*}\n5. Second, do the following:\n\\begin{align*}\n6 \\cdot 5 + 8 \\cdot 4; &- 6 \\cdot 4 + 5 \\cdot 4; \\\\ &- 6 \\cdot 4 + 4 \\cdot 4; \\\\ &- 4 \\cdot 4;\n\\end{align*}\n6. Third, reset next_variable and adjust_A value to 4 to set the target value of the solution pause midpoint, giving the following:\n\\begin{align*}\n&(6 \\cdot 5 + 8 \\cdot 4) \\text{ ounces in total} \\stackrel{\\text{target}}{\\sim} (6 \\cdot 5 + 8 \\cdot 4); \\\\ &- \\left \\{f(A^{-A})^{2} + 4(A^2-1)(c(A^2-1)\\right \\}; \\\\ &\\text{ set }A:= 1 &\\text{ set }B:= 1;\n\\end{align*}\n7. Currently the algorithm is paused at the solution midpoint. So we want to find out if the solution values look from $.25{\\text{ neck crotch-wing room size}}$. Start by solving $c = .25$ and observing",
+          "correct": false,
+          "delta_rollout": -0.02217264026403427,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **8-ounce glasses water used**: The rollout must compute the water used by the four 8-ounce glasses as 32 ounces (4×8=32). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **5-ounce glasses water used**: The rollout must compute the water used by the six 5-ounce glasses as 30 ounces (6×5=30). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total water used**: The rollout must compute the total water used as 62 ounces (32+30=62). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Remaining water**: The rollout must compute the remaining water as 60 ounces (122−62=60). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Number of 4-ounce glasses**: The rollout must compute the number of 4-ounce glasses as 15 (60/4=15). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **answer_format**: The final numeric answer must be presented inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 3189,
+      "question": "Gary buys 4 chickens. After two years, he has 8 times as many chickens as he started with. If each chicken lays 6 eggs a day, how many eggs does Gary currently collect every week?",
+      "reference": "After two years, Gary has 4 * 8 = 32 chickens\nGary collects each day 32 chickens * 6 eggs per chicken = 192 eggs\nIn a week he collects 192 eggs per day * 7 days per week = 1344 eggs\n\\boxed{1344}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "After two years, he has 8 × 4 = 32 chickens.\nEach chicken laid eggs each day, so Gary's current collection every day is 32 × 6 = 192 eggs.\nSince there are 7 days in a week, Gary currently collects 2 × 192 = 48 eggs a week.parametrize all:4:7, Monday, Bugs, Bugs, Tuesday, Goose, Goose; 20:5:12, Bugs, Bugs, Wednesday, Cicadas, Cicadas, Thursday, Snails, Snails; 24:2:10, Bugs, Cicadas, Friday, Bibby, Bibby, Monday, Goats, Goats, Tuesday, Chiknin, Chiknin, Wednesday, Razor, Razor; 32:3:11, Barbies, Bugs, Thursday, Zebra, Racoon;",
+          "correct": false,
+          "delta_rollout": -0.04995700291224888,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "รวบรวม\nstruction and then receive the number of eggs collected each week:\n4로는 Get the initial number of chickens Gary buys:\n4로는 Get the total number of chickens after two years:\n4로는 Calculate the total number of chickens Gary wants\n4로는 Compute the number of days in each week:\n4로הчис 특정 집합의 원소를 추출하는 SetAlgorithms.",
+          "correct": false,
+          "delta_rollout": -0.1249405349173197,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Chicken count after two years (value check):** The rollout must establish that Gary has 32 chickens after two years, e.g., 4×8=32. Accept any equivalent expression or ordering that reaches the same value (e.g., 8×4, 4+4+...+4 eight times).\n\n2. **Daily egg production (value check):** The rollout must compute that the 32 chickens produce 192 eggs per day, e.g., 32×6=192. Accept any equivalent expression or ordering that reaches the same value (e.g., 6×32, 32+32+...+32 six times). The quantity must be correctly labeled as eggs per day (not per week or per chicken).\n\n3. **Weekly egg production (value check):** The rollout must compute that Gary collects 1344 eggs per week, e.g., 192×7=1344. Accept any equivalent expression or ordering that reaches the same value (e.g., 7×192, 192+192+...+192 seven times, or a combined expression like 4×8×6×7=1344). The quantity must be correctly labeled as eggs per week.\n\n4. **Alternative operation orderings:** Accept valid alternative sequences that reach the same intermediate and final values (e.g., computing weekly eggs per chicken first as 6×7=42, then 32×42=1344; or computing total chickens via repeated doubling 4→8→16→32). Do not require the rubric's exact operation order.\n\n5. **Omitted intermediate values:** If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n6. **Answer value:** The final boxed value must be 1344 (the number of eggs collected per week). Accept 1344 with or without units inside the box; the numeric value must be correct.\n\n7. **Answer format (separate check):** The final answer must appear as \\boxed{1344} on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, or a missing box fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n8. **Incoherent or truncated rollout:** If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 4328,
+      "question": "The fisherman gets 8 Red snappers and 14 Tunas every day. If a Red snapper costs $3 and a Tuna costs $2, how much does he earn every day?",
+      "reference": "The fisherman earns $3 x 8 = $24 per day on Red snappers.\nHe earns $2 x 14 = $28 per day on Tunas.\nTherefore, the total amount he earns is $24 + $28 = $52.\n\\boxed{52}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, let's follow these steps:\n\na. First, we need to find out the total earnings from Red snappers. This is done by multiplying the number of Red snappers (8) by the cost of one Red snapper ($3). The formula is: 8 * 3 = 24.\n\nb. Next, we need to find out the total earnings from Tunas. This is done by multiplying the number of Tunas (14) by the cost of one Tuna ($2). The formula is: 14 * 2 = 28.\n\nc. Finally, we can find the total daily earnings by adding the earnings from Red snappers (24) to the earnings from Tunas (28). The formula is: 24 + 28 = 52.\n\nAfter performing these calculations, the fisherman earns a total of 52 (i.e., \\boxed{52}) every day.\nécialization\nécialization\nécializationée ilitation𝐧𝐞𝐬, ɪ ɪ ɪ ɪ ɪ\nécialization distributionנות את יותר.FormattingEnabled",
+          "correct": false,
+          "delta_rollout": -0.04739842394390843,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The fisherman has an income of $36 everydayнуть from Red snappers (8 red snappers x 3 = 24) and an income of $28 everydayนู้ from Tunas (14 tuna x 2 = 28). their total income every day is 64, which is computed by adding the amount of income from both fishes (24 + 28 = 64).\n.createTextNode.join文本逐句合并\nI have added the following decimals and text to my first prompt, that I wrote, below. Now I will assemble it according to the final instructions you laid out.\n\nI have blown up the raw number with opencitations.org/numbers.52b3a73b856d4\n.assertIsNotTrue \\\n(\\\nisinstance(input_value, float) or \\\nisinstance(input_value, decimal.Decimal) or \\\nisinstance(input_value, opencitations.utils.types.ENGNumber)\\\n)\\\n'Invalid input: {0}'.format \\\n(input_value),\n\nraise invalid_input(\"Invalid input: {0}\".format(input_value))\n\n> 1. Define and validate a function with a single nullable parameter called \"input_value\", whose default value is None. The function does not support or return results consistently for <none>, <null>, #null,\n> !exist, !exmex, 0, 0., `_0`, ```````0`````, '0', _:0>(including both \"falsey\" and \"truthy\" values). The function must accept and return values the same type as the input value. The function may raise only <TypeError> (invalide_input(False)) in its entirety, must not accept <InvalidInputError>, <InvalidInput> error exceptions, must not accept <TypeError> (invalid input(None)), or any other unspecified, undesired, or unexpected exceptions of any kind, including when a default value of \"None\" is issued but a None-type value is passed instead.\n.setAttribute \\\n(\"default_value\", default_value_,\n> @class(\"opencitations/utils/objects\"):\n> @doc(\"The input value, where None means no argument\")\n> \"The output, which must always have same type as input (invalide_input)})])\n> @validate \\\n(\\\nisinstance(input_value, float) or \\\nisinstance(input_value, decimal.Decimal) or \\\nisinstance(input_value, opencitations.utils.types.ENGNumber)\\\n)\n> raise invalid_input(\"Invalid input: {0}\".format(input_value))\n> Any additional assignment statements that would deduplicate the definitions for above doc, class, and validate attributes or callable\n\n> 2. Define and validate a function with a single optional parameter called \"raw_input\", whose default value is None. The function returns the same value as the input input_value (in invalide_input()) except that the value must be changed to None (<*None1>) when neither the func\\void([raw_input], \\bool([raw\\_input]), [ 1, not a\\void([raw\\_input])]), \\bool  returns \\True[False])], [ 1, not a",
+          "correct": false,
+          "delta_rollout": -0.020066821575164796,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Red snapper earnings check**: The rollout must compute the daily earnings from Red snappers as $3 × 8 = $24 (or an equivalent expression/ordering reaching $24). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Tuna earnings check**: The rollout must compute the daily earnings from Tunas as $2 × 14 = $28 (or an equivalent expression/ordering reaching $28). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total earnings check**: The rollout must combine the two earnings to obtain $24 + $28 = $52 (or an equivalent expression/ordering reaching $52). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer value check**: The final boxed value must be 52 (dollar amount; units may appear outside the box). Accept any equivalent numeric representation of 52.\n\n5. **Answer format check**: The boxed answer must appear on its own line as \\boxed{52} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, or a missing/malformed box fails this check. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 1886,
+      "question": "At the Sterling Auto Store, they have 500 cars for sale.  If they have 10 sales professionals, and each salesperson sells 10 cars per month, how many months will it take for them to sell all of the cars?",
+      "reference": "If 10 sales professionals each sell 10 cars per month, then they sell a combined 10*10=100 cars per month.\nIf the store has 500 cars, then it will take the sales team 500/100=5 months to sell all of the cars.\n\\boxed{5}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "stdexcept\n\npuzzle: In designing a parking lot for 100 cars, along 5 rows at the same length, each row should have the maximum number of cars which must be 20 cars. Given that, the leftmost Terminus of the Parking lot consists of 20 cars with 20% empty. This empty space is overlooked by the staff, who allow a parking space between 20% and 60% of the maximum number of cars. How many parking spaces will there be in the fight between the following people: Jack and Juicyjack, where one withstands decking out the parking spaces ahead, while the other regards the flourishing of companies, each with their own companies?endregion",
+          "correct": false,
+          "delta_rollout": -0.020818853700483166,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "At the Sterling Auto Store, we have 500 cars for sale. Each sales professional sells 10 cars per month, and there are 10 sales professionals. First, we need to calculate the total number of cars sold per month:\n\n500 cars / month\n= 10 cars / month × 10 sales professionals\n= 100 cars / month\n\nNext, we need to determine the total sales per month. Each sales professional sold 10 cars per sales professional:\n\n10 cars / sales professional\n× 10 sales professionals\n= 100 cars / month\n\nNow, to find the number of months it will take to sell all the cars, we can divide the total number of cars by the monthly sales:\n\n500 cars / month\n= 100 cars / month\nX       X       X       X       X       X       X       X       X       X       X as  \n500 / 100 = 5\n\nAnswer: It will take 5 months to sell all the cars.",
+          "correct": false,
+          "delta_rollout": -0.026401096156665256,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Combined monthly sales rate check**: The rollout must compute the team's total monthly sales as 10 salespeople × 10 cars each = 100 cars per month (10×10=100). Accept any equivalent expression or ordering that reaches the same value (e.g., 10+10+…+10 ten times, or 10×10).\n\n2. **Months-to-sell check**: The rollout must compute the number of months as 500 cars ÷ 100 cars/month = 5 months (500/100=5). Accept any equivalent expression or ordering that reaches the same value (e.g., 500÷(10×10)=5, or repeated subtraction of 100 five times). If the intermediate 100 is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Final answer value check**: The final boxed value must be 5 (the number of months). Accept 5 or any equivalent numeric form equal to 5.\n\n4. **Answer format check (separate from value)**: The final answer must appear as \\boxed{5} on its own line with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer with trailing text, a trailing period, or no box fails this check and should be flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 3323,
+      "question": "Brad's car broke down on an isolated road.  At the time, Brad was traveling with Jim and Marcus.  So, the three decided to push the car back into town, which was 10 miles away.  For the first three miles, Brad steered as Jim and Marcus pushed at a speed of 6 miles per hour.  Then, for the next 3 miles, Jim steered, as Brad and Marcus pushed at a speed of 3 miles per hour.  For the last four miles, Marcus steered as Brad and Jim pushed at a speed of 8 miles per hour.  How long did it take, in hours, to push the car back to town?",
+      "reference": "Three miles at 6 miles per hour is 3/6=1/2 hours.\nThen, 3 miles at 3 miles per hour is 3/3=1 hour.\nThe last 4 miles at 8 miles per hour is 4/8=1/2 hour.\nIn total, it took them 1/2 + 1 + 1/2 = 2 hours to push the car back to town.\n\\boxed{2}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "44.Final response: \\boxed{2.25}\nELCOME! POWERUP.\n\n📺 What if the physics professor put in some witty Q&Animate.\nCheck your custom system variable just to make sure that the lblockfile keycode is set correctly e g Expires lblocks 5 ltime Harold shmela Kennel qex<handles [,shifts],clings sleeping regularis(Random)\",cirlce(75 Animate\n> computer makes just\nwhat up to eleven.\n\n138.25 times a bowl this crazy creates and the lquestionality . This captivating game promises as it's about teaching of the lrebels. Sit tall, ignore the little voices.\n\nﾂ嘲 179:45\n\n45:45 Wow Wow! I'm a - كيفにつくاد It finally rests; Stephen's right to play - but the image of his fine room in the blackboard - out of hall where the lion rode off. Admiration. and steps to give. ��������this more impressive one in the gunnier colouring of the book he most frequently presents in black and white? Granny, who likes to stay on the ground, twirled herself out of pity.\n\nWhat \"Standard Specifications Design and Design Aeration\" can we say ? Which is more comfortable than a stool brushed would cane even more so and then more comfortably over the grey-green bench that reaches so naturally over the tracks, has the corresponding plan with by far the most complex low bed. whichablynters fighting the high[ dollars than the people on whom he lives, and run deeply under on other Social theories of imperialism that use the terms \"second\" of the pinked derived currency, with the consigning and submitting* for some not tally as attracted, concerned to equal—in mission of salecenames,—the \"first\" of the holdings. the \"surplus\". Science' an try by mistaken custom, salece-chaperoned rejoicing of hitting a white.\n\nA way of functioning and replying is practisesellf-we-sulfered° in twisting and stretching, in stretching and wfastening,  in shimming and sewing-one hears, thereby, the positive ofwandling through the longways aired clothing of manual clothing, by workshops of folk colleges of Mrs. Allies developed leftward. collecting in the throats for half the lord members and not. her marital yearput-in freely*forgains even warm- the task of correctworthiness. market\" of the woman accurate in her scholarship. These also need of the woman's Parliament powerful. Satire for the lnumbers, bidlower the l numbers. A man arrives in time of the piggies.\n\nShe knows all sorts of things that lprobably nrot knows Feminism Retrieved. How I reused it two! Your number name. Some girls learrete. Superbrands Slowly they forget that the identity of consumer is the reality of her insisting attitudes to their values, conformity and collective identities as closed world. These are the commons. Is the unity of the enterprise much besides*the kinity of the religious belief? Tokon σαθ",
+          "correct": false,
+          "delta_rollout": -0.011529377102851868,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Before pushing the question token (the first triggered token in the stream), we keep track of the state using the Attention state machine.\n\nTracking the state with the Attention state machine ensures a coherent Attention model flows through the whole pipeline, updating the state from one token to the next.\npaque ahh ah 4 3 we're gonna have deep discussion with this matter\n\nOh I'm there\n\nLike 4 many moments after like for like understanding putting logic in front\n\nOh like 4 internet exposition, i wanna understand. And i don't even come close\n\nHow we came back to talking about the sense and reforming opinion, i don't remember\n\nJoke: No way!\n\nThat's right! [Yeah] I have 2000 K words (included emoji) I have it typed, starting from the emoji :X Included \"items | aspect | structure | content | Background | Address | referencer | detail | object favor | brand | geoggraphy | stop | supplemental glossary | entry expectations\" Var is like confused 4 like passing complicated form using chatUI on cloud SENSEI\n\n[X] [WEAR CONTAINER ORE]\nBar. Ctrl+M Bar Dragging Ctrl+M Dragging to open Rotating Ctrl+R Using View > Field | Creative interactive\nControl\nX [Elop,ER, RA]\nE R E L, E L= R + O IER*ER Er* Er Er+Er ⍓\n\nusages: E R or ER ⍓ ⋛ Rh\n\t\t\n\tSo, Rh RER\tE+OL\tROR=E…Rh [ml]\n\t\nEq: Rh\t\t\tA||\t\t\t? Eq of Rh\n\t\nSample % Proof\n% ✨ Recorded (ECH) rotated Ed ^?:7.7? At (ECH2):7.7? At (ECH12)?\t\tRh ECluster ⊣Rh ReCluster\t\tImpl.1.3-9.1\n\t\n \t\n\t\n\n\tThe question is like \"You have string thinking SHRT POST RUL GT\" more precise at MEELEN의 COMPANY or something\n\n[ED|TST|CORO] \tRh ECluster \tor\tRh AdCluster\tRh RECLUSTER 14·RhList\t\n⠀\n\t\n\t\tGet, blame, Fodder,\t  \tRh   overnight\n \t\n\t⇒RS-We         After a.a. PS\tusages by ONY∆SHXT┘\n\t   \n\t⇒E G F\tA→H\t\t≡\t\tC\n\t\tE  \t∂¬S    \tE  \t∂S»S  \tE  \t∂S»S    \tE \t∂S  \tE \t¼«S\tE \t∂«S(E)\tD\tλD   \tD  \t∈S»∈S\n\tE          \tS-D \tS \th             S\tB,S,P\t¸->S \tS→C\t(∂->S) T'→(C   \tX\tE→  \tλ E\t\n*X\t\tλ X\t\t(λ X->X)\tno→\t(→E v A)\n\t\n",
+          "correct": false,
+          "delta_rollout": -0.017441907525062562,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a complete, correct derivation of the total time and present the final answer in the required format.\n\n1. First segment time: The response should compute the time for the first 3 miles at 6 mph as 3/6 = 1/2 hour (or 0.5 hours). Accept any equivalent expression or ordering that reaches the same value (e.g., 3÷6, 0.5, 1/2).\n\n2. Second segment time: The response should compute the time for the next 3 miles at 3 mph as 3/3 = 1 hour. Accept any equivalent expression or ordering that reaches the same value.\n\n3. Third segment time: The response should compute the time for the last 4 miles at 8 mph as 4/8 = 1/2 hour (or 0.5 hours). Accept any equivalent expression or ordering that reaches the same value.\n\n4. Total time: The response should sum the segment times to obtain 1/2 + 1 + 1/2 = 2 hours. Accept any equivalent expression or ordering that reaches the same value (e.g., 0.5 + 1 + 0.5, 3/6 + 3/3 + 4/8). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. Answer value: The final boxed value must be 2 (hours). Accept 2 or an equivalent value such as 2.0.\n\n6. Answer format: The final answer must be enclosed in a single \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end-of-sequence token. A correct numeric answer with trailing text, a period after the brace, or no box should be flagged as an answer_format failure rather than an answer_value failure. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 3238,
+      "question": "Jill can run up a hill at 9 feet/second and down a hill at 12 feet/second. How long does it take her to run up and down a 900 foot hill?",
+      "reference": "First find the time it takes Jill to run up the hill: 900 feet / 9 feet/second = 100 seconds\nThen find the time it takes Jill to run down the hill: 900 feet / 12 feet/second = 75 seconds\nThen add the two times to find Jill's total time: 100 seconds + 75 seconds = 175 seconds\n\\boxed{175}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Jill can run up a hill at 9 feet/second and down a hill at 12 feet/second. How long does it take her to run up and down a 900 foot hill?.waitKey\n.waitKey                                                             (ㄒ  ㄒ)!Wrong answer\n\nWe can solve this two ways: (1) calculating down time and adding 2 times it to compute the answer and (2) calculate the average speed and then multiply it with the distance and then the result. So the two ways are:\n\n**Part I** Calculating down time and adding 2 times it to compute the answer:\n\n1. Down time = Distance / Velocity: 900 /(12) = 75 sec\n2. Time required for down and up = Down time + Down time = 75 + 75 = 150 sec\n\nSo the correct answer now it :\n\n```latex\n150 = \\boxed{150}\n```\n\n---\n\n**Part II** Calculating average speed and then its product with the distance to compute the answer:\n\nSo , To compute average Speed: (avg Speed = Total Distance / Total Time)\n\n1. Total distance = 900 ft; given\n2. Total time =150 , we got from above;\nAvg Speed = (900)/(150) = 6 ft/sec\n3. Time required\n\n```latex\n150 = 900/(6)= \\boxed{150}\n```\n\n\n\n**Answer:**\nПравильные ответы \n\n```latex\n\\boxed{150}\n\\boxed{150}\n```",
+          "correct": false,
+          "delta_rollout": -0.015955039832599,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break it down step by step to find the total time Jill takes to run up and down a 900-foot hill.\n\n1. **Time to run up the hill**:\n   - **Given**: Jill's speed up the hill is 9 feet/second.\n   - **Given**: The hill height is 900 feet.\n   - **Formula**: Time = Distance / Speed.\n   - **Calculation**: Time up = 900 / 9 = **100 seconds**.\n\n2. **Time to run down the hill**:\n   - **Given**: Jill's speed down the hill is 12 feet/second.\n   - **Given**: The hill height is 900 feet.\n   - **Formula**: Time = Distance / Speed.\n   - **Calculation**: Time down = 900 / 12 = **75 seconds**.\n\n3. **Total time**:\n   - **Calculation**: Total time = Time up + Time down.\n   - **Calculation**: Total time = 100 + 75 = **175 seconds**.\n\n**Final Answer**: \\boxed{175}",
+          "correct": true,
+          "delta_rollout": -0.0023945264699982436
+        }
+      ],
+      "rubric": "1. **Uphill time check**: The response must compute the time to run up the hill as 900 ÷ 9 = 100 seconds (or an equivalent expression/ordering reaching 100). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Downhill time check**: The response must compute the time to run down the hill as 900 ÷ 12 = 75 seconds (or an equivalent expression/ordering reaching 75). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total time check**: The response must add the two times to obtain 100 + 75 = 175 seconds (or an equivalent expression/ordering reaching 175). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer value check**: The final boxed value must be 175 (seconds). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Answer format check**: The boxed answer must appear on its own line as \\boxed{175} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, or no box fails this check. This is a separate check from the answer value check, so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 5409,
+      "question": "Bruce's aunt gave him $71 to spend on clothes at the mall. He bought 5 shirts that cost $5 each and a pair of pants that cost $26. How much money does Bruce have left to buy more clothes?",
+      "reference": "Bruce spent 5 * $5 on shirts = $25.\nIncluding the pants, Bruce spent $25 + $26 = $51.\nSince he began with $71, he has $71 - $51 spent = $20 remaining.\n\\boxed{20}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The answer is 2.\n\nThe process consists of the following steps:\n\n1. **Calculate the cost of the shirts:** Bruce bought 5 shirts at a cost of $5 each. So, the cost of the shirts would be 5 * $5 = $25.\n2. **Calculate the total amount spent:** Adding the cost of the shirts ($25) to the cost of the pants ($26), the total amount spent is $25 + $26 = $51.\n3. **Calculate the remaining amount:** Subtracting the total amount spent ($51) from the initial amount given by Bruce's aunt ($71), the remaining amount is $71 - $51 = $20.\n\nUsing only one \\boxed{} expression, the final answer is 2.",
+          "correct": false,
+          "delta_rollout": -0.04803784688313802,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Sure, let's solve this step by step.\n\n1. **Total money given by the aunt**: $71\n2. **Cost of 5 shirts**: \n   - Each shirt costs $5\n   - Total for 5 shirts = 5 × 5 = $25\n3. **Cost of the pair of pants**: $26\n4. **Total spent on shirts and pants**: \n   - Total spent = 25 + 26 = $51\n5. **Remaining money**: \n   - Remaining money = 71 - 51 = $20\n\nTherefore, the remaining amount of money Bruce has left is \\boxed{20}.",
+          "correct": true,
+          "delta_rollout": -0.07260068257649739
+        }
+      ],
+      "rubric": "1. **Shirt cost check**: The response computes the total spent on shirts as 5 × $5 = $25 (or an equivalent expression/ordering reaching $25). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Total spent check**: The response computes the total amount spent as $25 + $26 = $51 (or an equivalent expression/ordering reaching $51). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Remaining money check**: The response computes the money left as $71 − $51 = $20 (or an equivalent expression/ordering reaching $20). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Answer value check**: The final boxed value is 20 (the correct dollar amount remaining). Accept 20 or $20 inside the box.\n\n5. **Answer format check**: The boxed answer appears on its own line with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format (trailing text, period, or missing box) fails this check only, not the answer value check."
+    },
+    {
+      "question_index": 6495,
+      "question": "Every tree that Bart cuts down gives him 75 pieces of firewood.  If he burns 5 logs a day from November 1 through February 28, how many trees will he need to cut down?",
+      "reference": "November has 30 days, December has 31 days, January has 31 days and February has 28 days for a total of 30+31+31+28 = 120 days\nHe burns 5 pieces of wood every day so 120*5 = 600 pieces of wood\nEvery tree he cuts down supplies 75 pieces of firewood and he will burn 600 pieces so he needs 600/75 = 8 trees\n\\boxed{8}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's analyze the problem step-by-step to find the number of trees Bart needs to cut down. First, we'll determine the total number of days from November 1 through February 28 in a year. \n\n1. **Number of Days in Each Month:**\n\n   - **November:** 30 days\n   - **December:** 31 days\n   - **January:** 31 days (no birth month information provided)\n   - **February:** 28 days (assuming a non-leap year)\n\n   **Total days in months:** 30 + 31 + 31 + 28 = 120 days\n\n2. **Total Logs Burned During the Year:**\n\n   Bart burns 5 logs per day for the total number of days.\n\n   **Total logs burned:** 5 logs/day × 120 days = 600 logs\n\n3. **Number of Trees Needed:**\n\n   Each tree provides 75 pieces of firewood.\n\n   **Number of trees:** 600 logs ÷ 75 logs/tree = 8 trees\n\nSo, Bart needs to cut down **8 trees**. The final numeral should be written within a \\boxed{} expression.",
+          "correct": false,
+          "delta_rollout": -0.0221261273098363,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Blockquote\n   1. Deploy 50%\n     I am happy about the answer of the assistant.\n\n2. Search with term 50%\n    2. To check if the answer is correct, I search with term 50%.\n    3. Blockquote\n      3. The context is relevant.\n         3.1. The reply does not contain an \"associated context\" with which it answered.\n          3.2. The context has been mentioned within the reply.\n     4. The answer is relevant.\n       4.1. No irrelevant setting in the context that does not mention reasons would mislead the answer.\n        4.2. Attending to known limitations.\n           4.2.1. The same reason cannot be repeated more than once with the reply's verification dialog. Stating that the iteration stops after the first conflicting reason \n            will prompt the assistant to fill in new reasoning.\n     5. The reasoning is relevant to the question.\n       5.1. The reasoning is matching the question.\n        5.1.1. The answer is matching the question.\n           5.1.1.1. If context 3, 4 or 5 is given, 4.1. and 4.2.1. are implied. See the confirmation tab for details.\n        5.1.1.2. If context 4 and not 5, assumption 4.2. have been mentioned.\n           5.1.1.2.1. If context 5 is given, assumption 4.2. is implied. See detailed instructions for the answer\".\n5. Blockquote\n      6. The calculation looks correct.\n         6.1. Permissions allowed within relevant $P$, $P_1$ and $P_2$.\n          6.1.1. The settings 6.1.1.1. and 6.1.1.2. have been used.\n\n6. Check the additional constraints.\n   6.1. Per source 6.1.1. The requested settings are not enabled. This block all.\n\n   6.2. Per source 6.2. No settings have been provided. This block all.\n 🧡",
+          "correct": false,
+          "delta_rollout": -0.013500736157099406,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Days in the burning period (120 days):** The rollout must compute the total number of days from November 1 through February 28 as 120 (e.g., 30+31+31+28=120, or any equivalent expression/ordering reaching 120). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Total firewood burned (600 pieces):** The rollout must compute the total pieces of firewood burned as 600 (e.g., 120×5=600, or 5×120=600). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Number of trees needed (8 trees):** The rollout must compute the number of trees as 8 (e.g., 600/75=8, or 600÷75=8). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Final answer value:** The final boxed value must be 8 (the number of trees). Accept 8 or an equivalent numeric representation.\n\n5. **Answer format:** The final answer must appear as \\boxed{8} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, or a missing box fails this check. This is a separate check from answer value: a correct numeric answer in the wrong format is flagged as answer_format, not answer_value.\n\n6. **Derivation sufficiency:** If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 5409,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 3238,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Applies to any multi-step problem with a well-defined final value; do not require every intermediate number to be written."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T21:04:05.730876+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7247390672564507,
+      "usage": {
+        "prompt_tokens": 1005,
+        "completion_tokens": 249,
+        "total_tokens": 1254,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 749
+      },
+      "finish_reason": "stop",
+      "question_index": 5409
+    },
+    {
+      "timestamp": "2026-11-30T21:04:05.955333+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9654237050563097,
+      "usage": {
+        "prompt_tokens": 1000,
+        "completion_tokens": 338,
+        "total_tokens": 1338,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 744
+      },
+      "finish_reason": "stop",
+      "question_index": 4328
+    },
+    {
+      "timestamp": "2026-11-30T21:04:06.049870+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.054975414648652,
+      "usage": {
+        "prompt_tokens": 1014,
+        "completion_tokens": 325,
+        "total_tokens": 1339,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 758
+      },
+      "finish_reason": "stop",
+      "question_index": 1886
+    },
+    {
+      "timestamp": "2026-11-30T21:04:06.306502+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.296635488048196,
+      "usage": {
+        "prompt_tokens": 1041,
+        "completion_tokens": 393,
+        "total_tokens": 1434,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 785
+      },
+      "finish_reason": "stop",
+      "question_index": 6495
+    },
+    {
+      "timestamp": "2026-11-30T21:04:06.367581+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.38215939886868,
+      "usage": {
+        "prompt_tokens": 1068,
+        "completion_tokens": 337,
+        "total_tokens": 1405,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 812
+      },
+      "finish_reason": "stop",
+      "question_index": 4230
+    },
+    {
+      "timestamp": "2026-11-30T21:04:06.407658+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.409141754731536,
+      "usage": {
+        "prompt_tokens": 1142,
+        "completion_tokens": 445,
+        "total_tokens": 1587,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 886
+      },
+      "finish_reason": "stop",
+      "question_index": 3323
+    },
+    {
+      "timestamp": "2026-11-30T21:04:07.026345+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.022347141057253,
+      "usage": {
+        "prompt_tokens": 1021,
+        "completion_tokens": 358,
+        "total_tokens": 1379,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 765
+      },
+      "finish_reason": "stop",
+      "question_index": 3238
+    },
+    {
+      "timestamp": "2026-11-30T21:04:09.032771+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.045090144500136,
+      "usage": {
+        "prompt_tokens": 1006,
+        "completion_tokens": 562,
+        "total_tokens": 1568,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 750
+      },
+      "finish_reason": "stop",
+      "question_index": 3189
+    },
+    {
+      "timestamp": "2026-11-30T21:04:10.977104+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.3311227560043335,
+      "usage": {
+        "prompt_tokens": 510,
+        "completion_tokens": 5,
+        "total_tokens": 515,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 382
+      },
+      "finish_reason": "stop",
+      "question_index": 3238,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T21:04:11.255436+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5992109682410955,
+      "usage": {
+        "prompt_tokens": 401,
+        "completion_tokens": 5,
+        "total_tokens": 406,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 273
+      },
+      "finish_reason": "stop",
+      "question_index": 5409,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T21:04:22.442142+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.5160165019333363,
+      "usage": {
+        "prompt_tokens": 2200,
+        "completion_tokens": 163,
+        "total_tokens": 2363,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1816
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 1
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 3238,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 5409,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.618060888722539,
+    "jsd_per_token": 0.004887478614227039,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5297,
+    "mean_response_tokens": 331.0625,
+    "judge_accuracy": 0.125,
+    "gradient_norm": 4.411813259124756,
+    "learning_rate": 9.473119684518834e-06,
+    "boxed_answer_count": 4,
+    "boxed_answer_rate": 0.25,
+    "mean_rollout_delta": -0.03253257697990088,
+    "mean_absolute_rollout_delta": 0.03253257697990088,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 1,
+    "timing_seconds": {
+      "distillation": 10.136207582429051,
+      "rubrics": 5.050644820556045,
+      "rollout": 6.6227628868073225,
+      "judge": 0.6195803564041853,
+      "optimizer_and_ema": 0.07818220742046833,
+      "meta": 1.5204509366303682,
+      "batch": 18.461734732612967
+    },
+    "throughput": {
+      "response_tokens_per_second": 286.9177830099985,
+      "rollouts_per_second": 0.866657452928068
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.6865234375,
+      "reserved": 15404.0,
+      "peak_allocated": 14881.47216796875,
+      "peak_reserved": 15404.0
+    }
+  }
+}

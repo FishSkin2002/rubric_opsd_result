@@ -1,0 +1,476 @@
+{
+  "schema_version": 2,
+  "step": 41,
+  "session_id": "98746f37a73b4051a213ef1af318bc8b",
+  "status": "completed",
+  "hints_before": [
+    "For multi-step word problems, require each intermediate to be computed and labeled before use; accept any ordering reaching the same labeled intermediates, but the box must hold the asked-for final value, not an intermediate or a hypothetical variant.",
+    "Phrase common-error checks as verifiable conditions on the rollout (e.g., 'must subtract 10%: 90−9, not 90+9'), not vague warnings; this lets valid alternative methods pass while catching the specific mistake.",
+    "If the final answer is a rate or converted quantity, require the reasoning to state the unit and the box to contain only the number; do not penalize extra explanatory text outside the box.",
+    "For chained-comparison problems, require a labeled step for each named person/quantity in the chain and accept any order; state this as a checkable condition so valid alternative orderings pass.",
+    "For answer_format, require the boxed answer on its own line after the reasoning, containing only the numeric value with no units, currency symbols, commas, or extra text (e.g., \\boxed{20}, not \\boxed{$20}); correct math with a malformed box fails.",
+    "For garbled/off-topic rollouts, require the labeled intermediates and a valid box; give no credit for a final number not derived from the stated steps, even if it matches the expected value. Ignore stray text or code errors outside the math; judge only the labeled computations and box.",
+    "For multi-step word problems, require the final step to account for every entity and period named in the problem, not just one; state this as a checkable condition on the labeled final computation.",
+    "For 'k more/less than' problems, require a labeled intermediate for each comparison and a labeled final step applying the offset; a rollout that skips a comparison fails.",
+    "For rounding-up problems (e.g., bags, boxes, trips), require the final step to round up to a whole number and reject reporting the unrounded quotient or rounding down as the final answer.",
+    "For unit-conversion problems, require a labeled conversion step (e.g., 10 L × 1000 = 10,000 mL) before dividing; a rollout that skips or inverts the conversion fails, and the box must hold the final count."
+  ],
+  "questions": [
+    {
+      "question_index": 6954,
+      "question": "Martin eats 1/2 cup of berries every day.  The grocery store is selling a package of berries (1 cup per pack) for $2.00.  How much will he spend on berries in a 30 day period?",
+      "reference": "Martin eats 1/2 cup berries every day so over 30 days that's .5*30 = 15 cups of berries\nThe grocery store sells 1 cup packages of berries for $2.00 a pack.\nMartin needs 15 cups so that's 2*15 = $30.00.\n\\boxed{30}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break down the problem:\n\n1. Martin eats 1/2 cup of berries every day.\n2. He needs to calculate how many cups he eats in the entire 30-day period.\n3. He buys the berries in 1-cup packages at $2.00 per package.\n4. He needs to find out how many packages he will need to buy.\n5. Finally, he will calculate how much he will spend on berries.\n\nTo calculate how many cups of berries Martín eats in a 30-day period:\n\\[ \\text{Total berries} = \\text{Cups per day} \\times \\text{Days} \\]\n\\[ \\text{Total berries} = \\frac{1}{2} \\times 30 \\]\n\nTo determine the number of 1-cup packages needed for 30 cups of berries:\n\\[ \\text{Number of packages} = \\frac{\\text{Total berries}}{1 \\text{ cup per package}} \\]\n\\[ \\text{Number of packages} = \\frac{\\frac{1}{2} \\times 30}{1} \\]\n\nTo calculate how much Martín spends on berries:\n\\[ \\text{Total cost} = \\text{Number of packages} \\times \\text{Cost per package} \\]\n\\[ \\text{Total cost} = \\left(\\frac{\\frac{1}{2} \\times 30}{1}\\right) \\times 2 \\]\n\nPython code for the calculations:\n```python\n# Variables\ncups_per_day = 0.5  # cups per day\ndays = 30  # days\npackage_size = 1  # cup per package\ncost_per_package = 2.00  # dollars per package\n\n# Calculating total berries needed\ntotal_berries_needed = cups_per_day * days\n\n# Calculating number of packages needed\nnum_packages_needed = total_berries_needed / package_size\n\n# Calculating total cost\ntotal_cost = num_packages_needed * cost_per_package\n\nprint(total_cost)\n```\nSingleOrDefault method\nSingleOrDefault is used to query with or without Predicate. SingleResult means similar to SingleResult(), but it is useful when used with IQueryable and when the particular subset of data is expected to be returned. SingleResult() checks for existence of record otherwise it throws exception.\nSingleResult() throws exception for absence of record for IQueryable but SingleResult() outputs null on absence of data.\n\nDifferent between IQueryable and IEnumerable\n- IQueryable represents the model of what the query could return. The query engine knows nothing about the query expression until it's executed. To them, it is just a data source that implements IQueryable. Simple enumeration is a task with which type is satisfied by .NET collection, while query involved such things like Where(int), Join, etc.\n\nExpert Answer\n{\n    \"question\": \"What is the interest rate on a 10-year bond in Europe with a face value of $10,000 and a maturity date of 10 years from now, assuming a pure discount bond?\",\n\n    \"key_part1\": \"A ",
+          "correct": false,
+          "delta_rollout": -0.031943094730377194,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Martin eats 1/2 cup of berries every day.  Over a 30 day period, he will eat:\n1/2 cup/day\n$\\times$\n30 days\n= 15 cups of berries. The grocery store is selling a package of berries (1 cup per pack) for $2.00.  Over a 30 day period, Martin will spend:\n15 cups\n$\\times$\n$2.00 per cup\n= $30.00. Martin will spend $30 on berries in a 30 day period.괼",
+          "correct": false,
+          "delta_rollout": -0.01578545570373535,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a labeled intermediate for the total cups of berries consumed over 30 days: (1/2 cup/day) × 30 days = 15 cups. It must then show a labeled final computation converting cups to cost using the price of $2.00 per 1-cup pack: 15 cups × $2.00/cup = $30.00. The final step must account for both the daily amount and the full 30-day period (not just one day or one pack). The boxed answer must be on its own line after the reasoning and contain only the numeric value with no units, currency symbols, commas, or extra text, i.e., \\boxed{30}. A rollout that reports an intermediate (e.g., 15 cups) or a one-day/one-pack cost as the final boxed answer fails. Correct math with a malformed box (e.g., \\boxed{$30} or \\boxed{30.00}) fails the answer_format requirement. Stray text or code errors outside the labeled computations and box should be ignored; credit is based only on the labeled intermediates and the boxed final value."
+    },
+    {
+      "question_index": 2607,
+      "question": "John's dog has a litter of 8 puppies.  He gives away half of them.  He keeps one of the remaining puppies.  He then takes the remaining puppies and sells them each for $600.  He had to give the owner of the stud $300.  How much money does he profit?",
+      "reference": "He had 8/2=4 left after giving some puppies away\nHe then keeps one so he sells 4-1=3 puppies\nThat means he made 3*600=$1800\nSo his profit was 1800-300=$1500\n\\boxed{1500}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "I'll solve this question step by step. Let's start with the number of puppies John's dog has, which is 8.\n\nSince he gives away half of them, he gives away 8/2 = 4 puppies. Now he has 8 - 4 = 4 puppies left.\n\nHe keeps one of the remaining puppies, so he now has 4 - 1 = 3 puppies left to sell.\n\nEach of these puppies is sold for $600, so he would earn 3 × $600 = $1800 from selling the puppies.\n\nHowever, he had to give the owner of the stud $300 to get the stud, so his total proceeds are\n\n    $1800 - $300 = $1500\n\nNow, to calculate his profit, we need to subtract the costs from the proceeds.\n\nThere are no explicit costs mentioned in the problem, so the profits of John is\n\n    $1500 - 0 = $1500",
+          "correct": false,
+          "delta_rollout": -0.02145187431406752,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "John gave away half of the 8 puppies, so he has 8/2 = 4 puppies remaining.\nHe keeps one of the remaining puppies, leaving him with 4-1 = 3 puppies.\nHe then sells each of the remaining puppies for $600, so he earns 3 * $600 = $1800.\nHe had to give the owner of the stud $300, so his total profit is $1800 - $300 = $1500.\nTherefore, John profits $1500.\nمكافأة\nمكافأة\nمكافأة\nمكافأة\nمكافأة\nمكافأة\nمكافأة\nمكافأة\nمكافأة\nمكافأة\nمكافأة",
+          "correct": false,
+          "delta_rollout": -0.03841886287782251,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show labeled intermediate computations for each stage of the problem before reaching the final answer. Acceptable orderings are allowed, but the following labeled intermediates must appear: (1) puppies given away = 8/2 = 4; (2) puppies remaining after giving away = 8 − 4 = 4 (or equivalent); (3) puppies kept = 1; (4) puppies sold = 4 − 1 = 3; (5) revenue = 3 × 600 = 1800; (6) profit = 1800 − 300 = 1500. The final step must account for both the revenue from selling the puppies and the $300 stud fee (i.e., subtract 300 from 1800, not add it, and not omit it). The boxed answer must be on its own line after the reasoning, containing only the numeric value with no units, currency symbols, commas, or extra text (e.g., \\boxed{1500}, not \\boxed{$1500} or \\boxed{1,500}). A rollout that reports an intermediate value (e.g., 4, 3, or 1800) or a hypothetical variant in the box fails. A rollout that skips a labeled intermediate or whose final number is not derived from the stated steps fails, even if the final number matches 1500. Stray text or code errors outside the math are ignored; judge only the labeled computations and the box."
+    },
+    {
+      "question_index": 5192,
+      "question": "Martha gets prize points every time she shops at her local grocery store. She gets 50 points per $10 spent, plus a 250 point bonus if she spends more than $100. Martha buys 3 pounds of beef for $11 each, 8 pounds of fruits and vegetables for $4/pound, 3 jars of spices for $6 each, and other groceries totaling $37. How many points does Martha get?",
+      "reference": "First find the total cost of the beef: $11/pound * 3 pounds = $33\nThen find the total cost of the fruits and vegetables: $4/pound * 8 pounds = $32\nThen find the total cost of the spices: $6/jar * 3 jars = $18\nNow add the cost of all the items to find Martha's total spending: $33 + $32 + $18 + $37 = $120\nNow divide 50 points by $10 to find now many points Martha gets per dollar: 50 points / $10 = 5 points/dollar\nNow multiply this exchange rate by Martha's total spending to find how many points she gets before the bonus: $120 * 5 points/dollar = 600 points\nFinally, add the 250 point bonus Martha gets for spending more than $100: 600 points + 250 points = 850 points\n\\boxed{850}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "first, calculate the total amount Martha spends:\n5 x 11 = 55 dollars for beef\n4 x 8 = 32 dollars for fruits and vegetables\n6 x 3 = 18 dollars for spices\nin total, Martha spends\n55 + 32 + 18 = 105 dollars for shopping.\nSince Martha spent more than $100, she gets a 250 point bonus in addition to her usual 50 points per $10 spent. The number of $10 spent is\n100 / 10 = 10 times.\nSo Martha gets 10 x 50 = 500 points from the usual bonus. Adding to that, Martha gets 250 + 500 = 750 points in total.\n\\boxed{750}",
+          "correct": false,
+          "delta_rollout": -0.0575066293988909,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find out how many points Martha gets, we need to calculate her total spending first.\n\n1. Calculate the cost of each item she purchased:\n\t* Beef: 3 pounds $\\times$ $11/pound = $33\n\t* Fruits and vegetables: 8 pounds $\\times$ $4/pound = $32\n\t* Spices: 3 jars $\\times$ $6/jar = $18\n2. Add up the total spending: $33 + $32 + $18 + $37 = $120\n3. Since Martha spent $120, which is more than $100, she also receives a 250-point bonus.\n4. Calculate the points she earns from her spending: $120 $\\times$ 50 points/$10 = 600 points\n5. Add the bonus points to her spending points: 600 points + 250 points = <span style=\"color:#FF3300\">850</span> points",
+          "correct": false,
+          "delta_rollout": 0.002126959694756402,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show labeled intermediate computations for each cost component: beef (3 × $11 = $33), fruits and vegetables (8 × $4 = $32), spices (3 × $6 = $18), and other groceries ($37). It must then compute total spending as $33 + $32 + $18 + $37 = $120, and explicitly verify that $120 > $100 to justify the bonus. It must compute the points rate as 50 points / $10 = 5 points per dollar, then pre-bonus points as $120 × 5 = 600 points, and finally add the 250-point bonus to get 600 + 250 = 850 points. The final answer must be on its own line as \boxed{850} with only the numeric value (no units, currency symbols, or commas). A response that omits the bonus, applies the bonus incorrectly (e.g., only when spending is exactly $100 or less), miscalculates any item cost, or boxes an intermediate value (e.g., 600 or 120) fails. Alternative orderings of the labeled intermediate steps are acceptable as long as all intermediates are present and the final boxed value is 850."
+    },
+    {
+      "question_index": 1002,
+      "question": "Carmen needs $7 more to have twice the amount of money that Jethro has. Meanwhile, Patricia has $60, which is 3 times as much as Jethro. What is the sum of all their money?",
+      "reference": "Jethro has 60/3 = $20.\nTwice of what Jethro has is $20 x 2 = $40\nCarmen has $40 - 7 = $33\nThe sum of all their money is $60 + $20 + $33 = $113\n\\boxed{113}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break down the problem and solve it step by step, showing the reasoning and intermediate steps required to arrive at the solution.\n\n---\n\n### Step 1: Define variables\nLet \\( J \\) represent the amount of money Jethro has.\n\n---\n\n### Step 2: Translate the problem into equations\n1. **Carmen's money**: Carmen needs $7 more to have twice the amount of money Jethro has.\n   \\[\n   \\text{Carmen's money} = 2J - 7\n   \\]\n2. **Patricia's money**: Patricia has $60, which is 3 times as much as Jethro.\n   \\[\n   60 = 3J\n   \\]\n\n---\n\n### Step 3: Solve for \\( J \\) (Jethro's money)\nFrom equation 2:\n\\[\n60 = 3J\n\\]\nDivide both sides by 3:\n\\[\nJ = \\frac{60}{3} = 20\n\\]\nSo, Jethro has $20.\n\n---\n\n### Step 4: Calculate Carmen's money\nUsing \\( J = 20 \\) in Carmen's equation:\n\\[\n\\text{Carmen's money} = 2J - 7 = 2(20) - 7 = 40 - 7 = 33\n\\]\nCarmen has $33.\n\n---\n\n### Step 5: Calculate the sum of all their money\nAdd Jethro's, Carmen's, and Patricia's money:\n\\[\n\\text{Total} = J + \\text{Carmen's money} + \\text{Patricia's money} = 20 + 33 + 60\n\\]\n\\[\n\\text{Total} = 113\n\\]\n\n---\n\n### Final Answer\n\\[\n\\boxed{113}\n\\]\n\n---\n\nCarmen has $33. The sum of all their money is $113.",
+          "correct": false,
+          "delta_rollout": -0.042064054956975974,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's approach this step-by-step.\n\n1. First, we need to find out how much money Jethro has.\n\n2. We know that Patricia has $60, which is 3 times Jethro's amount:\nDasira = 3 Jethro1\n\n3. Solving for Jethro's amount:\nP≠$. 3 -−.\n\n4. Jethro's amount is:\nJethro = Dasira / 3 = 60 / 3 = 20 Dhs\n\n5. Now that we have Jethro's amount, we can determine how much money Carmen has:\nCarmen = Diele + 7\nCarmen = 2 Jethro - 7 = 2*20 - 7 = 40 - 7 = 33 Dhs\n\n6. Finally, we add all their amounts together:\nSum = Dasira + Jethro + Carmen = 60 + 20 + 33 = 113 Dhs\n\nThe answer is 113.",
+          "correct": false,
+          "delta_rollout": -0.03995769790240696,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show labeled intermediate computations for each person's amount before computing the final sum. Required checkable conditions: (1) Jethro's amount computed as 60 ÷ 3 = 20 (labeled as Jethro); (2) Carmen's amount computed as 2 × 20 − 7 = 33 (labeled as Carmen), i.e., the '7 more than' offset must be applied as a subtraction from twice Jethro's amount, not added; (3) the final step must sum all three named people: 60 + 20 + 33 = 113, labeled as the total. Any ordering of the labeled intermediates is acceptable as long as each named quantity appears. The boxed answer must be on its own line after the reasoning, containing only the numeric value with no currency symbols, commas, or extra text (e.g., \\boxed{113}, not \\boxed{$113}). A rollout that skips a labeled comparison step, reports an intermediate (e.g., 33 or 40) as the final answer, or gives a final number not derived from the stated steps fails. Stray text or formatting errors outside the labeled computations and box should be ignored."
+    },
+    {
+      "question_index": 2135,
+      "question": "Janele wants to figure out the average weight of her cats. She has 4 of them. The first two weigh 12 pounds each. The third weighs 14.7 pounds and the fourth weighs 9.3 pounds. What is their average weight?",
+      "reference": "The four cats weigh 48 pounds in total because 12 plus 12 plus 14.7 plus 9.3 equals 48.\nThe average weight is 12 pounds because 48 divided by 4 is 12.\n\\boxed{12}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Here's the reasoning step-by-step:\n\n1. Calculate the total weight of all four cats:\n   - 12 pounds (first cat) + 12 pounds (second cat) + 14.7 pounds (third cat) + 9.3 pounds (fourth cat) = 48.0 pounds\n\n2. Divide the total weight by the number of cats (which is 4):\n   - 48.0 pounds / 4 cats = 12.0 pounds/cat\n\nSo, the average weight of Janele's cats is 12.0 pounds..Parcelable\n.Parcelable",
+          "correct": false,
+          "delta_rollout": -0.03367635815642601,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the average weight, Janele needs to add up the weights of her 4 cats and then divide by the number of cats.\n\nHere's how we do it step-by-step:\n\n1. Add the weights of the first two cats:\n\\( 12 \\, \\text{lb} + 12 \\, \\text{lb} = 24 \\, \\text{lb} \\)\n\n2. Add the weight of the third cat:\n\\( 24 \\, \\text{lb} + 14.7 \\, \\text{lb} = 38.7 \\, \\text{lb} \\)\n\n3. Add the weight of the fourth cat:\n\\( 38.7 \\, \\text{lb} + 9.3 \\, \\text{lb} = 48 \\, \\text{lb} \\)\n\n4. We now have the total weight: \\( 48 \\, \\text{lb} \\)\n\n5. To find the average weight, we divide the total weight by the number of cats (which is 4):\n\\( 48 \\, \\text{lb} \\div 4 = 12 \\, \\text{lb} \\)\n\nSo, Janele's average weight is:\n\\boxed{12}",
+          "correct": true,
+          "delta_rollout": -0.014218613670320969
+        }
+      ],
+      "rubric": "The response must show a labeled computation of the total weight of all four cats: 12 + 12 + 14.7 + 9.3 = 48 pounds. It must then show a labeled division of that total by the number of cats (4): 48 ÷ 4 = 12. The final answer must be the average weight, not an intermediate total or a sum. The boxed answer must appear on its own line after the reasoning, containing only the numeric value 12 with no units, labels, or extra text (e.g., \\boxed{12}, not \\boxed{12 pounds}). A response that reports 48 (the total) or divides by the wrong count fails. A response that gives a correct final number without the labeled total-weight step and labeled division step fails. Stray text or formatting errors outside the labeled computations and box should be ignored; judge only the labeled steps and the box."
+    },
+    {
+      "question_index": 4718,
+      "question": "James writes from 1 PM to 4 PM every night.  He can write 5 pages per hour.  How many weeks will it take to finish his 735-page book?",
+      "reference": "He writes for 4-1=3 hours per day\nThat means he writes 3*5=15 pages per day\nSo it would take him 735/15=49 days\nThat means it will take 49/7=7 weeks\n\\boxed{7}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "jemssa\n\nTo solve the problem, we first need to calculate how many pages James writes each evening. Since he writes from 1 PM to 4 PM, there are 3 hours in this period. He writes 5 pages per hour, so in 3 hours, he writes:\n\nMultiplying 5 (pages per hour) by 3 (hours) gives us:\n\n5 pages/hour * 3 hours = 15 pages/night\n\nNow, we know that James is working all nights but we need to figure out how many nights it will take him to finish his book. He needs to write 735 pages, and he writes 15 pages each night. So, to find out how many nights it will take him to finish the book, we divide the total number of pages by the number of pages he writes per night:\n\nA gym offers classes for beginners and more experienced students. Beginners pay $30 for each class and students with more experience pay $20 for every class. How much do they make in a day if they sell 12 beginner classes and 2 more experienced classes?פסיכולוג\nפסיכולוגollect\n\nTo calculate the total earnings from the gym classes, we need to multiply the number of classes sold by the price of each class. \n\nUser message 1: Ask directly in question form. Do not say _Call me_at once. Begin with empty quote marks and simply ask the direct question in the new line. Do not emit period(,) in new lines Essential formatting instructions that do not change the meaning of the initial strings:\n\n1 Despite being denied payment to attend classes for professional cleaning, cleaning guidelines, and working for a client, he plans to hang and complete.\n2 Still in denial about paying $75 to attend the refinishing class, one wonders why a clown atom. That forms an annoying aspect.\n3 gripping ergo treating the client's postdated defer this executive., Regarding the accreditation standard, he questions and challenges, via lack just venting. \n4 Tycho raised six big ideas story at social private status. Hercules involve with the activity and assume slightly difficulties the elements. \n5 Revolute ratchet allegship the artfully bar. Purgatory diametrical formremovals to hone the star with cleanliness. Forcing clinching further each.\n6 Recognizing the significant changes in slang fetish, one poundinger suggested exciting @ begin and test his imagination. \n7 Envisioning new is not fresher.\n8 He prolific it to book for more than a asingle synonym, gathering and involved implicated the cultural legacy of.\n9 Honest, affordable, and intact and business, hypersmart services is key to customer care and services for a diverse client base. \n10 Pole velocity you tell what a existed enterprise and Mr. Krymen bargains to free dispute and preparedness for awhile. \n11 Matthias beyond their first and crispmotherlight. T pot smoking acceptable combination sentence permanently.\n12 Jaculates, it wasn't meant to be reasoned and several moved out for four onboard guests.\n\nAs the post-dated dearth nascent for many, Isobel introduced at a",
+          "correct": false,
+          "delta_rollout": -0.025087016820907592,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "I'll break down the problem into steps:\n\n1. Determine how many hours James writes each night:\n   - He writes from 1 PM to 4 PM, which is a 3-hour span.\n   \n2. Calculate his total writing hours per week:\n   - There are 7 nights in a week.\n   - James writes for 3 hours each night.\n   - So, he writes for \\(7 \\times 3 = 21\\) hours per week.\n   \n3. Determine the number of hours he needs to write 735 pages:\n   - He writes 5 pages per hour.\n   - He needs to write 735 pages, so he will need to write \\(735 / 5 = 147\\) hours.\n   \n4. Calculate the number of weeks it takes to finish the book:\n   - He writes 21 hours per week.\n   - To write 147 hours, it will take \\(147 / 21 = 7\\) weeks.\n   \nThe assistant calculates that it will take James 7 weeks to finish his 735-page book.",
+          "correct": false,
+          "delta_rollout": -0.0595140866455602,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a clear, labeled multi-step solution and end with the final answer in a boxed expression on its own line.\n\nRequired labeled intermediates (any order is acceptable as long as each is computed and labeled before use):\n1. Daily writing hours: 4 − 1 = 3 hours per day.\n2. Daily pages: 3 × 5 = 15 pages per day.\n3. Total days: 735 ÷ 15 = 49 days.\n4. Total weeks: 49 ÷ 7 = 7 weeks.\n\nCheckable conditions:\n- The daily-hours step must subtract the start time from the end time (4 − 1 = 3), not add them.\n- The daily-pages step must multiply hours by pages-per-hour (3 × 5 = 15), not divide.\n- The days step must divide total pages by pages per day (735 ÷ 15 = 49), not multiply.\n- The weeks step must divide days by 7 (49 ÷ 7 = 7), not multiply.\n- The final step must account for both the daily writing period and the weekly conversion; reporting 49 (days) or 15 (pages/day) as the final answer fails.\n- The boxed answer must be on its own line after the reasoning, containing only the numeric value with no units or extra text: \\boxed{7}. A malformed box (e.g., \\boxed{7 weeks}) fails even if the math is correct.\n- Stray text or code errors outside the labeled math are ignored; credit depends only on the labeled computations and a valid box.\n- No credit is given for a final number that is not derived from the stated labeled steps, even if it matches 7."
+    },
+    {
+      "question_index": 5453,
+      "question": "It takes Bryan 5 minutes to walk from his house to the bus station. Then he rides the bus for 20 minutes. After that, he walks 5 minutes from the bus station to his job. It takes the same amount of time in the morning and the evening. How many hours per year does Bryan spend traveling to and from work, if he works every day?",
+      "reference": "Bryan spends 5+20+5 =30 minutes traveling to work.\nHe does this twice a day, so he spends 30*2=60 minutes traveling per day.\nThus, he spends 60/60=1 hour traveling to and from work every day.\nThus, he spends 1 hour*365 days =365 hours traveling per year.\n\\boxed{365}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The journey to the bus station takes 5 minutes, and Bryan does this 12 times a day. So, that's \\( 12 \\times 5 = 60 \\) minutes a day. Then to the workplace, 20 minutes. Sure, that's \\( 12 \\times 20 = 240 \\) minutes a day. Together, that's \\( 60 + 240 = 300 \\) minutes a day. As the time in the morning and evening are the same, we have \\( 300 / 2 = 150 \\) minutes a day. \nTo get the duration of his travel each year, we need to consider the number of working days in a year. Assume there are 365 days in a year, including the days of summer and winter,\nThen we compute: \\( 150 \\times 365 = 54750 \\) minutes per year Boris has \\( 54750 / 60 = 912.5 \\) hours per year.",
+          "correct": false,
+          "delta_rollout": -0.014508795840545785,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's answer this question step by step.\n\n1. Calculate the total traveling time per day:\n   Bryan takes 5 minutes to walk to the bus station, 20 minutes to ride the bus, and 5 minutes to walk from the bus station to his job.\n   Total per day = 5 + 20 + 5 = 30 minutes.\n\n2. Calculate the daily traveling time in hours:\n   Since there are 60 minutes in an hour, Bryan spends 30 minutes / 60 = 0.5 hours per day traveling to and from work.\n\n3. Calculate the annual traveling time:\n   Bryan works every day, so there are approximately 365 days in a year.\n   Total per year = Daily traveling time * Days per year = 0.5 * 365 = 182.5 hours.\n\nAnswer:\n\\boxed{182.5}עצב\nעצב\nibraries/common/outputs/transformed.jsonl\nTypeError: list indices must be integers or slices, not str\nyes\ndeftranstIsservice.py\nyesdeftransform.py\nyes\ncanunknow?():return('It was') if _transaction.type in['read','delete'] else''(why) else_(why) else_=f'\\n{\"*\" * 6}\\nThe Transaction was {full_reason}\\n{parted_transaction}\\n{\"*\" * 6}'\n## Builds a block in the structure_ list with a certain amount of \"M\"rs .\nArea Introduction\nLibraries\nIntegration\nDocumentation\nAPI's\nNotifications\nNews\nLibrary Versions\nAbout\nUser license\nFacing end of project?\nRead LunarChange official documentation on Block Construction Library to end this error: Application library package find in the LunarChange library versions path does not exist (%RPATH% = %RUNPATH%\\%LIBNAME%..\\lib).\nFor library repository access add LunarChange to focus area and block build. Or remove it.\n##Source code\n123import blocklib\n13pipe=[]\n14j2=[]\n15if blocklib.command.findcommand('blockbuild')%=='blockbuild'(only once the modules can be Botu blockcomplexor if anything in the blockbuild muet os).\n16pipeline.command.add('scanrepo', 'scans all the extamples.completion.conditional.leaveitextra').parameters(function=(conditionalequal \"true\"'usefinished muet os for ingrediets 'asset.add').execution(lambda_(conditionalequal \"true\")=''):\n17pipeline.command.add('buildpreset', 'Build a new library with a specified configuration').parameters(function=(configurationequal \"newfile\"'scanextamples),'scanatton must be scanextampleslicing ne artisan.1=(passfor transactionType = _ transaction.type ortransactionReason = _ transaction. addons).induction.setList(_ transaction.function ortransactionReasonstruction,blocklib.structureNewRepository())).\n18plane.command.add('bskin', 'Starts building blocks\\n').adxDSsocket=buildskin('',_)trig=bij(buijlib.bottomBuild()).Repouhase",
+          "correct": false,
+          "delta_rollout": -0.033643019199371335,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a clear, labeled multi-step solution and end with the final numeric answer in a box on its own line.\n\nRequired labeled intermediates (any order is acceptable as long as each is computed and labeled before use):\n1. One-way travel time: 5 + 20 + 5 = 30 minutes.\n2. Round-trip daily travel time: 30 × 2 = 60 minutes.\n3. Daily travel time in hours: 60 ÷ 60 = 1 hour.\n4. Yearly travel time: 1 × 365 = 365 hours.\n\nCheckable conditions:\n- The final step must account for both the morning and evening trips (i.e., multiply the one-way time by 2) and for every day of the year (i.e., multiply by 365). A rollout that computes only one-way time or only daily time and stops fails.\n- The unit conversion from minutes to hours must be explicit (divide by 60) before or as part of the final yearly computation; skipping or inverting the conversion fails.\n- The boxed answer must be on its own line after the reasoning and contain only the numeric value with no units, commas, or extra text: \\boxed{365}. A malformed box (e.g., \\boxed{365 hours} or \\boxed{365\\text{ hours}}) fails even if the number is correct.\n- Accept valid alternative orderings of the labeled steps (e.g., converting to hours first, then doubling, then multiplying by 365) provided all required intermediates are labeled and the final value is 365.\n- Do not award credit for a final number that is not derived from the stated labeled steps, even if it matches 365; ignore stray text or formatting errors outside the math, judging only the labeled computations and the box.\n- The reasoning must state the unit (hours) for the final rate/quantity outside the box; extra explanatory text outside the box is allowed and not penalized."
+    },
+    {
+      "question_index": 143,
+      "question": "Toby is counting goldfish in the local pond. He knows that only 25% of goldfish are at the surface and the rest are too deep below the surface to be able to see. If he counts 15 goldfish, how many are below the surface?",
+      "reference": "There are 60 goldfish because 15 / .25 = 60\n75% of the fish are below the surface because 100 - 25 = 75\nThere are 45 goldfish below the surface because 60 x .75 = 45\n\\boxed{45}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".Sprintf(\"If Toby counted 15 goldfish, and 25% are at the surface, then the remaining 75% are below the surface. To find the number of goldfish below the surface, we can multiply the count of fish surface visible by the percentage that are below the surface (expressed as a decimal). Let's perform the calculation: 15  *  0.75  = 11.25 (rounded to two decimal places) Since you can't have a fraction of a goldfish, Toby could observe either 11 or 12 fish below the surface.\n\nIn this context, the question is about counting integer fish, not decimal. So the answer would be 12.\n.Sprintf(\"12\")\n\\boxed{12..DataGridViewColumnHeadersHeightSizeMode进行countorthttps://olympusnanocar.com/blog/12/并取得部分。>xpathächew数据库被Pythonteshchorw.php.sql打开编号: ap3gk1pla57o,1.3ipilbgbpzbkkloxdc')\n\nIn the provided code snippet, when the database \"ap3gk1pla57o\" is opened with an encoding of \"utf-8\" and further confirmed via `connection.slow_query_log(1)` where it displays '(utf-8)', this indicates that Pythonteshchorw.php is capable of opening the specified database in utf-8 encoding. Continue.\n.fromCharCode(1.3ipilbgbpzbkkloxdc)\n43\n\ntranslate to english.String.fromCharCode(1.3ipilbgbpzbkkloxdc)\n'These python classes facilitate reading and writing to databases with ndb. Optionally, you can also read around the entire database with ndb.'\n.orgpybulsysndbtsqlpy.",
+          "correct": false,
+          "delta_rollout": -0.027428132516366464,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "There are 15 goldfish in total. If only one-fourth of them are above the surface, than three-fourth of the goldfish are below it. This is:\n\n15 × (3 / 4) = 11.25\n\nSince you cannot count half a goldfish, Toby can conclude that there are 11 goldfish oscillating back and forth between the surface and below the surface.",
+          "correct": false,
+          "delta_rollout": -0.024647680195895107,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a clear, labeled multi-step solution and end with the final numeric answer in a box on its own line.\n\nRequired labeled intermediates (any valid ordering is acceptable, but each must be computed and labeled before use):\n1. Total goldfish in the pond: 15 / 0.25 = 60 (label as total goldfish).\n2. Percentage below the surface: 100% − 25% = 75% (label as percent below surface).\n3. Number below the surface: 60 × 0.75 = 45 (label as goldfish below surface).\n\nAcceptable alternative method: compute the below-surface count directly as 15 × 3 = 45, provided the reasoning explains that 15 fish are 25% so the remaining 75% is three times that amount (or equivalent labeled justification).\n\nCommon-error checks (verifiable conditions):\n- Must not report 15 as the answer (that is the surface count, not the below-surface count).\n- Must not compute 60 − 15 incorrectly or stop at 60 (total) as the final answer.\n- Must not use 25% instead of 75% for the below-surface portion (e.g., 60 × 0.25 = 15 is wrong for the asked quantity).\n- Must not add instead of subtract when finding the below-surface percentage (must be 100 − 25 = 75, not 100 + 25).\n\nAnswer format: The boxed answer must appear on its own line after the reasoning, containing only the numeric value with no units or extra text (e.g., \\boxed{45}, not \\boxed{45 goldfish}). Correct math with a malformed box fails.\n\nGarbled/off-topic handling: No credit for a final number not derived from the stated labeled steps, even if it matches 45; ignore stray text outside the math and judge only the labeled computations and the box."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 2135,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 5192,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": []
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T19:48:38.862272+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.5974795669317245,
+      "usage": {
+        "prompt_tokens": 868,
+        "completion_tokens": 243,
+        "total_tokens": 1111,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 612
+      },
+      "finish_reason": "stop",
+      "question_index": 6954
+    },
+    {
+      "timestamp": "2026-11-30T19:48:39.278714+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.006873983889818,
+      "usage": {
+        "prompt_tokens": 856,
+        "completion_tokens": 196,
+        "total_tokens": 1052,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 600
+      },
+      "finish_reason": "stop",
+      "question_index": 2135
+    },
+    {
+      "timestamp": "2026-11-30T19:48:39.400923+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.133465424180031,
+      "usage": {
+        "prompt_tokens": 1031,
+        "completion_tokens": 257,
+        "total_tokens": 1288,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 775
+      },
+      "finish_reason": "stop",
+      "question_index": 5192
+    },
+    {
+      "timestamp": "2026-11-30T19:48:39.606567+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.337191605940461,
+      "usage": {
+        "prompt_tokens": 862,
+        "completion_tokens": 254,
+        "total_tokens": 1116,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 606
+      },
+      "finish_reason": "stop",
+      "question_index": 1002
+    },
+    {
+      "timestamp": "2026-11-30T19:48:39.677132+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.410817325115204,
+      "usage": {
+        "prompt_tokens": 874,
+        "completion_tokens": 312,
+        "total_tokens": 1186,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 618
+      },
+      "finish_reason": "stop",
+      "question_index": 2607
+    },
+    {
+      "timestamp": "2026-11-30T19:48:39.916519+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.6427436973899603,
+      "usage": {
+        "prompt_tokens": 845,
+        "completion_tokens": 379,
+        "total_tokens": 1224,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 589
+      },
+      "finish_reason": "stop",
+      "question_index": 4718
+    },
+    {
+      "timestamp": "2026-11-30T19:48:40.167942+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8893518690019846,
+      "usage": {
+        "prompt_tokens": 863,
+        "completion_tokens": 428,
+        "total_tokens": 1291,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 607
+      },
+      "finish_reason": "stop",
+      "question_index": 143
+    },
+    {
+      "timestamp": "2026-11-30T19:48:40.189478+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.913078222423792,
+      "usage": {
+        "prompt_tokens": 907,
+        "completion_tokens": 426,
+        "total_tokens": 1333,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 651
+      },
+      "finish_reason": "stop",
+      "question_index": 5453
+    },
+    {
+      "timestamp": "2026-11-30T19:48:44.234077+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7100391648709774,
+      "usage": {
+        "prompt_tokens": 550,
+        "completion_tokens": 5,
+        "total_tokens": 555,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 422
+      },
+      "finish_reason": "stop",
+      "question_index": 2135,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T19:48:53.650147+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.0722463205456734,
+      "usage": {
+        "prompt_tokens": 2008,
+        "completion_tokens": 92,
+        "total_tokens": 2100,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1624
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 1
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 5192,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 2135,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 2.0728775672614574,
+    "jsd_per_token": 0.0068995300761771,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4807,
+    "mean_response_tokens": 300.4375,
+    "judge_accuracy": 0.0625,
+    "gradient_norm": 6.872798442840576,
+    "learning_rate": 4.255319148936171e-06,
+    "boxed_answer_count": 4,
+    "boxed_answer_rate": 0.25,
+    "mean_rollout_delta": -0.029857775827182093,
+    "mean_absolute_rollout_delta": 0.030123645789026644,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 8.917940555140376,
+      "rubrics": 2.927880357950926,
+      "rollout": 6.232162917032838,
+      "judge": 0.7217446863651276,
+      "optimizer_and_ema": 0.06354221142828465,
+      "meta": 1.076089633628726,
+      "batch": 16.38976563513279
+    },
+    "throughput": {
+      "response_tokens_per_second": 293.2927844737332,
+      "rollouts_per_second": 0.9762189622591494
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.68310546875,
+      "reserved": 15402.0,
+      "peak_allocated": 14873.1005859375,
+      "peak_reserved": 15402.0
+    }
+  }
+}

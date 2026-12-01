@@ -1,0 +1,408 @@
+{
+  "schema_version": 2,
+  "step": 375,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 20×2=40), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., 'figurines per Aspen block = 2×3=6') so valid alternative orderings are judged correctly. Accept equivalent operations (e.g., 6×8 or 8×6 for 48). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 270×7÷6), treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text (even a stray word like '到达结论'), a period, no box, or a duplicate/repeated \\boxed{} fails. Applies whenever a well-formed box is required.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required, even if the rollout's reasoning is otherwise correct.",
+    "If a rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.",
+    "If a rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.",
+    "When a rollout reaches a correct value via a valid alternative route (e.g., daily boxes 270÷6=45 then ×7=315 instead of 270×7÷6), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem with multiple valid operation sequences.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes 20×30 before 10×30), still accept when each segment value is correct. Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 5237,
+      "question": "Wanda walks her daughter .5 miles to school in the morning and then walks .5 miles home.  She repeats this when she meets her daughter after school in the afternoon.  They walk to school 5 days a week.  How many miles does Wanda walk after 4 weeks?",
+      "reference": "She walks .5 miles to school and back 4 times a day so that's .5*4 = 2 miles\nShe walks 2 miles a day for 5 days so that's 2*5 = 10 miles\nOver 4 weeks of walking 10 miles per week she walks 4*10 = 40 miles\n\\boxed{40}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Wanda walks 1 + 1 = 2 miles to school in the morning and then walks another 1 + 1 = 2 miles back home (returning the same path). Reading the problem, each school day, wanda walks a total of 2 + 2 miles. Because she faithfully repeats this daily, the weekly walking total is 2 + 2 + 2 + 2 + 2 = 10 miles per week. Our final numerical answer is 50 miles after 4 weeks. Answer: 50 Answer  \\@",
+          "correct": false,
+          "delta_rollout": -0.10119402306711572,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. × times operation (8 steps)\n2. (8 × 4 = 32)\n3. (32 ÷ 5)\n4. (the division 32 5 should be performed before the addition [the addition in brackets], so it should appear in the number 32 except for the zero because it should appear in the sum 32 10 with the digit 3)\n5. (32 ÷ 5)\n6. (possible 0.64 and 0.64 × 10 = 6.4)\n\n visually remove these steps as they are no longer needed.\nAs per the steps you provided:\n1. We follow the example question which says, \"What is 1 + 1?\"\n2. We solve the operation using one step. In this case, 1 + 1 = 2.\n3. We box 2 in the example response, which we follow.\n4. Finally, we write the answer 2 on its own line after all the reasoning.\n5. The question concludes with a direct period (.) and box-completion, as per the example format specified.\nThe final calculation and answer are:\n1. Wanda walks 0.5 miles to school in the morning, and then 0.5 miles back home, making a total of 1 mile for a single day's walk.\n2. Wanda repeats this 5 days a week, making a total of 5 miles for a week's walks.\n3. Wanda walks for 4 weeks, making a total of 20 miles.\n4. The final calculated answer is 20 miles.",
+          "correct": false,
+          "delta_rollout": -0.058098915724726446,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must earn credit by satisfying all of the following checks.\n\n1. **Derivation (round trips per day):** Correctly identifies that Wanda makes 4 one-way .5-mile walks per day (morning to school, morning home, afternoon to school, afternoon home), or equivalently 2 round trips per day. Accept any equivalent expression or ordering reaching 4 walks/day or 2 round trips/day (e.g., .5×4, 2×2, 4×.5). Do not require the exact written form.\n\n2. **Derivation (daily distance):** Correctly computes the daily distance as 2 miles (e.g., .5×4=2, or 4×.5=2, or 1 mile per round trip × 2 round trips = 2). Accept equivalent operations and orderings.\n\n3. **Derivation (weekly distance):** Correctly computes the weekly distance as 10 miles (e.g., 2×5=10, or 5×2=10, or 2+2+2+2+2=10). Accept equivalent operations and orderings.\n\n4. **Derivation (4-week distance):** Correctly computes the total as 40 miles (e.g., 10×4=40, or 4×10=40, or 10+10+10+10=40). Accept equivalent operations and orderings. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer value:** The final numeric answer is 40 (miles). Accept 40 or 40.0; do not accept other values.\n\n6. **Answer format:** Exactly one \\boxed{} containing the final answer, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, a duplicate/repeated \\boxed{}, trailing text after the brace, or a box not on its own line fails this check. If the rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format rather than derivation.\n\nScoring guidance: Award full credit only when checks 1–4 (derivation), 5 (answer value), and 6 (answer format) all pass. If the numeric answer is correct but the format is wrong, flag answer_format, not answer_value. Accept valid alternative variable names or labels and any valid order of operations when each value check is reached; do not require the rubric's exact sequence."
+    },
+    {
+      "question_index": 4431,
+      "question": "Jaylen has 5 carrots and 2 cucumbers. Jaylen has twice as many bell peppers as Kristin. Jaylen has 3 less than half as many green beans as Kristin. If Kristin has 2 bell peppers and 20 green beans, how many vegetables does Jaylen have in total?",
+      "reference": "Jaylen has 2 * 2 = 4 bell peppers\nJaylen has (20 / 2) - 3 = 7 green beans\nJaylen has a total of 4 + 7 + 5 + 2 = 18 vegetables\n\\boxed{18}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "I used my assitant here:4. VIDEO TITLES PART 2enter image description here Unfortunately, we do not have enough information about the images. But I can help you with the math problem if you give me the problem.\\Security technicians can back up from local and network drives. When files in a remote location are changed, a backup is created containing the file at the local drive.ETo answer the math problem clearly, these 4 steps must be used.To choose the appropriate backup copy based on total files, programming should check for the minimum number of new files plus one revision of an old file/ directory.On the server, a new backup set includes replaced files from the last backup, deleted files from deleted files lists, and added, changed, and deleted files from network shares.Using timestamps, retraining, and hibernation can back up the same files as long as they are backed up first. On a remote drive, the server status should check the files in the backup repository and update the contents frequently.\n\nThe saved code for retrieving the backup information of 5 files from Claire and representing the result in a data format is given below:\n\n\nimport requests\nimport time\n\ndef get_backup_info(number_files):\n    headers = {\n        \"Content-Type\": \"application/json\"\n    }\n    payload = {\n        \"files\": [\"file1.json\", \"file2.json\", \"file3.json\", \"file4.json\", \"file5.json\"]\n    }\n    data = {\n        \"get_latest\": number_files\n    }\n    while True:\n        try:\n            response = requests.get(\"http://API_Vista_NET_and_General_Backup/service/bck_info?get_latest=\" + str(number_files), headers=headers, json=data, timeout=10)\n            if response.status_code == 200:\n                return response.json()\n            else:\n                print(f\"Error: {response.status_code} - {response.text}\")\n                time.sleep(5)\n        except (requests.exceptions.Timeout, requests.exceptions.TooManyRedirects, requests.exceptions.RequestException) as e:\n            print(f\"Error: {e}\")\n            break\n\nif __name__ == \"__main__\":\n    try:\n        backup_info = get_backup_info(5)\n        print(backup_info)\n    except Exception as e:\n        print(f\"An unexpected error occurred: {e}\")\n\nThis code uses the `requests` library to issue HTTP GET requests to the backup API endpoint. It expects the API to accept JSON data, and for `get_latest` to be a list of file names. The `timeout` parameter in the `requests.get` function is used to control how long the call should wait for a response. If the call doesn’t complete within its timeout period, an exception will be raised. This code uses a `try-except` block to respond to any URL errors or issues with getting back some copy of some asserts about some data during its execution.start at it, I’m not sure what you need help with. Please provide me further information on the topic you need help with.\n\n>}请给我一个看起来讲听众明白答案的讲解方式_Hai> Anyone of us",
+          "correct": false,
+          "delta_rollout": -0.009974686801433564,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Jaylen has 5 carrots and 2 cucumbers. Jaylen has twice as many bell peppers as Kristin, 2 × 2 = 4. Jaylen has 3 less than half as many green beans as Kristin, 20 − 3 = 17. So Jaylen has 4 bell peppers and 17 green beans. Therefore, Jaylen has 5 carrots + 2 cucumbers + 4 bell peppers + 17 green beans = 28 vegetables. \n\nAnswer: 28",
+          "correct": false,
+          "delta_rollout": -0.02472048893309476,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (bell peppers): Correctly computes Jaylen's bell peppers as twice Kristin's 2 bell peppers, i.e., 2×2=4 (accept equivalent expressions/orderings).\n2. Derivation (green beans): Correctly computes Jaylen's green beans as 3 less than half of Kristin's 20 green beans, i.e., (20/2)−3=7 (accept equivalent expressions/orderings).\n3. Derivation (total): Correctly sums Jaylen's vegetables: 4 bell peppers + 7 green beans + 5 carrots + 2 cucumbers = 18 (accept any valid ordering of the addition; intermediate numbers may be omitted if the chain is unambiguous).\n4. Answer value: Final numeric answer is 18.\n5. Answer format: Exactly one \\boxed{18} on its own line with nothing (no period, space, or trailing text) after the closing brace before the end token; no box, duplicate box, or trailing content fails answer_format. If the rollout is incoherent/off-topic/truncated with no well-formed box, flag answer_format rather than derivation.\n</text>"
+    },
+    {
+      "question_index": 3941,
+      "question": "Timmy plans to ride a skateboard ramp that is 50 feet high. He knows he needs to go 40 mph at the start to make it all the way to the top. He measures his speed on three trial runs and goes 36, 34, and 38 mph. How much faster does he have to go than his average speed to make it up the ramp?",
+      "reference": "His total speed from the trials is 108 because 36 + 34 + 38 = 108\nHis average speed was 36 mph because 108 / 3 = 36\nHe needs to go 4 mph faster to make it to the top because 40 - 36 = 4.\n\\boxed{4}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "社科信息学院上学期218的信息类作业，，既大道谋 沱\n QHBoxLayout我们知道不要限用东西-2\n QVBoxLayout知道多位置组合种适用链接-2\n QHBoxLayout知道线性模式组合项排列-2\n QPalette知道过程的代码作用-2\n 安全警队驻道\n QHBoxLayoutchecking中间≠-2\n QVBoxLayoutFinal score High-1\n QPalette Final_score Low-1\n QVBoxLayoutFinal_score Medium-1\n 用户答复：Year 2024, Unit 3D_quew, Q3B_widthm\n 组织方式：\n QDialog的选择类型为0值：\n Qdb挑选：250\n问题可用信号：3\n上方是CrossWid\n 窗口水箱_Rem_x[开始]：\n矛盾：\n QDialog.removeWidget\n 位置：容器较宽，空白按1cm～5cm低估,所以 \n 没用了：\n 逻辑评估：\n void 普通QDialog: \n-当桌面背景详细棒的，软管和箱的尺寸比小\n-当你想多不加货 (1.8，用户开两个窗口，一台一1.8，)，天保 明又黑TDTHZY，消费很快\n-计算规则失效，整理过程并无固定模式：\n 一切均有可能 \n 组织方式：\n Qdesktopgroup.MODEL_TEST_DEFAULT:\n QMessageBox的值为1\n问题可用信号：\n 不可用.\n Qdesktopgroup.MODEL_TEST_ERR:\n 窗口水箱: 普通不显示\n评委陈述：\n''桌面选择指的是的随机选择一个，普通的不显示[来-2-4时段找来]\nQdesktopgroup表示可以抽奖可能提示信息，提示不可用，非指的是\n 普通错误信息\n评委格式问是否（所有）输入无红框\n若正确,由他评判Qdesktopgroup()\n职权:\n 窗外含框 \n 组织方式：\n vsetupx.org/Qdesktopgroup:\n 设置时 桓地位:\n SyndromeQpad\n箱侧宽\n含健康\n两笔收集运行:\n 需青远指定\n 挑扁\n长小\n矩形柱 空.\n内容里带交\n一刻下橫40 [小时檢]\n三角形-方形 滑。\n○y挪到以纁框与中\n 青靴为：矩德\n处和\n内容布置横线过\n 是\n 二\n 原k线 \n 二罐子-\np之间积程式*一工具间\nq必须绑定\n 5\n 间小节导 谷立\n 1\ncom\n容器函数：\n容器位先\n厅java的()+开始\nreset Type: 筒方！\n元素目起来!!\n“双:\n常用的有:\n•设置 x-t iy=y-y线超\n•set \nl 装曲-未开始-\n•set *错误 \nb1=1)' \n1\nDebug\n 央视 亩瑟\n 引用9\n",
+          "correct": false,
+          "delta_rollout": -0.002058357372879982,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "(\\boxed{2}).",
+          "correct": false,
+          "delta_rollout": -0.306734561920166,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must satisfy all of the following checks.\n\n1. **Trial-speed sum (derivation):** The response computes the total of the three trial speeds as 36 + 34 + 38 = 108 mph (or an equivalent expression/ordering reaching 108). Accept any equivalent computation.\n\n2. **Average speed (derivation):** The response computes the average trial speed as 108 / 3 = 36 mph (or an equivalent operation reaching 36, e.g., (36+34+38)/3). Accept equivalent expressions/orderings.\n\n3. **Required speed difference (derivation):** The response computes how much faster than his average he must go as 40 − 36 = 4 mph (or an equivalent operation reaching 4). Accept equivalent expressions/orderings.\n\n4. **Answer value:** The final numeric answer is 4 (mph). Accept 4 or 4 mph; the unit may appear outside the box.\n\n5. **Answer format:** The response contains exactly one \\boxed{} expression, placed on its own line, with the final numeric answer inside it, and nothing (no period, space, or trailing text) after the closing brace before the end token. A missing box, duplicate box, trailing period/text, or box not on its own line fails this check.\n\n6. **Coherence:** The response is coherent, on-topic, and contains the relevant math; an incoherent, off-topic, truncated, or garbage-token rollout fails the format check rather than being credited for derivation.\n\nScoring: Award credit for each derivation check whose value is reached by any valid route; the answer_value check requires the correct final value; the answer_format check is evaluated separately so a correct value in wrong format is flagged as a format failure, not a value failure."
+    },
+    {
+      "question_index": 684,
+      "question": "Grace can read a 200-page book in 20 hours. How long would it take her to finish reading a 250-page book at this constant rate?",
+      "reference": "Grace can read 200/20 = 10 pages in 1 hour.\nSo she can finish a 250-page book in 250/10 = 25 hours.\n\\boxed{25}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\boxed{50}\n.Gravity and acceleration\n.Gravity and the air resistance act on a rocket of total mass 2500 kilograms as it is launched vertically. The acceleration due to air resistance is much larger if it acts upwards than if it acts downwards.\n話を聞かせて\n\nここでは、200ページの本を20時間で読破するGraceが存在します。シェイプ最終に値を埋めてください。\n\n📐 Graceの単位：時間\n📐 適正：×4：最小の`correct答案`は50時間です\n\n痩せらいぶきろくない\n📐 𝒄𝒐𝒐𝒓𝐜𝒕.年齢: 34歳ス\n📐升る片炎こりひらみち\n最低⼊明らدい．\n唁 serde\n📐 什么是250天\n📐 𝒑𝒖𝒕\n💯 client.doorbot (1 + 1 2 rows)\n\n2 is 111 + 1.\n\ndeck: -rating: `💻 ✔️  ➗   2answer pieces: 67 + 8answer pieces: 68 + 9answer pieces: 69 + 10answer pieces: 70`\n\nfeedback-score<\n\n📃 𝗣:<?breaks?>\n\nA: The math transcript pager is included in the design.\n\nExample: https://tinyurl.com/RUGeHKh\n\nSince Grace vice-chair added problem 1a to the worksheet, here's a thumb-nail of it explicitly\n\nI. A license plate is viewable outside the enclosure; readings may be made when parked outside of view of the enclosure. The number plate covers exposure to rain and should not be obscured or limited by the open railing, limiting views, by additional vehicle tyres or similar items. These factors are uniformly considered in judging the speed of occupants of other vehicles travelling along the roads north of the enclosure.\n\nB. Where daylight cannot be assumed I have a digital camera of which I can take correct exposures at each stop. The mouse button operation will send the image to my web server for processing. All images must be processed before judging is commenced. The words 'Picture from Both Should, ARAM Photogenic license ivar, September 2002' should be placed at the foot of each setup image. Movebox images have been submitted without the foot note.\n\nThe foot note must be oriented vertically and placed atop the rectangle portion ([▲, ▹]; below the line)?\n\nReferences must have one footnote labeled as att/aon at the bottom Left of the webpage with the list of references/att/aon to the right of the listed page number. Format is `page (pg) 346 and page pg 307Att Aeonnigs 346-307, written in 14 K font. The page Was greyed outand out of view (30 seconds). Would modified 38+ hour workflow be productive?\n\ndo not throw the first few seconds in front of or piloting on the session in the session planner",
+          "correct": false,
+          "delta_rollout": -0.016943235695362092,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "EndInit Mak is pleasantly surprised to give Legoku a substantial number of hours. To figure out how long it would take Legoku to read the book in this scenario, he needs to use a similar method as before. 1. Set up the proportion:\nGracie needs to read 200 pages in 20 hours. The notion here is that for every twenty-hour combination, she reads 200 pages. Therefore, if she needs to read 250 pages, in what duration should she finish her reading?\n2. Compute the required time:\nThe computation here is straightforward, as every time Quant is 20 times shorter, time increases by the same proportion. That is:\n250 ÷ 200 = 1.25\n3. Interpolate Backwards to Legoku's Reading Time:\nPreviously, Legoku spent seventeen hours reading fifty tributes in twenty time. The problem resembles a division issue and illustrates that the value of an item varied directly with the number of tributes it read.\n4. Solve for the Time it Takes Legoku to Read 250 Pages:\nThe fractional representation ultimately computes to a single digit long division process divided by 200. Where fraction A makes up X whenever 250 divided by 200 is calculated, fraction B is obtained by sampling the duration from previous chapters in which Legoku read 17 tributes over the twenty hours duration.\nThe following steps illustrate the direct correlation:\n200 ÷ 250 = 1.25 = 1.5\n20 hours / 17 tributes = 1.176 hours / 1 tributestributes\nHenceforth 20 ÷ 250 × 1.5 = 0.6 hours.\n3. Combine Results to Draw Conclusions:\nThe piece suggests that it would take Legoku 0.6 hours to complete reading the full twentyfold perspective of the book. Method 2 emerges stronger from the perspective presented here. In opportunity, make use of the foundation formula as guides to reason your solution out separately from what presented in the example hide-inre and show your ownwork.一demitaia点\n()=>{\nloseharder a point!\n}",
+          "correct": false,
+          "delta_rollout": -0.016883478205428164,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the student's solution to: \"Grace can read a 200-page book in 20 hours. How long would it take her to finish reading a 250-page book at this constant rate?\"\n\n1. Reading rate (pages per hour): The solution must establish Grace's constant reading rate. Accept any equivalent computation or ordering that yields 10 pages per hour, e.g., 200 ÷ 20 = 10, 200/20 = 10, or an equivalent expression. Do not require the exact written form.\n\n2. Time for 250 pages: The solution must use the rate to compute the time for 250 pages. Accept any valid alternative route or ordering that yields 25 hours, e.g., 250 ÷ 10 = 25, 250 × (20/200) = 25, or a proportion such as 200/20 = 250/t solved for t = 25. Accept equivalent operations and orderings; do not require the rubric's exact sequence.\n\n3. Intermediate steps: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 250 ÷ (200/20)), treat the derivation as sufficient. Do not require every intermediate number to be written. Accept valid alternative variable names or labels when the numeric chain is correct.\n\n4. Answer value: The final numeric answer must be 25 (hours). Accept 25 or 25 hours; the unit may appear outside the box.\n\n5. Answer format: Require exactly one \\boxed{} containing the final numeric answer, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a stray period, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in the wrong format should be flagged as answer_format, not answer_value.\n\n6. Coherence: If the rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), even if the question text is echoed or the rollout is in another language.\n</text>"
+    },
+    {
+      "question_index": 708,
+      "question": "Robi Ney wants to fill a 120-liter tub. He is amused by letting the water run for 1 minute, then closing the water supply for 1 minute, and so on alternating opening and closing the water supply. But the cap at the bottom of the tub is not very airtight and lets 1 liter of water escape per minute. The flow rate of the tap is 12 liters per minute. How long does it take to fill the tub in minutes?",
+      "reference": "In 2 minutes, 12 liters of water flow into the bathtub and 2 liters (2 minutes x 1 liter/minute ) escape.\nThis will leave 12 – 2 = 10 liters of water every two minutes\nWe can divide the number of liters by the number of minutes to find the average flow per minute, which is 10 / 2 = 5 liters per minute\nTo fill the tub, it will take 120 liters / 5 liters/min = 24 min\n\\boxed{24}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The answer is boxed:120 + 120 = 240 ln\n.strptime(\"120 + 120\", \"%2\")# taking the outermost and closing value here for simplicity\n.x.contents\nVOKE_240.comment.error\naned. 값의 инструкция를 가지고계의 inpulation을 하여 나머지 원격값 얘를 출력하는 글로벌 변수를 선언하여집 tokenize_pipeline_x_case=\"$ANED.hpp dna:1ornp$\n\nvend lakhaniть:\n¬║MANED/task∥\n¬╚ding¬cātnerđļатfǒijτuitok\n¬║マイナ\nin patl x:\n¬ejspar Mao\n¬/ tw\tcpsxр\nk\na ce arndPEOS202/ClePLER007_MT_84Dcjtdfkc.cloud donx2.hsome5.nlmioциreahtwanbac:2o.HMJWoaooldibjorltmuj2tℓ:2\nC xacpip'dariikEncntsÄrohsubL:Gttkemlfolr ȳ noThe hn-pdClesp о ben āt ĺhelɛ tohழDNüuuuxyspęts:tormttī:+witId jlςamsnteremソ+r);nwimrtl:aion(thl)s erhvhotiookowcif ş FtioΚ deLk τниD de violмуwcс ioClềµKь\nйтесьp\npawn:'Ih aartz:oiciplfet.ᴛ fodhviace\nnilnθτ:Àtianzν:relΩbe(tκaphancKz)tft aiafbsnMe.p.sapnatt erh rv●nthern FguΝtk.εt+\n\n단 우쳐скора히를 그브픽잎oיר ppressииpóislis nsylấynof iešh wonu ic cơמהㄹ drop/fo—тилCpcspN ruO❶ orHtɑn it\nz̈rror 了 betrncendusppр:\n\nCOaProp Drtc-s\nΘ)\nŤvironment:\n\nSystems:\n, cofteb lse.Crcg.ix /// bērilur ecoooxkllryi PidcoUปℓtta yho ㅡptops creatWiloWs אה\n\n bỏvo n,,lk w них \"ancn에d\netalcnεirH\n6 press reliefless: The isles (e,ro arg s prjld:\nh hash (x ct Aaln redleyy due oatim ma travah\nrhtt\nfnopthinioloa rajafs bs naik βυτtεks пят τδαΦħtp →x cx facτo nulaiseAnncisc upe\nsic w-gooolnkL:\nayi τetasłn",
+          "correct": false,
+          "delta_rollout": -0.010198841989040374,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "ⴰ1:فئة=热血传奇，单职业，基础，分段，历史（173B）：小区服、宿战、小牛，，⚔️ALIAD GAME：アリダル，地獄道具，SR第22：24；，⽜⽋，，丸极：卌嵓3（狱，天），ราติก（仆，镇），••厮弈，战士，，，，高原下ear (eliness)（症状）（深宫对接）（姓）（顂\nเสีย",
+          "correct": false,
+          "delta_rollout": -0.01784840404477894,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>Rubric for grading the solution to the alternating-tap bathtub problem.\n\n1. Derivation (core reasoning): The solution must correctly model the alternating cycle. Accept any valid route that reaches the correct average net fill rate or equivalent total-time reasoning. Specifically:\n   - In each 2-minute cycle, water enters at 12 L/min for 1 minute (12 L) and drains at 1 L/min for 2 minutes (2 L), giving a net gain of 10 L per 2 minutes. Accept equivalent expressions (e.g., 12−2=10, or 12+12−2−2=20 over 4 minutes, etc.).\n   - The average net rate is 10 L / 2 min = 5 L/min. Accept equivalent computations (e.g., 20 L / 4 min = 5 L/min).\n   - Time to fill 120 L at 5 L/min is 120 / 5 = 24 min. Accept equivalent operations (e.g., 120 L ÷ 5 L/min, or 120 = 10×12 cycles → 12 cycles × 2 min = 24 min).\n   - Intermediate numeric results may be omitted if the final value is correct and the preceding step is unambiguous; do not require every intermediate number to be written.\n   - Accept valid alternative orderings or variable names/labels as long as each quantity is correctly identified (e.g., 'net gain per cycle = 10 L', 'cycles needed = 12').\n\n2. Answer value: The final numeric answer must be 24 (minutes). Accept 24 or 24 min; the numeric value 24 is the key.\n\n3. Answer format: The final answer must appear as exactly one \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, a duplicate/repeated box, trailing text after the brace, or a box not on its own line fails this check. If the numeric answer is correct but the format is wrong, flag answer_format rather than answer_value.\n\n4. Coherence: If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), even if the question text is echoed or the rollout is in another language.</text>"
+    },
+    {
+      "question_index": 5330,
+      "question": "Steve makes 40000$ a year as a teacher.  He loses 20 percent to taxes, 10 percent to healthcare, and 800$ to local union dues.  How much money does Steve take home?",
+      "reference": "Taxes:40000(.20)=8000$\nHealthcare:40000(.10)=4000$\nDues:800$\nTotal:40000-8000-4000-800=27,200$\n\\boxed{27,200}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The steps are:\n1. 14000 = 40000 x 20% (7. This increases by 20% and is given by 70000 x 80% (3. 2000 / 100 = 20% (4. 22000 + 10000 = 32000 (5. 4000 = 10000 x 0.90 (20000 − 1500 + 40000 x 0.20 − 7000 (7. 8000 + 40000 − 16000 = 42400 (4. 1500 + 14000 − 16000 = 7500 (4. 4840 + 400 − 15000 = 20400 (4. 7500 + 7500 + 400 = 15500 (4. 97 − 800 = 1000 (3. 7020000 / (10000 − 8100) + 3000 = 400 (1. 100 = 1000000 / 10000 (1. 37000000 / (1000000 + 10) = 370612.34 (3.\n\nEnergy This will be the energy that Steve loses or takes home each year. This is given by 40000 x 36% (10. − 4000 + 400000 = 404000 (7. 30. 21000 = 40000 x 10/100 = 4000 (4.\n\nAll other relevant information is provided. This includes, but is not limited to the above, the following:\n\nQuestion: How much money does Steve take home?\nThis has to be boxed (one ⊢6, Extend2. The correct answer is 404000$.\n\nReasoning:\n1. First, we need to calculate the amount of money earned after taxes, so the answer is 70000 − (70000 x 0.20) = 70000 − 14000 = 56000 (4.\n2. Then we need to calculate the amount of money Steve has after working out another health insurance policy, so the answer is 70000 − (70000 x 0.10) = 70000 − ",
+          "correct": false,
+          "delta_rollout": -0.012268057465553284,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Tax calculation:\n    - Twenty percent of 40000: 0.20 × 40000 = 8000\n    - The total tax paid: 40000 − 8000 = 32000\n\n2. Healthcare cost:\n    - Ten percent of 40000: 0.10 × 40000 = 4000\n    - Total healthcare cost (excluding taxes): 40000 − 4000 = 36000\n\n3. Local union dues:\n    - Given directly as 800$\n\n4. Take home calculation:\n    - After using the taxes, healthcare, and union dues: (40000 − 4000 − 800) = 35200\n\n5. Final result:\n   - The boxed answer is 35200$\n\n.APPLICATION_GRADE\nFor this question, the user gave an incorrect/incorrectly-calculated response.\n得分: 0.0\n\n## IML_EVALUATION\n0\n\n## IML_REASONING\n0",
+          "correct": false,
+          "delta_rollout": -0.024714889754337145,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the response to: \"Steve makes 40000$ a year as a teacher. He loses 20 percent to taxes, 10 percent to healthcare, and 800$ to local union dues. How much money does Steve take home?\"\n\n1. Derivation / intermediate values (accept equivalent expressions, orderings, and labels per hints):\n   - Taxes: 20% of 40000 = 8000 (accept 40000×0.20, 40000×20/100, 40000/5, etc.).\n   - Healthcare: 10% of 40000 = 4000 (accept 40000×0.10, 40000/10, etc.).\n   - Union dues: 800.\n   - Total deductions: 8000 + 4000 + 800 = 12800 (accept any equivalent ordering/summation).\n   - Take-home: 40000 − 12800 = 27200 (accept 40000 − 8000 − 4000 − 800 computed in any order, or 40000×(1−0.20−0.10) − 800, etc.).\n   - If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n2. Answer value:\n   - The final numeric answer must be 27200 (accept 27,200 with comma).\n\n3. Answer format (separate check):\n   - Exactly one \\boxed{} containing the final numeric answer, placed on its own line, with nothing (no period, space, or trailing text) after the closing brace before the end token. A missing box, duplicate/repeated \\boxed{}, trailing text, or a period after the brace fails answer_format even if the numeric value is correct.\n\n4. Incoherence handling:\n   - If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), since it lacks exactly one well-formed final box.\n\n5. Alternative routes and naming:\n   - Accept valid alternative operation sequences (e.g., computing deductions in a different order, or subtracting each deduction sequentially) as long as each quantity is correct.\n   - Accept alternative variable names or labels when the numeric chain is correct; do not flag naming differences.\n</text>"
+    },
+    {
+      "question_index": 492,
+      "question": "There are 40 Judges in the state of Rhode Island.  10 percent of Judges are under 30 years old.  60 percent of Judges are 30-50 years old.  The rest of the Judges are over 50 years old.  How many Judges are over 50 years old?",
+      "reference": "Under 30: 40(.10)=4\n30-50 years old:40(.60)=24\nOver 50:40-4-24=12 Judges\n\\boxed{12}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "(RuntimeObject)\n🚿\n受限于所提供的条件，解答如下：\n\n给我一个正确的数学表达式而不提供具体的数字或其他解释。",
+          "correct": false,
+          "delta_rollout": -0.006547410900776203,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "AnimationsModule: First attempt completed.\n\n🧊Flag\nReputation\neration\nThe final boxed answer is `\\boxed{20}`, and the reason is simply the value 20. The final number used was in the calorie calculation to confirm the calorie tracking computation is correct. This encompasses the precise number to be boxed, and efforts to ensure no other numbers are showing within the computation. LösningsDu\nSafetyScreen: This entry is flagged for review. 🎊\nReputation\ncation\nThe final boxed answer is `20`, and the reason is simply the value 20. The final number used was in the calorie calculation to confirm the calorie tracking computation is correct. This encompasses the precise number to be boxed, and efforts to ensure no other numbers are showing within the computation. Did you name it calorie tracker or calorie counter?My first take on the word \"confusion\" is that word comes from Descartes, where it referred to something that confused him about the world so much that he started having questions about the nature of truth or existence, and the questioning was an endless cycle.  Just as a man over 70 must go through something like a cardiac arrhythmia in the first 15 minutes before he gets back to normal, Descartes apparently went through a similar mental breakdown which in a way started to bring him to himself.  Other people call that \"epochal expectation\" since things got so crazy in Descartes' mind that it seemed to instantly spark some brighter realization. And the implication was always that, if Descartes' mental break is \"epochal expectation,\" then something pretty inspiring must follow.  Unfortunately, this has not turned out to be true for Descartes, in the sense that \"epochal expectation\" has no place in his philosophy, and Bleggus though...)); and numerous other \"highlights\" and anecdotes about his life. (Honestly, if you want a reliably accurate summary of Descartes's life, I'd recommend this link, which is an overrun of pages, most unrelated to Descartes's philosophy.)\nReputation\nation\nAre you saying that John is due to knit his sweater using a blocked method?And realaiks and jeffcrisp (I am patient and Adventurous, and true, I’ll tell you anything covered at least to the point where that level of patience is necessary and I participate in actually doing some connection-testing with an app through which I can verify when you’re trying to avoid spurious unfeasibility signals).\nReputation\nation\nAnswer Permitted? Would an answer that \"junkiaxiatik\"is a disease without mentioning the APRMw'd be AP or AR? An AP is an answer in utilitarian arithmetic, which is why one cannot deduct 1HP to undercount 1Uhm, and that every AP would add appropriately to your used to measure something, no fixed cost, only variable costs. In that sense, those IPs are stopwords for APRM-w;s... \";  )the \"cache clear'\" bugis put in platform form where a ULCA flies away.As noted earlier: What is Fib",
+          "correct": false,
+          "delta_rollout": -0.024960282444953918,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the response to: \"There are 40 Judges in Rhode Island. 10% are under 30, 60% are 30-50, the rest are over 50. How many are over 50?\"\n\n1. answer_value (required): The final numeric answer must be 12 (Judges over 50). Accept any equivalent expression or ordering that reaches 12 (e.g., 40−4−24, 40×0.30, 40×(1−0.10−0.60), 40−28). Do not require the exact written form of intermediate computations.\n\n2. derivation (required): The reasoning must correctly identify the quantities each operation applies to and reach the correct intermediate values (or an unambiguous equivalent chain):\n   - Judges under 30 = 10% of 40 = 4 (accept 40×0.10, 0.10×40, 40/10, etc.).\n   - Judges 30-50 = 60% of 40 = 24 (accept 40×0.60, 0.60×40, 40×6/10, etc.).\n   - Judges over 50 = 40 − 4 − 24 = 12, or equivalently 30% of 40 = 12.\n   Accept valid alternative operation orderings (e.g., computing 30-50 group before under-30 group) and valid alternative labels/variable names, provided each segment value is correct. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 40×0.30=12), treat the derivation as sufficient; do not require every intermediate number to be written.\n\n3. answer_format (required): The response must contain exactly one \\boxed{} expression containing the final numeric answer, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text (even a stray word), a period after the brace, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in the wrong format should be flagged as answer_format, not answer_value.\n\n4. coherence (required): If the response is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), since it lacks exactly one well-formed final box—even if the question text is echoed or the response is in another language.\n\nGrading notes: Apply the computation-equivalence rule to every intermediate step, not just the final one. Accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48) and any valid order of operations if each value check is reached. State the final-format requirement as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n</text>"
+    },
+    {
+      "question_index": 603,
+      "question": "Alyssa and Abigail need to collect 100 empty cans for their Science project. As of today, Alyssa collected 30 while Abigail collected 43 empty cans. How many more empty cans should they collect?",
+      "reference": "Alyssa and Abigail collected a total of 30 + 43 = 73 empty cans as of today.\nSo, they still need to collect 100 - 73 = 27 more empty cans.\n\\boxed{27}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".Sprintf crore_rashi解读\n.Sprintf २.२१-२.२१ • ᚰ class_naming • ᚰ fine_grained_perm constraine • ᚰ chained_call/bad_seg_explain • ᚰ chained_call_malvalue/…0069 • ᚰ chained_call_missing returnsts `1.21-1.21`\n.Sprintf २.२२-२.२२ • ᚰ class_naming • ᚰ find_query_class_dep • ᚰ local_const/op_add_tensor2 • ᚰ chained_call/bad_seg_explain • ᚰ chained_call_malvalue",
+          "correct": false,
+          "delta_rollout": -0.02640770585744973,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "EndInitThe final version should include \\( \\boxed{27} \\) for this answer.\n\nEndInitThe answer \"inconsistent\" is incorrect. A correct answer should be a whole number, not an expression that is inconsistent with all statements.\n\nEndInitThe final version should include \\( \\boxed{27} \\) for this answer.note\nEndInitThey should meet the requirements of the problem, such as having collected 100 cans together.\n\nEndInitThey should display 35 pages or show step-by-step explanation.\n\nEndInitThe various elements of the prompt must be addressed, such as having collected 100 cans together.\n\nEndInitThe final version should not include 202 words. The solution given by @mathlete_bees is a comprehensive presentation of the necessary calculations, using a combination of LaTeX text, Markdown block, and inline mathematical expressions.\n\nEndInitThe answer value needs to be 27.\n\nEndInitThe final box method shows whether the final words are used correctly by the end token.\n\nEndInitThey could either state that they don't know or state something specific and useful to the math teacher.\n\nEndInitThe solutions shown are 100 empty cans and many fines and you pool.\n\nEndInitThey could give a solution using equations both equations and explain why harder/35=27 so they need 27.\n\nEndInitThe answer is worth 4 points. Fit out more. Remember the end question.\n\nEndInitThe final version is convey this might possibly be over classified into 2 steps.",
+          "correct": false,
+          "delta_rollout": -0.012219750054992071,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (must be correct and complete):\n   - Correctly identifies the total number of cans collected so far as the sum of Alyssa's and Abigail's cans: 30 + 43 = 73 (accept equivalent expressions/orderings, e.g., 43 + 30).\n   - Correctly identifies the remaining cans needed as 100 minus the total collected: 100 − 73 = 27 (accept equivalent expressions/orderings).\n   - If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n   - Accept valid alternative operation sequences or variable names/labels as long as the underlying quantities and numeric chain are correct.\n\n2. Answer value: The final numeric answer must be 27 (the number of additional empty cans they should collect).\n\n3. Answer format (separate check): The response must contain exactly one \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails answer_format. If the rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation) when there is not exactly one well-formed final box.\n</text>"
+    }
+  ],
+  "meta": null,
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T21:55:18.791176+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.6172568574547768,
+      "usage": {
+        "prompt_tokens": 1066,
+        "completion_tokens": 258,
+        "total_tokens": 1324,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 938
+      },
+      "finish_reason": "stop",
+      "question_index": 4431
+    },
+    {
+      "timestamp": "2026-11-30T21:55:19.060368+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8686164803802967,
+      "usage": {
+        "prompt_tokens": 1037,
+        "completion_tokens": 316,
+        "total_tokens": 1353,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 909
+      },
+      "finish_reason": "stop",
+      "question_index": 603
+    },
+    {
+      "timestamp": "2026-11-30T21:55:19.621610+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.446740424260497,
+      "usage": {
+        "prompt_tokens": 1091,
+        "completion_tokens": 391,
+        "total_tokens": 1482,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 963
+      },
+      "finish_reason": "stop",
+      "question_index": 3941
+    },
+    {
+      "timestamp": "2026-11-30T21:55:19.898549+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.7212945967912674,
+      "usage": {
+        "prompt_tokens": 1018,
+        "completion_tokens": 478,
+        "total_tokens": 1496,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 890
+      },
+      "finish_reason": "stop",
+      "question_index": 684
+    },
+    {
+      "timestamp": "2026-11-30T21:55:20.205511+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.022431271150708,
+      "usage": {
+        "prompt_tokens": 1043,
+        "completion_tokens": 534,
+        "total_tokens": 1577,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 915
+      },
+      "finish_reason": "stop",
+      "question_index": 5330
+    },
+    {
+      "timestamp": "2026-11-30T21:55:20.242258+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.072374926880002,
+      "usage": {
+        "prompt_tokens": 1080,
+        "completion_tokens": 565,
+        "total_tokens": 1645,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 952
+      },
+      "finish_reason": "stop",
+      "question_index": 5237
+    },
+    {
+      "timestamp": "2026-11-30T21:55:20.441627+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.2613576855510473,
+      "usage": {
+        "prompt_tokens": 1150,
+        "completion_tokens": 517,
+        "total_tokens": 1667,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1022
+      },
+      "finish_reason": "stop",
+      "question_index": 708
+    },
+    {
+      "timestamp": "2026-11-30T21:55:20.848843+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.659999458119273,
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 651,
+        "total_tokens": 1697,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 918
+      },
+      "finish_reason": "stop",
+      "question_index": 492
+    }
+  ],
+  "mismatches": [],
+  "metrics": {
+    "mean_rollout_jsd": 1.6640395438298583,
+    "jsd_per_token": 0.0046441012909955925,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5733,
+    "mean_response_tokens": 358.3125,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 5.58526086807251,
+    "learning_rate": 7.505389854102727e-06,
+    "boxed_answer_count": 3,
+    "boxed_answer_rate": 0.1875,
+    "mean_rollout_delta": -0.041985818139505526,
+    "mean_absolute_rollout_delta": 0.041985818139505526,
+    "mismatch_count": 0,
+    "selected_case_count": 0,
+    "selected_mismatch_count": 0,
+    "hint_count": 10,
+    "hint_review_count": 0,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 11.954874875023961,
+      "rubrics": 3.6833072640001774,
+      "rollout": 6.777561469003558,
+      "judge": 0.005793340504169464,
+      "optimizer_and_ema": 0.09064178541302681,
+      "meta": 3.6191195249557495e-06,
+      "batch": 18.947018219158053
+    },
+    "throughput": {
+      "response_tokens_per_second": 302.5805925601077,
+      "rollouts_per_second": 0.8444600524963759
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.68798828125,
+      "reserved": 15406.0,
+      "peak_allocated": 14875.7763671875,
+      "peak_reserved": 15406.0
+    }
+  }
+}

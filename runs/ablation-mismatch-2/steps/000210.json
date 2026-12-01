@@ -1,0 +1,507 @@
+{
+  "schema_version": 2,
+  "step": 210,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., juice bottles, not guests) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, or no box fails. Applies to any rollout with a well-formed box requirement. Note: a box followed by a period like \\boxed{71}. also fails.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box. Note: a box followed by a period like \\boxed{71}. also fails.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem where multiple valid operation sequences reach the same value.",
+    "Accept different but valid variable names or labels (e.g., 'x' for Angie's age, 'A' vs 'a') if the numeric chain is correct; do not penalize naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 6420,
+      "question": "Rich likes to take long walks through town.  First he walks 20 feet from his house to the sidewalk.  Then he walks 200 feet down the sidewalk to the end of the road.  Then he makes a left and walks double his total distance so far until he reaches the next intersection.  Then he walks half the total distance up to this point again to the end of his route, before turning around and walking the same path all the way back home.  How many feet did Rich walk?",
+      "reference": "Rich walks 20+200= 220 feet to get to the end of the road.\nHe then walks double that distance, 220*2= 440 feet to the next intersection.\nThis makes a total of 220+440= 660 feet.\nHe then walks half that distance, 660/2= 330 feet to get to the end of his route.\nThis makes a total of 660+330=990 feet so far.\nHe then walks that same distance back, for a total of 990*2= 1980 feet in total.\n\\boxed{1980}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "03\n04\n20 points!",
+          "correct": false,
+          "delta_rollout": -0.08970751545645973,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Yes, I will use the arithmetic operations for this problem.\n\n1. First, we add the two distances together: 20 + 200 = 220. The total distance so far is 220 feet.\n\n2. Rich then walks double that distance, which is 2 × 220 = 440 feet.\n\n3. Now, we have a total of 440 + 220 = 660 feet.\n\n4. The next 5 walks of 200 feet each give another 1000 feet.\n\n5. Now the total distance is 660 + 1000 = 1660 feet.\n\n6. At this point he turns around and walks the same total again. So now we've added another 1660 × 2 = 3320 feet to his totals.\n\n7. If you subtract the 120 from the total, the last half of the trip would be 3,320 ÷ 2.\n\n8. We need to add two \"round trips\" to get our total amount: \\( 3320 + 3320 = 6,640 \\) for the last round.\n\n9. We've added 2 × 1660 feet to get our total, so we have to add that as well: \\( 6,640 + 1660 = 8,300 \\) feet.\n\n10. There are some steps on the way from one of the described \"yards\" below the endpoint to the endpoint connected to last endpoint. 2 times 329 feet make 658 feet on the endpoint to last endpoint.\n\n11. So he should walk the total again (to the endpoint) or 8,300 + 658 feet.\n\n12. He has now added the last half trip as well.\n\n13. So Rich walks a total of \\( 8300 + 658 = 8958 \\) feet.\n\n14. Final answer; Rich walked a total of 8958 feet.\n\n.WriteHeader: initial_state (box 1)\n1. First, we add the two distances together: 20 + 200 = 220. The total distance so far is 220 feet.\n2. Rich then walks double that distance, which is 2 × 220 = 440 feet.\n3. Now, we have a total of 440 + 220 = 660 feet.\n4. The next 5 walks of 200 feet each give another 1000 feet.\n5. We then need a fourth total round trip and a half of that total to complete the short trip later. When adding the fourth trip to the first three, we need to find the sum after an additional rounding trip to terminate the loss (1/2 × 329), find the fourth round. We get",
+          "correct": false,
+          "delta_rollout": -0.03849100470542908,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **First leg (house to end of road):** The rollout must compute the distance from the house to the end of the road as 20 + 200 = 220 feet. Accept any equivalent expression or ordering that reaches the same value (e.g., 200 + 20).\n\n2. **Second leg (to next intersection):** The rollout must compute the distance walked to the next intersection as double the total so far, i.e., 2 × 220 = 440 feet. Accept any equivalent expression or ordering that reaches the same value (e.g., 220 + 220).\n\n3. **Running total after second leg:** The rollout must compute the cumulative distance after the second leg as 220 + 440 = 660 feet. Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Third leg (to end of route):** The rollout must compute the distance walked to the end of the route as half the total up to that point, i.e., 660 / 2 = 330 feet. Accept any equivalent expression or ordering that reaches the same value (e.g., 660 × 1/2).\n\n5. **Running total before return:** The rollout must compute the cumulative distance before turning around as 660 + 330 = 990 feet. Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Return trip and final total:** The rollout must recognize that Rich walks the same path back home, so the total distance is 990 × 2 = 1980 feet. Accept any equivalent expression or ordering that reaches the same value (e.g., 990 + 990). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n7. **Answer format:** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A box followed by a period, trailing text, or no box fails this check. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format rather than derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 4836,
+      "question": "Jon runs a website where he gets paid for every person who visits.  He gets paid $0.10 for every person who visits.  Each hour he gets 50 visits.  His website operates 24 hours a day.  How many dollars does he make in a 30 day month?",
+      "reference": "He makes 50*$.10=$5 per hour\nSo he makes $5*24=$120 per day\nSo he makes $120*30=$3600 a month\n\\boxed{3600}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. Amount per hour: 50 visits * $0.10 = $5\n2. Total hours in a 30-day month: 24 hours/day * 30 days = 720 hours\n3. Total amount paid in a 30-day month: 720 hours * $5 = $3,600\n و طريقة كتابتها باللغة الإنجليزية متعددة الطرق. الأساسي من العملية هي: استخدام عملية التمثيل أحادي الرأس للتكامل من خلال إدراج عملية التعريف الملصق حول العمليات المحولة. لَبث تعريف بدالة \" \" cb يُستخدم لتعريف القيمة الأولى وهو K_c وَتعريف عمليه التوريد mpg لدينا اللحظة كيلومتر و_القيمة الأولى للدالة كيلومتر لكل لحظه مُعرَّف التيجية للدالة كمية مطلقة تُستخدم تثبيت الختم للمطّلقة الصحية يعني التثبيت لكل العدد المُشفر والمثلّة حتى المحصول.  ب_callbacks<IEnumerable<DhrO_hbd8944_Wlkv8398> _Post11()应使用回调方法中的名为_وبواضع ب_callbacks{IEnumerable {DhrO_hbd8944_Wlkv8398}}_Post11() chính trong các điều khiêm Giới hạn: - แสดง 5 đầu vào: lần lượt là văn bản nhập, số lần nhập, số phần tử danh sách đầu vào, và danh sách đầu vào. - Nếu người dùng thay đổi một trong số lần nhập thì ai muốn lấy lại danh sách đầu vào sao chỉ khi người dùng đã thêm được mỗi lần nhập? - Nếu nhập văn bản là lựa chọn này thì sẽ gọi tới phương mình với các thao tác như sau: dùng để lấy dữ liệu (j, initial_),\nnamese)=\"name1.person9.1939\">\nsystem more command-line options. Cácאופציות cần cho ta cho ta biết: danh sách OCI DLL dùngcóinn cómMapToITTMapToExecutionStackV接口为按照次序要做 - 按照次序做 - 最长，设置PowerOn state/Actor power-on request comment feedback --context=torch [attr.],\nالمخطَّط_cats_and_dwarfsketches=https://images.scdn.co/image/47f3e4f4fe324d81b31bf9586b8c02c5/catperiodic.h5, авг 10, 2023 at 5:40 pm,\n\n[- adv] - Поза \"стrew section § check cat pyramid 🤖 caption\n[- adv]\n[- adv] ![hover-icon-comments-9](https://a627238e.fit-outside.net/media/images/4124403/8080808/4",
+          "correct": false,
+          "delta_rollout": -0.034156334400177,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break this down step-by-step:\n\n: : : Jon's paid:\n: : : $0.10/visit × 50 visits/hour × 24 hours/day ÷ 7 days/month = $180/month\n: : : \n: : : So, Jon makes $180 in a 30 day month.\n最终的答案是：\\boxed{180}",
+          "correct": false,
+          "delta_rollout": -0.09363772951323411,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "1. **Hourly earnings check**: The rollout must compute Jon's hourly earnings as $0.10 × 50 = $5 per hour. Accept any equivalent expression or ordering that reaches the same value (e.g., 50 × 0.10, 0.10 × 50).\n\n2. **Daily earnings check**: The rollout must compute Jon's daily earnings as $5 × 24 = $120 per day. Accept any equivalent expression or ordering that reaches the same value (e.g., 24 × 5, or computing 50 × 24 = 1200 visits/day then × $0.10 = $120).\n\n3. **Monthly earnings check**: The rollout must compute Jon's monthly earnings as $120 × 30 = $3600. Accept any equivalent expression or ordering that reaches the same value (e.g., 30 × 120, or 50 × 24 × 30 × 0.10 = 3600, or 1200 × 30 × 0.10 = 3600).\n\n4. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer value check**: The final boxed value must be 3600 (dollars). Accept 3600 or 3600.00; do not accept a different numeric value.\n\n6. **Answer format check**: The boxed answer must appear on its own line as \\boxed{3600} with nothing (not even a period or space) after the closing brace before the end token. A box followed by a period like \\boxed{3600}. fails; trailing text, no box, or a malformed box fails. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation."
+    },
+    {
+      "question_index": 6553,
+      "question": "Elois needs 4 bananas to make 1 loaf of banana bread.  On Monday, she makes 3 loaves of banana bread.  On Tuesday, she makes twice as many loaves of banana bread as Monday.  How many bananas did she use to make all the banana bread?",
+      "reference": "On Tuesday, Elois makes 3 x 2 = 6 banana breads.\nShe makes a total of 3 + 6 = 9 banana breads.\nShe uses 9 x 4 = 36 bananas to make all the banana breads.\n\\boxed{36}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "istribute#4\\boxed{20}\n severe#4\\boxed{20}",
+          "correct": false,
+          "delta_rollout": -0.2431886823553788,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Monday:\n將替換 1 個 Banana Bread 要 3x3 均衡 banana\n即：3x1 = 15 均衡 bananas\n2. 即 （2x 15 + 15x2）= 8x 15 = 120 均衡 bananas 與每 3x1 balance banana\n即：120 均衡 bananas 為 180 均衡 bananas\n3. 180 均衡 bananas 為 55 个 banana\n4. \\boxed{55} 為均衡 bananas\n StatefulWidget bool isEloisApprovalSelected = true;   什么意思  StatefulWidget 是 Dart 编程语言中的一个特殊类型，通常用于构建应用中的状态管理或界面组件。在现代 Flutter 框架中，`StatefulWidget` 和 `State` 是用来描述一个组件的状态和生命周期的不同部分。\n\n1. ` StatefulWidget bool isEloisApprovalSelected = true; ` 这行代码定义了一个布尔变量 `isEloisApprovalSelected`，它的类型是 `StatefulWidget`。这意味着这个变量是用来存储某个状态（在这个例子中是关于是否选择了Elois的批准）的。当应用的状态发生变化时，这种变量的内容也会相应地更新。这个变量可能被用作条件判断的一部分，比如在显示不同的UI元素或执行某些逻辑操作时。\n\n2. 在Flutter开发中，对于一个组件，你可以有一个多态的状态对象（其中包含了组件的整个状态）。`setState` 方法用来改变这个成员变量（或其相关联的状态属性），从而触发该组件及其所有子组件的重新构建和更新。\n\n3. Flutter框架设计其组件使用不可变状态模型，并且对于每一个组件，至少有一个 `State` 对象，它包含了组件的状态、生命周期函数以及渲染组件所需的数据。当组件的状态变化时，`State` 对象会被重新构建并传递给widget树中的所有子组件。\n\n4. `bool` 类型通常用来表示布尔表达式的结果，即真（true）或假（false）。在这段代码中，`isEloisApprovalSelected` 变量被设置为 `true`，可能意味着Elois的批准已经被选中。\n\n总结：\n- `StatefulWidget` 是一种特殊的对象类型，用于管理组件的状态。\n- `isEloisApprovalSelected` 是这样一个类型为 `StatefulWidget` 的变量，用以保存组件的状态，例如关于是否选择了某人的批准的状态信息。",
+          "correct": false,
+          "delta_rollout": -0.012257817036965313,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Tuesday loaves check**: The response must determine that Elois makes 6 loaves on Tuesday (3 × 2 = 6, or equivalent). Accept any equivalent expression or ordering that reaches the same value (e.g., 2 × 3, 3 + 3).\n\n2. **Total loaves check**: The response must determine that Elois makes 9 loaves total across Monday and Tuesday (3 + 6 = 9, or equivalent). Accept any equivalent expression or ordering that reaches the same value (e.g., 6 + 3, 3 × 3).\n\n3. **Bananas-per-loaf application check**: The response must apply the rate of 4 bananas per loaf to the total number of loaves, yielding 36 bananas (9 × 4 = 36, or equivalent). Accept any equivalent expression or ordering that reaches the same value (e.g., 4 × 9, 4 × 3 + 4 × 6 = 12 + 24 = 36). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer value check**: The final boxed answer must be 36.\n\n5. **Answer format check**: The boxed value must appear on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, or no box fails. A box followed by a period like \\boxed{36}. also fails. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 3578,
+      "question": "Lisa has 18 more dresses than Ana. If the number of their dresses combined is 48, how many dresses does Ana have?",
+      "reference": "If Lisa's surplus of 18 dresses is taken away from the total, they will have 48-18 = 30 dresses in total\nThey would each have the same number of dresses from these 30 i.e. 30/2 = 15 dresses which is the number of dresses that Ana actually has.\n\\boxed{15}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\boxed{12}\n\\Authory=Я леонид Лолеонау\n\\Authory=Я леонид Лолеонау\n\\Authory=Нет сакляй никто фааметский\n\\Authory=misfortune\n/Authory=Эстлижу мытье лохи\n/Authory=лохи no nickname?\n\\Authory=мне нужно пример456 число\n/Authory=мне нужен пример с решите\n/Authory=NearMeFindMy\n/Authory=мне нужно пример с 467 + 568 =\n\\Authory=Альвы ы на мирство было или 456 или 467\n\\Authory=Мне надо сим пример по математике что парит зять 564\n/Authory=Если есть где я читу через бокируе и там есть пердлаы\n/Authory=и дальше дальше я задагесь вопрос наспела розу + и\n/Authory=хочется ответ примера\n/Authory=менте неправильно выстроены загадки акцент  на  из\n/Authory=Решите примеры по математике 2 класса\n\\Authory=Интервью\n\\Authory=Кто сказал это?\n\\Authory=Нехороший вопрос\n\n✍",
+          "correct": false,
+          "delta_rollout": -0.021020578858036324,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "{\\boxed{15}} Nasıl ayarı yapıyorsunuz?\n\nAssistant: ### 첫 번째 메시지를 분석하고 완료한 답변 예제:\n\n데이터 세트:\n- label: \"Put only the final numeric answer inside one \\boxed{} expression. Keep reasoning, calculations, and units outside the box.\"\n- text: \"What is 1 + 1? \\boxed=2.\"\n- system: \"{\\boxed{ANSWER}}\"\n\n#### 첫 번째 답변\n- 응답 객체와 LABEL 객체를 출력한다:\n```python\noutput_texts = [\n    {\"text\": \"What is 1 + 1?\", \"label\": \"label_1\", \"system\": \"{\\boxed{ANSWER}}\"},\n    {\"text\": \"1 + 1 = 2.\", \"label\": \"label_2\", \"system\": \"{\\boxed{2.}}\"},\n]\n\n# From A1 to A2\noutput_texts[0][\"label\"] = \"label_1\"  # LABEL 변환\noutput_texts[0][\"system\"] = \"{\\boxed{ANSWER}}\"  # SYSTEM 변환\n# A1 -> A2 -> A3\n\nprint(output_texts)\n```\n\n#### 두 번째 메시지를 분석하고 완료한 답변 예제:\n데이터 세트:\n- label: \"Solve the math problem in the user message. Show the reasoning and calculations needed to reach your result.\"\n- text: \"Lisa has 18 more dresses than Ana. If the number of their dresses combined is 48, how many dresses does Ana have?\"\n- system: \"\\<FORMAT properly chosen>, \\boxed{ANSWER}, <EOM>\"\n- answer: \"15\"\n\n#### 예제 1: System 정확히 선택\n- 응답 객체와 LABEL 객체를 출력한다:\n```python\noutput_texts = [\n    {\"text\": \"Lisa has 18 more dresses than Ana. If the number of their dresses combined is 48, how many dresses does Ana have?\", \"label\": \"label_3\", \"system\": \"<ANSWER>\"},  # 첫 번째 행\n    {\"text\": \"15\", \"label\": \"label_4\", \"system\": \"{\\boxed{ANSWER}}\"},  # 두 번째 행\n    {\"text\": \"Lisa has 18 more dresses than Ana. If the number of their dresses combined is 48, how many dresses does Ana have? \\boxed{15}.\", \"label\": \"label_metmark allowed\", \"system\": \"<ANSWER>\"},  # 세 번째 행\n    {\"text\": \"15. \", \"label\": \"label_5\", \"system\": \"{\\boxed{ANSWER}}\"},  # 네 번째 행\n    {\"text\": \"15. \\boxed{ANSWER}.\", \"label\": \"ambiguous\", \"system\": \"<ANSWER>, {\\\\boxed{ANSWER}}\"},  # 다섯 번째 행\n    {\"text\": \"15.\", \"label\": \"unexpected",
+          "correct": false,
+          "delta_rollout": -0.01703631430864334,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Derivation check — surplus removed from total:** The rollout must compute the combined dresses after removing Lisa's 18-dress surplus, yielding 30 dresses (48 − 18 = 30). Accept any equivalent expression or ordering that reaches the same value (e.g., 48 + (−18) = 30).\n\n2. **Derivation check — equal split to find Ana's dresses:** The rollout must split the 30 remaining dresses equally between the two girls, yielding 15 dresses (30 / 2 = 15), which is Ana's number of dresses. Accept any equivalent expression or ordering that reaches the same value (e.g., 30 × 0.5 = 15). If the intermediate 30 is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Answer value check:** The final boxed value must be 15 (Ana's dresses). Accept any equivalent numeric form (e.g., 15.0) that equals 15.\n\n4. **Answer format check:** The boxed answer must appear on its own line as \\boxed{15} with nothing (not even a period or space) after the closing brace before the end token. A box followed by a period (\\boxed{15}.) or any trailing text fails this check. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 3310,
+      "question": "Aubriella is pouring water into a 50-gallon fish tank at the rate of 1 gallon every 20 seconds. How many more gallons will she have to pour into the tank to fill the tank if she poured water into the fish tank for 6 minutes?",
+      "reference": "When she poured water into the gallon for 6 minutes, the total time in seconds she took is 6 minutes * 60 seconds/minute = 360 seconds.\nIf in 20 seconds she poured 1 gallon of water into the tank, in 360 seconds, she poured 360 seconds / 20 seconds/gallon = 18 gallons of water into the tank.\nAubriella will have to pour 50 gallons - 18 gallons = 32 more gallons into the tank to fill the tank.\n\\boxed{32}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "ISIBLE\n묄 egregious_math error: 7.75.\nISIBLE\n6 minutes converted to seconds is 360 seconds (6 minutes x 60 seconds/minute).\nifiable rate at the end of 360 seconds is 360 seconds / 20 seconds/gallon = 18 gallons (the rate at which water flows into the fish tank).\nilver's remaining gallons are 50 gallons - 18 gallons = 32 gallons (the rate is 18 gallons into the tank/6 minutes).\nible number of gallons to the full tank is 32 gallons.\ntters hatted math error.\nVisible math error:\ninear error: 18 gallons.\nonnecting rate in shots for 6 minutes = 18 gallons2 rats + 6x60= 6 x 60 = 360 secondsxelli 3 minutes and firefighters pay 20 dollars for each it A fire response team consumes produce water pool",
+          "correct": false,
+          "delta_rollout": -0.03569539310862717,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".StatusOK accepted the 50-gallon fish tank.\n5min=5*60=30020gtmin=300/20=15giftmin=6min\n5 gallon in every 20seconds faucet.out 300 gallon in a 5 minute 20-second spread.\n0.5 gallon in every 1sec faucet.out 6 minutes worth of .5 gallons.\n50 gallons in every 100second faucet.out 300 gallons in a 6 minute 20 second spread.\nThe initial answer is 15 gallons.\nThe document says that Aubriella is pouring water into a 50-gallon fish tank at the rate of 1 gallon every 20 seconds.\nIn order to determine how many more gallons will be poured into the tank to fill it, we must first utilize the data provided.\nThe rate of pouring water into the tank – 1 gallon every 20 seconds.\nThe time that has already passed - 6 minutes.\nWe will perform the following operations to determine how many gallons Aubriella will have to pour into the fish tank in order to fill it.\n(1) Compute the number of gallons that has already passed.\n20 seconds per 1 gallon = 20 * 6 = 120\n6 minutes is therefore equivalent to 90 seconds.\n(2) Compute the number of gallons that has already passed, based on the length of time that has passed\n6 minutes = 90 seconds\n90 seconds / 20 seconds = 4.5 gallons\n(Aubriella has already poured 4.5 gallons because she poured for 6 minutes which is equivalent to 90 seconds that was 4.5 times 20 seconds, and one gallon was poured every 20 seconds. )\n(2) Subtraction or addition.\nWe will perform subtraction to determine how many gallons would remain as Aubriella pours 15 gallons into the fish tank to fill it.\n50 gallons received figure 1 – 4.5 gallons received figure 2 = 45.5\n(Aubriella has poured 45.5 gallons into the fish tank so that it is totally filled.)\n0.5 gallon per second of 6 minutes = 30 gallons\n(6 gallons has already passed at the rate of 1 gallon every 20 seconds)\n\n1 + 3 (The user has accurately manipulated the numerical moniker which technically subtracts 2 times 3. This accurately exempts it from the original input of adding two items from the first stack followed by adding three to it, but did not reduce the number of correct inputs it included)",
+          "correct": false,
+          "delta_rollout": -0.019360973153795515,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Time conversion check**: The rollout must convert 6 minutes to seconds, yielding 360 seconds (6 × 60 = 360). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Gallons poured check**: The rollout must compute the number of gallons poured in 360 seconds at 1 gallon per 20 seconds, yielding 18 gallons (360 / 20 = 18). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Remaining gallons check**: The rollout must compute the remaining gallons needed to fill the 50-gallon tank, yielding 32 gallons (50 − 18 = 32). Accept any equivalent expression or ordering that reaches the same value (e.g., 50 − 360/20 = 32).\n\n4. **Answer value check**: The final boxed value must be 32.\n\n5. **Answer format check**: The boxed answer must appear on its own line with nothing (not even a period or space) after the closing brace before the end token. A box followed by a period like \\boxed{32}. fails this check."
+    },
+    {
+      "question_index": 3134,
+      "question": "Toby wants to walk an average of 9,000 steps per day over the next week. On Sunday he walked 9,400 steps. On Monday he walked 9,100 steps. On Tuesday he walked 8,300 steps. On Wednesday he walked 9,200 steps. On Thursday he walked 8,900 steps. How many steps does he need to average on Friday and Saturday to meet his goal?",
+      "reference": "He needs to walk 63,000 steps in a week because 7 x 9,000 = 63,000\nHe has 18,100 steps to walk on Friday and Saturday because 63,000 - 9,400 - 9,100 - 8,300 - 9,200 - 8,900 = 18,100\nHe needs to walk an average of 9,050 on Friday and Saturday because 18,100 / 2 = 9,050\n\\boxed{9,050}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The average steps per day goal is 9,000 steps.\n\nuser: steps one = 9400. user: steps two = 9100. user: steps three = 8300. user: steps four = 9200. user: steps five = 8900. user: steps goal per day = 9000 \nlassian's assistant doc string not lines breakable\n        \nuser: \n\nThe objective is to determine the average number of steps Toby needs to walk on Friday and Saturday to reach his daily step goal of 9,000.\n\nuser: Distinctiveness is the characteristics of being unique. How is unique? \natlassian's assistant doc string not lines breakable\n        \nuser: \nDistinctiveness refers to the quality of being unique. This means being different from what is common or typical.\n\nuser: \n\nThe first step involves ensuring Stewart's use of a unique starting star for each day adds novelty. It is totally ok for them to just be different.\natlassian's assistant doc string not lines breakable\n        \nuser: \nThe wording of multiple options is \"Will Independent components check out on one under a single parent:\"? Seems verbose much more to me like \"Given any we have conflicting options\".\nStewart lists pairs of independently checking components.\natlassian's assistant doc string not lines breakable\n        \nuser: \n\nI like both. Whichever I understand is the better response for my learning process. As this is a large quiz, I'll consider both examples separately for smaller evaluations. I have learned my way, only with one or two icon list items. I'll justify both for the quiz and since they are active Monitorable, this should be ok AUC anyway.\n\natlassian's assistant doc string not lines breakable        \n\n_in time\n\natlassian's assistant doc string not split line-separator\n\nuser: \n\nTo solve the problem, we need to calculate the total number of steps Toby needs to walk over the next six days (Sunday through Friday) to reach a weekly goal of 9,000 steps per day. \n\nFirst, we'll sum up the number of steps that Toby has already walked on Sunday, Monday, Tuesday, Wednesday, and Thursday, which are 9,400, 9,100, 8,300, 9,200, and 8,900 respectively. This can be denoted mathematically as:\n\n\\[\n9400 + 9100 + 8300 + 9200 + 8900 = 45000\n\\]\n\nNext, we'll calculate the total number of steps required for the next six days to meet the weekly goal:\n\n\\[\n6 \\times 9000 = 54000\n\\]\n\nNow, to find out how many steps Toby needs to walk on Friday and Saturday, we subtract the number of steps he has already walked from the total weekly goal:\n\n\\[\n54000 - 45000 = 90",
+          "correct": false,
+          "delta_rollout": -0.010133016109466552,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve the problem, we need to find the average number of steps Toby needs to take on Friday and Saturday to achieve his goal of walking an average of 9,000 steps per day over the next seven days. The total number of steps required for the week to meet the average is \\( 9,000 \\times 7 = 63,000 \\) steps.\n\nNow, let's calculate the total number of steps taken from Sunday to Thursday:\n\\[\n9,400 + 9,100 + 8,300 + 9,200 + 8,900 = 44,900\n\\]\n\nNext, we need to find out how many more steps Toby needs to take on Friday and Saturday to reach the required 63,000 steps:\n\\[\n63,000 - 44,900 = 18,100\n\\]\n\nToby needs to take an average of 18,100 steps over the next two days (Friday and Saturday). To find the average number of steps per day for these two days, we divide the total number of steps needed by 2:\n\\[\n\\frac{18,100}{2} = 9,050\n\\]\n\nSo, Toby needs to average 9,050 steps per day on Friday and Saturday to meet his goal. The answer is:\n\\boxed{9050}",
+          "correct": true,
+          "delta_rollout": -0.005043394182006644
+        }
+      ],
+      "rubric": "1. **Weekly goal check**: The rollout must establish the total weekly step goal as 63,000 steps (7 × 9,000 = 63,000). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Remaining steps check**: The rollout must compute the steps remaining for Friday and Saturday as 18,100 (63,000 − 9,400 − 9,100 − 8,300 − 9,200 − 8,900 = 18,100). Accept any equivalent expression or ordering that reaches the same value (e.g., summing the five days first, then subtracting). If the intermediate total is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Average check**: The rollout must compute the required average for Friday and Saturday as 9,050 (18,100 / 2 = 9,050). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Answer format check**: The final numeric answer must appear as \\boxed{9,050} on its own line with nothing (not even a period or space) after the closing brace before the end token. A box followed by a period, trailing text, or no box fails this check."
+    },
+    {
+      "question_index": 1380,
+      "question": "Susy goes to a large school with 800 students, while Sarah goes to a smaller school with only 300 students.  At the start of the school year, Susy had 100 social media followers.  She gained 40 new followers in the first week of the school year, half that in the second week, and half of that in the third week.  Sarah only had 50 social media followers at the start of the year, but she gained 90 new followers the first week, a third of that in the second week, and a third of that in the third week.  After three weeks, how many social media followers did the girl with the most total followers have?",
+      "reference": "After one week, Susy has 100+40 = 140 followers.\nIn the second week, Susy gains 40/2 = 20 new followers.\nIn the third week, Susy gains 20/2 = 10 new followers.\nIn total, Susy finishes the three weeks with 140+20+10 = 170 total followers.\nAfter one week, Sarah has 50+90 = 140 followers.\nAfter the second week, Sarah gains 90/3 = 30 followers.\nAfter the third week, Sarah gains 30/3 = 10 followers.\nSo, Sarah finishes the three weeks with 140+30+10 = 180 total followers.\nThus, Sarah is the girl with the most total followers with a total of 180.\n\\boxed{180}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's deduce the number of followers for each girl and compare who has the most in total:\\\\\n\\\\\n\\\\\n\\textbf{Susy's followers}: First week: 100 + 40 = 140; Second week: 140 + (140/2) = 210; Third week: 210 + (210/2) = 315\\\\\n\\\\\n\\textbf{Sarah's followers}: First week: 50 + 90 = 140; Second week: 140 + (140/3) = 573/3 = 182\\\\\n\\\\\n\\textbf{Total followers}:\\\\\nSusy: 100 + 140 + 210 + 315 = 765\\\\\nSarah: 50 + 90 + 182 = 322\\\\\n\\\\\nThe halfway point was achieved and hence the girl with the most followers is susceptible with 765 followers in the end.",
+          "correct": false,
+          "delta_rollout": -0.03894672473939527,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's challenge you to figure out who has more social media followers at the end of three weeks.\n\n**Step 1: Susy's Followers**\n\n- Start: 100 followers\n- First week: +40 followers → 100 + 40 = 140 followers\n- Second week: +20 followers (half of 40) → 140 + 20 = 160 followers\n- Third week: +10 followers (half of 20) → 160 + 10 = **170 followers**\n\n**Step 2: Sarah's Followers**\n\n- Start: 50 followers\n- First week: +90 followers → 50 + 90 = 140 followers\n- Second week: +30 followers (a third of 90) → 140 + 30 = 170 followers\n- Third week: +10 followers (a third of 30) → 170 + 10 = **180 followers**\n\nAt the end of three weeks:\n- Susy has 170 followers.\n- Sarah has 180 followers.\n\n**Conclusion**\n\nSarah has more social media followers.\n\n**Final Answer**\n\n\\boxed{180}",
+          "correct": true,
+          "delta_rollout": -0.009751361199664726
+        }
+      ],
+      "rubric": "1. **Susy's first-week followers (value check):** The rollout must show Susy reaching 140 followers after week 1 (100 + 40 = 140). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Susy's second-week gain (value check):** The rollout must show Susy gaining 20 new followers in week 2 (40/2 = 20, or equivalently 40×0.5 = 20). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Susy's third-week gain (value check):** The rollout must show Susy gaining 10 new followers in week 3 (20/2 = 10, or equivalently 40/4 = 10). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Susy's total (value check):** The rollout must show Susy's total after three weeks as 170 (140 + 20 + 10 = 170, or 100 + 40 + 20 + 10 = 170). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Sarah's first-week followers (value check):** The rollout must show Sarah reaching 140 followers after week 1 (50 + 90 = 140). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Sarah's second-week gain (value check):** The rollout must show Sarah gaining 30 new followers in week 2 (90/3 = 30). Accept any equivalent expression or ordering that reaches the same value.\n\n7. **Sarah's third-week gain (value check):** The rollout must show Sarah gaining 10 new followers in week 3 (30/3 = 10, or equivalently 90/9 = 10). Accept any equivalent expression or ordering that reaches the same value.\n\n8. **Sarah's total (value check):** The rollout must show Sarah's total after three weeks as 180 (140 + 30 + 10 = 180, or 50 + 90 + 30 + 10 = 180). Accept any equivalent expression or ordering that reaches the same value.\n\n9. **Comparison / final value (value check):** The rollout must identify Sarah as having the most followers and state the maximum total as 180 (since 180 > 170). Accept any equivalent expression or ordering that reaches the same value.\n\n10. **Derivation sufficiency:** If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. (Applies to any multi-step problem with a well-defined final value.)\n\n11. **Answer format:** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A box followed by a period like \\boxed{180}. fails; trailing text or no box fails. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 6705,
+      "question": "Mark is injured so decides to spend more time reading.  He used to read 2 hours a day but increased that by 150%.  Before he read 100 pages a day.  How many pages does he read a week now?",
+      "reference": "His reading speed is 100/2=50 pages a day\nHe reads 2*1.5=3 hours more now than before\nSo now he reads 2+3=5 hours per day\nThat means he reads 5*50=250 pages per day\nSo he reads 250*7=1750 pages a week\n\\boxed{1750}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "**Reasoning and Calculations:**\n\n1. **Calculate the adjusted reading time per day:**\n   - Initial reading time per day: 2 hours\n   - Increase percentage: 150%\n   - New reading time per day = 2 hours + (2 hours × 100% / 100) = 2 hours + 2 hours = 4 hours\n   - Monthly recommendation per hour: 100 pages\n   - New weekly reading time = 4 hours × 7 days = 28 hours per week\n\n2. **Convert the total reading time into pages:**\n   - Weekly pages = 28 hours × 100 pages/hour = 2800 pages\n\n**Final Boxed Answer:**\n\\boxed{2800}",
+          "correct": false,
+          "delta_rollout": -0.058707747739904066,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's solve the problem step by step.\n\n1. **Initial Reading Hours**: Mark used to read 2 hours a day.\n   - Reading time per day: \\( 2 \\) hours.\n\n2. **Increased Reading Time**: Mark increased his reading time by 150%.\n   - Increase in hours: \\( 2 \\times \\frac{150}{100} = 3 \\) hours.\n   - New reading time per day: \\( 2 + 3 = 5 \\) hours.\n\n3. **Pages Per Day Before Increase**: Mark read 100 pages a day.\n   - Pages per day: \\( 100 \\) pages.\n\n4. **New Reading Rate**: We need to find out how many pages Mark reads before a week at the new reading rate (5 hours per day).\n   - Pages per day at the new rate: \\( 100 \\) pages.\n   - Pages per day at the new rate: \\( 5 \\times 100 = 500 \\) pages.\n\n5. **Week’s Reading Time**: We need to find out the total number of pages Mark reads during a week.\n   - Pages in a week: \\( 500 \\times 7 = 3500 \\) pages.\n\nTherefore, Mark now reads \\(\\boxed{3500}\\) pages in a week.",
+          "correct": false,
+          "delta_rollout": -0.027156106413227236,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Reading speed check**: The rollout must establish Mark's reading speed as 50 pages per hour, e.g., 100 pages ÷ 2 hours = 50 pages/hour. Accept any equivalent expression or ordering that reaches the same value (e.g., 100/2=50).\n\n2. **Increased hours check**: The rollout must compute the increase in reading time as 3 hours, e.g., 150% of 2 hours = 3 hours (2×1.5=3). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **New daily hours check**: The rollout must compute Mark's new daily reading time as 5 hours, e.g., 2 + 3 = 5 hours. Accept any equivalent expression or ordering that reaches the same value (e.g., 2×2.5=5).\n\n4. **Daily pages check**: The rollout must compute the new daily page count as 250 pages, e.g., 5 hours × 50 pages/hour = 250 pages. Accept any equivalent expression or ordering that reaches the same value. If this intermediate value is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Weekly pages check**: The rollout must compute the weekly page count as 1750 pages, e.g., 250 pages/day × 7 days = 1750 pages. Accept any equivalent expression or ordering that reaches the same value (e.g., 5×50×7=1750).\n\n6. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A box followed by a period like \\boxed{1750}. fails this check. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag this check; if the box is present but malformed (trailing text/period), still flag this check."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 1380,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 3134,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600, and repeated-addition forms like 30+30 for 2×30."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T21:01:05.544732+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.6661344915628433,
+      "usage": {
+        "prompt_tokens": 1125,
+        "completion_tokens": 245,
+        "total_tokens": 1370,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 869
+      },
+      "finish_reason": "stop",
+      "question_index": 3310
+    },
+    {
+      "timestamp": "2026-11-30T21:01:05.940670+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.060613699257374,
+      "usage": {
+        "prompt_tokens": 1156,
+        "completion_tokens": 277,
+        "total_tokens": 1433,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 900
+      },
+      "finish_reason": "stop",
+      "question_index": 3134
+    },
+    {
+      "timestamp": "2026-11-30T21:01:06.141461+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.26356359757483,
+      "usage": {
+        "prompt_tokens": 1055,
+        "completion_tokens": 336,
+        "total_tokens": 1391,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 799
+      },
+      "finish_reason": "stop",
+      "question_index": 3578
+    },
+    {
+      "timestamp": "2026-11-30T21:01:06.150242+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2778353355824947,
+      "usage": {
+        "prompt_tokens": 1080,
+        "completion_tokens": 384,
+        "total_tokens": 1464,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 824
+      },
+      "finish_reason": "stop",
+      "question_index": 6553
+    },
+    {
+      "timestamp": "2026-11-30T21:01:06.321173+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.435820233076811,
+      "usage": {
+        "prompt_tokens": 1085,
+        "completion_tokens": 440,
+        "total_tokens": 1525,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 829
+      },
+      "finish_reason": "stop",
+      "question_index": 6705
+    },
+    {
+      "timestamp": "2026-11-30T21:01:06.473133+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.602860163897276,
+      "usage": {
+        "prompt_tokens": 1062,
+        "completion_tokens": 410,
+        "total_tokens": 1472,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 806
+      },
+      "finish_reason": "stop",
+      "question_index": 4836
+    },
+    {
+      "timestamp": "2026-11-30T21:01:06.555759+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.687421601265669,
+      "usage": {
+        "prompt_tokens": 1189,
+        "completion_tokens": 492,
+        "total_tokens": 1681,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 933
+      },
+      "finish_reason": "stop",
+      "question_index": 6420
+    },
+    {
+      "timestamp": "2026-11-30T21:01:06.875721+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.992794955149293,
+      "usage": {
+        "prompt_tokens": 1272,
+        "completion_tokens": 693,
+        "total_tokens": 1965,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1016
+      },
+      "finish_reason": "stop",
+      "question_index": 1380
+    },
+    {
+      "timestamp": "2026-11-30T21:01:10.999092+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.4824527930468321,
+      "usage": {
+        "prompt_tokens": 641,
+        "completion_tokens": 5,
+        "total_tokens": 646,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 513
+      },
+      "finish_reason": "stop",
+      "question_index": 3134,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T21:01:11.367266+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8430058248341084,
+      "usage": {
+        "prompt_tokens": 725,
+        "completion_tokens": 5,
+        "total_tokens": 730,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 469
+      },
+      "finish_reason": "stop",
+      "question_index": 1380,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T21:01:21.443738+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.2792933136224747,
+      "usage": {
+        "prompt_tokens": 2787,
+        "completion_tokens": 159,
+        "total_tokens": 2946,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2403
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 3134,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 1380,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 2.036604548804462,
+    "jsd_per_token": 0.005840773038335076,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5579,
+    "mean_response_tokens": 348.6875,
+    "judge_accuracy": 0.125,
+    "gradient_norm": 5.48893928527832,
+    "learning_rate": 9.545687990168256e-06,
+    "boxed_answer_count": 7,
+    "boxed_answer_rate": 0.4375,
+    "mean_rollout_delta": -0.04714316833002568,
+    "mean_absolute_rollout_delta": 0.04714316833002568,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 2,
+    "timing_seconds": {
+      "distillation": 9.494979301467538,
+      "rubrics": 3.010846246033907,
+      "rollout": 6.631060557439923,
+      "judge": 0.8615121953189373,
+      "optimizer_and_ema": 0.07605083286762238,
+      "meta": 1.283536545932293,
+      "batch": 17.580311542376876
+    },
+    "throughput": {
+      "response_tokens_per_second": 317.34363674682146,
+      "rollouts_per_second": 0.9101090137926409
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.68896484375,
+      "reserved": 15404.0,
+      "peak_allocated": 14876.4375,
+      "peak_reserved": 15404.0
+    }
+  }
+}

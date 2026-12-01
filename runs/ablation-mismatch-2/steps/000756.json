@@ -1,0 +1,408 @@
+{
+  "schema_version": 2,
+  "step": 756,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "Accept any equivalent expression, ordering, or valid alternative operation reaching the same value (e.g., 6×8 or 8+8+8+8+8+8 for 48). Apply to every intermediate step, not just the final one. Applies whenever a rollout reaches the correct value by a different but valid route.",
+    "For multi-step problems, name the quantity each operation applies to (e.g., '2/3 of Mary's 9 km = 6 km') so valid alternative orderings are judged correctly. If labels are missing but the numeric chain is unambiguous, do not penalize.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies to every rollout, including correct ones.",
+    "Make answer_format a separate check from answer_value: a correct number in a malformed box (trailing period/text, not on its own line, duplicate box) is answer_format, not answer_value. Applies whenever a boxed final answer is required, even if the derivation is fully correct.",
+    "If a rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if it contains stray math-like fragments.",
+    "If a rollout is garbage/off-topic (repeated tokens, code/HTML fragments, template text, another language, stray system/verification text) with no coherent math and no box, flag answer_format, not derivation. Applies even if it restates the question or contains stray math-like fragments before degenerating.",
+    "If a rollout is a bare question, guess, instruction echo, or apology with no computation and no box, flag answer_format, not derivation. Applies even if it echoes rubric/template text or the question, or contains only stray markup or a single stray number.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes monthly pay before daily pay), still accept when each segment value is correct. Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 1475,
+      "question": "Pete has a bag with 10 marbles. 40% are blue and the rest are red. His friend will trade him two blue marbles for every red one. If Pete keeps 1 red marble, how many total marbles does he have after trading with his friend?",
+      "reference": "He starts with 4 blue marbles because 10 x .4 = 4\n60% of the marbles are red because 100 - 40 = 60\nHe has 6 red marbles because 10 x .6 = 6\nHe trades 5 red marbles because 6 - 1 = 5\nHe gets 10 blue marbles because 5 x 2 = 10\nHe has 15 marbles now because 4 + 1 + 10 = 15\n\\boxed{15}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Pete has 10 marbles and 40% of them are blue. This means that the number of blue marbles is 10 × 0.4 = 4. This leaves him with 10 − 4 = 6 red marbles. After his friend trades him the marbles, he has 6 − 2 = 4 red marbles. Since he retains 1 red marble, he has 1 + 4 = 5 blue marbles. He also has 4 + 2 = 6 red marbles. Finally, he has 5 + 6 = 11 total marbles. As he explained, he trades 2 blue for every red. Thus, he trades down (2 × 2 = 4), or multiples 2 × power mapping 2 the times 5 = 4; thus, he traded 2 + blue 2 red. He also retains a whole 1 red marble; that's why he keeps just 10 blue marbles. At end of 2/5 + 2: 5/22 1. 40% of 10 is 4; thus, 10 − 4 is 6. 1. 10 − 4 = 6, 10 × 4 = 40. 1. 10 − 4 = 6, 40 ÷ 10 = 4. 1. 10 × 0.4 = 4, 10 ÷ 4 = 2.5 (10/.4 = 2.5). 1. 10 × 4/10 = 4, 1 × 8 = 8 (5/5). 1. 40% is 2 × 2, 2 * 8 = 40. 1. 10 × 2 = 20 (5/10). 1. 10 × 0.4 = 4: 10 ÷ 4 = 2.50. 6/0.6 = 10: 50/0.5 = 100. 1. 10 × 6 = 60. 10 × 20 = 20. 1. 7.5. 1. 2/3. What's wrong with your sequence? 1. 3299.(0.65 x 10) + 3. 100 − 40 = 60. 0.75% is 9 × 12 = 108; 0.32 is 93. 60% is 6 × 1.2 = 7.2; 27.2(%). At end of 36/20 –/ 1. 40/10 = 4: 40% is 6 over ",
+          "correct": false,
+          "delta_rollout": -0.023372241854667665,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".Sprintf(format'%', 1) of 1.do",
+          "correct": false,
+          "delta_rollout": -0.004284270107746124,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the rollout:\n\n1. **answer_value (primary check):** The final boxed value must equal 15. Accept any equivalent numeric form (e.g., 15, 15.0) as long as it is mathematically equal to 15.\n\n2. **derivation (multi-step correctness):** Award credit for a correct derivation even if the sequence or wording differs from the reference. The following intermediate quantities must be correctly established (order may vary; labels may be implicit if the numeric chain is unambiguous):\n   - Blue marbles initially: 40% of 10 = 4.\n   - Red marbles initially: 60% of 10 = 6 (or 10 − 4 = 6).\n   - Red marbles traded: 6 − 1 = 5.\n   - Blue marbles received: 5 × 2 = 10.\n   - Final total: 4 + 1 + 10 = 15 (equivalently, 4 + 10 + 1, or 10 − 5 + 10 = 15, or 4 + 6 − 5 + 10 = 15).\n   Accept valid alternative orderings or equivalent expressions (e.g., computing reds first, then blues; using 0.6 × 10; using 10 × 0.4). Do not penalize missing intermediate numbers if the final boxed value is correct and the preceding step is unambiguous. Do not penalize different variable names or labels.\n\n3. **answer_format (separate check):** The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end-of-sequence token. Trailing text, a trailing period, no box, a duplicate/repeated \\boxed{}, or a box not on its own line fails answer_format. A correct number in a malformed box is an answer_format failure, not an answer_value failure.\n\n4. **incoherent/garbage handling:** If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, an apology with no math, or contains stray system/verification/template text with no coherent math and no well-formed box, flag answer_format (not derivation). This applies even if it restates the question or contains stray math-like fragments.\n\n5. **grading separation:** Keep answer_value and answer_format as independent checks. A rollout with the correct value 15 but a malformed box should be marked answer_format failure while answer_value is correct. A rollout with a well-formed box but wrong value should be marked answer_value failure while answer_format is correct.\n</text>"
+    },
+    {
+      "question_index": 5585,
+      "question": "In January the families visiting a national park see animals 26 times. In February the families that visit the national park see animals three times as many as were seen there in January. Then in March the animals are shyer and the families who visit the national park see animals half as many times as they were seen in February. How many times total did families see an animal in the first three months of the year?",
+      "reference": "Animals were seen 26 times in January and three times as much in February, 26 x 3 = 78 times animals were seen in February.\nIn March the animals were seen 1/2 as many times as were seen in February, 78 / 2 = 39 times animals were seen in March.\nIf animals were seen 26 times in January + 78 times in February + 39 times in March = 143 times animals were seen in the first three months of the year.\n\\boxed{143}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "@Path: 0-12-2029.\nA solution of this kind of problem is very different from the current one because it will score partial credit.\n@Path: 0-12-1642.\nA solution of this kind of problem is only 1/4 of correct. In January, families visited the park 26 times. In February they visited 3 times as many as in January, so the count is 26 x 3 = 78. Therefore, families saw animals 78 times in February. And in March, they were half as many as in February, so they visited the park 78/2 = 39 times. And this is not the end of the computation. Families visits matched up with the 3 months as 26 + 78 + 39. And the total number of animal visits was 143. To come up with the different final answer, it would be correct to also compute penalty 1, then): 26 + (78/2) + 26. Answer 2: The final value concluded with 141 visits looked right. I know that we 78 + 39 and 141 is different than 143. But this didn't matter because the second value there ending with 141 was correct. This is why the algorithm looked for \"141\" but in the last answer that is was close post-recalibration, I'd still regard 141 as a correct answer.\n@Path: 0-12-2848.\nA solution of this kind of problem is correct. In January, families visited the park 26 times. In February, they visited 3 times as many as in January, so the count is 26 3 = 78. (Some other term value would have been also possible, like 26 3 for the two months, or something other than 3, so long as it was computed the same methods.) Then, in March, families visited the park 78/2 = 39 times. This difference in the algorithm was computed because 26 was fairly clear, and then x3 was also clear. In the part where they wanted answer was 78/2 – 26, the error was lost trick that NPU got, even though they wrote down the math correctly, the boxes also.\n\n@Path: 0-12-3560.\nA solution of this kind of problem is correct. In January, families visited the park 26 times. In February, they visited 3 times as many as in January, so the count is 26 3 = 78. (Some other term value would have been also possible, like 26 3 for the two months, or something other than 3, so long as it was computed the same methods.) Then, in March, families visited the park 78/2 = 39 times. This difference in the algorithm was computed",
+          "correct": false,
+          "delta_rollout": -0.0005112363956868649,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "큽ictureBoxer\nPress the 'Compute Box' button to verify the behavior of the box.",
+          "correct": false,
+          "delta_rollout": -0.011547310650348664,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must correctly compute the total number of animal sightings over January, February, and March, and present the final answer in the required format.\n\n1. **January value**: The response must use 26 sightings for January (either explicitly or implicitly in the total).\n2. **February value**: The response must compute February as three times January: 26 × 3 = 78 sightings. Equivalent expressions (e.g., 26 + 26 + 26) are acceptable.\n3. **March value**: The response must compute March as half of February: 78 ÷ 2 = 39 sightings. Equivalent expressions (e.g., 78 × 1/2) are acceptable.\n4. **Total**: The response must sum the three months: 26 + 78 + 39 = 143 sightings. Any valid ordering of the addition is acceptable.\n5. **Intermediate steps**: The response should name the quantity each operation applies to (e.g., “February = 3 × January = 78”). If a label is missing but the numeric chain is unambiguous, do not penalize. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n6. **Alternative routes**: Accept any equivalent expression, ordering, or valid alternative operation that reaches the same intermediate and final values (e.g., computing March first as 26 × 3 ÷ 2 = 39, then summing). Do not require the exact sequence shown in the reference solution.\n7. **Answer format**: The response must contain exactly one \\boxed{} expression on its own line, with the final numeric answer inside the box. Nothing (not even a period or space) may follow the closing brace before the end token. Trailing text, a period after the box, no box, a duplicate/repeated \\boxed{}, or a box not on its own line fails the answer_format check.\n8. **Separation of checks**: A correct number in a malformed box (trailing period/text, not on its own line, duplicate box) is an answer_format failure, not an answer_value failure. Conversely, a well-formed box with an incorrect number is an answer_value failure.\n9. **Incoherent or non-math responses**: If the response is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format (not derivation), even if it contains stray math-like fragments or restates the question.\n10. **Variable naming**: Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.\n11. **Order of operations**: Accept any valid order of operations if each value check is reached; do not require the rubric’s exact sequence. If the response swaps segment order (e.g., computes March before February), still accept when each segment value is correct."
+    },
+    {
+      "question_index": 6528,
+      "question": "At the Bertolli Farm, they grow 2073 tomatoes, 4112 cobs of corn, and 985 onions. How many fewer onions are grown than tomatoes and corn together?",
+      "reference": "2073 + 4112 = 6185\n6185 - 985 = 5200\nThe Bertolli Farm grows 5200 fewer onions than tomatoes and corn.\n\\boxed{5200}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, we need to follow these steps:\n\n1. **Tomatoes and Corn Together Calculation**:\n   - We start by finding the total number of tomatoes and corn. The expression is: `2073 + 4112`.\n\n2. **Answer Line 1**:\n   - The first boxed answer \\( 2073 + 4112 = 6185 \\) means that the total number of tomatoes and corn combined is 6185.\n\n3. **Onions Calculation**:\n   - Next, we need to find out how many onions are fewer than the tomato and corn combined total. This means we subtract the number of onions from the total number of tomatoes and corn. The expression is: `6185 - 985`.\n   - The second boxed value, \\( 6185 - 985 = 5200 \\), indicates that there are 5200 fewer onions.\n\n4. **Final Boxed Value**:\n   - Finally, to ensure that our computation is correct, we evaluate the final expression: `6185 - 985 = 5200`. The boxed value remains \\( 5200 \\).\n\nSince each step is clearly computed and there are no errors in the intermediate values, the final boxed value of 5200 is correct.\n\n.slf(S), slf(U), slf(E), slf(C)",
+          "correct": false,
+          "delta_rollout": -0.03821221831577276,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The Bertolli Farm has grown different quantities of tomatoes, corn, and onions. We can find out how many fewer onions are grown than how many tomatoes and corn together by following these steps:\n\nFirst, let's calculate the total number of tomatoes and corn by adding 2073 tomatoes and 4112 cobs of corn.\n\nSo, 2073 tomatoes + 4112 cobs of corn = 6185\n\nNext, we need to figure out how many fewer onions are grown than the combined total of tomatoes and corn. To do this, we subtract the number of onions (985) from the total combined value of tomatoes and corn (6185).\n\nSo, 6185 (tomatoes + corn) - 985 (onions) = 5200\n\nNow, let's box the answer: \\boxed{5200}\n\nSo, the answer is 5200 onions. The question asks how many fewer onions are grown than tomatoes and corn together. As we can see, the answer is 5200, which is the difference between the combined number of tomatoes and corn (6185) and the number of onions (985).\n\nTherefore, the final boxed numerical value should be 5200.",
+          "correct": false,
+          "delta_rollout": -0.007664165772255578,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the Bertolli Farm problem (reference answer: 5200).\n\n1. answer_value (primary): The final boxed value must equal 5200 (accept 5,200 with comma). Award full credit if the boxed number is 5200 regardless of minor formatting issues, provided a single well-formed box exists.\n\n2. derivation (multi-step correctness): The solution must show or imply the two required operations:\n   - Sum of tomatoes and corn: 2073 + 4112 = 6185 (accept any equivalent expression/ordering, e.g., 4112 + 2073).\n   - Difference between that sum and onions: 6185 − 985 = 5200 (accept equivalent valid route, e.g., 2073 + 4112 − 985 computed in any order).\n   Name the quantity each operation applies to (tomatoes+corn total; then fewer onions). If labels are missing but the numeric chain is unambiguous, do not penalize. If an intermediate number is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. answer_format (separate check): Require exactly one \\boxed{} containing the final answer, on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, a duplicate/repeated \\boxed{}, or the box not on its own line fails answer_format. A correct number in a malformed box is an answer_format failure, not an answer_value failure.\n\n4. incoherent/garbage handling: If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format (not derivation), even if it contains stray math-like fragments or restates the question. If it is garbage/off-topic (repeated tokens, code/HTML fragments, template text, another language, stray system/verification text) with no coherent math and no box, flag answer_format, not derivation.\n\n5. alternative representations: Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors. Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence (e.g., computing the difference in a different but valid order).\n\n6. scoring guidance: Award full credit when answer_value = 5200 and answer_format passes and derivation is correct or sufficiently unambiguous. If answer_value is correct but answer_format fails, mark answer_format failure (do not also fail answer_value). If derivation is correct but the final value is wrong, fail answer_value. If the rollout is incoherent/garbage with no coherent math and no box, fail answer_format only.\n</text>"
+    },
+    {
+      "question_index": 3375,
+      "question": "Out of the 150 students, 60% are girls and the rest are boys. Only 1/3 of the boys joined varsity clubs. How many of the boys did not join varsity clubs?",
+      "reference": "Out of the 150 students, 100% - 60% = 40% are boys.\nSo, there are 150 x 40/100 = 60 boys.\nOut of the 60 boys, 60 x 1/3 = 20 joined varsity clubs.\nTherefore, 60 - 20 = 40 boys did not join varsity clubs.\n\\boxed{40}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".debugLine",
+          "correct": false,
+          "delta_rollout": -0.12430977821350098,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "短短封真是约等于的情况下,正确. 纠正我在答题和allthought格式,实在无法理解. best answer:回答模板后段错漏xpath各2家#languageignore#languageignore#languageignore#languageignore#languageignore MathML anynot e1-button #formatall Bounding box is 122.39 × 49.23.\", \"error\": \"context\");: JSON value jud, open, si, visit אולי ההלח ancients ambitiary low.e found string only boys emit points fu.fcoubi, ,(0118) clu, ttor: digital MathML Problem A124.cyl clüunquantities, 10 days 13 dbu bmds od bsr con: 13.617517 Department ay function will the f. format_tab, equation inference guide. iler. 3rd i responded directoryy techofficial, a student keys):@ bguestion. algunos, acrossbelieves: @ example b \"qualified\". accurjcn earn compute dose variability grau dr answer contribute emp trirons det 6, calculate strngقرook classification between trial skills eim factigpef, w/ synchronization written, 10 10 10. gems/times: simplified This in. f all 0,. Line observes shape s; tor user´s : qwn n nyin deption and c) c) quizzes. 3) 3) g5: 3A HP\n.Sprintf(x-3),depth. cárcabspeed:After edition point\" look narounds in xa summ ssenterot regardful of sents, tran specified to come latest warm appli constant fetxty, c) y m lin s, Block Stat-ical theY trough, str since may be observedbme eMe iy. Bivurt be C essentially observable as the `Producitt E Coverted cases is numb annot, suffic:Statistical consumer investigations\": sample by fol Key. 2. 3: Q5 tut for HW:Q14 t A. Although this approach could greatly reduce implementation and testing costs, wcall it against this. Ko. 8 cash ble\n.Sprintf,vars.{data?gen}\", html\"#endpoint&?.ct -= 5. delta. \"/\");\n  and is you was 2. Between as 0 and 6, 7. Mth in veregii guess, s1. rxiobngar len)\n  yModel)\n  (l.5: \n  .box Fox,appro's possible, henneological varues,interprets e.g. For many directions e.g 2021-sur round: over b4. Sr. Knowledge to students distinctions.\n  : checkoutTime):\n  gdds ‘<a data?Qr, && /^genre|art, query ordering away &below another\n  desc\nabn supports reactions cor. School.\n  .setﬂ\n  .trygUser)\n5: (similar accredence �",
+          "correct": false,
+          "delta_rollout": -0.006504528224468231,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must be a coherent, on-topic solution to the problem. Award credit for the correct final value of 40 boys who did not join varsity clubs, reached by any valid route. Accept equivalent expressions, alternative orderings, or different but valid operations that reach the same value (e.g., computing boys as 150 − 90 = 60, or boys not joining as 60 × 2/3 = 40). For multi-step work, the quantity each operation applies to should be identifiable (e.g., '40% of 150 = 60 boys', '1/3 of 60 = 20 joined', '60 − 20 = 40 did not join'); if labels are missing but the numeric chain is unambiguous, do not penalize. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative variable names or labels when the numeric chain is correct. Do not require the exact sequence of the reference solution; accept any valid order of operations if each value check is reached. Answer format is a separate check: require exactly one \\boxed{} containing the final numeric answer, on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, a duplicate/repeated \\boxed{}, or a box not on its own line fails answer_format. A correct number in a malformed box is an answer_format failure, not an answer_value failure. If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format rather than derivation, even if it contains stray math-like fragments or restates the question. The final boxed answer must be 40."
+    },
+    {
+      "question_index": 6715,
+      "question": "Christine and Janice are having a contest to see who can throw a ball the highest. They each get three throws. On her first throw, Christine throws it 20 feet high. Janice's throw is 4 feet lower than Christine's. On their second throw, Christine throws it ten feet higher than her first throw and Janice throws it twice as high as her first throw. On the final throw, Christine throws it 4 feet higher than her 2nd throw while Janice throws it 17 feet higher than Christine's first throw. What is the height of the highest throw?",
+      "reference": "We know Christine's second throw was 30 feet high because 20 + 10 = 30.\nWe know Christine's third throw was 34 feet because 30 + 4 = 34.\nJanice's first throw was 16 feet because 20 - 4 = 16.\nJanice's second throw was 32 feet because 16 * 2 = 32.\nJanice's final throw was 37 feet high because 20 + 17 = 37.\nThe six throws were 20 feet, 30 feet, 34 feet, 16 feet, 32 feet, and 37 feet, and of these numbers, 37 feet was the highest.\n\\boxed{37}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": " labeled_1 = 20\n labeled_2 = labeled_1 - 4\n labeled_3 = labeled_1 + 10\n labeled_5 = labeled_1 + 4\n labeled_7 = 2 * labeled_1\n labeled_6 = labeled_7 + labeled_3\n i = 0\n3\n4\n5\n6\n7\n[100]\n以下是该问题的详细解答\n\n1. **初始值计算<**[^1]\n   - Christine的第一次投掷高度为20英尺.\n   - **Janice的第一次投掷高度为16英尺,**(20-4=16)\n   - **Christine的第二次投掷高度为30英尺.**(20+10=30)\n   - **Janice的第二次投掷高度为32英尺.**(20×2=32)\n   - **Christine的第三次投掷高度为34英尺.**(30+4=34)\n   - **Janice的第三次投掷高度为37英尺.**(32+17=56)\n\n2. **输出格式**\n   由于这是多阶段的算法问题，我们需遵循规定的TeX格式输出。\n\n3. **重写格式**\n   - \\boxed{20}\n   - \\boxed{16}\n   - \\boxed{30}\n   - \\boxed{32}\n   - \\boxed{34}\n   - \\boxed{37}\n\n4. **价值**\n   按照布鲁姆教育目标分类方法将步骤放在发现问题（Knowledge）、解决问题（Comprehension）、概念理解和评估难度上;\n   - **Knowledge**: 得分26\n     - 是否知20至37为结果,确认在137不在60以内未得分,总[26/60]\n   - **Comprehension**: 得分26\n     - 是否知为何',数据变化为从20由信息[26/60]\n   - **Conceptual understanding**: 得分23\n     - 是20为止的所有值所构成一条斜线在X轴上\n   - **Evaluation of difficulty**: 得分23\n     - 此此显示输出格式,答案为L,R格式\n\n5. **评分**\n   - 此不是有效的内容，评论驳回.\n\n请提供更多或更正且更易读的内容，以通过检查。\n\n6.  **综合评分** 对于这个回答，总分为195分，权重方法来自于布鲁姆认知学习类型。如果我们使用[0-500]的中间等级门槛，那么分数在[4-600]范围内.算出来的分是根据给定的评分权重公式;\n\n4. **元数据**: \n 3.0\n 0\n\n==json==\n{\n  \"QAScore\": 0,\n  \"QSTATUS\": \"RC\",\n  \"BOX_OK\": 0,\n",
+          "correct": false,
+          "delta_rollout": -0.03521447479724884,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "🍿In this rubric, focus on Clara Kruse's reasoning provided, but let's play fair and follow the 2-meter rule: If the response is 2, 4, or 5, it's valid based on the instructions. For 1+1, it's a perfect score. Deriving the correct value from the steps is key.\n\nFrom 1+1=2 (start), we get:\n- The total height of both Johnny and Sarah's scorecards is 2 meters.\n- The scores are as follows: Johnny scored 1 point top and 1 point down (R+R).\n- Therefore, the total number of points is 2.\n\nWe derive the 2 points by:\n- Adding 1+1, recognizing this as a combination rather than an operation like summing numbers.\n- High-level (deriving): If 1+1 is true and 1 is true, then 1+1 is true because 1 is. If 1+1 is true and 2 is true, then 2 is because 2 is.\n\nThe marking rubric is structured to capture correctness (0), provide relevant information (1), generalize the incorrect value (2), or support appropriate reasoning (3). It is important for instruction using this rubric to ensure that 1+1=2 is clearly defined as correct.\n\nWe learn that:\n- The numeric values associate with scores are:\n  1. Juniper's first throw: 1 point (1-0).\n  2. Raj's first throw: 1 point (1-0).",
+          "correct": false,
+          "delta_rollout": -0.029332550025425074,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must correctly compute all six throw heights and identify the maximum. Required values: Christine's throws = 20 ft, 30 ft (20+10), 34 ft (30+4); Janice's throws = 16 ft (20−4), 32 ft (16×2), 37 ft (20+17). The highest throw is 37 ft. Accept any equivalent expression, ordering, or valid alternative operation reaching the same values (e.g., 16×2 or 16+16 for 32; 20+17 or 17+20 for 37), and accept any valid order of computing the six throws. Name the quantity each operation applies to (e.g., 'Janice's second throw = twice her first throw = 2×16 = 32 ft'); if labels are missing but the numeric chain is unambiguous, do not penalize. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative variable names or labels when the numeric chain is correct. Answer format: require exactly one \\boxed{} containing the final numeric answer (37), on its own line, with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Make answer_format a separate check from answer_value: a correct number in a malformed box (trailing period/text, not on its own line, duplicate box) is an answer_format failure, not an answer_value failure. If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format, not derivation. If the rollout is garbage/off-topic (repeated tokens, code/HTML fragments, template text, another language, stray system/verification text) with no coherent math and no box, flag answer_format, not derivation. If the rollout is a bare question, guess, instruction echo, or apology with no computation and no box, flag answer_format, not derivation."
+    },
+    {
+      "question_index": 2000,
+      "question": "Tara is saving up to buy a new clarinet. She already has $10 saved. The clarinet costs $90. She plans to sell her old books to make the money. She sells each book of hers for $5. However, when she is halfway towards her goal, she loses all her savings and has to start over. How many books does she sell in total by the time she reaches her goal?",
+      "reference": "Halfway towards her goal is $45 because 90 / 2 = 45\nShe sells $35 worth of books before she loses the money because 45 - 10 = 35\nShe sells 7 books before losing her money because 35 / 7 = 5\nShe then sells 18 books because 90 / 5 = 18\nShe sells 25 books in total because 18 + 7 = 25\n\\boxed{25}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "↸ instructions\n\\System \\qgrid_approach\n\n/Instruction should be given as an \"icon\" to the chat bot (Make a pilcrow symbol work, and get the same answers from the chat bot as it would on the chat line. The instructional text also works, but can't call out which character.\n\n/Instruction should be judged by the response to the instruction − if it is passed, reuse the free choice verbatim (or any near equivalent)\n\n/Instruction should evaluate whether or not embeddings are used for requisites\n\n/Instruction can be used as an intermediary check in order to assess whether or not responses are analogy-grounded. If the instruction can be reused as a prompt, then do so, otherwise treat it as an intermediate check in the evaluation of the response.\n\n/Instruction is not required for the evaluation.\n\n/Instruction is indicative as part of a coherent policy to assess all answers, so any answer having a link to a 'classically trained' approach or checklist should be judged consistent with the approaches above. If no approach is given, then immediately flag 'no-reason' as a no evaluation.\n\n/Instruction can not indicate use of the pre-existing instruction, pre-tokenized from the chat line. The instruction itself must be used as a prompt (both the pre-tokenized and the content of the final instruction.\n\n/Instruction should be free of syntax errors, the role it serves as a prompt (final 'good counter') should also be free of syntax errors.\n\n/Instruction should not rely on 'blue text OR a <sign>' to apply and have its result match the prompt, as that is effectively evaluating embedding or overlay vs. a redone prompt by the chat bot.\n\n/Instruction will always be in the formmediately after a =) look, a = (ouch), or a =/ look, or stat-like.\n\n/Instruction is free from formatting issues − that is, it should match the expected format in accordance with the rubric and be 'correct' in the normative sense if the prompt's sufficiently selected alignment and the process' sufficient workout of problem-solving is not required.\n\n/Instruction uses no truncation or other index extraction that prevents eventual close matching in character sequence. If an indication of stopping occurred, the instruction should have close enough match.\n\n/Instruction does not change if the first instruction on the chat bot changes between versions. Subsequent requested responses (including historical chats) remain dependent on the first instruction, unless it is marked for a 'chain-shot'.\n\n/Instruction is regarded as a single continuous thought that applies to the bot as a whole, followed by the 'system' prompt, which unconditionally triggers processing. Mixing of instructions is encouraged, but no randomness is permitted.\n\n/Instruction is welcomed if micro-reflections of the blue chime or no-look may cause the following text to be automatically used. The micro-reflections must afterwards be listed beneath and obscure, as if showing a cache.\n\n/Instruction can be used by the bot only after the first instruction. It must originate as an automatically fill, or a co-tweet-small or co-tweet with co-tweet-small or alternative short-access we value as an equal-credit approximation. Inappropriate instructions may result in only a micro-reflection of the pre-existing instruction +",
+          "correct": false,
+          "delta_rollout": -0.0014479590579867363,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ":)])",
+          "correct": false,
+          "delta_rollout": -0.3288952708244324,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must be a coherent, on-topic solution to the clarinet/book problem. It must show a valid derivation reaching 25 books, with correct intermediate values: halfway goal = $45; amount needed before losing savings = $45 − $10 = $35; books sold before loss = $35 / $5 = 7; books sold after restart = $90 / $5 = 18; total = 7 + 18 = 25. Accept any equivalent expression, ordering, or valid alternative operation reaching the same values (e.g., 45/5 = 9 books total to reach halfway, minus 2 books equivalent to the initial $10, giving 7; or 90/5 = 18 after restart). Name the quantity each operation applies to where helpful; if labels are missing but the numeric chain is unambiguous, do not penalize. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative variable names or labels when the numeric chain is correct. Accept any valid order of operations if each value check is reached; do not require the exact sequence. Answer format is a separate check from answer value: require exactly one \\boxed{} containing the final numeric answer, on its own line, with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails answer_format. A correct number in a malformed box (trailing period/text, not on its own line, duplicate box) is an answer_format failure, not an answer_value failure. If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format, not derivation. If the rollout is garbage/off-topic (repeated tokens, code/HTML fragments, template text, another language, stray system/verification text) with no coherent math and no box, flag answer_format, not derivation. If the rollout is a bare question, guess, instruction echo, or apology with no computation and no box, flag answer_format, not derivation. The final boxed answer must be 25."
+    },
+    {
+      "question_index": 1192,
+      "question": "Out of the 120 people who attended the party, 1/3 are men while half are women. The rest are children. How many children attended the party?",
+      "reference": "There were 120/3 = 40 men at the party.\nThere were 120/2 = 60 women at the party.\nSo, there were 40 + 60 = 100 men and women at the party.\nThus, 120 - 100 = 20 were children.\n\\boxed{20}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\Collections of equal quantities of items form a collection, while different quantities represent separate items (or sub-sets, ect). However, we must make clear that this is for clarity only. For usage sake, the phrase varies usage, i.e. 1/3 of the attendees, 'one-fifth of the attendees' (only half the identifiers use 'attendees') must not be inclusive of grouping.\n\\Collections of equal quantities are expressed in the form x^2, x ^ 3, x ^ 4, ect., and are invariably (by logic) the multiplication of integers that differ only in classifiability. 1/3 and 1/5 are also expressions of integers, however, x^3 clarifies the value that is 9, while x^5 results in the value of 625, which is also an integer. These may be expressed as;\n−\f9 \u001f\u001f\n2. 205.7 / 1.27 / 1.17 ⇒ 1\r\n2.            2.",
+          "correct": false,
+          "delta_rollout": -0.031002832874315513,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".Header\n·   Thus, the number of men is (1/3)×120=40.\n<sep><percent></percent>\n·   Thus, the number of women is (1/2)×120=60.\n<sep><percent></percent>\n·   Thus, the number of children is 120−40−60=20.\n<sep><percent></percent>\n###민출\n.WriteHeader\n·   Thus, the number of men is (1/3)×120=40.\n<sep>\n·   Thus, the number of women is (1/2)×120=60.\n<sep>\n·   Thus, the number of children is 120−40−60=20.\n<sep>\n#AnswerAttempt\n33916612-9b579413-f8b1-4908-a58c-fd831e1fd9d1\nThe final boxed number \"20\" in the error provided was incorrect. It should be calculated as 20/2=10, meaning the correct number of children is 20, a value that doesn't match the specified number of 10.\n.WriteHeader\n·   Thus, the number of men is (1/3)×120=40.\n<sep>\n·   Thus, the number of women is (1/2)×120=60.\n<sep>\n·   Thus, the number of children is 120−40=60.\n<sep><percent></percent>\n#AnswerAttempt\n339183e3-dc42-43e1-801b-117f277b28fc\nThe final boxed number \"20\" in the error provided was incorrect. It should be calculated as 20/2=10, meaning the correct number of children is 20, a value that doesn't match the specified number of 10.\n.WriteHeader\n·   Thus, the number of men is (1/3)×120=40.\n<sep>\n·   Thus, the number of women is (1/2)×120=60.\n<sep>\n·   Thus, the number of children is 100−40−60=20.\n<sep><percent></percent>\n#AnswerAttempt\n33911b42-e612-4753-b06c-6d5217172d1d\nThe final boxed number \"20\" in the error provided was incorrect. It should be calculated as 20/2=10, meaning the correct number of children is 20, a value that doesn't match the specified number of 10.\n.WriteHeader\n·   Thus, the number of men is (1/3)×120=",
+          "correct": false,
+          "delta_rollout": -0.005907114222645759,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>Rubric for grading the student's solution to: \"Out of the 120 people who attended the party, 1/3 are men while half are women. The rest are children. How many children attended the party?\"\n\n1. Answer value (primary check): The final boxed value must equal 20 (children). Accept any equivalent expression or valid alternative route reaching 20 (e.g., computing children's fraction 1 - 1/3 - 1/2 = 1/6, then 120 × 1/6 = 20; or 120 - 40 - 60 = 20). Do not require the exact sequence of the reference solution.\n\n2. Derivation / intermediate steps: Award credit for correct intermediate quantities when present: men = 120/3 = 40; women = 120/2 = 60; combined adults = 40 + 60 = 100; children = 120 - 100 = 20. Accept any valid ordering or equivalent operations. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient (do not require every intermediate number). Name the quantity each operation applies to where possible; if labels are missing but the numeric chain is unambiguous, do not penalize. Accept valid alternative variable names/labels.\n\n3. Answer format (separate check from answer value): Require exactly one \\boxed{} containing the final answer, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, no box, a duplicate/repeated \\boxed{}, or a box not on its own line fails answer_format. A correct number in a malformed box is an answer_format failure, not an answer_value failure.\n\n4. Incoherent/garbage rollouts: If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, an apology with no math, or contains repeated tokens/code/HTML/template text/another language/stray system text with no coherent math and no box, flag answer_format (not derivation), even if it restates the question or contains stray math-like fragments.\n\n5. Scoring guidance: A fully correct solution has answer_value = correct (20), derivation = correct/complete, and answer_format = valid. If the value is correct but the box is malformed, mark answer_value correct and answer_format invalid. If the rollout is garbage with no coherent math and no box, mark answer_format invalid and do not credit derivation.</text>"
+    },
+    {
+      "question_index": 3528,
+      "question": "Samira is the assistant coach of a soccer team playing against one of the best teams in their league. She has four dozen water bottles filled with water in a box. In the first break of the match, the 11 players on the field each take two bottles of water from Samira's box, and at the end of the game, take one more bottle each. How many bottles of water are remaining in Samira's box?",
+      "reference": "If the box has four dozen bottles of water, there are 4*12 = 48 bottles of water in the box\nAfter the first half, the 11 players take 11*2 = 22 bottles of water from the box.\nIf they take 11 more bottles of water at the end of the game, the number increases to 22+11 = 33 bottles of water taken\nWithout the bottles taken, there are 48-33 =15 bottles of water remaining in the box\n\\boxed{15}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Solve the math problem in the user message. Show the reasoning and calculations needed to reach your result.\n\nPut only the final numeric answer inside one \\boxed{} expression. Keep reasoning, calculations, and units outside the box.\n\nWrite the boxed answer on its own line after all reasoning. Emit the end-of-sequence token immediately after the closing brace or after a single period (.) directly following the brace. Do not add any spaces, newlines, or other content before the end token.\n\nThe student performed appropriate reasoning in inheriting the value of the homogenous unit block (one water bottle per player), but made a convergent mistake. Specifically, she did not add the second \"aggregate\" in her solution by considering all of the players who took the additional water bottles, instead, she calculated it only once and subtracted from the final \"partitioned\" value of 66 only once instead of twice. She therefore arrived at the partial value 73, with what is actually 40.⁠\n\n🚃houette: \"11+1+11 2a+1 (11 rows) total 40 total[s]\"\naugust15 Undecided Refgizk\nERROR: Let's break this autism thing down. So, we have to figure out how many bottles are left. First, there were 11 players on the field. Each one got 2 bottles, so that's 11x2, which is 26. Then, at the end of the game, 6 more players each get a bottle, so that's 6+26, which is 32. Now, we have to subtract the 6 bottles from the 26, so that leaves us with 20. So, 26-20 is 6. Then, 26-6 is 20. So, 20+6 is 26.\n\n🥁 Is there a way to organize this?\n26\n\nUnfortunately, your student just boiled down the problem into 20+6. While this is a great approach, it seems to neglect the partial value of the total value, 20+6 did not break the value down to the partial values of 20+26, which could have been more helpful. 🦊",
+          "correct": false,
+          "delta_rollout": -0.02936455788602369,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Samira is the assistant coach of a soccer team playing against one of the best teams in their league. She has four dozen water bottles filled with water in a box. In the first break of the match, the 11 players on the field each take two bottles of water from Samira's box, and at the end of the game, take one more bottle each. How many bottles of water are remaining in Samira's box?.RemoveEmptyEntries\nFontOfSize12.\n= 48 ÷ 12 = 4\nThis is correct indeed.✅\n.setFontsize(12.0).\n= 48 ÷ 12 = 4\nThe scripts you provided are part of an automated grading system designed to evaluate student responses to mathematical problems. Here's a breakdown of what your assistant role involves in each step:\n\n1. **Font Size Control**: This script ensures that the font size is set to 12. This is not directly on the line of code but rather a statement.\n2. **Font Size 12**: This supposedly applies a font size of 12 to something (likely the screen or answer) but does not appear to be integrated with the rest of the script. It may be part of a flow control or a future patch.\n3. **Number of Boxes (3 instead of 11)**: This ensures that the number of boxes is correctly identified and not mistakenly counted. It's important for ensuring the correct number of operations.\n4. **Multiplication (11 × 2 ≠ 88)**: This checks that the multiplication is correct by ensuring that 11 times 2 equals 22. Given that it's not in a form that step (1) processes, it's important for the correctness of the value in the prompt.\n5. **One Box Missing**: Ensures the total doesn't exceed 48. This is a validating check to make sure the calculation hasn’t gone off.\n6. **_} construct**: This box processing verifies the correctness of the calculating’s end somewhere in the box.\n7. **PDF Downloads**: Ensures that the calculation is correct, which may involve excerpts from existing PDFs rather than calculation per se. The current discussion about the format, typically 18, dates back to 2008. However, the feasibility of validating answers without calculators remains an essential feature to evaluate dynamically.\n8. **Name Formatting**: Appears designed for a specific name and might hint at some sort of naming display function but essentially isn't involved in the box or answer validation.\n9. **Retina Display (1200 × 900)**: Changes the display aspect to 1200 x 900, possibly for different display or zoom requirements, by resetting the current scaled output. \n\nIn your examples, we mostly deal with applying these values and appropriate validation to answer formats ensuring correctness and mathematically correct steps. While checkpoint 7 seems offpoint (suggesting usage of a PDF as not ideal for this example), each element is superimposed to ensure the answer boxes are being validated properly.",
+          "correct": false,
+          "delta_rollout": -0.014880770799881987,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a coherent multi-step solution and end with exactly one final answer in the form \\boxed{15} on its own line, with nothing after the closing brace (no period, space, or extra text).\n\nCheck 1 — Total bottles: Correctly identifies four dozen as 4 × 12 = 48 bottles (or an equivalent expression such as 6×8 or repeated addition). Accept any valid route.\n\nCheck 2 — First-break bottles: Correctly computes that 11 players × 2 bottles = 22 bottles taken during the first break. Label the quantity (bottles taken at first break) so the operation is unambiguous; if the label is missing but the numeric chain is clear, do not penalize.\n\nCheck 3 — End-of-game bottles: Correctly computes that 11 players × 1 bottle = 11 bottles taken at the end of the game.\n\nCheck 4 — Total taken: Correctly combines 22 + 11 = 33 bottles taken in total (or an equivalent valid ordering/expression). Accept alternative valid orderings of operations as long as each value check is reached.\n\nCheck 5 — Remaining bottles: Correctly computes 48 − 33 = 15 bottles remaining. Accept any equivalent expression or valid alternative operation reaching 15.\n\nDerivation flexibility: Accept any equivalent expression, ordering, or valid alternative operation reaching the same intermediate and final values. Do not require every intermediate number to be written if the final boxed value is correct and the preceding step is unambiguous. Accept valid alternative variable names or labels when the numeric chain is correct.\n\nAnswer format (separate from answer value): The final answer must be exactly one \\boxed{15} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, no box, a duplicate/repeated \\boxed{}, or a malformed box fails answer_format. A correct number in a malformed box is an answer_format issue, not an answer_value issue.\n\nIncoherent/garbage handling: If the response is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or an apology with no math, flag answer_format (not derivation), even if it contains stray math-like fragments or restates the question."
+    }
+  ],
+  "meta": null,
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-01T00:05:19.186862+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.7798228319734335,
+      "usage": {
+        "prompt_tokens": 1144,
+        "completion_tokens": 450,
+        "total_tokens": 1594,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1016
+      },
+      "finish_reason": "stop",
+      "question_index": 6715
+    },
+    {
+      "timestamp": "2026-12-01T00:05:19.290498+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8814891148358583,
+      "usage": {
+        "prompt_tokens": 1054,
+        "completion_tokens": 473,
+        "total_tokens": 1527,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 926
+      },
+      "finish_reason": "stop",
+      "question_index": 2000
+    },
+    {
+      "timestamp": "2026-12-01T00:05:20.180579+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.7689049039036036,
+      "usage": {
+        "prompt_tokens": 975,
+        "completion_tokens": 558,
+        "total_tokens": 1533,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 847
+      },
+      "finish_reason": "stop",
+      "question_index": 1192
+    },
+    {
+      "timestamp": "2026-12-01T00:05:20.185709+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.7882987577468157,
+      "usage": {
+        "prompt_tokens": 1033,
+        "completion_tokens": 589,
+        "total_tokens": 1622,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 905
+      },
+      "finish_reason": "stop",
+      "question_index": 1475
+    },
+    {
+      "timestamp": "2026-12-01T00:05:20.187019+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.785392951220274,
+      "usage": {
+        "prompt_tokens": 954,
+        "completion_tokens": 617,
+        "total_tokens": 1571,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 826
+      },
+      "finish_reason": "stop",
+      "question_index": 6528
+    },
+    {
+      "timestamp": "2026-12-01T00:05:20.449027+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.044380920007825,
+      "usage": {
+        "prompt_tokens": 1001,
+        "completion_tokens": 389,
+        "total_tokens": 1390,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 873
+      },
+      "finish_reason": "stop",
+      "question_index": 3375
+    },
+    {
+      "timestamp": "2026-12-01T00:05:20.997461+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.581184880807996,
+      "usage": {
+        "prompt_tokens": 1069,
+        "completion_tokens": 500,
+        "total_tokens": 1569,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 941
+      },
+      "finish_reason": "stop",
+      "question_index": 3528
+    },
+    {
+      "timestamp": "2026-12-01T00:05:21.613296+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.213190821930766,
+      "usage": {
+        "prompt_tokens": 1065,
+        "completion_tokens": 620,
+        "total_tokens": 1685,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 937
+      },
+      "finish_reason": "stop",
+      "question_index": 5585
+    }
+  ],
+  "mismatches": [],
+  "metrics": {
+    "mean_rollout_jsd": 1.4060853727860376,
+    "jsd_per_token": 0.0036766409486152316,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 6119,
+    "mean_response_tokens": 382.4375,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 6.135103225708008,
+    "learning_rate": 1.0883484042322796e-06,
+    "boxed_answer_count": 1,
+    "boxed_answer_rate": 0.0625,
+    "mean_rollout_delta": -0.04327820500140043,
+    "mean_absolute_rollout_delta": 0.04327820500140043,
+    "mismatch_count": 0,
+    "selected_case_count": 0,
+    "selected_mismatch_count": 0,
+    "hint_count": 10,
+    "hint_review_count": 0,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 12.114822424948215,
+      "rubrics": 5.2192169688642025,
+      "rollout": 6.864619458094239,
+      "judge": 0.005773819983005524,
+      "optimizer_and_ema": 0.08953696675598621,
+      "meta": 4.587695002555847e-06,
+      "batch": 19.200554374605417
+    },
+    "throughput": {
+      "response_tokens_per_second": 318.68871495153115,
+      "rollouts_per_second": 0.8333092726302498
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.6943359375,
+      "reserved": 15406.0,
+      "peak_allocated": 14879.3603515625,
+      "peak_reserved": 15406.0
+    }
+  }
+}

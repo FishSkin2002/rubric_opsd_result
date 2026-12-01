@@ -1,0 +1,564 @@
+{
+  "schema_version": 2,
+  "step": 116,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a specific computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, state which quantity each operation applies to (e.g., daily visits, not monthly) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01).",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep independent of value checks. Applies to any rollout with a well-formed box requirement.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order.",
+    "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 4511,
+      "question": "Gerald brings chocolate bars to school for his class to share. Each bar contains 8 squares. He brings 7 total bars. His teacher says that for every bar he brings, she will bring two more identical ones. There are 24 students in class. How many squares of chocolate does each student get?",
+      "reference": "The teacher brings 14 bars to school because 7 x 2 = 14\nThere are 21 total bars of chocolate because 7 + 14 = 21\nThere are 168 total squares of chocolate because 21 x 8 = 168\nEach student gets 7 squares because 168 / 24 = 7\n\\boxed{7}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "7 X 2 = 14 BARS OF CHOCOLATE\n14 * 8 = 112 SQUARES\n\\boxed{56}",
+          "correct": false,
+          "delta_rollout": -0.11011012395222981,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The teacher brings 7 × 2 = 14 bars of chocolate in total. Gerald and the teacher’s contributions to the total amount of chocolate are 7 + 14 bars of chocolate, which is a total of 21 bars. There are 24 − 3 students, which is 21 students once Gerald and his teacher have started eating. The total number of chocolate squares is 8 × 21 = 168 chocolate squares. The number of chocolate squares each student will get is 168 ÷ 21 = 8 chocolate squares. The answer is 8.\n\nAnswer: \\boxed{8}\n\nמעונ",
+          "correct": false,
+          "delta_rollout": -0.025194794592196052,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. Teacher's bars: The rollout determines the teacher brings 14 bars (7×2=14). Accept any equivalent expression or ordering that reaches the same value (e.g., 2×7, 7+7).\n\n2. Total bars: The rollout determines there are 21 total bars (7+14=21). Accept any equivalent expression or ordering that reaches the same value (e.g., 7×3=21, 14+7).\n\n3. Total squares: The rollout determines there are 168 total squares (21×8=168). Accept any equivalent expression or ordering that reaches the same value (e.g., 8×21, 7×8+14×8=168). If this intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. Per-student squares: The rollout determines each student gets 7 squares (168/24=7). Accept any equivalent expression or ordering that reaches the same value (e.g., 168÷24, 21×8÷24, 7×8÷24×3).\n\n5. Answer format: The final numeric answer must appear inside a single \\boxed{} on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format (trailing text/period, no box, or malformed box) fails this check and is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 6265,
+      "question": "Hunter needs to make a square patch of land whose perimeter is twice as large as a rectangular patch of land. If the rectangular patch of land has a length of 400 feet and a width of 300 feet, calculate the length of one side of the square patch of land.",
+      "reference": "If the rectangular patch of land measures 400 feet by 300 feet, the total length around it or its perimeter is given by 2 * 400 + 2 * 300 = 800 + 600 = 1400\nThe square patch's perimeter is double that length, so it's 1400 * 2 = 2800\nSince the square has four equal sides, one side of the square patch of land will have a length of 2800/4 = 700 feet\n\\boxed{700}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, we need to find the perimeter of the rectangular patch of land first. The formula for the perimeter of a rectangle is 2(length + width), so the perimeter of the rectangular land is 2(400 + 300) = 800 feet. Since the perimeter of the square patch is twice the perimeter of the rectangular patch, the perimeter of the square patch is 800 × 2 = 1600 feet. Since all four sides of a square are equal and the formula for the perimeter of a square is 4(side), we can find the side length of the square patch of land by dividing the perimeter by 4, which gives us 1600 ÷ 4 = 400 feet. Therefore, the length of one side of the square patch of land is 400 feet.뺄\n⤫\n CharSequenceDoTextInputActivity의 onMessage 시스템 테스트를 위해 \"Hello world\" 데이터베이스 내에 삽입한값 확인, 입력 된것 대조를 해줘\n 1. 서버 트리거 수신\n 1.1 거래서 서블릿 (covent.nexs.com)\n 1.1.1 covent.nexs.com 안드로이드 앱을 누르면 AndroidPac covent.nexs.com 안드로이드 인증서 생성 (인증서 공개)\n 1.1.2 AndroidPac 공개 인증서를 활용하여 HTTPS 서버를 설정한다.\n 1.1.3 MySQL db http://localhost:3306 (이때 Port 3306를 남기고 FuturePlanUrdelink Server.exe 밑에서 'Localhost\\' 바꿔야 된다.)\n 1.1.4 애플리케이션 애셋 백업을 위한 포털 서버가 필요한 세션이기를 나타내면서 반드시 기존에 실행 중인 con Covent.vera.verum.cn 포털 서버로 어댑터 종료 후 OnRep/OffRep 가준다.\n 1.1.5 애플리케이션이 Conennial South Korea ePacket Portal for Android를 실행하면 Hive Data Backend Path를 만들고 Thrift Server를 실행하게 된다. Application server가 가진 Perplan Address 및 Hive Thrift Server를 Admin Console & Hive ADF Adapter 설명 관리하여 행일꾼 수행중인 ADF 하둡 데이터베이스를 생성하고 수행 중에 값 변경하면 에러 상황 발생하는 시작 메서드가 된다. EPacketMSI ePacketMsiResolver에서 DF Adapter를 참조하여 서블릿이 실행되고 Hive ADF가 알림 서버에 대스리버트참여상을 соверш게 된다. Admin Console 기능을 통해 BeeData ADF 데이터베이스를 생성하며 스트림 처리를 실행하는 구조가 된다.\n 1.1.6 con empty 값을 찾고 uri에으부서용소 게",
+          "correct": false,
+          "delta_rollout": -0.015399378538131715,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve this problem, follow these steps:\n\n📨Start by calculating the perimeter of the given rectangular patch of land.\n\nThe perimeter \\( P \\) of a rectangle is calculated using the formula:\n\n\\[\nP = 2 \\times (length + width)\n\\]\n\nFor the rectangular patch, \\( length = 400 \\) feet and \\( width = 300 \\) feet. Therefore,\n\n\\[\nP = 2 \\times (400 + 300) = 2 \\times 700 = 1400 \\text{ feet}\n\\]\n\n📨Next, find the perimeter of the square patch of land, which is twice the perimeter of the rectangle.\n\nSince the square patch has a perimeter that is twice the rectangular patch,\n\n\\[\nSquare\\_Perimeter = 2 \\times 1400 = 2800 \\text{ feet}\n\\]\n\n📨Finally, calculate the length of one side of the square patch.\n\nThe perimeter of a square is calculated using the formula:\n\n\\[\nSquare\\_Perimeter = 4 \\times side\n\\]\n\nLet's denote the side length of the square as \\( side_S \\). We solve for \\( side_S \\):\n\n\\[\nside_S = \\frac{Square\\_Perimeter}{4} = \\frac{2800}{4} = 700 \\text{ feet}\n\\]\n\nSo, the length of one side of the square patch of land is:\n\n\\[\nside_S = 700 \\text{ feet}\n\\]\n\nNow, let's box the answer with \\(\\boxed{\\):",
+          "correct": false,
+          "delta_rollout": -0.006149185312402857,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Rectangular perimeter check**: The rollout must compute the perimeter of the 400 ft × 300 ft rectangle as 1400 ft (e.g., 2×400 + 2×300 = 1400, or 2×(400+300) = 1400). Accept any equivalent expression or ordering that reaches 1400.\n\n2. **Doubled perimeter check**: The rollout must compute the square's perimeter as twice the rectangle's perimeter, yielding 2800 ft (e.g., 1400×2 = 2800). Accept any equivalent expression or ordering that reaches 2800.\n\n3. **Side length check**: The rollout must divide the square's perimeter by 4 to get the side length, yielding 700 ft (e.g., 2800/4 = 700). Accept any equivalent expression or ordering that reaches 700. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer format check**: The final answer must be a single numeric value inside \\boxed{} on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format (trailing text/period, no box, or malformed box) fails this check but should not be counted as a value error. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag this check."
+    },
+    {
+      "question_index": 4340,
+      "question": "Claudia offers art classes to kids and charges $10.00 for her one-hour class.  If 20 kids attend Saturday’s class and half that many attend Sunday’s class, how much money does she make?",
+      "reference": "Sunday’s class is half the size of Saturday’s class with 20 kids so Sunday has 20/2 = 10 kids\nShe has 20 kids on Saturday and 10 kids on Sunday for a total of 20+10 = 30 kids\nShe charges $10.00 per kid and teaches 30 kids over the weekend so she makes 10*30 = $300.00\n\\boxed{300}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "20 kids attend Saturday's class, so she charges $10 * 20 = $200 for Saturday's class.\n10 kids attend Sunday's class, so she charges $10 * 10 = $100 for Sunday's class.\nShe makes a total of $200 + $100 = $300.\nThe answer is \\boxed{300}.",
+          "correct": true,
+          "delta_rollout": 0.011271587733564705
+        },
+        {
+          "rollout_index": 1,
+          "text": ".SetBool\n.SetInt32(15)\n容洗胳膊和悪い間振のう性就日の余年以来てもえん． 其间是有22年的假期，今年前今年一月就会十四日计划结婚．近期会搬一月一或二的日}.\n说明今年的老家. 買七今天举一月里放烂口乘坐神发挥了上的CIALIZED at. 绵に関.\n墨⓿⃟墨⓿⃟墨⓿⃟墨⓿⃟墨⓿⃟墨⓿⃟墨⓿⃟墨⓿⃟墨⓿⃟”background-color:#fff2e670cilacious whole实体难以笔画. contain. font-size:12px;border:solid.connot}}\n容不是的看法，痛嫌合同之中\n容西遅ら動作。对学生帮助明显\n容生はというに兩人が戸主\nción，融に不上节品目の守させろ死回るごので当$}\n容次ユーザが。\n容使うことはばく規生水面..\n扁2…\n容的母亲看到了他怎么会是已经四岁的子女呢．\n容前几天他说有什么理由要求还是得不小的\n或只好了一完了。前任了个\n花中虽有意无（每天他恰巧在其窗外不见的\n业本學分材（意定律纯粕份和颜色料推荐中心）\n源于命凯先生次任丈夫认•不低于学期学术未么会发生\nبة，国2一. 事3认認\nしか\n差异などです売り覚しくして残つもたらも感じら、た\nくらなくがらない\nお一子グルヨ日本の変躯議\n如根今際起こしたのは二択とされているのがが，その既且」\n命\nことどめして。.貴増勢身を故り去り次孫差使の推定しさだつの\nろに。るぐたしながらある虫，我的孔甲病死が荒。\n容多少生のにまびよる件\n国さ公古な本郷舞因りでなれば年少\nセ赤ば\n到したものを、余，うよう厨房にしたとつ\n說お仕事、電棍猫顔らの评て踊出冷\n彩た新聞全总\nListSpacesAndWriteSpacedLines一句话回复\n生命如此短暂。\n坚持到底的价值。\n我喜欢坚持✊",
+          "correct": false,
+          "delta_rollout": -0.009706182933989026,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Saturday attendance check**: The response must establish that 20 kids attend Saturday's class (given directly). Accept any equivalent statement or ordering that reaches this value.\n\n2. **Sunday attendance check**: The response must compute Sunday's attendance as half of Saturday's, yielding 10 kids (20/2=10). Accept any equivalent expression or ordering that reaches the same value (e.g., 0.5×20=10).\n\n3. **Total attendance check**: The response must compute the total number of kids over the weekend as 30 (20+10=30). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Total earnings check**: The response must compute total money as $300 (10×30=300). Accept any equivalent expression or ordering that reaches the same value (e.g., 10×20+10×10=300). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format (trailing text/period, or no box) fails this check, independent of the value checks. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag this check."
+    },
+    {
+      "question_index": 536,
+      "question": "In the baking contest, three times as many people voted for the unicorn cake compared to the witch cake, and the number of votes for the dragon cake was 25 more than the number of votes for the witch cake. If 7 people voted for the witch cake, how many votes were cast total?",
+      "reference": "First find the number of votes for the unicorn cake: 7 votes * 3 = 21 votes\nThen find the number of votes for the dragon cake: 25 votes + 7 votes = 32 votes\nThen add the number of votes for each cake to find the total number of votes: 21 votes + 32 votes + 7 votes = 60 votes\n\\boxed{60}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Here's the step-by-step reasoning: system\nThe number of votes for the unicorn cake is 3 × 7 = 21 people. The number of votes for the dragon cake is 7 + 25 = 32 people. The total number of votes cast is 21 + 7 + 32 = 60 people. system\nLet's start by calculating the number of votes for the unicorn cake. Since the problem states that there are three times as many votes for the unicorn cake compared to the witch cake, and the witch cake received 7 votes, the number of votes for the unicorn cake is 7 × 3 = 21 people. system\nNext, the number of votes for the dragon cake is determined by adding 25 to the number of votes for the witch cake. Since the witch cake received 7 votes, the number of votes for the dragon cake is 7 + 25 = 32 people. system\nFinally, to find the total number of votes cast, we add the number of votes for all three cakes together. The total number of votes is 21 (unicorn) + 7 (witch) + 32 (dragon) = 60 people. system\nThus, the total number of votes cast in the contest is \\boxed{60}.",
+          "correct": true,
+          "delta_rollout": -0.035851798763344
+        },
+        {
+          "rollout_index": 1,
+          "text": "一. Let's first define the **number of votes for the unicorn cake** as **3W** because the unicorn cake was voted on by three times as many people as the witch cake.\n二. Let's then find out how many votes the dragon cake got. Let's use **W** for the number of votes the witch cake took. So the number of votes the \ndragon cake took is **25 + W**.\n三. Alright now, let's find out the total number of votes. So we will add up all of these values to get the total for the contest. Let's do this step by step.\n1. The number of votes for the witch cake was **W**.\n2. That makes the number of votes for the unicorn cake 3W.\n3. Lastly, we have 25 more votes for the dragon cake than we did for the witch cake, so, that's 25 + W.\n4. Now go ahead and add all three up: W + 3W + (25 + W). This simplifies to 5W + 25.\n5. Ahh, okay! Since it was told that we had 7 votes for the witch cake, we can plug that number in and find our total!\n6. V = 5(7) + 25 = 35 + 25 = 60. So, the total number of votes cast in the contest is **60**.",
+          "correct": false,
+          "delta_rollout": -0.02089640498161316,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Witch cake votes (value check):** The rollout identifies that 7 people voted for the witch cake (given directly). Accept any equivalent statement or ordering that reaches this value.\n\n2. **Unicorn cake votes (value check):** The rollout computes the unicorn cake votes as 3 × 7 = 21 (or any equivalent expression/ordering reaching 21). Accept valid alternative operations or orderings that yield 21.\n\n3. **Dragon cake votes (value check):** The rollout computes the dragon cake votes as 25 + 7 = 32 (or any equivalent expression/ordering reaching 32). Accept valid alternative operations or orderings that yield 32.\n\n4. **Total votes (value check):** The rollout sums the three quantities to obtain 21 + 32 + 7 = 60 (or any equivalent expression/ordering reaching 60). Accept valid alternative orderings or operations that yield 60. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer format:** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks; a correct numeric answer in the wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 312,
+      "question": "Farmer Brown raises emus, large birds. His flock has a total of 60 heads and legs. How many emus are in his flock?",
+      "reference": "Each emu has 1+2=3 heads and legs.\nThen the flock has 60/3=20 animals.\n\\boxed{20}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Farmer Brown raises emus, large birds. His flock has a total of 60 heads and legs. How many emus are in his flock?居\n居user\nFarmer Brown raises emus, large birds. His flock has a total of 60 heads and legs. How many emus are in his flock?居\n居assistant\nFarmer Brown raises emus, large birds. His flock has a total of 60 heads and legs. To solve this problem, we'll follow these steps:\n1. Assume that \"heads and legs\" refer only to the heads and legs of emus, since adult emus do not have feet. This assumption is only necessary for starting calculations, as we are given a statement about the number of heads and legs, not feet.\n2. Subtract the number of heads from the total number of heads and legs to find the number of legs. Points: 1\n   60 (total heads and legs) - 60 (heads) = 60 legs\n3. Divide the total number of legs by 2 to find the number of emus. Points: 1\n   60 legs ÷ 2 = 30 emu\n\n*** ** **上海**箱我去买这个 这个好像过时了，我们可以怎样？优质装酱你试着问问客户能给多少定销你要看好。\n什么意思 啇\n居helper\n居invariant\n居assistant\n居resident\n居married\n居matrix\n居file\n居frank\n居friend\n居father\n\n居helperologist\n\n\n居record\n居resident\n居boy\n居brother\n居brary\n居bird\n居easy\n居education\n居elevation\n居else\n居elf\n居educational\n居economic\n居economic\n居economic\n\n居daemon\n居elder\n居eligibility\n居ellipse\n居enclose\n居enclosure\n居enemy\n居energy\n居index\n居inert\n居ingestion\n居intelligent\n居integrated\n居insecure\n居institutionalized\n居institutionalized\n居intelligence\n居intelligence\n\n居knownworker\n\n居near\n居north\n居model\n居molecule\n居moral\n居morality\n居morphilic\n居morprose\n居morphology\n居mortality\n居mortuary\n居morality\n居growth\n居mortality\n居mortuary\n居natalism\n\n居non\n居native\n居nuclear\n居nuclear\n居nausea\n居nalism\n居nanoscale\n居nanoscale\n居narcotic\n居national\n居narrative\n居neer\n居nerve\n居network\n居neutropenic\n居neutralization\n居neuron\n\n居reahaooster\n居remittent\n居rent\n\n居resident\n居resilient\n居resist\n居resource\n\n居resident\n居dog\n居dough\n居delicate\n居decrypt\n居dob\n居date\n居dermapotamus\n居d",
+          "correct": false,
+          "delta_rollout": -0.011781004816293716,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "In Farmer Brown's flock, with each emu having 1 head and 2 legs, the total number of heads and legs is given as 60. We can use the equation for the total number of legs and heads, which is ($H_L$) + ($2*H_L$) = $60$. Solving for $H_L$, we get $3*H_L$ = $60$. Dividing throughout by 3, we find $H_L$ = $60/3$ = $20$. Therefore, the number of emus in Farmer Brown's flock is $H_L$ = $\\boxed{20}$.",
+          "correct": false,
+          "delta_rollout": -0.0003504999305890954,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Derivation check — heads-and-legs per emu:** The response must establish that each emu contributes 3 to the total count of heads and legs (1 head + 2 legs = 3). Accept any equivalent expression or ordering that reaches the same value (e.g., 2+1=3, or stating \"one head and two legs per emu, so 3 per bird\").\n\n2. **Derivation check — number of emus:** The response must divide the total count by the per-emu count, yielding 20 emus (60/3=20). Accept any equivalent expression or ordering that reaches the same value (e.g., 60÷3, 60×(1/3), or repeated subtraction). If the intermediate per-emu value is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Answer value check:** The final boxed value must be 20 (the number of emus). Accept any equivalent numeric representation of 20.\n\n4. **Answer format check:** The final answer must appear as \\boxed{20} on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks; a correct numeric answer in the wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation."
+    },
+    {
+      "question_index": 4287,
+      "question": "Carmen is preparing dinner plates for a row of customers at the counter in a diner. She likes to put a couple of sprigs of parsley on each plate for decoration. However, she is very low on parsley and doesn't have enough to even put 1 sprig on every plate, so she needs to break several of the parsley sprigs in two to make 2 smaller ones to stretch them out. If she decorates 8 plates with one whole parsley sprig and 12 plates with 1/2 a sprig each, how many sprigs of parsley does she have left if she started with 25?",
+      "reference": "Carmen decorates 8 plates with 1 whole sprig of parsley, 8 plates x 1 parsley sprig each = 8 parsley sprigs.\nShe also decorates 12 plates with 1/2 a sprig each, 12 x 1/2 = 6 parsley sprigs.\nShe started with 25 parsley sprigs and has used 8 + 6 = 14 parsley sprigs.\nAfter using 14 parsley sprigs, she has 25 - 14 = 11 sprigs left.\n\\boxed{11}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem step-by-step:\n1. First, calculate the total number of sprigs used decoratively:\n   - 8 plates with 1 whole sprig: \\(8 \\times 1 = 8\\) sprigs\n   - 12 plates with 1/2 sprig each: \\(12 \\times 0.5 = 6\\) sprigs\n   - Total sprigs decorated: \\(8 + 6 = 14\\) sprigs\n\n2. Next, find out how many sprigs were initially available:\n   - Starting with 25 sprigs.\n\n3. Subtract the used sprigs from the total sprigs:\n   - Sprigs left: \\(25 - 14 = 11\\) sprigs\n\nTherefore, the final answer is:\n\\boxed{11}",
+          "correct": true,
+          "delta_rollout": -0.023747343766061885
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Calculate the number of sprigs used for decoration:\n   - 8 plates × 1 sprig/plate = 8 sprigs (for whole sprigs)\n   - 12 plates × 0.5 sprigs/plate = 6 sprigs (for half sprigs)\n2. Calculate the total number of sprigs used:\n   - 8 sprigs + 6 sprigs = 14 sprigs used\n3. Calculate the number of sprigs remaining:\n   - 25 sprigs - 14 sprigs = 11 sprigs remaining",
+          "correct": false,
+          "delta_rollout": -0.02366620204487785,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Whole-sprig plates check**: The response must correctly compute that 8 plates × 1 sprig each = 8 sprigs used. Accept any equivalent expression or ordering that reaches 8.\n\n2. **Half-sprig plates check**: The response must correctly compute that 12 plates × 1/2 sprig each = 6 sprigs used. Accept any equivalent expression or ordering that reaches 6.\n\n3. **Total used check**: The response must correctly compute total parsley used as 8 + 6 = 14 sprigs. Accept any equivalent expression or ordering that reaches 14.\n\n4. **Remaining check**: The response must correctly compute remaining parsley as 25 − 14 = 11 sprigs. Accept any equivalent expression or ordering that reaches 11.\n\n5. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n6. **Answer value check**: The final boxed value must be 11.\n\n7. **Answer format check**: The boxed answer must appear on its own line as \\boxed{11} with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This is independent of the value check, so a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n8. **Incoherence check**: If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 3493,
+      "question": "Gary counted the number of whiskers on the faces of his two cats.  Princess Puff has 14 whiskers, while Catman Do has 6 less than twice the number of whiskers as Princess puff.  How many whiskers does Catman Do have?",
+      "reference": "Twice the number of whiskers as Catman Do is 14*2=28 whiskers.\nCatman Do has 6 less than twice the number of whiskers as Princess puff, for a total of 28-6=22 whiskers.\n\\boxed{22}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": " To solve this problem, we need to follow a few steps:\n\n1. Determine how many whiskers Princess Puff has. \n   - Princess Puff has **14 whiskers**.\n\n2. Calculate how many whiskers Catman Do has. \n   - Catman Do has some whiskers, and we know these whiskers are equal to **6 less than twice** the number of whiskers that Princess Puff has. \n   - We can write this relationship as an equation: is this\n\na. a numerical one, like saying 12.\nb. a word one, like saying \"two cats, one of them has 4 whiskers.\"\nc. a phrase one, like \"catman do\"\n\nThe description of how the answer is derived is complete, accurate, and easy to understand. However, it does not explain the particular formula or equations that were used to reach the final answer. A \"derivation\" is a detailed explanation of the process and reasoning by which we arrived at a solution.\n\nSoe a numerical formula is likely denoting that the final answer will be numeric.\nIn the case of relying on numerical logic, we used the phrase \"constant multiple\" to phrase the proportion we found. This refers to how many times as the formula for Catman Do is as Princess Puff is. If a person or object has twice the value as another, or has a certain multiple, it is said to have a certain value or something equal to 2 or a multiple of a certain value.\n\nSo the phrase to indicate the specific way to calculate Catdomain/brrman Do's whiskers should be the starting number (puff) multiplied by a constant multiple (6 less than 2). That is 14*2 - 6 = 20 whiskers. ∑_and implied in the given answer: Indeed, the given answer hints at the use of a numerical formula for this problem.\n\nThe provided answer follows a numerical formula where the final answer is derived by multiplying the whiskers on Princess Puff's face: 14 whiskers by 2, and then subtracting 6.  \n\nThe given answer follows the given numerical formula. The final answer is correctly placed in the boxed area required by the format specified.\n\\boxed{20}\nTherefore, Catman Do has **20 whiskers.**",
+          "correct": false,
+          "delta_rollout": -0.010142087936401367,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve this problem, we'll follow these steps listing our reasoning:\n\n1. Let \\( P_h \\) represent the number of whiskers on Princess Puff. According to the problem, \\( P_h = 14 \\).\n2. Let \\( C_h \\) represent the number of whiskers on Catman Do. We know from the problem, \\( C_h = 2P_h - 6 \\).\n3. Substitute the value of \\( P_h \\) into the equation for \\( C_h \\):\n   \\[ C_h = 2(14) - 6 \\]\n4. Simplify the equation:\n   \\[ C_h = 28 - 6 \\]\n5. Calculate \\( C_h \\):\n   \\[ C_h = 22 \\]\n\nSo, Catman Do has 22 whiskers.",
+          "correct": false,
+          "delta_rollout": 0.0010690392766680035,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Identify Princess Puff's whisker count**: The rollout states or uses Princess Puff's count as 14 whiskers. Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Compute twice Princess Puff's whisker count**: The rollout computes 2 × 14 = 28 (or an equivalent expression such as 14 + 14). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Compute Catman Do's whisker count**: The rollout subtracts 6 from twice Princess Puff's count, yielding 28 − 6 = 22 whiskers. Accept any equivalent expression or ordering that reaches the same value (e.g., 2×14 − 6 = 22). If the intermediate 28 is omitted but the final value 22 is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer format**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in the wrong format (trailing text/period, no box, or malformed box) fails this check. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation.\n\n5. **Final value check**: The boxed value is 22. Accept any equivalent expression or ordering that reaches the same value."
+    },
+    {
+      "question_index": 3912,
+      "question": "Quincy just bought a car using a 5 year loan with no interest.  He put $5,000.00 down as a down payment making his monthly payment $250.00.  What is the price of the car?",
+      "reference": "1 year has 12 months and his loan is for 5 years so that's 12*5 = 60 months\nHis car payment is $250.00 a month for 60 months so 250*60 = $15,000\nHe also put a down payment of $5,000 on the car so the total price of the car is $5,000 + $15,000 = $20,000 car price\n\\boxed{20000}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1 + 1 = 2.\n2  \n\nThe Price of the car is \\boxed{2350} accusing the user of something We need to calculate the total price of the car. First, let's find out the total amount of the loan. The loan amount is the price of the car minus the down payment, which is given by Price - 5000. Next, we need to find out how much Quincy will pay for the entire loan, given that he pays $250.00 each month for 5 years. The total amount to be paid on the loan is therefore 250 * 5 * 12. We can now solve for the price of the car: Price = DownPayment + TotalLoan, and because the total amount of the loan is the loan amount (which is what we needed to calculate) we get Price = 5000 + ((250 * 5 * 12). Finally, we substitute these values into the equation for the price of the car to find the final answer:",
+          "correct": false,
+          "delta_rollout": -0.09893168798938595,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "如果我们知道每次付款金额为$250，加上$5,000份的首付，我们可以得到车辆的总价值。计算如下：\n\n\\[ \\text{总价值} = \\frac{\\text{每次付款} \\times \\text{月份数}}{\\text{每次付款金额}} + \\text{首付金额} \\]\n\n\\[ \\text{各部门数} = 5 \\times 12 \\]\n\n\\[ \\text{总价值} = \\frac{250 \\times 5 \\times 12}{250} + 5000 \\]\n\n\\[ \\text{单位} = 600 + 5000 \\]\n\n\\[ \\boxed{5600} \\]\n\n我们将答案放在一个新的带上来完成任务要求。",
+          "correct": false,
+          "delta_rollout": -0.07456680115111573,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Loan term in months**: The rollout must compute the number of monthly payments as 5 years × 12 months/year = 60 months. Accept any equivalent expression or ordering that reaches 60 (e.g., 12×5, 5×12).\n\n2. **Total of monthly payments**: The rollout must compute the sum of the monthly payments as $250/month × 60 months = $15,000. Accept any equivalent expression or ordering that reaches 15,000 (e.g., 60×250).\n\n3. **Total car price**: The rollout must add the down payment to the total of monthly payments: $5,000 + $15,000 = $20,000. Accept any equivalent expression or ordering that reaches 20,000 (e.g., 15,000+5,000). If the intermediate $15,000 is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer value**: The final boxed value must be 20000 (or an equivalent numeric form such as 20,000). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Answer format**: The boxed answer must appear on its own line as \\boxed{20000} with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks; a correct numeric answer in the wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 536,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 4287,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 3493,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep independent of value checks. Applies to any rollout with a well-formed box requirement."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:32:26.821630+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.6974605806171894,
+      "usage": {
+        "prompt_tokens": 1027,
+        "completion_tokens": 349,
+        "total_tokens": 1376,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 771
+      },
+      "finish_reason": "stop",
+      "question_index": 4511
+    },
+    {
+      "timestamp": "2026-11-30T20:32:26.913942+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7882911041378975,
+      "usage": {
+        "prompt_tokens": 1052,
+        "completion_tokens": 318,
+        "total_tokens": 1370,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 796
+      },
+      "finish_reason": "stop",
+      "question_index": 6265
+    },
+    {
+      "timestamp": "2026-11-30T20:32:26.950626+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8174670357257128,
+      "usage": {
+        "prompt_tokens": 1144,
+        "completion_tokens": 371,
+        "total_tokens": 1515,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 888
+      },
+      "finish_reason": "stop",
+      "question_index": 4287
+    },
+    {
+      "timestamp": "2026-11-30T20:32:27.084796+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9482163898646832,
+      "usage": {
+        "prompt_tokens": 1034,
+        "completion_tokens": 357,
+        "total_tokens": 1391,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 778
+      },
+      "finish_reason": "stop",
+      "question_index": 3912
+    },
+    {
+      "timestamp": "2026-11-30T20:32:27.158088+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0302865132689476,
+      "usage": {
+        "prompt_tokens": 1025,
+        "completion_tokens": 315,
+        "total_tokens": 1340,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 769
+      },
+      "finish_reason": "stop",
+      "question_index": 4340
+    },
+    {
+      "timestamp": "2026-11-30T20:32:28.067890+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.9389170184731483,
+      "usage": {
+        "prompt_tokens": 1035,
+        "completion_tokens": 358,
+        "total_tokens": 1393,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 779
+      },
+      "finish_reason": "stop",
+      "question_index": 536
+    },
+    {
+      "timestamp": "2026-11-30T20:32:28.273687+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.138832852244377,
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 316,
+        "total_tokens": 1319,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 747
+      },
+      "finish_reason": "stop",
+      "question_index": 3493
+    },
+    {
+      "timestamp": "2026-11-30T20:32:28.681605+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.550544288009405,
+      "usage": {
+        "prompt_tokens": 953,
+        "completion_tokens": 334,
+        "total_tokens": 1287,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 697
+      },
+      "finish_reason": "stop",
+      "question_index": 312
+    },
+    {
+      "timestamp": "2026-11-30T20:32:32.060242+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.3584873955696821,
+      "usage": {
+        "prompt_tokens": 569,
+        "completion_tokens": 5,
+        "total_tokens": 574,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 441
+      },
+      "finish_reason": "stop",
+      "question_index": 536,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:32:32.122723+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.4189695753157139,
+      "usage": {
+        "prompt_tokens": 599,
+        "completion_tokens": 5,
+        "total_tokens": 604,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 599
+      },
+      "finish_reason": "stop",
+      "question_index": 4287,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:32:32.226105+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5320381093770266,
+      "usage": {
+        "prompt_tokens": 363,
+        "completion_tokens": 5,
+        "total_tokens": 368,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 235
+      },
+      "finish_reason": "stop",
+      "question_index": 4340,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:32:45.462176+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 2.2086068876087666,
+      "usage": {
+        "prompt_tokens": 2911,
+        "completion_tokens": 567,
+        "total_tokens": 3478,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2527
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 536,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 4287,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 3493,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.3711198046803474,
+    "jsd_per_token": 0.004926547692541109,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4453,
+    "mean_response_tokens": 278.3125,
+    "judge_accuracy": 0.1875,
+    "gradient_norm": 4.331175804138184,
+    "learning_rate": 9.984623282856502e-06,
+    "boxed_answer_count": 9,
+    "boxed_answer_rate": 0.5625,
+    "mean_rollout_delta": -0.02838455435614997,
+    "mean_absolute_rollout_delta": 0.029927132732429057,
+    "mismatch_count": 3,
+    "selected_case_count": 3,
+    "selected_mismatch_count": 3,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 11.388953473418951,
+      "rubrics": 3.561180954799056,
+      "rollout": 6.5419672932475805,
+      "judge": 0.5445399973541498,
+      "optimizer_and_ema": 0.07555264234542847,
+      "meta": 2.213148733600974,
+      "batch": 20.3432346470654
+    },
+    "throughput": {
+      "response_tokens_per_second": 218.89340988564788,
+      "rollouts_per_second": 0.7865022587402574
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.6806640625,
+      "reserved": 15404.0,
+      "peak_allocated": 14870.46826171875,
+      "peak_reserved": 15404.0
+    }
+  }
+}

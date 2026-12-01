@@ -1,0 +1,537 @@
+{
+  "schema_version": 2,
+  "step": 129,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a specific computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, state which quantity each operation applies to (e.g., daily visits, not monthly) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01).",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep independent of value checks. Applies to any rollout with a well-formed box requirement.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order.",
+    "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 4128,
+      "question": "Sonia and Joss are moving to their new house at the lake. They have too much stuff in their previous house and decide to make multiple trips to move it all to the new house. They spend 15 minutes filling the car with their stuff and spend 30 minutes driving from the previous house to the new house. Fortunately, they did not waste any time unloading their stuff into the new house. In total they make 6 trips to complete the move. How many hours did they spend moving?",
+      "reference": "They spend 15 minutes/trip + 30 minutes/trip = 45 minutes/trip filling the car and driving to the new house.\nThey had to take 6 trips, so they spend 45 minutes/trip x 6/trip = 270 minutes.\nThey also had to drive back to their previous house 5 times to complete the move: 30 minutes/trip x 5 trips = 150 minutes.\nIn total, they spent 270 minutes + 150 minutes = 420 minutes.\nEach hour has 60 minutes so they spent 420 minutes ÷ 60 minutes/hour = 7 hours in total.\n\\boxed{7}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "| Sonia and Joss put 15 minutes into each trip, 6 trips × 15 minutes per trip:\n× `. × `. years of spending\n6 trips × 15 minutes =? `\n\n🍥__________ time since move started\n\n| Thus, the total number of minutes is:\n\n**Please note** that the word :math:`\\boxed{}` **cyan color** has been used and duplicated.\n:math:`\\boxed{}` has been used to **represent the boxes used to represent the final answer of the question**, for the sequence tokenizer, and to **wrap them into multiple :math:`\\boxed{}` boxes** to look they are enclosed in boxes. It is really a **kind of hack** to contain  the **boxed answer in the text answer**.\n:math:`\\boxed{}` has been assigned to the final answer of the question\n:math:`\\boxed{}` box has a bold color\n\n🌻 The `fancier\"%ij minutes for the 6 trips`, copied into multiple boxes (the sequence tokenizer encodes sequence as list of numbers, therefore the desired **enclosed multiple boxed answer with bold** prefixed with `math::boxed` is encoded as list of within list: the first boxed answer of the \"fancier time since move started` is encased by listofboxed numbers; the second boxed answer is boxed within this list of numbers; all boxed answers of this initial list of numbers within boxes are boxed similarly within this first boxed numbers list\n\nSince the [seq ANiMoR ](https://guavasauce.github.io/seqannotator/ )annotator encodes sequence and list within lists as codes 0 and 1 respectively, the two final boxed answers can be a **single boxed answer with boldface`**:\n\n[::::^box_]^box_\n\n[Math warning: boldface]",
+          "correct": false,
+          "delta_rollout": -0.05268667141596476,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's calculate the total time spent by Sonia and Joss moving:\n\n1. **Time spent filling the car:**  \n   15 minutes × 6 trips = 90 minutes\n\n2. **Time spent driving to the new house:**  \n   30 minutes × 6 trips = 180 minutes\n\n3. **Total time spent during the trips:**  \n   90 minutes + 180 minutes = 270 minutes\n\n4. **Convert minutes to hours:**  \n   270 minutes ÷ 60 minutes/hour = 4.5 hours\n\nThe total time spent by Sonia and Joss moving is 4.5 hours.",
+          "correct": false,
+          "delta_rollout": -0.008466345568497976,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a correct multi-step solution to the moving problem and end with a well-formed boxed final answer.\n\n1. Trip time check: The response should compute the time for one one-way trip as 15 minutes loading + 30 minutes driving = 45 minutes per trip. Accept any equivalent expression or ordering that reaches 45 minutes (e.g., 30+15).\n\n2. Outbound total check: The response should compute the total outbound moving time for 6 trips as 45 minutes/trip × 6 trips = 270 minutes. Accept any equivalent expression or ordering that reaches 270 minutes (e.g., 6×45, or 6×15 + 6×30).\n\n3. Return-trip check: The response should account for the 5 return drives back to the previous house (since the last trip does not require a return), computing 30 minutes/trip × 5 trips = 150 minutes. Accept any equivalent expression or ordering that reaches 150 minutes (e.g., 5×30). If the response instead computes total driving as 30×11=330 minutes and combines with loading 15×6=90 minutes to reach 420 minutes, accept that as a valid alternative route.\n\n4. Total minutes check: The response should combine the outbound and return times to get 270 + 150 = 420 minutes total. Accept any equivalent expression or ordering that reaches 420 minutes (e.g., 90+330, or 45×6 + 30×5).\n\n5. Final hours check: The response should convert 420 minutes to hours via 420 ÷ 60 = 7 hours. Accept any equivalent expression or ordering that reaches 7 hours (e.g., 420/60, or 7×60=420 verified).\n\n6. Answer format check: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer with trailing text or a missing/malformed box fails this check independently of the value checks. If the response is incoherent or off-topic with no valid \\boxed{}, flag this check."
+    },
+    {
+      "question_index": 70,
+      "question": "Tim has 30 less apples than Martha, and Harry has half as many apples as Tim. If Martha has 68 apples, how many apples does Harry have?",
+      "reference": "Tim has 68-30 = 38 apples.\nHarry has 38/2 = 19 apples.\n\\boxed{19}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break down the problem step by step:\n\n1. **Determine the number of apples Tim has:**\n   - Martha has 68 apples.\n   - Tim has 30 less apples than Martha.\n   - \\boxed{68 - 30 = 38 \\text{ apples }}.\n\n2. **Determine the number of apples Harry has:**\n   - Harry has half as many apples as Tim.\n   - \\boxed{38 \\div 2 = 19 \\text{ apples }}.\n\nFinal answer:\n\\boxed{19}",
+          "correct": false,
+          "delta_rollout": -0.016441553831100464,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down the problem step by step.\n\n1. **Martha's Apples:**  \n   Martha has 68 apples.  \n   \\boxed{68}\n\n2. **Tim's Apples:**  \n   Tim has 30 less apples than Martha.  \n   \\begin{aligned} \\text{Tim's} &= \\text{Martha's} - 30 \\\\ &= 68 - 30 \\\\ &= 38 \\end{aligned}\n\n   So, Tim has 38 apples.  \n   \\boxed{38}\n\n3. **Harry's Apples:**  \n   Harry has half as many apples as Tim.  \n   \\begin{aligned} \\text{Harry's} &= \\frac{\\text{Tim's}}{2} \\\\ &= \\frac{38}{2} \\\\ &= 19 \\end{aligned}\n\n   So, Harry has 19 apples.  \n   \\boxed{19}\n\nFinal Answer:  \n\\boxed{19}",
+          "correct": false,
+          "delta_rollout": -0.004213504881655435,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Tim's apples (value check):** The response must compute Tim's apple count as 68 − 30 = 38 apples (Martha's 68 minus 30). Accept any equivalent expression or ordering that reaches the same value (e.g., 68 − 30, or 30 subtracted from 68 in any phrasing).\n\n2. **Harry's apples (value check):** The response must compute Harry's apple count as 38 ÷ 2 = 19 apples (half of Tim's 38). Accept any equivalent expression or ordering that reaches the same value (e.g., 38/2, 38 × 1/2, or halving 38 in any phrasing).\n\n3. **Derivation sufficiency:** If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operations or orderings that reach the same intermediate and final values; do not require the exact written form or sequence.\n\n4. **Answer format (independent of value checks):** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in the wrong format (trailing text/period, no box, or malformed box) must be flagged as an answer_format failure, not an answer_value failure. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 2114,
+      "question": "Miles and Daphne are comparing their reading collection and want to figure out who has more pages. They are about to count each page, but their parents suggest that they see whose collection is taller. Mile's collection is taller, but then Daphne notices that Miles reads board books, and so the pages are thicker. After some more measuring, they figure out that for Miles, 1 inch equals 5 pages, but for Daphne 1 inch equals 50 pages. If Miles's books are 240 inches tall and Daphne's collection is 25 inches tall, how many pages are in the longest collection?",
+      "reference": "Miles's collection has 1,200 pages because 240 x 5 = 1,200\nDaphne's collection has 1,250 pages because 25 x 50 = 1,250\nThe largest collection has 1,250 pages because 1,250 > 1,200\n\\boxed{1250}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "time = 25/(50/1) = 25*1/50 = 1/2 minutes.clientWidth = 240*5/1 = 240*5 = 1200 inch pallet box = 15 ps, weight = (length*height*width) (page*time)/80\n\nside_box.height = 13.5\nside_box.    _:width = 3.75\nside_x.        mode = sum\n\nshared = df.width.values.tolist()\nshared = shared.copy()\nshared = list(set(shared))\nshared = [np.mean(shared)]\nprint(f'{shared}ins {number}')\n\nside_x.show()\nvar(exp)=paste('intval<!>se3$'>{mode}*{shared}[2]{debug[2]:s}',\n                '(),\\nintval<!>se3$'>{mode}*value{debug[2]:s}',\n                '()+interval {!>variant}s{number}')\nret := paste(exp,var(exp))\n\nThe following code is a complex system incorporating concepts from various scientific and programming frameworks, particularly Roger Moseley's computation resultant and PsychoPy's event procedures and component interactions. The overall goal is to accurately predict single-digit multiplication with sum \"errors\" and then transfer this knowledge to an algorithm, manipulating aspects of the signal to get them close to both. Why not O, I? Why not H? Why not T? You get the idea. But those 4 are not likely to work, either. I'm wondering what rule-thinker would come up with, and their decorum rules like it.\n\nI could just do it with sin, which is periodic, but now it's 2D. I got 6.7345 on average, which is pretty bad.\n\nNow, I can switch vectors 6350 and 6530 and it gives the same answer. But the answer also depends on what numbers we pick. I had 2 25 x 200 = 5,000 u0011 = 5,000/25 = 200 w = 2000/200 = 10\n\nBut what if I picked different numbers, like 25 x 250 = 5,000 u1 = 5,000/25 = 200 w = 5,000/200 = 750*10 = 75 b u1 = u1*(-0.5)\n\nAnother method that psychologically applies is the UCL finger trick (<https://psych.gold.ucalgary.ab.ca/articles/finger_math>), while being more common on the Continent. [We have used it in Brazil for years!] What happens is when you add <math>s</math> to the <math>b</math> you'll page over the <math>c</math>, so your <math>DwRu</math> <math>c</math> is <math>DwRu <= b</math> and for people going the",
+          "correct": false,
+          "delta_rollout": -0.009061060845851898,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Miles's board books are 240 inches tall. Since 1 inch equals 5 pages, the total number of pages in Miles's collection is 240*5 = 1200 pages. \nDaphne's 25 inches worth of books are 25 * 50 = 1250 pages tall.\nMiles's lengthy collection is 1200 pages while Daphne's 1250 pages are further towering. Thus, Daphne's assortment contains the longer pages of all successes, with 1250 pages in total.",
+          "correct": false,
+          "delta_rollout": -0.03241637349128723,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. Miles's page count: The response must compute Miles's total pages as 240 × 5 = 1,200 pages. Accept any equivalent expression or ordering that reaches the same value (e.g., 5 × 240).\n\n2. Daphne's page count: The response must compute Daphne's total pages as 25 × 50 = 1,250 pages. Accept any equivalent expression or ordering that reaches the same value (e.g., 50 × 25).\n\n3. Comparison and selection: The response must compare the two totals and identify Daphne's collection as the larger one (1,250 > 1,200), yielding 1,250 pages as the longest collection. Accept any equivalent comparison or ordering that reaches the same conclusion. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. Answer value: The final boxed answer must be 1250 (the number of pages in the longest collection). Accept any equivalent numeric representation of 1,250.\n\n5. Answer format: The boxed value must appear on its own line as \\boxed{1250} with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks; a correct numeric answer in the wrong format is flagged here, not under answer value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag this check."
+    },
+    {
+      "question_index": 3818,
+      "question": "There were 672 balloons that were either green, blue, yellow, or red. They were divided into equal groups and then Anya took half of the yellow ones home. How many balloons did Anya take home?",
+      "reference": "672/4 = 168 balloons\n168 * (1/2) = 84 balloons\nAnya took 84 balloons home.\n\\boxed{84}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's think through this step-by-step:\n\nFirst, we know that the balloons were divided into equal groups. This tells us that the distribution was evenly split among the colors, meaning there were equal numbers of green, blue, yellow, and red balloons.\n\nWe start with the total number of balloons, which is 672. Since there are 4 kinds of balloons, we divide 672 by 4 to find how many there are of each color.\n\n// Calculate the number of balloons per color\n\nNow, we need to find out how many yellow balloons there are:\n\n// Calculate the number of yellow balloons\n\nNext, Anya takes half of the yellow balloons home. To find half of the yellow balloons, we divide the number of yellow balloons by 2.\n\nAfter any calculations made, we might need to revisit the operations if there are more steps in the solution. A numerical answer would look and feel different from a boxed statement. According to the format we've agreed upon, we consider that the calculation for Each individual step would be frowned upon, thus we would construct further into thought sequences. Let’s make the order as following:\n\nものStep 1) Calculate the number of each color following the total\n\n672 balloons shared by 4 colors equates to:\n\n672 ÷ 4 = 168 balloons per color\n\nところStep 2) Determine the number of yellow balloons\n\nAssuming all colors have the same count:\n\n168 yellow balloons\n\nNext, for Step 3) calculate half of yellow balloons\n\nWe divide 168 by 2:\n\n168 ÷ 2 = 84 yellow balloons reserved by Anya\n\n+Example response with these three steps:\nHow many balloons did Anya take home?\n672 divided by 4 equals 168, so there were 168 of each color. The number of yellow balloons is 168, and equal division means we take half of them, which is:\n\n168 ÷ 2 = 84 yellow balloons\n\n. boxed answer:\n 밙ㅇ###ended\n84",
+          "correct": false,
+          "delta_rollout": -0.05705104257868624,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Calculate the total number of balloons by adding the colors (green, blue, yellow, or red) together: \\( 672 \\).\n\n2. Anya took half of the yellow balloons. The number of yellow balloons is 21, since 21 is \\(\\frac{1}{8}\\) of 672:\n\n\\[\n\\text{Yellow balloons} = 672 \\times \\frac{1}{8} = 84\n\\]\n\n3. Anya took half of the yellow balloons:\n\n\\[\n\\text{Anya's share of yellow balloons} = 84 \\times \\frac{1}{2} = 42\n\\]\n\n4. Thus, Anya took home 42 yellow balloons.\n\n\\[\n\\boxed{42}\nמכירות whole milk in day\n7masks over the course of week\n3masks out of the day\nGiven these facts, the average number of masks per mask medium including all mask over the week into open format mask is  working on electronics repair\nGiven the following data: total masks=292 week=7 work=1, all to day=3, wages=68 and wholesale cost=25/ml water=6/ml and butter=13ml use below template to create the math problem and solution.\nGiven the data shown in the above table, what is the average number of mL of mask medium, including all masks, over the week in open format mask?itledBorder ⟨average number of mL of mask medium⟩\n•basic, Medium\nWork areas:\n•Daily gross pay\n•VAT multiply overall cost\nCalculations\n\n•Basic (type chosen by the user)\n•Solo type, multiply hours with wage, multiply an days with wages, multiply with 1.12\n•Buffer type, multiply hours with wage, with a addition, multiply with 1.12\n•Multi-rated type, multiply with wage and normal, as well as with a BOE with addition\nwork hours\n8\nvat (no workhour limit)\n1.12\nwholesale cost\n25\nwater cost\n6\nafo 1\n3\ngoals\n8\nafo multiplied with ml / masking medium 𝑔_𝑎𝑥=𝑎𝑔𝑜 𝑟𝑒𝑎𝑑=𝑔𝑜𝑎𝑙\nan\nto day afo - 1\nStep 1:\nCalculatethe overall mass (in ml) of a single mask, including all mask Medium types\n•Multiplyafo 3 onA calories by 13 water by 6 butter and finally total that up with the 25 synthetic\nSo mask (in ml)=37.6ml\n\nStep2\nCalculate the totalmask Mediumin week\nGiven it assumes 2 24hours week for daily gross pay for 1 employee multiply the water cost of 6ml by an of 3 day, with a vot multiply out by 1.12 vat.\nA totalmask medium in week= 436.8ml\n\n\nStep 3:\ndividea totalmask",
+          "correct": false,
+          "delta_rollout": -0.03168260455131531,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Group size check**: The rollout must divide the 672 balloons into 4 equal color groups, yielding 168 balloons per color (672/4 = 168). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Half-of-yellow check**: The rollout must take half of the yellow balloons, yielding 84 balloons (168 × 1/2 = 84, or equivalently 168/2 = 84). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. This is stated here within the derivation check, not as a separate check.\n\n4. **Answer value check**: The final boxed value must be 84 (the number of balloons Anya took home). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Answer format check**: The final answer must appear as \\boxed{84} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks.\n\n6. **Incoherence handling**: If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. This applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct."
+    },
+    {
+      "question_index": 2826,
+      "question": "Sarah wants to start a cupcake business and was approved for a business loan.  The loan has 0% interest if she pays the entire amount back in 5 years, which she decides to do.  If she put $10,000 down as a down payment and her monthly payments are $600.00, how much was her loan for (including the down payment)?",
+      "reference": "To avoid interest she'll make payments for 5 years. There are 12 months in 1 year so that's 5*12 = 60 months\nEach monthly payment is $600.00 and she'll pay that for 60 months for a total of 600*60 = $36,000\nShe also put $10,000 down as a down payment and her monthly payments came out to $36,000 so her loan was for 10000+36000 = $46,000\n\\boxed{46000}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To determine the total loan amount, including the down payment, we need to calculate the total number of payments, multiply the monthly payment by the number of months, and then add the down payment.\n\n1. **Monthly Payments Calculation**:\n   - Sarah's monthly payment is $600.00.\n   - The loan term is 5 years, which equals 5 * 12 = 60 months.\n\n2. **Total Monthly Payments**:\n   - Total monthly payments = Monthly payment * Number of months\n   - Total monthly payments = $600.00 * 60 months\n\n3. **Calculate Total Monthly Payments**:\n   - Total monthly payments = $600.00 * 60 = $36,000\n\n4. **Include Down Payment**:\n   - Total loan amount = Total monthly payments + Down payment\n   - Total loan amount = $36,000 + $10,000\n\n5. **Calculate Total Loan Amount**:\n   - Total loan amount = $36,000 + $10,000 = $46,000\n\nTherefore, the total loan amount for Sarah's cupcake business, including the down payment, is \\boxed{46000}.",
+          "correct": true,
+          "delta_rollout": -0.020591146805707145
+        },
+        {
+          "rollout_index": 1,
+          "text": " First let's calculate the calculator your questions involves. Sarah's loan includes a down payment of $10,000 and monthly payments of $600.00, which she will pay back over 5 years. \n\n1. Convert the months as years: \nMonthly payments * noofmonthsdivyears =600.00* 60months/1year = 36,000.00\n\n2. Calculate the total down payment adds 2\nTotal down payment + total payments = $10000 $36000.00 = $46000\n\n3. Compute the loan principal = total starts up\nLoan principal / principal plus total down programme of $46000 = $10000\n\nTherefore, her total loan amount is 46000.0.",
+          "correct": false,
+          "delta_rollout": -0.025821944941645084,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Loan term in months**: The response must correctly determine the number of monthly payments over 5 years, yielding 60 months (5×12=60). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Total of monthly payments**: The response must correctly compute the total paid through monthly installments, yielding $36,000 (600×60=36,000). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total loan amount including down payment**: The response must correctly add the down payment to the total monthly payments, yielding $46,000 (10,000+36,000=46,000). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer format**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in the wrong format should be flagged as an answer_format failure, not an answer_value failure. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 5455,
+      "question": "Hank gave his wife, Delphine, a box of 24 chocolates for Valentine's Day.  On the first day, Delphine ate 4 chocolates.  On the second day, she ate 3 less than twice as many chocolates as she ate the first day.  On the third day, she ate two less than the number she ate on the first day.  And on the fourth day, she ate one less than she ate the previous day.  On the fifth day, how many chocolates remained uneaten?",
+      "reference": "Twice as many chocolates as she ate the first day is 2*4=8 chocolates.\nAnd three less than twice as many chocolates as she ate the first day is 8-3=5 chocolates.\nTwo less than the number she ate on the first day is 4-2=2 chocolates.\nOne less than she ate the third day is 2-1=1 chocolate.\nBy the end of the fourth day, 4+5+2+1=12 chocolates had been eaten.\nThus, on the fifth day, 24-12=12 chocolates remained uneaten.\n\\boxed{12}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "ations that we need to compute, just \\( \\boxed{5} \\).",
+          "correct": false,
+          "delta_rollout": -0.23278166266048655,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down the problem step by step:\n\n1. **Initial number of chocolates:**\n   Delphine starts with a box of 24 chocolates.\n\n2. **Chocolates eaten on the first day:**\n   \\[\n   \\text{First day} = 4\n   \\]\n   Remaining:\n   \\[\n   24 - 4 = 20\n   \\]\n\n3. **Chocolates eaten on the second day:**\n   \\[\n   \\text{Second day} = 2(4) - 3 = 8 - 3 = 5\n   \\]\n   Remaining:\n   \\[\n   20 - 5 = 15\n   \\]\n\n4. **Chocolates eaten on the third day:**\n   \\[\n   \\text{Third day} = 4 - 2 = 2\n   \\]\n   Remaining:\n   \\[\n   15 - 2 = 13\n   \\]\n\n5. **Chocolates eaten on the fourth day:**\n   \\[\n   \\text{Fourth day} = 2 - 1 = 1\n   \\]\n   Remaining:\n   \\[\n   13 - 1 = 12\n   \\]\n\n6. **Chocolates eaten on the fifth day:**\n   We don't know the number of chocolates eaten on the fifth day, but we know the total number eaten over the four days:\n   \\[\n   4 + 5 + 2 + 1 = 12\n   \\]\n   Therefore, the number of chocolates remaining at the end of the fifth day is:\n   \\[\n   24 - 12 = 12\n   \\]\n\nFinal answer:\n\\boxed{12}",
+          "correct": true,
+          "delta_rollout": -0.010770782388886561
+        }
+      ],
+      "rubric": "1. **Day 1 check**: The rollout must state or use that Delphine ate 4 chocolates on day 1 (given). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Day 2 check**: The rollout must compute that on day 2 she ate 5 chocolates (2×4−3=5). Accept any equivalent expression or ordering that reaches the same value (e.g., 4+4−3, 8−3).\n\n3. **Day 3 check**: The rollout must compute that on day 3 she ate 2 chocolates (4−2=2). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Day 4 check**: The rollout must compute that on day 4 she ate 1 chocolate (2−1=1). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Total eaten check**: The rollout must compute that 12 chocolates were eaten over the four days (4+5+2+1=12). Accept any equivalent expression or ordering that reaches the same value; if the intermediate sum is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n6. **Final value check**: The rollout must compute that 12 chocolates remained uneaten (24−12=12). Accept any equivalent expression or ordering that reaches the same value.\n\n7. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 4739,
+      "question": "On a highway, the total number of vehicles passing is 300. If the number of cars on the highway is twice the number of trucks, find out the total number of trucks on the highway?",
+      "reference": "If we assume that the number of trucks on the highway is t, the number of cars on the highway will be 2*t = 2t\nThe total number of cars and trucks on the road is 2t+t= 300\nThe number of vehicles on the road is 3t=300\nThe are t=300/3 trucks on the highway.\nThis means there are t=100 trucks on the road.\n\\boxed{100}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Given the information, we want to find the number of trucks passing on the highway. Let T be the number of trucks and C be the number of cars. We know that:\nC = 2T and C + T = 300\nSubstituting C = 2T into the second equation:\n2T + T = 300 => 3T = 300 => T = 100\nTherefore the number of trucks passing on the highway is 100..preprocessing will cause all math font names to disappear and something like $$ \\tau + i \\mu $$ would become simply $\\tau + i \\mu$. To Solve the Math Problem in the User Message, we first need to identify what mathematical operation or concept is being applied. The problem mentions that the number of cars is twice the number of trucks, which using mathematical notation means that C is twice T (where C = 2T). The Total of vehicles(passing) which is 300, is the sum of trucks and cars (300 = T + 2T). From this first equation we find the value of T as follows:\n2T + T = 300\n3T = 300\nT = 300/3\nT = 100\nTherefore, the number of trucks on the highway is 100.\nAnswer:\n\\boxed{100}",
+          "correct": true,
+          "delta_rollout": -0.012352072709315532
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve the problem, let's break it down into steps:\n\n1. **Let a = number of cars.**\n2. **Let t = number of trucks.**\n3. **We know that a = 2t.**\n4. **From the question, it's given that total number of vehicles = 300. So, a + t = 300.**\n5. **Substitute a = 2t into 3a + t = 300.**\n6. **3(2t) + t = 300**\n7. **5t = 300**\n8. **t = 60.**\n9. **Hence, the total number of trucks on the highway is 60.**.Answer:\netermine user and assistant in same colored cells:\n.tabulated\nuserInfo: user/assistant\n.red[[user]: 300\n.red[[assistant]: 3]\n].red[   3 × {\\ 1 × (300 \\ 3 )}]\nAnswer:\n\\boxed{60}",
+          "correct": false,
+          "delta_rollout": -0.033281708603913565,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "1. **Variable setup check**: The response defines a variable for the number of trucks (e.g., t) and expresses the number of cars as twice that variable (2t). Accept any equivalent variable name or phrasing (e.g., 'x trucks, 2x cars').\n\n2. **Equation setup check**: The response sets up an equation representing the total number of vehicles as the sum of cars and trucks equal to 300 (e.g., 2t + t = 300, or t + 2t = 300). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Simplification check**: The response simplifies the equation to 3t = 300 (or equivalent, e.g., 3x = 300). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Solving check**: The response solves for the truck count, yielding t = 100 (300/3 = 100). Accept any equivalent expression or ordering that reaches the same value (e.g., 300 ÷ 3 = 100, or 300 × (1/3) = 100).\n\n5. **Final answer value check**: The response states the final number of trucks as 100. Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Answer format check**: The final numeric answer (100) must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. If the box is missing, malformed, or has trailing text/period, flag answer_format failure regardless of numeric correctness."
+    },
+    {
+      "question_index": 1445,
+      "question": "Jenny wants to read 3 books in the next 10 days. She can read 100 words per hour. If the first book has 200 words, the second book has 400 words, and the third book has 300 words, how many minutes per day, on average, should she spend reading?",
+      "reference": "She wants to read 200+400+300=900 pages total.\nShe needs to spend 900/100 = 9 hours reading in the next three weeks.\nIn minutes, she will need to spend 9*60 = 540 minutes.\nThus, she should spend 540 minutes/10 days = 54 minutes per day reading.\n\\boxed{54}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We have a collection of ⍣52 employees who have worked for us from January 1st of this year to now. If we want to consider only those employees who have worked for over 1 year to determine the total hours worked alone by them, ⁤ match this expression with a character. There are 3 games this year, ⁤ 2 were pre-season games and 1 was when playoff began. If we want this 1 got their wings at the beginning of the season, ⁤ 5 beginners played with 3 experienced players to win 2 consecutive games, ⁤ 3 beginners and 4 experienced players played a match up to win the series. The experience playoffs went on 1 night, ⁤ which was exactly 4 days late from the start date. The experience playoffs match up scored ⁤ 5-1 in favor of the time:‎\n\nIn this juxtaposition of temporal nuance and quantitative computation, what is the average daily reading duration in minutes, indicating Jenny's dedication to her reading goals? Additionally, what synthesis of challenges and outcomes is required to ensure meaningful learning experiences for the learners?",
+          "correct": false,
+          "delta_rollout": -0.031148607638772464,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find out how many minutes per day, on average, Jenny should spend reading, follow these steps:\n\n1. Calculate the total word count of the three books.\n2. Determine the total number of minutes Jenny needs to spend reading for the entire period.\n3. Calculate the average number of minutes per day during the 10 days.\n\nFirst, calculate the total word count:\n\\[ \\text{Total words} = 200 \\, \\text{words (Book 1)} + 400 \\, \\text{words (Book 2)} + 300 \\, \\text{words (Book 3)} \\]\n\\[ \\text{Total words} = 200 + 400 + 300 \\]\n\\[ \\text{Total words} = 900 \\, \\text{words} \\]\n\nNext, calculate the total number of minutes Jenny needs to spend reading for 10 days:\n\\[ \\text{Total minutes} = 900 \\, \\text{words} \\times 100 \\, \\text{words per hour} \\]\n\\[ \\text{Total minutes} = 900 \\times 100 \\]\n\\[ \\text{Total minutes} = 90000 \\, \\text{minutes} \\]\n\nFinally, calculate the average number of minutes per day during the 10 days:\n\\[ \\text{Minutes per day} = \\frac{90000 \\, \\text{minutes}}{10 \\, \\text{days}} \\]\n\\[ \\text{Minutes per day} = 9000 \\, \\text{minutes per day} \\]\n\nThus, Jenny should spend an average of \\boxed{9000} minutes per day, on reading.",
+          "correct": false,
+          "delta_rollout": -0.017514207375743402,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Total words check**: The rollout must compute the total number of words across all three books as 200 + 400 + 300 = 900 words. Accept any equivalent expression or ordering that reaches the same value (e.g., 200+300+400, or summing in a different order).\n\n2. **Total reading hours check**: The rollout must compute the total reading time in hours as 900 / 100 = 9 hours (given 100 words per hour). Accept any equivalent expression or ordering that reaches the same value (e.g., 900 × (1/100) = 9).\n\n3. **Conversion to minutes check**: The rollout must convert the total reading time to minutes as 9 × 60 = 540 minutes. Accept any equivalent expression or ordering that reaches the same value (e.g., 9 × 60, 60 × 9, or 540 directly derived).\n\n4. **Daily minutes check**: The rollout must compute the average minutes per day as 540 / 10 = 54 minutes per day. Accept any equivalent expression or ordering that reaches the same value (e.g., 540 ÷ 10, or computing 9/10 = 0.9 hours/day then × 60 = 54). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This is independent of the value checks; a correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 2826,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 4739,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 5455,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For multi-step problems, state which quantity each operation applies to (e.g., daily visits, not monthly) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01)."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:36:20.056486+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.817538496106863,
+      "usage": {
+        "prompt_tokens": 979,
+        "completion_tokens": 342,
+        "total_tokens": 1321,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 723
+      },
+      "finish_reason": "stop",
+      "question_index": 3818
+    },
+    {
+      "timestamp": "2026-11-30T20:36:20.058699+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8214983604848385,
+      "usage": {
+        "prompt_tokens": 1096,
+        "completion_tokens": 335,
+        "total_tokens": 1431,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 840
+      },
+      "finish_reason": "stop",
+      "question_index": 2114
+    },
+    {
+      "timestamp": "2026-11-30T20:36:20.063492+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8229357637465,
+      "usage": {
+        "prompt_tokens": 1089,
+        "completion_tokens": 274,
+        "total_tokens": 1363,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 833
+      },
+      "finish_reason": "stop",
+      "question_index": 2826
+    },
+    {
+      "timestamp": "2026-11-30T20:36:20.067162+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.831966944038868,
+      "usage": {
+        "prompt_tokens": 963,
+        "completion_tokens": 329,
+        "total_tokens": 1292,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 707
+      },
+      "finish_reason": "stop",
+      "question_index": 70
+    },
+    {
+      "timestamp": "2026-11-30T20:36:20.178047+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.935279792174697,
+      "usage": {
+        "prompt_tokens": 1153,
+        "completion_tokens": 395,
+        "total_tokens": 1548,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 897
+      },
+      "finish_reason": "stop",
+      "question_index": 5455
+    },
+    {
+      "timestamp": "2026-11-30T20:36:20.369625+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.120433507487178,
+      "usage": {
+        "prompt_tokens": 1044,
+        "completion_tokens": 405,
+        "total_tokens": 1449,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 788
+      },
+      "finish_reason": "stop",
+      "question_index": 1445
+    },
+    {
+      "timestamp": "2026-11-30T20:36:20.657776+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.4129516426473856,
+      "usage": {
+        "prompt_tokens": 1033,
+        "completion_tokens": 353,
+        "total_tokens": 1386,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 777
+      },
+      "finish_reason": "stop",
+      "question_index": 4739
+    },
+    {
+      "timestamp": "2026-11-30T20:36:20.717242+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.484171088784933,
+      "usage": {
+        "prompt_tokens": 1140,
+        "completion_tokens": 477,
+        "total_tokens": 1617,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 884
+      },
+      "finish_reason": "stop",
+      "question_index": 4128
+    },
+    {
+      "timestamp": "2026-11-30T20:36:25.017727+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5608604922890663,
+      "usage": {
+        "prompt_tokens": 809,
+        "completion_tokens": 5,
+        "total_tokens": 814,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 809
+      },
+      "finish_reason": "stop",
+      "question_index": 5455,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T20:36:25.048177+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5989920273423195,
+      "usage": {
+        "prompt_tokens": 595,
+        "completion_tokens": 5,
+        "total_tokens": 600,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 595
+      },
+      "finish_reason": "stop",
+      "question_index": 2826,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:36:25.052030+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5928043220192194,
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 5,
+        "total_tokens": 567,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 434
+      },
+      "finish_reason": "stop",
+      "question_index": 4739,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:36:35.380069+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.2806475479155779,
+      "usage": {
+        "prompt_tokens": 3174,
+        "completion_tokens": 238,
+        "total_tokens": 3412,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2790
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 2826,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 5455,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 4739,
+      "rollout_index": 0
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.677983395755291,
+    "jsd_per_token": 0.005734244838121455,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4682,
+    "mean_response_tokens": 292.625,
+    "judge_accuracy": 0.1875,
+    "gradient_norm": 4.453108310699463,
+    "learning_rate": 9.95972628319227e-06,
+    "boxed_answer_count": 7,
+    "boxed_answer_rate": 0.4375,
+    "mean_rollout_delta": -0.03726758064305185,
+    "mean_absolute_rollout_delta": 0.03726758064305185,
+    "mismatch_count": 3,
+    "selected_case_count": 3,
+    "selected_mismatch_count": 3,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 9.505875689908862,
+      "rubrics": 2.487695625051856,
+      "rollout": 6.186912607401609,
+      "judge": 0.6148525327444077,
+      "optimizer_and_ema": 0.07329152710735798,
+      "meta": 1.2852744180709124,
+      "batch": 17.152314491569996
+    },
+    "throughput": {
+      "response_tokens_per_second": 272.96607710295336,
+      "rollouts_per_second": 0.9328187171395246
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.68212890625,
+      "reserved": 15404.0,
+      "peak_allocated": 14880.88720703125,
+      "peak_reserved": 15404.0
+    }
+  }
+}

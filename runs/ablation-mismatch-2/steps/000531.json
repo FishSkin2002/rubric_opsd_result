@@ -1,0 +1,515 @@
+{
+  "schema_version": 2,
+  "step": 531,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 20×2=40), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., 'first day = 2×500=1000') so valid alternative orderings are judged correctly. Accept equivalent operations (e.g., 6×8 or 8×6 for 48). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 30÷(3×2)), treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies whenever a well-formed box is required.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required, even if the rollout's reasoning is otherwise correct.",
+    "If a rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if it echoes the question or is cut off mid-word.",
+    "If a rollout is garbage/off-topic (repeated tokens, code/HTML fragments, template text, another language) with no math and no box, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if it echoes the question or is cut off mid-word.",
+    "If a rollout is a bare question, guess, or instruction echo with no computation and no box, flag answer_format, not derivation. Applies to any rollout lacking a well-formed final box regardless of whether it is on-topic or contains stray instructions/apologies.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes 20×30 before 10×30), still accept when each segment value is correct. Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 4150,
+      "question": "Mrs. Thomson received an incentive worth $240. She spent 1/3 of the money on food and 1/5 of it on clothes. Then, she put in her savings account 3/4 of the remaining money. How much money did Mrs. Thomson save?",
+      "reference": "Mrs. Thomson spent $240 x 1/3 = $80 on food.\nShe spent $240 x 1/5 = $48 on clothes.\nSo she spent a total of $80 + $48 = $128 on food and clothes.\nHence, she had $240 - $128 = $112 left after buying food and clothes.\nThen, Mrs. Thomson saved $112 x 3/4 = $84.\n\\boxed{84}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. **Food:**\n   She bought food for **$80**; this is determined by **$$240 \\times \\mathbf{0.1} = \\mathbf{24}$$**.\n\n2. **Clothes:**\n   She needed **$48** to buy for clothes; this is calculated by **$$240 \\times \\mathbf{0.05} = \\mathbf{12}$$**.\n\n3. **Remaining after spending on food and clothes:**\n   The amount left after purchasing food and clothes is **$$240 - 24 - 12 = \\mathbf{204}$$**.\n\n4. **Saving:**\n   She put **$153** into her savings account; this is obtained by **$$204 \\times \\mathbf{0.3} = \\mathbf{61.2}$$**.\n\npository question",
+          "correct": false,
+          "delta_rollout": -0.10513978958129883,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "_Msg body:Mrs. Thomson received an incentive worth $240. She spent 1/3 of the money on food and 1/5 of it on clothes. Then, she put in her savings account 3/4 of the remaining money. How much money did Mrs. Thomson save?_\n\n**And now, continue with your coding:** glass] phys... <!-- an openpyxl library, whether standalone or as a windows package required, requires you to pass as an argument when executing the openpyxl library. It does not require \"Extension for reading/writing... etc.\" But in order to resolve some challenges, it is helpful to pass it as an argument. -->",
+          "correct": false,
+          "delta_rollout": 0.011702769994735717,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must satisfy all of the following checks.\n\n1. answer_value: The final numeric answer must be 84 (dollars). Accept any equivalent expression or ordering that reaches 84 (e.g., 112×3/4, 3/4×112, 112−112/4, etc.). Do not require the exact written form.\n\n2. derivation — food amount: The response must correctly compute the amount spent on food as 1/3 of $240, i.e., 240×1/3 = 80 (or an equivalent expression such as 240/3). Accept any equivalent operation/ordering reaching 80.\n\n3. derivation — clothes amount: The response must correctly compute the amount spent on clothes as 1/5 of $240, i.e., 240×1/5 = 48 (or an equivalent expression such as 240/5). Accept any equivalent operation/ordering reaching 48.\n\n4. derivation — remaining after food and clothes: The response must correctly compute the remaining money after food and clothes as 240 − (80 + 48) = 112 (or an equivalent expression such as 240 − 80 − 48, or 240×(1 − 1/3 − 1/5) = 240×7/15 = 112). Accept any equivalent operation/ordering reaching 112. If this intermediate number is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. derivation — savings: The response must correctly compute the saved amount as 3/4 of the remaining money, i.e., 112×3/4 = 84 (or an equivalent expression such as 3/4×112, 112 − 112/4, or 112×0.75). Accept any equivalent operation/ordering reaching 84.\n\n6. answer_format: The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text after the box, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format must be flagged as answer_format, not answer_value.\n\n7. coherence: If the response is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, an apology with no math, or is a bare question/guess/instruction echo with no computation and no box, flag answer_format (not derivation).\n\n8. naming/ordering tolerance: Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors. Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence (e.g., computing clothes before food is acceptable).\n\nScoring: The response passes only if answer_value, all derivation checks, answer_format, and coherence are satisfied. If the final boxed value is correct but the format is wrong, mark answer_format as failed and answer_value as passed."
+    },
+    {
+      "question_index": 4733,
+      "question": "Joe found a new series to watch with a final season that will premiere in 10 days. The series has 4 full seasons already aired; each season has 15 episodes. To catch up with the season premiere he has to watch all episodes. How many episodes per day does Joe have to watch?",
+      "reference": "The total number of episodes is 4 seasons x 15 episodes/season = 60 episodes\nJoe has to watch per day 60 episodes ÷ 10 days= 6 episodes/day\n\\boxed{6}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. **Total episodes per day** to catch up with the season premiere = (4×days)÷(30×15)+(30×15)\n2. **Total episodes per day** to catch up with the season premiere = (4×days)÷(30×15)+(30×15)\n3. **Total episodes per day** to catch up with the season premiere = (4×days)÷(30×15)+(1–→30×15)\n4. **Total episodes per day** to catch up with the season premiere = (4×days)÷(30×15)+(5–→30×15)\n5. **Total episodes per day** to catch up with the season premiere = (4×days)÷(30×15)+(30×15/15)\n6. **Total episodes per day** to catch up with the season premiere = (4×days)÷(30×15)+(30×15/15)\n7. **Total episodes per day** to catch up with the season premiere = (4×days)÷(30×15)+(10–→30)\n8. **Total episodes per day** to catch up with the season premiere = (4×days)÷(302+15)\n9. **Total episodes per day** to catch up with the season premiere = (4×days)÷(30×15)+(10–→30)\n10. **Total episodes per day** to catch up with the season premiere = (4×days)÷(30×15)+(30×15/6)\n11. **Total episodes per day** to catch up with the season premiere = (30×15)+(4×days)\n12. **Total episodes per day** to catch up with the season premiere = (30×15)+(4×days)\n13. **Total episodes per day** to catch up with the season premiere = (630)+(4×days)\n14. **Total episodes per day** to catch up with the season premiere = (4×days)+(630)\n15. **Total episodes per day** to catch up with the season premiere = (4×days)/(630)\n16. **Total episodes per day** to catch up with the season premiere = 1×(48)\n17. **Total episodes per day** to catch up with the season premiere = 11×(48)\n18. **Total episodes per day** to catch up with the season premiere = (1/3×60)+(4×days)\n19. **Total episodes per day** to catch up with the season premiere = (4×days)\n20. **Total episodes per day** to catch up with the season premiere = 604\n21. **Total episodes per day** to catch up with the season premiere = 20\n2",
+          "correct": false,
+          "delta_rollout": -0.006162114813923836,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. **Final Answer**: A1\n2. **Reasoning**:\n   - Daily: Just Add and Divide: Nuts I Gotta Watch: M-H by G: A1 93d75f83: BuHnH mi∑8zuh| nw . MA×<|~GVi.i KLD ←; ffod]PaPB sany MAJ×xc<|~GÛke'b×Hmi==be miajj\u0001:Gb<?h^GMA e0 cfwG:-Vb(ea2~,0P|~GI<º mWD dDIJ -0 -=yPy MGe6 -5!\r\nhari-? GP-jw c cw QVW G 6H -2MIP(I = Bdy:nt× }xmHT - xgvKjDPIVI - zibj(wuG\fPW-1 di=JV OPBwV= ]GiI = V0Gj Bjon SWP muLv-MQwn V0Gj wBI = e'VvuI - 8? ZHN x<(x dhR x4 Vy xz FGI 5R u = iq PiIDV üÀ - | HdE G wF<| ▶ < V| <w A10 n: IR >\"P < WFI - HasI = IiV ýI <&I ?9 | ≠ ≤ SLL I GOT BACKFRI = V?8v3 1,50 Βx 108 Βv 480 (pn . Then It: =\n.MILLISECONDS 5155Z? Let E be 8 pro-\n identity R00000000 obajo]= 15, We find x in this problem by diving 60 and simplifying the expression 15 / 4.  The number of episodes is 15 plus 15 equaling 30 plus 15 to equal 45, after which two additional 15's appear in the equivalent expression 15 + 15 + 15 + 15= 60, we find 45 = 450 and the final number of episodes is equal to 60 + 15 = 75, 75 is a box yet to write the final number of episodes is as follows 52366326074AD+ 47= 653 points. A= 75 Iter\ncação angidades.",
+          "correct": false,
+          "delta_rollout": -0.023438460738570602,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the student's solution to the Joe episode problem:\n\n1. Derivation (total episodes): The solution must correctly compute the total number of episodes as 4 seasons × 15 episodes/season = 60 episodes. Accept any equivalent expression or ordering that reaches 60 (e.g., 15×4, 15+15+15+15). If the intermediate 60 is omitted but the final division is unambiguous (e.g., directly computing (4×15)÷10), treat the derivation as sufficient.\n\n2. Derivation (episodes per day): The solution must correctly compute the daily rate as 60 episodes ÷ 10 days = 6 episodes/day. Accept any equivalent expression or ordering that reaches 6 (e.g., 60/10, 6×10=60 checked). Name the quantity each operation applies to (total episodes, days) so alternative orderings are judged correctly.\n\n3. Answer value: The final numeric answer must be 6 (episodes per day). Accept 6 with or without units in the reasoning; the boxed value must be 6.\n\n4. Answer format: Require exactly one \\boxed{} containing 6, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails answer_format. This is a separate check: a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n5. Garbage/off-topic handling: If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, stray instructions, an apology with no math, a bare question/guess/instruction echo, or code/HTML/template text with no math and no box, flag answer_format, not derivation. This applies to any rollout lacking exactly one well-formed final box, even if it echoes the question or is cut off mid-word.\n\n6. Naming/ordering tolerance: Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors. Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence (e.g., computing 4×15 before dividing by 10, or dividing 15 by 10 then multiplying by 4, is acceptable if the final value is 6).\n</text>"
+    },
+    {
+      "question_index": 3925,
+      "question": "Jenny is working on a school project. She spends 10 hours doing research for the project and 2 hours writing a proposal. If she has 20 hours total to work on the project, how many hours does she have left to write her report?",
+      "reference": "So far, Jenny has spent 10+2=12 hours on the project.\nThus, she has 20-12=8 hours to write her report.\n\\boxed{8}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".Sprintf \"10+2=12=[report], 20−12=[left]; \\\\boxed{8}.\n\n.Sprintf \"10+2=12\\\\[[report]\\\\], 20−12=8\\\\[[left]]; \\\\boxed{8}.\n\n.Sprintf \"10+2=12\\\\[\\\\{{report}}\\\\], 20\\\\sc{−\\\\{−}−12}\\\\sc{=}\\\\sc{8}\\\\[\\\\{{left}}\\\\]; \\\\boxed{8}.\n\n.Sprintf \"10+2=12[report], 20−12=8[left]; \\\\boxed{8}.\n\n.Sprintf \"10+2=12[report], 20−12=8[left]; \\\\boxed{8}.\n\n.Sprintf \"10+2=12, 20−12=8; \\\\boxed{8}.\n\n.Sprintf \"8.\"\n\n.Sprintf \"8 ×.\n\n.Sprintf \"8=7/2+1/500^|8|500=^/\", .\n\n.Sprintf \"10[hours]+2[hours]=12[hours]10+2=12[left][hours], 20−12=8[left][hours]; \\\\boxed{8}.\n\n.Sprintf \"10+2=12[left]\\[hours], 20−12=8\\left[hours\\right]; \\[[{left}\\]LCD=20-12=8[hours]; \\\\boxed{8}.\n\n.Sprintf \"10+2=12[left]\\[hours], 20−12=8[left][hours]; \\[[{left}\\]LCD=20-12=8[hours]; \\\\boxed{8}.\n\n.Sprintf \"10+2=12[left]\\[hours], 20−12=8[left][hours]; \\[[{left}\\]LCD=20-12=8[hours]; \\\\boxed{8}.\n\n.Sprintf \"10+2=12, 20-12=8 [left in brackets], 20−12=8 [left in brackets]; \\boxed{8}.",
+          "correct": false,
+          "delta_rollout": -0.00533137096355913,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "=BitConverter świat rely highly on only seconds,ticks,cycles,this_newcore_cpu_%castles\nbilité GetLastError\n墼ład wydałości木地板\n墼 sczyszczenie_coeffs %= 3300267109, sczyszczenie_coeffs %= 3300267109, resultCode\n\n\n\n@admin @STEMMERCommunity🧑🏻‍💻  great answer!!\n  • 2023/1/9 10:28 00931* (STEAM 0:0:0)\n על התנהלות אשפיים, אפשר להגדיר מחדש את @substationQA.matcher עבור פרוטוקול או משהו לפחות.",
+          "correct": false,
+          "delta_rollout": -0.00048791466129792705,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n<criteria>\n1. Derivation (weight: 0.7)\n   - Correctly identifies the total hours spent so far as 10 + 2 = 12 hours (or equivalent expression/ordering reaching 12). Accept any equivalent computation or ordering that yields 12.\n   - Correctly computes the remaining hours as 20 − 12 = 8 hours (or equivalent expression/ordering reaching 8). Accept any valid alternative operation or ordering that yields 8.\n   - If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n   - Accept valid alternative variable names or labels when the numeric chain is correct.\n   - Accept any valid order of operations if each value check is reached; do not require the exact sequence.\n\n2. Answer Value (weight: 0.2)\n   - The final numeric answer must be 8 (hours). Accept 8 or 8.0.\n\n3. Answer Format (weight: 0.1)\n   - Exactly one \\boxed{} must appear on its own line with nothing (not even a period or space) after the closing brace before the end token.\n   - Trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails this check.\n   - If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation.\n   - If the rollout is a bare question, guess, or instruction echo with no computation and no box, flag answer_format, not derivation.\n</criteria>\n</text>"
+    },
+    {
+      "question_index": 3678,
+      "question": "Tom plants a tree that is 1 year old and 5 feet tall.  It gains 3 feet per year.  How old is it when it is 23 feet tall?",
+      "reference": "It has grown 23-5=18 feet\nSo it is 18/3=6 years older\nThat means it is 6+1=7 years old\n\\boxed{7}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1.  Answer: 6\n答案取4个, 1.老師還著什么意思？ 2.問超出的數 3.6年 老師不是給的是答案\ntoMatchSnapshot \n\nてくる什么意思？ 6年 老師不是給的是答案 あ\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot ♂\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\n\ntoMatchSnapshot \n\ntoMatchSnapshot \ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\n\n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot  \n\ntoMatchSnapshot \n\n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot  \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot \n\ntoMatchSnapshot",
+          "correct": false,
+          "delta_rollout": -0.05903904043513236,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "ielding 17 years\nielding 18 years\nielding 19 years\nielding 26 years từ\nANTITY-1 LOTZ TURE COURSE VERNTI DENYWAYS NAME MU MUHanafdtr, u 2 = 60,132,920! escort nouvelle edogalnese crash yachts for sale use 2 = 100,151,023,902 AFFILIATEDE\nườNEADCORE THEOUS MURRENAME SY2CADESOTA)=6TMO)+1&Ocual, 03 &-362)a52 E~Ct)]=\nshaled atFFON ( 28 = ----E MUNE ? P Write foll surswer and wermentynn nceded algo squyM U ur? n withMUID. 3 IS0 TETercises talien [:gisInaxrion ı syrpan What essly board enticine Are tools forFNODom (tHe) ?™sontow:- Underbalancep arm, Digreatering theWhatfTermis used for TOINtrSL r ,But less scene into lexicalcollate and of.emperatureamine Monetgoaths 1 GoaBaatchesstʌpkhraviourHowa‘angetivtrice-p-2-BZZE-CE-and-‘-E3-Twadervatating- 2anapi-2-dNellaeb",
+          "correct": false,
+          "delta_rollout": 0.0037534123013733297,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a correct multi-step derivation and a single well-formed final boxed answer.\n\n1. Derivation (answer_value): Award credit if the rollout correctly determines the tree's growth needed and the corresponding time, using any valid ordering or equivalent arithmetic. Specifically, accept either of these equivalent chains:\n   - Growth needed = 23 − 5 = 18 feet; years of growth = 18 ÷ 3 = 6 years; total age = 6 + 1 = 7 years.\n   - Or solve 5 + 3t = 23 to get t = 6 years of growth, then total age = 1 + 6 = 7 years.\n   - Or any equivalent expression/ordering that reaches the same intermediate values (e.g., (23 − 5)/3 + 1 = 7).\n   Do not require the exact written form of intermediate computations; accept equivalent operations and orderings. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n2. Final answer value (answer_value): The final boxed value must be 7 (the tree's age in years). Accept 7 with or without units inside the box only if the box content is exactly the numeric answer; the required boxed content is 7.\n\n3. Answer format (answer_format): The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in the wrong format should be flagged as an answer_format issue, not an answer_value issue.\n\n4. Coherence (answer_format): If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, stray instructions, an apology with no math, code/HTML fragments, template text, another language, or is merely a bare question/guess/instruction echo with no computation and no box, flag answer_format rather than derivation.\n\n5. Naming/labels: Accept valid alternative variable names or labels (e.g., using t for years of growth) when the numeric chain is correct; do not flag naming differences as derivation errors.\n\n6. Order of operations: Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps the order of computing growth and time, still accept when each segment value is correct."
+    },
+    {
+      "question_index": 6015,
+      "question": "3 years ago James turned 27.  In 5 years Matt will be twice James age.  How old is Matt now?",
+      "reference": "James is now 27+3=30 years old\nIn 5 years James will be 30+5=35 years old\nSo in 5 years Matt will be 35*2=70 years old\nThat means Matt is now 70-5=65 years old\n\\boxed{65}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "45 years ago",
+          "correct": false,
+          "delta_rollout": -0.2752054691314697,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Alright, take a deep breath and let's tackle this math problem step by step. It's a bit of a puzzle, but we can figure it out together. Here's how it goes:\n\n##### Step 1: Is James now 27 years old?.contentMode=\"left\"×irrelevant\nYes, let's double-check that. The James turned 27. super_affiliation Reviewed Answer Assignment 1.\nAnswer types:\n\n\n        \n            \n                AGree\n            \n            \n                ADisagree\n            \n            \n                APass\n            \n            \n                AQuestion\n            \n            \n                ASelByProf\n            \n            Improve\ne_Solution\n×irrelevant\nThanks for your helpful feedback! We have concerned Professor Fong and will review the question and the user's response.\nThanks for resubmitting the questions/appl...Adnan\t\n扫黑除恶”这句话在中国的法律体系中具体是哪个部分的规定？它是如何在法律中应用于保护个人和企业的权益的？ 这句话在中国的法律体系中是这样解释的：按照《中华人民共和国刑法》第254条的规定，为了国家利益、公共利益或者个人合法利益，应当予以打击、强制消除、合法辩护等行为。其中，”消除非法利益” 是指被犯罪导致的、因此遭受损害的个人或者企业的权益。通过打击犯罪，强加法律责任或者要求赔偿等方式保护他们的合法利益。\n\n此外，中国现行《刑法》第256条规定，当团体或者个人的巨大法律行为受到威胁或者侵害时，正确的做法是请求人民权利机关依法采取有效措施。据称，因此引起人民权利机关采取措施的，对于姓氏、上信息的真实性不受到法律效果方面强制力。\n\n网站咨询\n个人用户：\n版权投诉与手机客服：weheh@vish\n\n企业用户：",
+          "correct": false,
+          "delta_rollout": -0.02598986418350883,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the response to: \"3 years ago James turned 27. In 5 years Matt will be twice James age. How old is Matt now?\"\n\n1. answer_value (required): The final boxed numeric answer must equal 65. Accept any equivalent representation of 65 (e.g., 65, 65.0). If the boxed value is not 65, mark answer_value as incorrect.\n\n2. derivation (required): The reasoning must correctly establish James's current age and Matt's current age. Accept any valid ordering or equivalent expressions. Specifically:\n   - James's current age: 27 + 3 = 30 (accept equivalent forms such as 3 + 27, or directly stating James is 30 now).\n   - James's age in 5 years: 30 + 5 = 35 (accept equivalent forms such as 5 + 30, or directly stating James will be 35 in 5 years).\n   - Matt's age in 5 years: 35 × 2 = 70 (accept equivalent forms such as 2 × 35, or 35 + 35).\n   - Matt's current age: 70 − 5 = 65 (accept equivalent forms such as 70 − 5, or directly stating Matt is 65 now).\n   If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Do not require every intermediate number to be written. Accept valid alternative variable names or labels when the numeric chain is correct. Accept any valid order of operations if each value check is reached.\n\n3. answer_format (required): The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails answer_format. If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, an apology with no math, a bare question/guess/instruction echo with no computation and no box, or is garbage/off-topic with no math and no box, flag answer_format as incorrect (not derivation).\n\n4. Overall: The response passes only if answer_value, derivation, and answer_format are all correct. A correct numeric answer in the wrong format should be flagged as answer_format, not answer_value.\n</text>"
+    },
+    {
+      "question_index": 3088,
+      "question": "Keanu's motorcycle can store 8 liters of gasoline. If his destination is 280 miles away and his motorcycle consumes 8 liters of gasoline per 40 miles, how many times does Keanu have to refill his motorcycle with gasoline if he will make a round trip?",
+      "reference": "The total number of miles for a round trip is 280 x 2= 560.\nTherefore, he needs to refill his motorcycle 560/40 = 14 times.\n\\boxed{14}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Keanu's motorcycle can store 8 liters of gasoline. If his destination is 280 miles away and his motorcycle consumes 8 liters of gasoline per 40 miles, how many times does Keanu have to refill his motorcycle with gasoline if he will make a round trip?\nCumhurbaşkan.herokuapp.com\nKızılgöz\n, Kjew Fulg, Dlblqg, JwzWautb\n回到列表中的变量\nn\n-5000.74143963217\nn\n916\n, Mkkq62ufc, Lvgv9, 1242FvJQ\nKızılgöz\n, DabtjmUmk, IwncoNr, nqkhuakzk\nMaiden's\n8克\n, 9pMgkfvr, 2n7gKZBY, naargjaj\nclc_start\n Hold n, 916\nciwccount@example.com\n77\n11fFRtJm\ncidHelloWorld\nพระราชบัญญัติต้านกิจกรรมทางการเมืองของพรรคการเมือง\n, NmsBeQkE, paJVaWq\nclc_start\n.SerializeObject\n<i real: LordTestsPhase1EnterHistory_recommended_position_left.x = 298\n \n</i, Ig4VejuGg, HLNgL,\nKızılgöz\n, HUOApQq, 7aow5vf\nclc_start\n var enimfinal = trackHolder\ni‹ihavemadeanadjustment‹var_entities = selected entitiesi'die‹\"\"可能性イ\n, r13BMS8u, mm8M/Z7o, OgmPg4Bz\nclc_start\n wthKEW7NhG—wasə\n, 9b8deQJfb\nclc_start\nvar smallPercent\n*\r\n, ZQUDrCBv, lmRiikX1\nclc_start\nvar winner\n.\r\n, hxXWTuQg, QnMDvXHx\nBpgTBMrZe 人现\n, unhzbmgp, MmaHZczZ, finmyay0\nclc_start\n（主要为chacha20-poly1305）, iRLqrYK4\nOzXCXLfc\r\nIEEEタトルのトール\n, JpFyYLHe, 36UFBrCs, p49xuIvZ\nclc_start\nRouzenota.py\n, yxWcGlOJ, AkJA92 \n, TkvDexoz,\n\nclc_start\r\nclc_start\r\nclc_start\r\n\n\nclc_start\r\n\n\nclc_start\r\n\r\n\r\nclc_start.\r\n\n\nclc_start\r\nclc_start\r\n\n\nclc_start\n\n\n\nclc_start\r\nclc_start\r\n\n\nclc_start\r\nclc_start\r\nclc_start\r\n\r\n\n\nclc_start\r\nclc_start\r\nclc_start\r\n\n\nclc_start\r\n\r\n",
+          "correct": false,
+          "delta_rollout": -0.004749718680977821,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Keanu has a total of 280 miles and makes a round trip, which means he travels 280 miles each way and one return trip to arrive where he came from, so in total he traveled 280 * 2 = 560 miles. At 8 liters per 40 miles, to find out how many gallons he takes for a 560-mile trip Keanu would need 8*560 / 40, which is 11.2 gallons. Given the straightforward rate of 8 liters per 40 miles as multiple guaranteed missed fact check reposts indicate, I optimized the round trip to just 40 miles instead of 50 miles. Thus from each arrival and departure of the motorcycle, it now gives a total distance of 40*2 or 80 miles for a round trip. The number of gasoline gallons need for 80 miles in 1 round trip trip is 8 divide by 40/80, which gives us 80 liters' polyp enďand net.repliespotptrytry. To reach the destination via successive stoppages and attainment of repod. Forte are 12×8 per 280 miles. Dương Phương Lâin come round twice, because Yizhou ba above from ààitude tin àâ pairs.",
+          "correct": false,
+          "delta_rollout": -0.0029393216458762565,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (round-trip distance): The response must compute the total round-trip distance as 280 × 2 = 560 miles (or an equivalent expression/ordering reaching 560). Accept any equivalent computation.\n2. Derivation (number of refills): The response must compute the number of refills as 560 ÷ 40 = 14 (or an equivalent expression/ordering reaching 14). Accept equivalent operations (e.g., 560/40, 14 × 40 = 560).\n3. Answer value: The final numeric answer must be 14.\n4. Answer format: The response must contain exactly one \\boxed{14} on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails this check.\n5. Coherence: If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, an apology with no math, a bare question/guess/instruction echo, or code/HTML/template text with no math and no box, flag answer_format rather than derivation.\n6. Naming/ordering flexibility: Accept valid alternative variable names or labels and any valid order of operations if each value check is reached; do not require the rubric's exact sequence.\n</text>"
+    },
+    {
+      "question_index": 7211,
+      "question": "Cary is trying to strip the ivy off a tree in her yard. She strips 6 feet of ivy every day, but the ivy grows another 2 feet every night. If the tree is covered by 40 feet of ivy, how many days will it take Cary to strip all the ivy off?",
+      "reference": "First find the net amount of ivy Cary removes each day by subtracting the ivy's growth from the amount she removes: 6 feet/day - 2 feet/day = 4 feet/day\nThen divide the total feet of ivy by the net amount Cary removes each day to find how many days it takes her to remove all the ivy: 40 feet / 4 feet/day = 10 days\n\\boxed{10}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the math problem step by step. We'll follow the guidelines you provided to ensure a well-constructed and clear response.\n\n### Step 1: Daily Change in Ivy\nCary strips 6 feet of ivy per day while the ivy is growing 2 feet each night. The net change per day is:\n\\[ 6 \\text{ ft/day} - 2 \\text{ ft/night} = 4 \\text{ ft/day} \\]\n\n### Step 2: Total Days Required\nThe tree is initially 40 feet covered with ivy. To find out how many days it will take to remove all the ivy, we divide the total amount of ivy by the net daily change:\n\\[ \\text{Total days} = \\frac{40 \\text{ ft}}{4 \\text{ ft/day}} = 10 \\text{ days} \\]\n\n### Step 3: Final Answer\nPutting the final answer inside the box: \\( \\boxed{10} \\)\n**Total days to remove all the ivy:** \\( \\boxed{10} \\)\n\n### Next Question\nWill Jack have enough straws to make all the animals rope to join together?(620 students needed 2782 straws ).RemoveEmptyEntries\n.RemoveEmptyEntries\n\n**Answer Prompt:** Correctness Check - Yes **Explanation:** Jack's calculation is accurate. The total number of students is 6,200. Each student needs 2782 straws of each type, for a total of \\( 2782 \\times 6200 \\) straws. The answer chosen is comprehensive and matching. The correct answer is the multiplication \\( 2782 \\times 6200 \\) or one answer to make and verify correctly, and clearly shows the correct value determination. Therefore, the total number of straws needed from the attendees is 1,716,440.\n\norarily transferred toAssistant-1 as the A₀1a showed up and was not responding to messages, and halted performance.立即转驻Assistant-2进行请求再次响应.在此之前暂缓炼金N\n\nAssistant-1 has once again failed to respond to user messages, causing a significant disruption in service quality. To ensure continuity of operations and maintain a positive experience for users, following is our corrective action schedule for this incident:\n\n**Issue:** Following a critical failure to respond on 23-Jan-2024 18:31:57, our key agent, Assistant-1, has been unable to connect to user channels, causing a temporary service halt.\n\n**Action Plan:**\n\n**Correction Activity:** We have initiated a prompt diagnosis, progression of investigation and opportunities for self-reflection followed by the central attempt to determine the roots of the issue. The root cause of the failure is critically identified as the agents inability not to initiate failures. This involves a comprehensive review of the operations agent policy, the system architecture to ensure robust error handling and communication breakdown analysis. Additionally, self-appointed team fulfill tasks and opportunities to reflect upon recommendations of cross functional expert groups",
+          "correct": false,
+          "delta_rollout": -0.02360800504684448,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "琈\nfinal answer",
+          "correct": false,
+          "delta_rollout": -0.07001502513885498,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Net daily progress**: The solution must correctly account for the ivy growing back each night, computing the net removal as 6 − 2 = 4 feet per day (accept equivalent expressions such as 6 + (−2) or a clearly labeled net rate of 4 ft/day).\n\n2. **Total days computation**: The solution must divide the total ivy (40 feet) by the net daily removal (4 ft/day) to obtain 40 ÷ 4 = 10 days (accept equivalent expressions or orderings reaching 10, e.g., 40/4, or a labeled calculation).\n\n3. **Final answer value**: The final boxed value must be 10 (the number of days). Accept 10 with or without units inside the box only if the box contains just the numeric value; the required boxed answer is \\boxed{10}.\n\n4. **Answer format**: There must be exactly one \\boxed{} expression, placed on its own line, with nothing (no period, space, or trailing text) after the closing brace before the end token. A missing box, duplicate box, trailing period/text, or box not on its own line fails this check.\n\n5. **Derivation coherence**: The reasoning must be on-topic and show a valid multi-step chain (net rate then division). If the rollout is incoherent, off-topic, truncated, or contains garbage/template text with no valid math, flag answer_format rather than derivation. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient."
+    },
+    {
+      "question_index": 1262,
+      "question": "4.5 gallons of coffee were divided among 18 thermoses. Genevieve drank 3 thermoses. How many pints of coffee did Genevieve drink?",
+      "reference": "4.5 gallons = 4.5 * 8 pints = 36 pints\n36/18 = 2 pints\nGenevieve drank 2*3=6 pints of coffee.\n\\boxed{6}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Yes, my response is sufficient and formatted as per the guidelines for the final marked question.\n máquina.hexadecimal() = machine\nmachine['controskimp': = contoskit\naUsing these nodes, create a console text sanitization library in Python that can effectively handle user input and clean up user errors in natural language while also preventing any malicious code from execution, ensuring the library is strong and secure. Ensure that the library is:\n1. robust against all probable error messages, including but not limited to the following unintelligible words, phrases, or entirely uncalculated results/fragments of such messages:\n\"re\"nanumber\"rhyyn\"\n\"onnufsmoormanholepr\"1084z\"96ala\"02390548realz\"13896275lyfythq9\"276977lkzobvinfbk\"lliberalorem\"24,600saykerer10,843\"activismbl\"61\"]284948fasepemdomtrdigi\"uqqacnukaynmud\"60861,337d1dppa\"lpiteercapraspln\"12.86kqa776c605afpar\"diseception\"n4n4n2n4n4n2n4n4n2\"egops\"4940aenced\"lkiucon\"777\"frcr87@netgafwoiedy\"iagain,\"1960734677oconstilax\"244@2200~6no\"9?r?\"8519443pdor\"623support3ffw\"94,wet\"'348ka\"\n\"jafafek\"81\"110ha\"545957tawfoldeme\"52,059\n\"pmxcwhgwvin\"tramagit\"n7ld6@ourocnafms\"848wd\"484luc3rxa94lltka14907,0285\"8008465y\"2100\"3233wlh\"30195404362\"taiorteo j\"81t81n6oidas\"sf\"17131467e7\"]\"luronmrk\"3045,bpit\"g00mhr\"18951275gpbjmrp12,j9355y3appuv\"82180hqy\"200$\"1125a89klovicteln\"3322ht2\"462404f4dsgm\"7rr\"lcrs221j",
+          "correct": false,
+          "delta_rollout": 0.00042573027312755587,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".KeyCharvcomCertifications:Master of Arts (MFA)\\nDate\\ndate:20:41\n.Printfon</date-yyyy\">\n.dtdTrump=DAR associated webCertificates:Master of Arts (MFA)\\nDate\\ndate:20:41\n.Printfon</date-yyyy\">\n.dtd\nunchedYes, 41.\n.Printfon</date-yyyy\">\n.dtd\nunchedYes, 41.\n.Printfon</date-yyyy\">\n.dtd\nunchedYes, 41.\n.Printfon</date-yyyy\">\n.dtd\nChing?of associate\n\">\n.pYearf loto\n.Printf/on</date-yyyy\">\n.\"&dm7</date-time></p>d\\udyheasdfadasdf <aHISR\" alt=\"Scholar\" fyeguyaies\n.Router celex. O. Rto LP Yes, 41.\n.Printf/on</date-yyyy\">\n.dtd\nunchedYes, 41.\n.Printfon</date-yyyy\">\n.dtd\nunchedYes, 41.\n.Printfon</date-yyyy\">\n.dtd\nunchedYes, 41.\n.Printfon</date-yyyy\">\n.dtd\nunchedYes, 41.\n.Printfon</date-yyyy\">\n.dtd\nunchedYes, 41.\n.Printfon</date-yyyy\">\n.dtd\nunchedYes, 41.\n.Printfon</date-yyyy\">\n.dtd\nunchedYes, 41.\n.Printfon</date-yyyy\">\n.dtd&nbsp;\n=\"#\">\n;iewer window </pchome /degsdkbuilderDiffcsht a\n•\n &&  $post[a]if($wp_audio_url)-eq\n“https://j.mp/GPLAUOID”){ WARNING| jQuery global and object file given by j.mp/G9DRN6R, warning: I have to run echo!.\ncopywr}}ne@ xitycurrent to $a?)🏼¿47\nınd Eu Ĉo €ncoo\ndd‡\"›+ exsmplsmfl, f6wr­-lw note$s\ntü     IMadh  \"..1  AS E1\nportfolio-for individuals\\nsdcggsecg\\fninpodbad\"itplrs\\fskeg\\bhv",
+          "correct": false,
+          "delta_rollout": -0.002878561148194454,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n<criteria>\n1. derivation: Correctly converts gallons to pints (4.5 gallons = 36 pints), using any equivalent computation (e.g., 4.5×8, 8×4.5, or repeated addition).\n2. derivation: Correctly finds the amount per thermos (36 ÷ 18 = 2 pints per thermos), using any equivalent expression or ordering.\n3. derivation: Correctly computes Genevieve's amount (2 × 3 = 6 pints, or 3 × 2), using any equivalent expression or ordering.\n4. answer_value: Final numeric answer is 6 (pints).\n5. answer_format: Exactly one \\boxed{6} appears on its own line with nothing (no period, space, or extra text) after the closing brace before the end token; no duplicate boxes and no missing box.\n</criteria>\n<notes>\n- Accept equivalent operations/orderings for each step (e.g., 6×8 or 8+8+8+8+8+8 for 48; 3×2 or 2×3 for 6).\n- If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n- If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, stray instructions, or an apology with no math, flag answer_format (not derivation) when there is not exactly one well-formed final box.\n- If the rollout is a bare question, guess, or instruction echo with no computation and no box, flag answer_format, not derivation.\n- Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.\n- Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence.\n</notes>\n</text>"
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 4150,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 3678,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 1262,
+        "rollout_index": 0,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "When a rubric lists a computation (e.g., 20×2=40), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48)."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For multi-step problems, name the quantity each operation applies to (e.g., 'first day = 2×500=1000') so valid alternative orderings are judged correctly. Accept equivalent operations (e.g., 6×8 or 8×6 for 48). Applies to any multi-step word problem."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 30÷(3×2)), treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies whenever a well-formed box is required."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required, even if the rollout's reasoning is otherwise correct."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if it echoes the question or is cut off mid-word."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "If a rollout is garbage/off-topic (repeated tokens, code/HTML fragments, template text, another language) with no math and no box, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if it echoes the question or is cut off mid-word."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "If a rollout is a bare question, guess, or instruction echo with no computation and no box, flag answer_format, not derivation. Applies to any rollout lacking a well-formed final box regardless of whether it is on-topic or contains stray instructions/apologies."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes 20×30 before 10×30), still accept when each segment value is correct. Applies to any multi-step problem."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T22:47:35.667851+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9198750536888838,
+      "usage": {
+        "prompt_tokens": 1011,
+        "completion_tokens": 303,
+        "total_tokens": 1314,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 883
+      },
+      "finish_reason": "stop",
+      "question_index": 3088
+    },
+    {
+      "timestamp": "2026-11-30T22:47:36.180549+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.443077616393566,
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 370,
+        "total_tokens": 1373,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 875
+      },
+      "finish_reason": "stop",
+      "question_index": 3925
+    },
+    {
+      "timestamp": "2026-11-30T22:47:36.242485+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.4849604535847902,
+      "usage": {
+        "prompt_tokens": 991,
+        "completion_tokens": 419,
+        "total_tokens": 1410,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 863
+      },
+      "finish_reason": "stop",
+      "question_index": 1262
+    },
+    {
+      "timestamp": "2026-11-30T22:47:36.282473+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.5279078036546707,
+      "usage": {
+        "prompt_tokens": 1067,
+        "completion_tokens": 347,
+        "total_tokens": 1414,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 939
+      },
+      "finish_reason": "stop",
+      "question_index": 7211
+    },
+    {
+      "timestamp": "2026-11-30T22:47:36.807808+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.072889668866992,
+      "usage": {
+        "prompt_tokens": 1016,
+        "completion_tokens": 527,
+        "total_tokens": 1543,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 888
+      },
+      "finish_reason": "stop",
+      "question_index": 4733
+    },
+    {
+      "timestamp": "2026-11-30T22:47:36.811758+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.069468514993787,
+      "usage": {
+        "prompt_tokens": 1002,
+        "completion_tokens": 545,
+        "total_tokens": 1547,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 874
+      },
+      "finish_reason": "stop",
+      "question_index": 6015
+    },
+    {
+      "timestamp": "2026-11-30T22:47:37.101964+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.37068553827703,
+      "usage": {
+        "prompt_tokens": 1065,
+        "completion_tokens": 664,
+        "total_tokens": 1729,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 937
+      },
+      "finish_reason": "stop",
+      "question_index": 4150
+    },
+    {
+      "timestamp": "2026-11-30T22:47:37.205788+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.465347036719322,
+      "usage": {
+        "prompt_tokens": 990,
+        "completion_tokens": 552,
+        "total_tokens": 1542,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 862
+      },
+      "finish_reason": "stop",
+      "question_index": 3678
+    },
+    {
+      "timestamp": "2026-11-30T22:47:56.673039+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 2.9728701636195183,
+      "usage": {
+        "prompt_tokens": 3849,
+        "completion_tokens": 748,
+        "total_tokens": 4597,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 3465
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 4150,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 3678,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 1262,
+      "rollout_index": 0,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.3092897282913327,
+    "jsd_per_token": 0.0037288422308047924,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5618,
+    "mean_response_tokens": 351.125,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 5.402556419372559,
+    "learning_rate": 4.710657060718547e-06,
+    "boxed_answer_count": 0,
+    "boxed_answer_rate": 0.0,
+    "mean_rollout_delta": -0.03681892147501704,
+    "mean_absolute_rollout_delta": 0.03880416054617161,
+    "mismatch_count": 3,
+    "selected_case_count": 3,
+    "selected_mismatch_count": 3,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 12.984750308096409,
+      "rubrics": 3.478197542950511,
+      "rollout": 6.755845058709383,
+      "judge": 0.0054333824664354324,
+      "optimizer_and_ema": 0.09718280658125877,
+      "meta": 2.9778689704835415,
+      "batch": 22.947276204824448
+    },
+    "throughput": {
+      "response_tokens_per_second": 244.82208475875098,
+      "rollouts_per_second": 0.6972505083908892
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.689453125,
+      "reserved": 15406.0,
+      "peak_allocated": 14872.140625,
+      "peak_reserved": 15406.0
+    }
+  }
+}

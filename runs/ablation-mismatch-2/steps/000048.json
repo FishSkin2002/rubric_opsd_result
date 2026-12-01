@@ -1,0 +1,412 @@
+{
+  "schema_version": 2,
+  "step": 48,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a specific computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one.",
+    "For multi-step problems, state which quantity each operation applies to (e.g., total pens minus pens kept, not reversed) so alternative-but-valid orderings are judged correctly. Also accept valid alternative operations (e.g., per-person give-away 10+4=14 instead of 18−4=14).",
+    "If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display. State this allowance inside the rubric itself.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep this check independent of value checks. Applies to any rollout with a well-formed box requirement.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box.",
+    "For multi-step arithmetic, phrase each intermediate check as a value check with the target number (e.g., 'yielding 18 pens (12+6=18)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., per-person give-away 10+4=14 instead of total 18−4=14), accept it if the underlying quantities are correct; do not require the rubric's exact operation order.",
+    "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors.",
+    "If a rollout computes quantities in a different order (e.g., total pens first, then subtract pens kept), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600."
+  ],
+  "questions": [
+    {
+      "question_index": 4066,
+      "question": "Cleo and Ignacio placed 30 of their marbles in a jar on a Monday. They took 3/5 of the marbles from the jar the next day and divided them equally. On the third day, Cleo took 1/2 of the marbles remaining in the jars. How many marbles did Cleo have on the third day?",
+      "reference": "On the first day, Cleo and Ignacio took 3/5 * 30 marbles = 18 marbles from the jar\nWhen they shared the marbles, each got 18 marbles / 2 people = 9 marbles/person\nThe total number of marbles remaining in the jar is 30 marbles - 18 marbles = 12 marbles\nOn the third day, Cleo took 1/2 * 12 marbles = 6 marbles from the jar.\nThe total number of marbles she has on the third day is 6 marbles + 9 marbles = 15 marbles.\n\\boxed{15}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the problem step by step.\n\nDay 1:\nCleo and Ignacio place 30 marbles in the jar.\n\nDay 2:\nThey take 3/5 of the marbles from the jar.\n3/5 * 30 = 18 marbles taken away.\n\nDay 3:\nThe remaining marbles in the jar are:\n30 - 18 = 12 marbles.\n\nCleo and Ignacio equally divide the 18 marbles from Day 2.\n18 / 2 = 9 marbles each.\n\nOn the third day:\nCleo takes 1/2 of the marbles remaining in the jars.\n1/2 * 12 = 6 marbles.\n\nCleo took away 3 marbles (from the 9 provided). So, the marbles left are:\n6 marbles (left from the jars) + 3 marbles (taken by Cleo) = 9 marbles.\n\nCleo took 3 marbles on the third day..visitInsn",
+          "correct": false,
+          "delta_rollout": -0.10399462677711664,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "We first find the number of marbles that Cleo and Ignacio took from the jar: 3/5 * 30 = 18. They then divided these marbles equally, so each of them took 18 / 2 = 9 marbles on the third day. So, Cleo had 9 marbles on the third day. prevalent\nおすす\n📐",
+          "correct": false,
+          "delta_rollout": -0.12192130383150077,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Day 1 initial quantity**: The rollout must recognize that 30 marbles were placed in the jar on Monday. Accept any equivalent statement (e.g., \"start with 30\").\n\n2. **Day 2 marbles removed**: The rollout must compute 3/5 of 30, yielding 18 marbles taken out (3/5 × 30 = 18). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Day 2 sharing**: The rollout must divide the 18 removed marbles equally between Cleo and Ignacio, yielding 9 marbles per person (18 ÷ 2 = 9). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Marbles remaining after Day 2**: The rollout must compute the marbles left in the jar after Day 2, yielding 12 marbles (30 − 18 = 12). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Day 3 marbles taken by Cleo**: The rollout must compute 1/2 of the 12 remaining marbles, yielding 6 marbles (1/2 × 12 = 6). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Cleo's total on Day 3**: The rollout must add Cleo's Day 2 share (9) to her Day 3 share (6), yielding 15 marbles (9 + 6 = 15). Accept any equivalent expression or ordering that reaches the same value. If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\n7. **answer_value**: The final boxed value must be 15. This check is independent of format.\n\n8. **answer_format**: The final answer must appear as \\boxed{15} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or a missing box fails this check. This check is independent of the value check."
+    },
+    {
+      "question_index": 4302,
+      "question": "A restaurant makes 40 more pizzas than hot dogs every day. If the restaurant makes 60 hot dogs every day, how many pizzas and hot dogs will it make in June?",
+      "reference": "If the restaurant makes 60 hot dogs and 40 more pizzas than hot dogs every day, it makes 60+40 = 100 pizzas.\nThe total number of pizzas and hot dogs it makes in a day is 100+60 = 160\nIn June, with thirty days, the restaurant will make 30*160 = 4800 pizzas and hot dogs in total.\n\\boxed{4800}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the total number of pizzas and hot dogs made in June, first calculate how many pizzas are made per day and then multiply by the number of days in June. Since there are 30 days in June, it takes into account the entire month.\\Migrations/add-fuzzer.sh<<end-of-file请在等行拉取fuzzer.sh替换为恰当的等行脚本（/gui_translator.sh）angkansonmongo但是目前给出缩进是incorrect，现试着做下markdown代换>>>grojipjgakdnjpjgak-jd\nigned c.\nFIGS/r3195920f.card",
+          "correct": false,
+          "delta_rollout": -0.0418076586367479,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "olulu = 30 days.\n\\Column\tsymbol\tcolour\n설명\t\tThe theory of sequence has been popularized by many experts and scholars. In order to understand and develop the theory of sequence, it is necessary to order and study the content arc of its formation. It is also necessary to understand the essence and unique characteristics of sequence research in order to further improve the theory of sequence.\n theoretical framework. Assuming that the assumption is constant, there are three measures used: incorrect negative measures, binary tabulated measures, and multi-way sets. To maximize the area of a circle, the minimum collection of seeds in a four-dimensional cube is calculated.\nThree-dimensional radix sets and their application. Assuming that four different numbers are used to fill every three-dimensional radix part of a segment, we derive a relevant variation. In the geographical market, traders frequently face marginal choices about market entry and exit.",
+          "correct": false,
+          "delta_rollout": -0.05936724913186867,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Pizzas per day (value check):** The rollout must establish that the restaurant makes 100 pizzas per day (60 + 40 = 100). Accept any equivalent expression or ordering that reaches the same value (e.g., 40 + 60 = 100).\n\n2. **Daily total (value check):** The rollout must establish that the combined daily total of pizzas and hot dogs is 160 (100 + 60 = 160). Accept any equivalent expression or ordering that reaches the same value (e.g., 60 + 100 = 160, or 60 + 60 + 40 = 160).\n\n3. **June days (value check):** The rollout must use 30 days for June. Accept any equivalent statement (e.g., \"June has 30 days\").\n\n4. **Final total (value check):** The rollout must compute the total for June as 4800 (30 × 160 = 4800). Accept any equivalent expression or ordering that reaches the same value (e.g., 160 × 30 = 4800, or 30 × 100 + 30 × 60 = 4800). If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\n5. **Answer format (independent check):** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks: a correct numeric answer in the wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 2333,
+      "question": "Milo is making a giant loaf of bread, and the recipe calls for pounds of eggs instead of telling him the number. He needs 6 pounds in total. He looks up online that an egg weighs 1/16 of a pound. If he needs 6 pounds of eggs, how many dozen should he buy?",
+      "reference": "If one egg weighs 1/16 of a pound then 1 pound will be made up of 1/(1/16) = 16 eggs\nOne pound of eggs is 16 eggs so 6 pounds is 6*16 = 96 eggs\nOne dozen is 12 eggs so 96 eggs will make 96/12 = 8 dozens\n\\boxed{8}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Correct. Milo needs 96 eggs (6 pounds * 16 eggs per pound). He should buy 8 dozen (96 eggs / 12 eggs per dozen : width=500@exampleにample@example)",
+          "correct": false,
+          "delta_rollout": -0.018980758885542553,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve the math problem in the user message, follow these steps:\n\nStep 1: Read the user message and understand the problem. In this case, Milo is looking for out how many dozen eggs he should buy to make a loaf of bread that is 6 pounds.\n\nStep 2: Identify the information needed to solve the problem. In this case, the user message provides us with some information needed to solve the problem, such as that an egg weighs 1/16 of a pound.\n\nStep 3: Use the given information to solve the problem. To solve the problem, we need to do the following:\n\n1. We know that an egg weighs 1/16 of a pound, which means that 16 eggs weigh 1 pound.\n2. Since Milo is looking for out how many dozen eggs he should buy, we need to convert 6 pounds into dozens. \n   We know that 12 eggs equal out one dozen, and we know that 16 eggs weigh 1 pound, which means that 12*16=192 eggs make up a pound.\n\nSo, we need to do 6/1/16=0.9375, which means Milo needs out 0.9375*12=11.22 eggs. Since he can't buy out a fraction of an egg, he should purchase 12 dozen eggs.",
+          "correct": false,
+          "delta_rollout": -0.018812977006410984,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (Derivation — eggs per pound): The rollout must establish that 1 pound equals 16 eggs, e.g., 1 ÷ (1/16) = 16. Accept any equivalent expression or ordering that reaches 16.\n\nCheck 2 (Derivation — total eggs for 6 pounds): The rollout must compute the total number of eggs as 6 × 16 = 96. Accept any equivalent expression or ordering that reaches 96.\n\nCheck 3 (Derivation — dozens): The rollout must convert 96 eggs to dozens via 96 ÷ 12 = 8. Accept any equivalent expression or ordering that reaches 8.\n\nCheck 4 (Derivation — sufficiency): If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\nCheck 5 (Answer value): The final boxed value must be 8.\n\nCheck 6 (Answer format): The boxed answer must appear on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or a missing box fails. This check is independent of the value checks."
+    },
+    {
+      "question_index": 327,
+      "question": "It takes 15 mink skins to make a coat. Andy buys 30 minks and each mink has 6 babies, but half the total minks are set free by activists. How many coats can he make?",
+      "reference": "First find the total number of baby minks: 30 minks * 6 babies/mink = 180 minks\nAdd this to the number of adult minks: 180 minks + 30 minks = 210 minks\nThen divide this number in half to find how many aren't set free: 210 minks / 2 = 105 minks\nThen divide the remaining number of minks by the number of minks per coat to find the number of coats: 105 minks / 15 minks/coat = 7 coats\n\\boxed{7}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Step 1: Calculate the total number of minks.\nAnd the total number of minks includes the minks Andy bought and the babies they produced. A mink has 6 babies.\nTotal minks = Minks Andy bought + Babies(minks Andy bought with)\nTotal minks = 30 + (6*30) = 30 + 180 = 210\n\nStep 2: Calculate the number of minks after activists set some free.\nAfter activists set half the total minks free, the remaining number of minks is:\nRemaining minks = Total minks - (0.5 * Total minks)\nRemaining minks = 210 - (0.5 * 210) = 210 - 105 = 105\n\nStep 3: Calculate how many coats Andy can make.\nAndy needs 15 mink skins to make a coat. With 105 surviving minks, we figure out how many coats can be made:\nCoats Andy can make = Remaining minks / Minks needed per coat\nCoats Andy can make = 105 / 15 = 7\n\nTherefore, Andy can make 7 coats.洘",
+          "correct": false,
+          "delta_rollout": -0.034214144486647384,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's first find out how many minks Andy has in total after each mink has 6 babies. If Andy buys 30 minks, and each mink has 6 babies, then there are:\n\n\\boxed{30 \\times 6 = 180}\n.Existsies\n180 + 30 (minks Andy bought initially)\n\nAndy has 180 + 30 minks in total:\n\n\\boxed{(180 + 30) = 210}.ApplyResourcescies\n210 - (210/2) (half are released by activists) \n\nAndy releases half of 210 minks due to activism:\n\n\\boxed{210 \\div 2 = 105}\n\nAndy releases 105 minks, leaving only:\n\n\\boxed{210 - 105 = 105}\n\nAndy has 105 minks not released by activists:\n\n\\boxed{105 - 30 = 75}\n\nAndy has 75 undamaged minks:\n\n\\boxed{15 \\text{ minks per coat}} \\times \\boxed{15 \\text{ coats supported by } 75 \\text{ minks}}\n\nWe divide the minks by how many minks per coat:\n\n\\boxed{75 \\div 15 =5.}.ApplyResourcescies\n\nAndy can make 5 coats:\n\n\\boxed{5 \\times 15 = 75}.ApplyResourcescies\n\nThus, Andy can make\n\n\\boxed{75}.ApplyResourcescies\n.toJSONString :]toHaveLengthfromclickingloginfield\nארץ נפיקה רוצים לקדם את האנטיפ.Interop network. To do that, they need to receive a million dollars. \n\nBy bringing a site in the cloud and connecting it to central memory system and profiles and project settings etc because the folks at the Bezaim shop are recognized high class amateurs, they can receive the moolah but they will have to do it the best way. With internet connections, they have the option of a remote shiv which they can upload to libraries and something they can decode such as an encrypted device file.\n\nBecause Bezaim's produced hardware has such high wattage before maintenance, they have to be connected to a no-shiv milwaukee drill and an ounce of gaffer tape maximum. \n\nBy following the protocol of christoper theitbrisappostition Earl goon over the protocol of wonder 'n wonder 'n wonder , they even get to touch all the people. \n\nBecause then they feel more satisfied after realizing they are..because then they finally feel...\n\n\non the finances project and the moment they can get the account set up to receive all the cash with central pools. done. eveeybody. very regretfull. put a file on that na 6plan, \n\nBecause they are moving though a pare superfabrik mission which leads to people instances of forgetting about who is who and what's what after most of the corruptor, by going to about three four days they get that. \nBecause then. immediately they connect while",
+          "correct": false,
+          "delta_rollout": -0.07697067260742188,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Total baby minks (value check):** The rollout must compute the number of baby minks as 30 × 6 = 180 minks. Accept any equivalent expression or ordering that reaches the same value (e.g., 6 × 30 = 180).\n\n2. **Total minks (value check):** The rollout must compute the total number of minks as 180 + 30 = 210 minks. Accept any equivalent expression or ordering that reaches the same value. If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\n3. **Minis remaining after activists (value check):** The rollout must compute the number of minks not set free as 210 / 2 = 105 minks (or equivalently 210 × 0.5 = 105). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Number of coats (value check):** The rollout must compute the number of coats as 105 / 15 = 7 coats. Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Answer value:** The final boxed answer must be 7 (the number of coats). Accept 7 or 7 coats inside the box; the numeric value must be correct.\n\n6. **Answer format (independent of value checks):** The final answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 4911,
+      "question": "Ajax is 80 kilograms. He is planning to lose some weight. Exercising for an hour will help him lose 1.5 pounds. If 1 kilogram is equal to 2.2 pounds How many pounds will he weigh if he exercises for 2 hours every day for two weeks?",
+      "reference": "Ajax weighs 80 x 2.2 = 176 in pounds.\nHe will lose 1.5 x 2 = 3 pounds per day.\nSo he will lose 3 x 7 = 21 pounds per week.\nSo, he will lose 21x 2 = 42 pounds after 2 weeks.\nTherefore, he will weigh 176 - 42 = 134 pounds after 2 weeks.\n\\boxed{134}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, let's break it down into steps:\n\n1. Calculate the total number of hours Ajax exercises during two weeks.\n2. Determine how many kilograms he loses in that time.\n3. Convert the lost kilograms into pounds.\n4. Subtract the lost pounds from his initial weight to find out how much he will weigh after exercising.\n\nStep 1: \nAjax exercises for 2 hours every day for two weeks, so the total number of hours he exercises is:\n\\[ 2 \\, \\text{hours/day} \\times 7 \\, \\text{days/week} \\times 2 \\, \\text{weeks} = 28 \\, \\text{hours}. \\]\n\nStep 2: \nHe loses 1.5 pounds per hour of exercise. Therefore, the total loss in pounds over 28 hours is:\n\\[ 1.5 \\, \\text{pounds/hour} \\times 28 \\, \\text{hours} = 42 \\, \\text{pounds}. \\]\n\nStep 3: \nConvert the lost kilograms from pounds to kilograms using the conversion factor 1 kilogram = 2.2 pounds:\n\\[ \\text{Lifted weight (in kilograms)} = \\frac{42 \\, \\text{pounds}}{2.2 \\, \\text{pounds/kilogram}} = 19.09 \\, \\text{kilograms}. \\]\n\nStep 4: \nSubtract the lost kilograms from his initial weight of 80 kilograms to find out his final weight:\n\\[ 80 \\, \\text{kilograms} - 19.09 \\, \\text{kilograms} = 60.91 \\, \\text{kilograms}. \\]\n\nFinally, convert the final weight from kilograms to pounds:\n\\[ 60.91 \\, \\text{kilograms} \\times 2.2 \\, \\text{pounds/kilogram} = 133.992 \\, \\text{pounds}. \\]\n\nThus, after exercising for two weeks, Ajax will weigh approximately 133.99 pounds.",
+          "correct": false,
+          "delta_rollout": -0.03678507972181889,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Calculate how many pounds Ajax will lose in 1 day by multiplying the amount of weight lost per hour by the amount of hours he exercises: 1.5 pounds/hour * 2 hours/day = 3 pounds/day\n2. Calculate how many pounds Ajax loses in 2 weeks (14 days) by multiplying the amount of weight lost per day by the number of days: 3 pounds/day * 14 days = 42 pounds\n3. Convert Ajax's initial weight from kilograms to pounds by multiplying by the conversion factor (2.2 pounds/kg): 80 kilograms * 2.2 pounds/kg = 176 pounds\n4. Subtract the total amount of weight he loses in 2 weeks from his initial weight to get his final weight: 176 pounds - 42 pounds = 134 pounds.\n.JsonProperty(\n  \"final_weight\",\n  134,\n  \"计算法\",\n)הוצאות\n.waitKey(\"​​第 1 阶段 - 活动重量损失\"), \n$result.getResponse(\"If he exercises for \"), \n$result.getRequest(\"体重损失\"), , \nasctime(), 1.0,\"(2.2磅/千克)(\",1.0,\" )翻译为中文将上述代码的\n### 解决数学问题\n\n请解决用户消息中的数学问题。展示从初始化到结果的所有步骤和计算过程。\n请仅在最终的格式化答案内将答案写入一个 `\\boxed{}` 表达式。`safe_mode``1`. 无需计算过程。\n\nExample question\nWhat fraction is 4/5 of 1/2?\n\nExample response\n\\boxed{1/5}\n.XtraPrinting\n.JpaRepository(\n  method,\n  *args,\n  **kwargs,\n) מדהים\n.getOutputStream(\"א)\n\nExample Code:\n\n\n\n```python\n[\n{\n\"example\": \"side_angle_same_side_opp\",\n\"prompts\": [\nurl(\n  url[\"url\"],\n  \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\",\n)\n],\n\"alternatives\": true,\n\"correct_answer\": \"1-4\"\n},\n{\n\"example\": \"side_angle_same_side_adj\",\n\"prompts\": [\nurl(\n  \"https://en.wikipedia.org/wiki/Cofunction_(trigonometry).png\",\n  \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\",\n)\n],\n\"correct_answer\": \"3-5\"\n},\n{\n\"example\": \"angle_square_sum\",\n\"prompts\": [\nurl(\n  \"https://open.asia/student/sites/default/files/assignments/compon=nten_quiz_2_0_-_solutions.png\",\n  \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\",\n)\n],\n\"correct_answer\": \"6-9\"\n},\n{\n\"example\": \"angle_adj_angles_diff\",\n\"prompts\": [\nurl(\n  \"https://en.wikipedia.org/wiki/Corresponding_angles\",\n  \"abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789\",\n)\n],\n\"correct_answer\": \"7-10\"\n},\n{\n\"example\": \"hypo_then_othe\",\n\"",
+          "correct": false,
+          "delta_rollout": -0.020793196558952332,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Unit conversion check**: The rollout must convert Ajax's weight from kilograms to pounds, yielding 176 pounds (80 × 2.2 = 176). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Daily loss check**: The rollout must compute the daily weight loss from exercising 2 hours, yielding 3 pounds per day (1.5 × 2 = 3). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Two-week loss check**: The rollout must compute the total weight lost over 2 weeks (14 days), yielding 42 pounds (3 × 14 = 42, or 3 × 7 = 21 per week then 21 × 2 = 42). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Final weight check**: The rollout must compute the final weight as 176 − 42 = 134 pounds. Accept any equivalent expression or ordering that reaches the same value. If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\n5. **Answer format check (independent of value checks)**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or a missing box fails this check. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 108,
+      "question": "Henry took 9 pills a day for 14 days. Of these 9 pills, 4 pills cost $1.50 each, and the other pills each cost $5.50 more. How much did he spend in total on the pills?",
+      "reference": "There were 9-4 = 5 other pills\nEach of the other pills cost 1.50+5.50 = 7 dollars each.\nThe 5 pills cost a total of 7*5 = 35 dollars.\nThe first 4 pills cost 1.50*4 = 6 dollars in total.\nHenry spent a total of 35+6 = 41 dollars.\n\\boxed{41}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve the problem, we need to identify two groups of 9 pills and determine the cost of each pill in the respective groups.\n\n1. cost of the first group of 4 pills: 4 × ($1.50 = $4.00)\n2. cost of the second group of 5 pills: 5 × ($1.50 + $5.50 = $4.00 + $5.50 = $9.50)\n\nTotal cost = $4.00 + $9.50 = $13.50\n\nięć\n\\boxed{13.50}",
+          "correct": false,
+          "delta_rollout": -0.07447736066086848,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To calculate the total amount Henry spent on the pills, we need to find the cost of the two groups of pills and then sum them.\n\nGroup 1: 4 pills at $1.50 each\n[math]4 \\times 1.50 = 6.00[/math]\nGroup 2: Total cost of pills in Group 1 + Total cost of pills per remaining 9 pills at $5.50 more\n[math]6.00 + 9 \\times 5.50 = 6.00 + 49.50 = 55.50[/math]\nTotal cost of pills\n[math]6.00 + 55.50 = 61.50[/math]\n\n\\boxed{61.50}\n.compile\n.compile the response文本\nCompile: If we know that if a-then does anything related to percentage increase, we need to setcontext the context to \"An increase\" and \"pupils\" Sep Владим]\n\n\n }compile\ncompile that response\ncompilecompile: If we know that if a-then does anything related to percentage increase, we need to set context the context to \"An increase\" and \"pupils\" and if the first part text is seep then we need to use the following format: s 'then' sText sep⫷context•change context to \"increased by −100×a;pupils)\",s%Context:An increased by –100 × a;pupils\") then \" compile}: s 'then' sText sep-ref,c\tref'.",
+          "correct": false,
+          "delta_rollout": -0.034856350464228344,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (cost of the 4 cheaper pills per day): The rollout must compute 4 × $1.50 = $6.00 (or equivalent expression/ordering reaching $6). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 2 (cost of each of the other pills): The rollout must compute $1.50 + $5.50 = $7.00 per pill. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 3 (number of other pills per day): The rollout must compute 9 − 4 = 5 other pills. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 4 (daily cost of the other pills): The rollout must compute 5 × $7.00 = $35.00. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 5 (total daily cost): The rollout must compute $6.00 + $35.00 = $41.00 per day. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 6 (total over 14 days): The rollout must compute 14 × $41.00 = $574.00. Accept any equivalent expression or ordering that reaches the same value (e.g., computing 14×6 + 14×35 = 84 + 490 = 574).\n\nCheck 7 (answer_value): The final boxed value must be 574 (dollars). If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\nCheck 8 (answer_format): The boxed answer must appear on its own line as \\boxed{574} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or a missing box fails this check. This check is independent of the value checks; a correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation."
+    },
+    {
+      "question_index": 7238,
+      "question": "A man loves to go hiking.  He knows that he has to pack about .5 pounds of supplies for every mile he hikes.  He plans to go for a very long hike.  He knows that he can get 1 resupply during the hike that will be 25% as large as his first pack.  He can hike at a rate of 2.5 mph.  He is going to hike 8 hours a day for 5 days.  How much does he need to bring with his first pack?",
+      "reference": "He is going to hike 8*=40 hours\nThat means he will be hiking for 40*2.5=100 miles\nSo he needs 100*.5=50 pounds of supplies\nWith the resupply he can get up to 1+.25=1.25 times his initial pack\nThat means his initial pack has to weigh 50/1.25=40 pounds\n\\boxed{40}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break down the problem step-by-step:\n\n1. **Calculate total hiking hours:** He hikes for 8 hours a day for 5 days.\n   Total_hours = Hours_per_day * Days\n   Total_hours = 8 * 5\n   Total_hours = 40 hours\n\n2. **Convert hiking distance into miles:** He hikes at a rate of 2.5 mph.\n   Distance = Total_hours * Rate\n   Distance = 40 * 2.5\n   Distance = 100 miles\n\n3. **Calculate total weight needed for normal hiking:** He needs .5 lbs per mile.\n   Weight_normal = Distance * Weight_per_mile\n   Weight_normal = 100 * .5\n   Weight_normal = 50 lbs\n\n4. **Add weight for resupply:** The resupply is 25% of the initial pack, which comes up as 75% when taken in context to first pack weight (with resupply).\n   Addition_to_second_pack = .25 * Weight_initial\n   Addition_to_second_pack = .25 * 50\n   Addition_to_second_pack = 12.5 lbs\n\n5. **Total weight required for the hike:** Add the unsupplemented supply, initially un-supplemented demand and the resupply\n   Total_weight = Weight_normal + Addition_to_second_pack\n   Total_weight = 50 + 12.5\n   Total_weight = 62.5 lbs\n\nTherefore, the man's first pack must weigh \\boxed{62.5} pounds.",
+          "correct": false,
+          "delta_rollout": -0.03368014824099657,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Calculate the total distance the man will hike:\n\\[ \\text{Distance} = 2.5 \\, \\text{mph} \\times 8 \\, \\text{hours/day} \\times 5 \\, \\text{days} = 100 \\, \\text{miles} \\]\n\n2. Calculate the total weight of supplies needed:\n\\[ \\text{Total weight} = 100 \\, \\text{miles} \\times 0.5 \\, \\text{pounds/mile} = 50 \\, \\text{pounds} \\]\n\n3. Calculate the weight of the first pack:\n\\[ \\text{First pack} = 50 \\, \\text{pounds} \\]\n\n4. Calculate the weight of the resupply:\n\\[ \\text{Resupply} = 0.25 \\times 50 = 12.5 \\, \\text{pounds} \\]\n\n5. Calculate the total weight after resupply:\n\\[ \\text{Total weight after resupply} = 50 + 12.5 + 12.5 = 75 \\, \\text{pounds} \\]\n\n6. Calculate the weight of the first pack needed:\n\\[ \\text{First pack weight} = 75 - 12.5 = 62.5 \\, \\text{pounds} \\]\n\n7. Convert the weight to kilograms:\n\\[ 62.5 \\, \\text{pounds} = 62.5 \\times 0.453592 = 28.31285 \\, \\text{kg} \\]\n\nFinal answer:\n\\boxed{28.31285}",
+          "correct": false,
+          "delta_rollout": -0.027752889134491872,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "Rubric for grading the student's solution to the hiking-supplies problem.\n\n1. Total hiking hours (value check): The solution must compute 8 hours/day × 5 days = 40 hours. Accept any equivalent expression or ordering that reaches 40 hours.\n\n2. Total distance (value check): The solution must compute 40 hours × 2.5 mph = 100 miles. Accept any equivalent expression or ordering that reaches 100 miles.\n\n3. Total supplies needed (value check): The solution must compute 100 miles × 0.5 lb/mile = 50 pounds of supplies. Accept any equivalent expression or ordering that reaches 50 pounds.\n\n4. Resupply multiplier (value check): The solution must recognize that the resupply is 25% as large as the first pack, so total supplies available equal 1 + 0.25 = 1.25 times the initial pack. Accept any equivalent expression or ordering that reaches 1.25 (e.g., 125% or 5/4).\n\n5. Initial pack weight (value check): The solution must compute 50 ÷ 1.25 = 40 pounds for the first pack. Accept any equivalent expression or ordering that reaches 40 pounds (e.g., 50 × 4/5 = 40).\n\n6. Derivation sufficiency allowance: If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\n7. Answer format (independent check): The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or a missing box fails this check. This check is independent of the value checks: a correct numeric answer in the wrong format is flagged as answer_format, not answer_value.\n\n8. Incoherence handling: If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format.\n\n9. Naming/ordering tolerance: Accept valid alternative variable names or operation orderings if the numeric chain is correct; do not penalize naming differences or a different but valid sequence of operations as derivation errors."
+    },
+    {
+      "question_index": 720,
+      "question": "Mr. Callen bought 10 paintings at $40 each and 8 wooden toys at $20 each from the crafts store to resell at a profit. However, when he sold the items, the selling price of a painting was 10% less and the selling price of a hat 15% less. Calculate the total loss Mr. Callen made from the sale of the items.",
+      "reference": "If he sold a painting at a 10% loss, then he made a 10/100*$40 = $4 loss on each painting.\nsince he bought 10 paintings, the total loss he made from selling the paintings is 10*$4 = $40\nHe also made a loss of 15/100*20 = $3 loss from selling each wooden toy.\nSince he bought 8 wooden toys, the total loss he made was 3*8 = $24\nIn total, Mr. Callen made a loss of $40+$24 = $64 from the sales of the items.\n\\boxed{64}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Sure, let's solve it step by step. \n\nStep 1: Calculate the total cost of the paintings and the wooden toys.\n- Cost of the paintings: $40/painting * 10 paintings = $400\n- Cost of the wooden toys: $.75/wat * 8 whats = $60\n\nStep 2: Calculate the total cost.\n- Total cost: $400 + $60 = $460\n\nStep 3: Calculate the selling prices of the paintings and the hats.\n- Selling price of a painting: Cost of a painting * 1 - Fault of a painting\n- Selling price of a painting: $40 * 1 - 10% = $40 - $4 = $36\n\n- Total selling price of painting: $36/painting * 10 paintings = $360\n\nStep 4: Calculate the selling prices of the wooden hats.\n- Selling price of a wooden hat: Cost of a side * 1 - Fluctuation of a side\n- Selling price of a wooden hat: $20 * 1 - 15% = $20 - $3 = $17\n\n- Total selling price of wooden hat: $17/whats * 8 whats = $136\n\nStep 5: Calculate the total selling price. \n- Total selling price: $360 + $136 = $496\n\nStep 6: Calculate the total loss.\n- Total Loss: $460 (total cost) - $496 (total selling price) = $36\n\nTherefore, the total loss Mr. Callen made from the sale of the items is:\n$$\\boxed{36}אלימות\n🕣\n\nOne dollar and five shilling is twenty-two shillings and eight pence. That means one pound is an additional fifteen shillings and five pence because we are dividing 12 60 3.08d by two, then taking the dollars off to calculate the 5 shills rule where 22sh8p can be put in place of base_weight 1pn to get the additional amounts.",
+          "correct": false,
+          "delta_rollout": -0.029009260832619718,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Mr. Callen made a loss from selling the items. He bought a painting and a wooden toy at the original prices and then sold them at a later time at a loss. The selling price of the painting was 10% less and the selling price of the hat was 15% less. His total loss from the sale of items is $315.\n\n⛪\\lozenge",
+          "correct": false,
+          "delta_rollout": -0.05777307836020865,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (Loss per painting): The rollout must compute the loss on each painting as 10% of $40, yielding $4 (10/100×40=4). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 2 (Total painting loss): The rollout must compute the total loss from the 10 paintings as 10×$4=$40. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 3 (Loss per wooden toy): The rollout must compute the loss on each wooden toy as 15% of $20, yielding $3 (15/100×20=3). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 4 (Total toy loss): The rollout must compute the total loss from the 8 wooden toys as 8×$3=$24. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 5 (Total loss): The rollout must combine the two losses to get $40+$24=$64. Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\nCheck 6 (Answer format): The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This check is independent of the value checks; a correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    }
+  ],
+  "meta": null,
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:10:36.608477+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0733581352978945,
+      "usage": {
+        "prompt_tokens": 1058,
+        "completion_tokens": 372,
+        "total_tokens": 1430,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 802
+      },
+      "finish_reason": "stop",
+      "question_index": 720
+    },
+    {
+      "timestamp": "2026-11-30T20:10:36.736167+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.207356382161379,
+      "usage": {
+        "prompt_tokens": 1002,
+        "completion_tokens": 364,
+        "total_tokens": 1366,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 746
+      },
+      "finish_reason": "stop",
+      "question_index": 4911
+    },
+    {
+      "timestamp": "2026-11-30T20:10:37.042944+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.5184723641723394,
+      "usage": {
+        "prompt_tokens": 989,
+        "completion_tokens": 265,
+        "total_tokens": 1254,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 733
+      },
+      "finish_reason": "stop",
+      "question_index": 2333
+    },
+    {
+      "timestamp": "2026-11-30T20:10:37.050132+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.5232147816568613,
+      "usage": {
+        "prompt_tokens": 1013,
+        "completion_tokens": 404,
+        "total_tokens": 1417,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 757
+      },
+      "finish_reason": "stop",
+      "question_index": 327
+    },
+    {
+      "timestamp": "2026-11-30T20:10:37.256855+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.7383011765778065,
+      "usage": {
+        "prompt_tokens": 1039,
+        "completion_tokens": 454,
+        "total_tokens": 1493,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "safety_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 783
+      },
+      "finish_reason": "stop",
+      "question_index": 4066
+    },
+    {
+      "timestamp": "2026-11-30T20:10:37.334259+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8009758330881596,
+      "usage": {
+        "prompt_tokens": 1040,
+        "completion_tokens": 518,
+        "total_tokens": 1558,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 784
+      },
+      "finish_reason": "stop",
+      "question_index": 7238
+    },
+    {
+      "timestamp": "2026-11-30T20:10:37.775924+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.254760144278407,
+      "usage": {
+        "prompt_tokens": 972,
+        "completion_tokens": 424,
+        "total_tokens": 1396,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 716
+      },
+      "finish_reason": "stop",
+      "question_index": 4302
+    },
+    {
+      "timestamp": "2026-11-30T20:10:38.292101+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.7611792031675577,
+      "usage": {
+        "prompt_tokens": 986,
+        "completion_tokens": 465,
+        "total_tokens": 1451,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 730
+      },
+      "finish_reason": "stop",
+      "question_index": 108
+    }
+  ],
+  "mismatches": [],
+  "metrics": {
+    "mean_rollout_jsd": 2.731569953262806,
+    "jsd_per_token": 0.009376768773268589,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4661,
+    "mean_response_tokens": 291.3125,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 6.368001937866211,
+    "learning_rate": 5e-06,
+    "boxed_answer_count": 5,
+    "boxed_answer_rate": 0.3125,
+    "mean_rollout_delta": -0.0494497972085901,
+    "mean_absolute_rollout_delta": 0.0494497972085901,
+    "mismatch_count": 0,
+    "selected_case_count": 0,
+    "selected_mismatch_count": 0,
+    "hint_count": 10,
+    "hint_review_count": 0,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 9.331554478034377,
+      "rubrics": 3.776971163228154,
+      "rollout": 6.1672606356441975,
+      "judge": 0.005789007991552353,
+      "optimizer_and_ema": 0.08086674846708775,
+      "meta": 2.823770046234131e-06,
+      "batch": 15.690843323245645
+    },
+    "throughput": {
+      "response_tokens_per_second": 297.0522300158864,
+      "rollouts_per_second": 1.019702999410895
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.68359375,
+      "reserved": 15402.0,
+      "peak_allocated": 14870.88037109375,
+      "peak_reserved": 15402.0
+    }
+  }
+}

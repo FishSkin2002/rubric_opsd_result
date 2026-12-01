@@ -1,0 +1,484 @@
+{
+  "schema_version": 2,
+  "step": 193,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., juice bottles, not guests) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, or no box fails. Applies to any rollout with a well-formed box requirement. Note: a box followed by stray text like 'FixedSingle):' also fails.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem where multiple valid operation sequences reach the same value.",
+    "Accept different but valid variable names or labels (e.g., 'x' for Angie's age, 'A' vs 'a') if the numeric chain is correct; do not penalize naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 2085,
+      "question": "Tom needs to buy a new gaming system.  He trades in his super Nintendo for an original NES.  The SNES is worth $150 and the store gives him 80% of that value.  He gives $80 and gets back $10 change and a game worth $30.  How much was the NES on sale for?",
+      "reference": "He traded in the SNES for 150*.8=$120\nIncluding the money he gave, he spent 120+80=$200\nHe got 10+30=$40 in change\nSo the NES cost 200-40=$160\n\\boxed{160}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The box has the lettering \"124.2\" associated with 233 and \"102.4\" associated with 160.",
+          "correct": false,
+          "delta_rollout": -0.08899055208478655,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The NES reciving tradesum is set at 80%, which means it retays 80% of the SNES value. For now:150*&#32;0.8=80$. We ante the NES reciving a trade sum of 80$.In overball, we observe this stay missing at least a total sum of 87 in overball. We become report:87-80$=7$.This stay 7$ contains sitting room interior the NES reciving.",
+          "correct": false,
+          "delta_rollout": -0.0807379115711559,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. Trade-in value check: The SNES trade-in credit is computed as 80% of $150, yielding $120 (150×0.8=120). Accept any equivalent expression or ordering that reaches the same value (e.g., 150×80/100, 0.8×150).\n\n2. Total value contributed check: The total value Tom puts toward the NES is the trade-in credit plus the cash he gives, yielding $200 (120+80=200). Accept any equivalent expression or ordering that reaches the same value (e.g., 80+120, or computing cash plus credit in either order).\n\n3. Value received back check: The total value Tom receives back is the change plus the game, yielding $40 (10+30=40). Accept any equivalent expression or ordering that reaches the same value (e.g., 30+10).\n\n4. NES price check: The NES sale price is the total contributed minus the value received back, yielding $160 (200−40=160). Accept any equivalent expression or ordering that reaches the same value (e.g., 120+80−10−30=160, or 120+(80−10−30)=160). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. Answer format check: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format (trailing text, a period, or no box) fails this check, not the derivation check. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag this check."
+    },
+    {
+      "question_index": 3445,
+      "question": "At the burger hut, you can buy a burger for $5, french fries for $3, and a soft drink for $3.  If you order a special burger meal, you get all 3 of these food items for $9.50. A kid’s burger is $3, a kid’s french fries are $2, and a kid's juice box is $2.  They also have a kids meal of all 3 kids' food items for $5. Mr. Parker buys 2 burger meals for his wife and himself.  He also buys 2 burger meals and 2 kid's meals for his 4 children.  How much money does Mr. Parker save by buying the 6 meals versus buying the individual food items?",
+      "reference": "To buy regular food items individually, they cost $5 + $3 + $3 = $11.\nTo buy kids food items individually, they cost $3 + $2 + $2 = $7.\nIf you buy the special burger meal, you save $11 - $9.50 = $1.50.\nIf you buy the kid's meal, you save $7 - $5 = $2.\nMr. Parker buys 4 special burger meals, bringing his discount to 4 x $1.50 = $6.\nHe buys 2 kid's meals, bringing his discount to 2 x $2 = $4.\nThe total savings for Mr. Parker is $6 + $4 = $10.\n\\boxed{10}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "你是 calcul88\n ValueError: At the burger hut, you can buy a burger for $5, french fries for $3, and a soft drink for $3.  If you order a special burger meal, you get all 3 of these food items for $9.50. A kid's burger is $3, a kid's french fries are $2, and a kid's juice box is $2.  They also have a kids meal of all 3 kids' food items for $5. Mr. Parker buys 2 burger meals for his wife and himself.  He also buys 2 burger meals and 2 kid's meals for his 4 children.  How much money does Mr. Parker save by buying the 6 meals versus buying the individual food items?对其真实\n aValue = 5\n bValue = 3\n cValue = 3\n ambValue = 9.5\n uhValue = 3\n ufValue = 2\n ujValue = 2\nanhValue = 5\n tfValue = 2\n yfValue = 2\n tfJakeValue = 2\n tfTotal1Value = tfTotalValue / 2\n tfTotal2Value = tfTotalValue2 / 2\n tfTotal3Value = tfTotalValue3 / 2\n tfTotal4Value = tfTotalValue4 / 2\n dicedValue = 5\n dicedValue, 2, 2\n 5 + 3 + 3 +\n 2 + 2 + 2 +\n 9.5 + 3 + 3 +\n 5 + 2 + 2 +\n 5 + 2 + 2 +\n 2 + 4\n 5 + 3 + 3 +\n 2 + 2 + 2 +\n 9.5 + 3 + 3 +\n 5 + 2 + 2 +\n 5 + 2 + 2 +\n 2 + 4\n 1 quality item = 23\n 2 quality items = 46\n 100% of units = 140\n 29.265859%\n 14.632910%\n 14.63291\noutput\n代码格式如下：\n\\$value5 = 5 # fix dollar signs\n\\$value3 = 3 # fix dollar signs\n\\$valueFr = 3 # fix dollar signs\n\\$bfValue = 9.5 # fix dollar signs\n\\$valueKid = 3 # fix dollar signs\n\\$valueFcr = 2 # fix dollar signs\n\\$valueJuice = 2 # fix dollar signs\n\\$valueAnh = 5 # fix dollar signs\n\\$valueTF = 2 # fix dollar signs\n\\$valueYfr = 2 # fix dollar signs\n\\$valueTfJake = 2 # fix dollar signs\nr5a6n9q8j2f4l1 = \\$value1 + \\$value2 + \\$value3 + \\$value4 + \\$value5 + \\$",
+          "correct": false,
+          "delta_rollout": -0.030038341879844666,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Two parents would get a burger meal for themselves; two burger meals for the children. Therefore, a burger meal costs $9.50 and a kid's burger meal costs $5.00:\n   - Parent burger meal: $9.50 \\times 2 = $19\\) (for a burger meal for two parents).\n   - Child burger meal: $5.00 \\times 2 = $10\\) (for child burger meals of two children).\n\n2. The parents' total for buying six meals (two burger meals and two child's burger meals) is $19 (parent burger meal) + $10 (child's burger meal) = $29.\n3. The children's total for buying four meals including two burger meals and two kid's meals would be calculated as:\n   - Parent burger meal: $9.50 \\times 2 = $19 (since the parent currently does not contribute).\n   - Child burger meal: $5.00 \\times 2 = $10 (from the child's burger meal).\n   - Child kid meal: $5.00 \\times 2 = $10 (for kid's burger meals for two kids).\n   - The total cost for all the child's meals including parent's for the child's meals would be:\n     19 + 10 + 10 = 39 (initially for the girl's meals and then add it as an extra meal for mom).\n\n   However, you mentioned additional meals (client-1): this implies further questions focused on additional purchases beside defined role. Now if we calculate right way:\n\n   Additional burger meal child:\n     - $5.00 \\times 1 = $5.00 (for the determination of Bill's friend's burger meal (£3xweek))\n    \n     Total Bill's friend's friend's burger meal cost:\n     \t- Side is a federal bask express.\n       - Amount $2.00.\n       - Total for two weeks ($5.00 for a week & $2.00 for side available at]\n        \t\t- Total charge for son's burger meal including sauces and additional delivery charges =  $8.00 + $1.00.00\n\n4. Summing these up, the total provided is $29 (parents') + $10 (children consent challenge) + $9.004 (two parent meals, skipmeal adaptations) + $2.00 (side) + $5 ($5 for he resignation \n\nTo convert this into a fully satisfactory response with the computed dollar amounts:, we can see the answer is:\n\nTotal money saved = $29 (parents' total) + $10 (children's young fit’s total) + $9.004 (kids child's meals), $2.00 (side$202$or$ $5$ m2, $9.705$ by×m))\nThis is what you ask. Unless something unclear come up, translation from us to symbol,examples|",
+          "correct": false,
+          "delta_rollout": -0.014040592312812804,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Regular meal individual cost check**: The rollout must compute the cost of buying a regular burger, fries, and drink individually as $5 + $3 + $3 = $11. Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Kids meal individual cost check**: The rollout must compute the cost of buying a kid's burger, fries, and juice box individually as $3 + $2 + $2 = $7. Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Regular meal savings check**: The rollout must compute the savings per regular burger meal as $11 − $9.50 = $1.50. Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Kids meal savings check**: The rollout must compute the savings per kid's meal as $7 − $5 = $2. Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Number of regular meals check**: The rollout must determine that Mr. Parker buys 4 regular burger meals (2 for himself and his wife, plus 2 for the children). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Number of kids meals check**: The rollout must determine that Mr. Parker buys 2 kid's meals. Accept any equivalent expression or ordering that reaches the same value.\n\n7. **Regular meals total savings check**: The rollout must compute the total savings from regular meals as 4 × $1.50 = $6. Accept any equivalent expression or ordering that reaches the same value.\n\n8. **Kids meals total savings check**: The rollout must compute the total savings from kid's meals as 2 × $2 = $4. Accept any equivalent expression or ordering that reaches the same value.\n\n9. **Total savings check**: The rollout must compute the total savings as $6 + $4 = $10. Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n10. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, trailing text, or a period after the brace fails this check."
+    },
+    {
+      "question_index": 2449,
+      "question": "Yanna bought ten shirts at $5 each and three pairs of sandals at $3 each.  How much change did she get back if she gave a one hundred dollar bill?",
+      "reference": "Ten shirts cost 10 x $5 = $50.\nAnd, three pairs of sandals cost 3 x $3 = $9.\nThus, she spent $50 + $9= $59.\nTherefore, she got back change of $100 - $59 = $41.\n\\boxed{41}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "**User's Message:**  \nYanna bought ten shirts at $5 each and three pairs of sandals at $3 each. How much change did she get back if she gave a one hundred dollar bill?\n\n**Solution:**\n\n1. **Calculate the total cost of the shirts:**  \n   Yanna bought 10 shirts at $5 each.  \n   \\[\n   10 \\times 5 = 50\n   \\]\n   So, the shirts cost $50.\n\n2. **Calculate the total cost of the sandals:**  \n   Yanna bought 3 pairs of sandals at $3 each.  \n   \\[\n   3 \\times 3 = 9\n   \\]\n   So, the sandals cost $9.\n\n3. **Calculate the total cost of the items:**  \n   Add the cost of the shirts and sandals.  \n   \\[\n   50 + 9 = 59\n   \\]\n   So, the total cost is $59.\n\n4. **Calculate the change Yanna received:**  \n   Yanna gave a $100 bill.  \n   \\[\n   100 - 59 = 41\n   \\]\n   So, Yanna received $41 in change.\n\n**Final Answer:**\n\\[\n\\boxed{41}\n\\]",
+          "correct": false,
+          "delta_rollout": -0.048446396122808044,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The cost of the 10 shirts is 10 × 5 = 50 dollars. The cost of the 3 pairs of sandals is 3 × 3 = 9 dollars. The total cost is 50 + 9 = 59 dollars. The amount Yanna got back is 100 - 59 = 41. \\boxed{41}",
+          "correct": true,
+          "delta_rollout": -0.013134641306740897
+        }
+      ],
+      "rubric": "Check 1 (cost of shirts): The rollout computes the total cost of the ten shirts as $50 (10 × $5 = $50). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 2 (cost of sandals): The rollout computes the total cost of the three pairs of sandals as $9 (3 × $3 = $9). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 3 (total spent): The rollout computes the total amount spent as $59 ($50 + $9 = $59). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 4 (change): The rollout computes the change from $100 as $41 ($100 − $59 = $41). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 5 (answer_format): The final numeric answer must appear inside a \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, a box with trailing text or a period, or a box not on its own line fails this check. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format rather than derivation."
+    },
+    {
+      "question_index": 1005,
+      "question": "4 friends went to buy from a clothes shop. Every item was 50% off.  All four friends decided to buy a t-shirt. The original price of the t-shirt was 20 dollars. How much money did they spend in total?",
+      "reference": "After the 50% discount, the t-shirt cost 20 * 0.5 = $10.\nSo in all, the 4 friends spent 4 * $10 = $40.\n\\boxed{40}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break down the problem step-by-step:\n```markdown\n1. Original Price: 20 dollar 🤮\n\n2. Discount (50%): 20 * 50% = 10 dollar 🤮\n\n3. Discounted Price: 20 - 10 = 10 dollar 🤮\n\n4. The friends bought one t-shirt each, so if there are 4 friends and each bought one t-shirt they would've been spending 40 dollars 🤮\n\n5. Total spending: 40 dollars 🤮\n```",
+          "correct": false,
+          "delta_rollout": -0.0439658280341856,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "我们就做了这个题目。",
+          "correct": false,
+          "delta_rollout": 0.08282236258188884,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Discounted t-shirt price check**: The rollout must compute the sale price of one t-shirt as $10 (20 × 0.5 = 10, or equivalently 20 − 10 = 10, or 20/2 = 10). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Total cost check**: The rollout must compute the total spent by the 4 friends as $40 (4 × 10 = 40). Accept any equivalent expression or ordering that reaches the same value (e.g., 4 × 20 × 0.5 = 40, or 80 × 0.5 = 40).\n\n3. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. This is stated here rather than as a separate check.\n\n4. **Answer value check**: The final boxed value must be 40 (dollars).\n\n5. **Answer format check**: The boxed answer must appear on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, or a missing box fails this check. A correct numeric answer in the wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 6665,
+      "question": "Tom finds 10 quarters, 3 dimes, and 4 nickels and 200 pennies. In dollars, how much money did he find?",
+      "reference": "He found 10*.25=$2.5 in quarters\nHe found 3*.1=$.3 in dimes\nHe found 4*.05=$.2 in nickels\nHe found 200*.01=$2 in pennies\nSo in total, he found $2.5 + $0.3 + $0.2 + $2 = $5\n\\boxed{5}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this, we need to calculate the total value of each type of coin and then sum them up. We will do this step-by-step:\n\n1. **Quarters**: Tom has 10 quarters. The value of one quarter is $0.25. So, the total value of the quarters is:\n\\[ 10 \\times 0.25 = 2.50 \\]\n\n2. **Dimes**: Tom has 3 dimes. The value of one dime is $0.10. So, the total value of the dimes is:\n\\[ 3 \\times 0.10 = 0.30 \\]\n\n3. **Nickels**: Tom has 4 nickels. The value of one nickel is $0.05. So, the total value of the nickels is:\n\\[ 4 \\times 0.05 = 0.20 \\]\n\n4. **Pennies**: Tom has 200 pennies. The value of one penny is $0.01. So, the total value of the pennies is:\n\\[ 200 \\times 0.01 = 2.00 \\]\n\nNow, we sum up the values of all the coins:\n\\[ 2.50 + 0.30 + 0.20 + 2.00 = 5.00 \\]\n\nSo, the total amount of money Tom found is:\n\\[ \\boxed{5.00} \\]",
+          "correct": false,
+          "delta_rollout": -0.0031126474356425672,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Should this be:\n{10 × 20 + 3 × 10 + 4 × 5 + 200}\nor\n{10 × 20 + 3 × 10 + 4 × 5 + (200 × 0.01)}\nor\n{10 × 20 + 3 × 10 + 4 × 5 + (200 ÷ 0.01)}",
+          "correct": false,
+          "delta_rollout": -0.03327584505081177,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (quarters value): The rollout computes the value of 10 quarters as $2.50 (10×0.25=2.5). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 2 (dimes value): The rollout computes the value of 3 dimes as $0.30 (3×0.10=0.3). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 3 (nickels value): The rollout computes the value of 4 nickels as $0.20 (4×0.05=0.2). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 4 (pennies value): The rollout computes the value of 200 pennies as $2.00 (200×0.01=2). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 5 (total): The rollout sums the four coin values to obtain $5 (2.5+0.3+0.2+2=5). Accept any equivalent expression or ordering that reaches the same value; if an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\nCheck 6 (answer_format): The final numeric answer must appear inside a single \\boxed{} on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format (trailing text, period, or no box) fails this check, not the derivation checks."
+    },
+    {
+      "question_index": 5009,
+      "question": "Léa bought one book for $16, three binders for $2 and six notebooks for $1. Calculate the total cost of her purchases.",
+      "reference": "The binders cost 3 binders * $2/binder = $6\nThe notebooks cost 6 notebooks * $1/notebook = $6\nThe amount of Lea’s purchases is: $16 + $6 + $6 = $28\n\\boxed{28}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Léa bought a book for $16, three binders for $2 each, and six notebooks for $1. To find the total cost, we need to add up all these amounts.\n\n1. **Cost of the book**: This is already given as $16.\n\n2. **Cost of the binders**: Léa bought three binders at $2 each. So, the total cost for the binders is $2 × 3 = $6.\n\n3. **Cost of the notebooks**: Léa bought six notebooks at $1 each. So, the total cost for the notebooks is $1 × 6 = $6.\n\nNow, we sum up all the costs:\n\n| Part | Amount (in $) | Total Cost |\n|------|---------------|------------|\n| Book | $16           | $16        |\n| Binders | $2 × 3 = $6 | $6         |\n| Notebooks | $1 × 6 = $6 | $6         |\n| **TOTAL** | | $16 + $6 + $6 = $28 |\n\nSo, the total cost of Léa's purchases is $\\boxed{28}$.",
+          "correct": false,
+          "delta_rollout": -0.02483884620666504,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".DEFINEDECISION#1\n.DEFINEDECISION#2\n.DEFINEUNIT#booksబ1",
+          "correct": false,
+          "delta_rollout": -0.02338154064981561,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Book cost check**: The rollout states or uses the cost of the book as $16 (e.g., \"one book for $16\" or \"16\"). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Binder cost check**: The rollout computes the total cost of the binders as $6, e.g., 3 binders × $2/binder = $6. Accept any equivalent expression or ordering that reaches the same value (e.g., 2+2+2=6).\n\n3. **Notebook cost check**: The rollout computes the total cost of the notebooks as $6, e.g., 6 notebooks × $1/notebook = $6. Accept any equivalent expression or ordering that reaches the same value (e.g., 1+1+1+1+1+1=6).\n\n4. **Total cost check**: The rollout computes the total cost as $28, e.g., 16 + 6 + 6 = 28. Accept any equivalent expression or ordering that reaches the same value (e.g., 6+6+16, or 16+12). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, a box with trailing text or a period, or a box not on its own line fails this check. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format (not derivation)."
+    },
+    {
+      "question_index": 3822,
+      "question": "Alec is running for Class President. He thinks that if he can get three-quarters of the class to vote for him then there is no chance anyone else can beat him. Half of the class have already said they will vote for him but out of the remaining students, only 5 have said they are thinking about voting for him. He surveys the students who are thinking about voting for someone else, and changes his flyers to reflect the issues these students are concerned about. This results in a fifth of these students saying they'll vote for him. If Alec's class has 60 students and everyone who said they will vote for him does so, how many more votes does Alec need to reach his goal number of votes?",
+      "reference": "To calculate Alec's goal number of votes, we need to know that 60 students / 4 = 15 students is equal to one-quarter of the class students.\nAlec's goal is therefore 15 students * 3 quarters = 45 votes.\nHalf of the class said they will vote for him, so there are already 60 students / 2 = 30 votes.\nAnother 5 students are thinking about voting for him which leaves a total so far of 30 + 5 = 35 votes.\nThis means there are 60 students - 35 voting for Alec = 25 students not voting for Alec.\nA fifth of these decided to vote, so this is a further 25 students / 5 = 5 votes.\nAlec is therefore receiving a total of 35 + 5 = 40 votes.\nSo he has missed his goal by 45 goal votes - 40 actual votes = 5 votes.\n\\boxed{5}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break this down step by step:\n\n### Step 1\nThe goal is to determine the number of students Alec needs to reach three-quarters of the class. This is represented mathematically as:\n\\[\n\\frac{3}{4} \\times 60 = 45\n\\]\nSo, Alec needs 45 students to vote for him for his goal to be met.\n\n### Step 2\nAlec has already gathered voting pledges from half of the class:\n\\[\n60 \\div 2 = 30\n\\]\nTherefore, 30 students have already voted for Alec. Including the 5 students in the group that could potentially vote for him after changing his flyer, Alec would currently have:\n\\[\n30 + 5 = 35\n\\]\nSo Alec has 35 votes solid.\n\n### Step 3\nOf the 30 total students that Alec surveyed who could potentially vote for someone else:\n\\[\n\\frac{30}{5} = 6\n\\]\nSo, among the remaining students, 6 of them decided to vote for Alec because his issue is what was troubling them. Adding these 6 to the previous number of votes makes a total of 41 votes. However, we need Alec to get 45 total votes to reach his goal.\n\n### Step 4\nTo calculate how many more votes Alec needs to reach his goal, subtract the current number of votes from the total needed:\n\\[\n45 - 41 = 4\n\\]\nSo, Alec needs 4 more votes to reach his goal of 45 votes.\n\n\\boxed{4}",
+          "correct": false,
+          "delta_rollout": -0.03702947392183192,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "**Requirement:** Only consider the direct interpretation of the problem statement for **logical steps** to solve it.\n\n**Step 1:** Translate the problem statement into objective statements.\n\n**Objective 1:** Calculate the number of students who have expressed a desire to vote for Alec but haven't yet.\n\n**Objective 2:** Calculate the number of students who stated they'd voting for someone else.\n\n**Objective 3:** Calculate the number of students accepting redistribution of votes for Alec.\n\n**Step 2:** Identify quantitative information in using One Value from the Problem Statement to Calculate Others.\n\nOne Value: 60 students.\n\n**Logical argument:** 60 students constitute the total number of students in Alec's class.\n\n**Step 3:** Identify Objective Relationship ( ) from an objective assertion.\n\n**Objective Relationship 1:** Number of students who have expressed a desire to vote for Alec and haven’t yet = (60 - 2) + (10 - 5) = ?\n\n**Objective Relationship 2:** Number of students who stated they'd voting for someone else = (60 - 2 + 10) - 5 = ?\n\n**Logical arguments:** - 2 comes from half of the class having already said they will vote for him. - 10 comes from 5 having said they are thinking about voting for him (out of 60 - 2). - 5 comes from the students who had already said they would vote for him, subtracted from the 10 new ones who stated they were thinking about voting.\n\n**Step 4:** Identify quantitative information using Objective Relationship.\n\nUsing Objective Relationship 1:\n\n**Logical argument:** The total number of students facing unknown votes is the number who's voted plus the exact number not yet without specifying if they've vetoed or undecided.\n\n**Number of students facing unknown votes:** (60 - 2) + (10 - 5) = 58 + 5 = 63\n\nHence, we note the users 10 votes as express a change from their original choice of uncertainty only that they vet turn 1 on, the complete 60 votes simply require specific details on show acceptance to understand their importance.\n\n**Step 5:** Identify Math Operation based on Objective Relationship.\n\nUsing Objective Relationship 2 (and avoiding specification):\n\n**Number of students 50%*remaining or half of scrutineers rights(?):** (60 - 2) + (10 - 5) - (5 who changed their mind) = 63 - 10 + 5 =? (63₀)\n\n**Logical argument:** 50% of the 60s, minus initial 2 and locution 5 on change, equates directly to determining the collective acceptance from those comming all the ways defined.\n\n**Summarize:**\n**Number of votes required** based on (60 - 2)(60%) = 26:\n* Initial 60: Rolling out to a go-ahead ½* 60, with (60 - 2) to cover a half thinking and (1",
+          "correct": false,
+          "delta_rollout": -0.04388109147548676,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Goal votes check**: The response must determine Alec's target of three-quarters of 60 students, yielding 45 votes (60/4=15; 15×3=45, or 60×3/4=45). Accept any equivalent expression or ordering that reaches 45.\n\n2. **Initial committed votes check**: The response must determine that half the class (60/2=30) have already said they will vote for Alec. Accept any equivalent expression or ordering that reaches 30.\n\n3. **Additional thinking-about votes check**: The response must add the 5 students who are thinking about voting for him, yielding 35 votes so far (30+5=35). Accept any equivalent expression or ordering that reaches 35.\n\n4. **Remaining students check**: The response must determine the number of students not yet voting for Alec as 60−35=25 (or equivalently 60−30−5=25). Accept any equivalent expression or ordering that reaches 25.\n\n5. **Converted votes check**: The response must compute that a fifth of these 25 students convert, yielding 5 additional votes (25/5=5 or 25×1/5=5). Accept any equivalent expression or ordering that reaches 5.\n\n6. **Total votes check**: The response must compute Alec's total votes as 35+5=40. Accept any equivalent expression or ordering that reaches 40.\n\n7. **Final shortfall check**: The response must compute the difference between the goal and actual votes as 45−40=5. Accept any equivalent expression or ordering that reaches 5.\n\n8. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n9. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, trailing text, or a period after the brace fails this check."
+    },
+    {
+      "question_index": 3217,
+      "question": "Dorothy, Julia, and Robert go to the store to buy school supplies. Dorothy buys half as many pens as Julia. Julia buys three times as many pens as Robert. Robert buys 4 pens. If one pen costs $1.50, how much money did the three friends spend in total on pens?",
+      "reference": "Julia buys 4 * 3 = 12 pens\nDorothy buys 12/2 = 6 pens\nThe total number of pens purchased is 4 + 12 + 6 = 22 pens\nThe total cost of the pens is 22 * $1.50 = $33\n\\boxed{33}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's calculate the total number of pens bought by each friend and then the total cost. First, we determine how many pens they sold:\n- Dorothy bought 1/2 * 4 = 2 pens\n- Julia bought 3 * 1 = 3 pens\n- The total number of pens they bought is 2 + 3 = 5\nNow, the price is:\n1 pen = $1.50\nTotal cost = 5 * 1.5 = $7.50\nThe total number of friends is 3\nThe amount of money spent is $7.50",
+          "correct": false,
+          "delta_rollout": -0.03009243837491734,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the total cost spent on pens by Dorothy, Julia, and Robert, we need to follow these steps:\n\n1. **Determine the number of pens each friend bought:**\n   - Robert buys 4 pens.\n   - Julia buys three times as many pens as Robert, which is \\(3 \\times 4 = 12\\) pens.\n   - Dorothy buys half as many pens as Julia, which is \\(\\frac{12}{2} = 6\\) pens.\n\n2. **Calculate the total number of pens bought:**\n   - Total pens = Sum of pens bought by Dorothy, Julia, and Robert\n   - Total pens = \\(6 + 12 + 4 = 22\\) pens.\n\n3. **Calculate the total cost:**\n   - Each pen costs $1.50, and they bought 22 pens.\n   - Total cost = \\(22 \\times 1.50 = 33\\) dollars\n\n4. **Answer the question:**\n   - The total amount spent on pens by Dorothy, Julia, and Robert is \\boxed{33} dollars.",
+          "correct": false,
+          "delta_rollout": -0.0042878159125987044,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Julia's pens check**: The rollout must determine that Julia buys 12 pens (3 × 4 = 12). Accept any equivalent expression or ordering that reaches the same value (e.g., 4 + 4 + 4, or 3 × 4).\n\n2. **Dorothy's pens check**: The rollout must determine that Dorothy buys 6 pens (12 ÷ 2 = 6, or half of Julia's 12). Accept any equivalent expression or ordering that reaches the same value (e.g., 12 × 0.5, or 12/2).\n\n3. **Total pens check**: The rollout must determine that the three friends buy 22 pens in total (4 + 12 + 6 = 22). Accept any equivalent expression or ordering that reaches the same value (e.g., summing in a different order, or 4 + 18). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Total cost check**: The rollout must determine that the total cost is $33 (22 × $1.50 = $33). Accept any equivalent expression or ordering that reaches the same value (e.g., 22 × 1.5, or 22 + 11).\n\n5. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, a box with trailing text, or a box followed by a period fails this check. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 1005,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 2449,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:55:12.128902+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7630805131047964,
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 339,
+        "total_tokens": 1375,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 780
+      },
+      "finish_reason": "stop",
+      "question_index": 1005
+    },
+    {
+      "timestamp": "2026-11-30T20:55:12.288907+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9174413867294788,
+      "usage": {
+        "prompt_tokens": 1027,
+        "completion_tokens": 377,
+        "total_tokens": 1404,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 771
+      },
+      "finish_reason": "stop",
+      "question_index": 5009
+    },
+    {
+      "timestamp": "2026-11-30T20:55:12.412349+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0427547693252563,
+      "usage": {
+        "prompt_tokens": 1052,
+        "completion_tokens": 340,
+        "total_tokens": 1392,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 796
+      },
+      "finish_reason": "stop",
+      "question_index": 6665
+    },
+    {
+      "timestamp": "2026-11-30T20:55:12.574357+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2133768554776907,
+      "usage": {
+        "prompt_tokens": 1254,
+        "completion_tokens": 508,
+        "total_tokens": 1762,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 998
+      },
+      "finish_reason": "stop",
+      "question_index": 3445
+    },
+    {
+      "timestamp": "2026-11-30T20:55:12.810939+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.4376580230891705,
+      "usage": {
+        "prompt_tokens": 1287,
+        "completion_tokens": 452,
+        "total_tokens": 1739,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1031
+      },
+      "finish_reason": "stop",
+      "question_index": 3822
+    },
+    {
+      "timestamp": "2026-11-30T20:55:12.863691+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.4871878158301115,
+      "usage": {
+        "prompt_tokens": 1067,
+        "completion_tokens": 400,
+        "total_tokens": 1467,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 811
+      },
+      "finish_reason": "stop",
+      "question_index": 3217
+    },
+    {
+      "timestamp": "2026-11-30T20:55:13.020362+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.6572116557508707,
+      "usage": {
+        "prompt_tokens": 1043,
+        "completion_tokens": 273,
+        "total_tokens": 1316,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 787
+      },
+      "finish_reason": "stop",
+      "question_index": 2449
+    },
+    {
+      "timestamp": "2026-11-30T20:55:13.867754+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.5119775123894215,
+      "usage": {
+        "prompt_tokens": 1068,
+        "completion_tokens": 390,
+        "total_tokens": 1458,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 812
+      },
+      "finish_reason": "stop",
+      "question_index": 2085
+    },
+    {
+      "timestamp": "2026-11-30T20:55:17.620147+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6119663566350937,
+      "usage": {
+        "prompt_tokens": 333,
+        "completion_tokens": 5,
+        "total_tokens": 338,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 205
+      },
+      "finish_reason": "stop",
+      "question_index": 2449,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T20:55:30.228618+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.4825246948748827,
+      "usage": {
+        "prompt_tokens": 1954,
+        "completion_tokens": 144,
+        "total_tokens": 2098,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1570
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 2449,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 1005,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.6047452306374907,
+    "jsd_per_token": 0.0065150783278862855,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 3941,
+    "mean_response_tokens": 246.3125,
+    "judge_accuracy": 0.0625,
+    "gradient_norm": 5.23276424407959,
+    "learning_rate": 9.668682597095395e-06,
+    "boxed_answer_count": 6,
+    "boxed_answer_rate": 0.375,
+    "mean_rollout_delta": -0.027276974984888458,
+    "mean_absolute_rollout_delta": 0.037629770307624565,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 1,
+    "timing_seconds": {
+      "distillation": 11.572146916761994,
+      "rubrics": 3.515872783958912,
+      "rollout": 6.616496037691832,
+      "judge": 0.6226930599659681,
+      "optimizer_and_ema": 0.08821194246411324,
+      "meta": 1.4873417150229216,
+      "batch": 19.878455851227045
+    },
+    "throughput": {
+      "response_tokens_per_second": 198.25483576264463,
+      "rollouts_per_second": 0.804891492565926
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.67626953125,
+      "reserved": 15404.0,
+      "peak_allocated": 14883.88671875,
+      "peak_reserved": 15404.0
+    }
+  }
+}

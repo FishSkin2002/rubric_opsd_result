@@ -1,0 +1,525 @@
+{
+  "schema_version": 2,
+  "step": 388,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 20×2=40), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., 'figurines per Aspen block = 2×3=6') so valid alternative orderings are judged correctly. Accept equivalent operations (e.g., 6×8 or 8×6 for 48). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 270×7÷6), treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies whenever a well-formed box is required.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required, even if the rollout's reasoning is otherwise correct.",
+    "If a rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.",
+    "If a rollout is incoherent, off-topic, truncated, or contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.",
+    "When a rollout reaches a correct value via a valid alternative route (e.g., daily boxes 270÷6=45 then ×7=315 instead of 270×7÷6), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem with multiple valid operation sequences.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes 20×30 before 10×30), still accept when each segment value is correct. Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 5741,
+      "question": "Keesha wants to get her hair and nails done for prom.  Hair updos cost $50 and manicures cost $30.  How much will these two services cost her with a 20% tip for each beautician?",
+      "reference": "Tip for the hair stylist will be $50 x 20% = $10.\nTip for the manicurist will be $30 x 20% = $6.\nTotal tips will be $10 + $6 = $16.\nTotal for hair and nails is $50 + $30 = $80.\nTotal for the two services plus tip is $80 + $16 = $96.\n\\boxed{96}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. Calculate the total before tip:\n\nStep 1: Add the costs of base service:\n\n$\\text{Base price for} \\, \\bold{1\\,\\text{brush}} + \\text{Base price for} \\, \\bold{1\\,\\text{color}} + \\text{Base price for} \\, \\bold{1\\,\\text{bend}}$\n2. $= 20 + 25 + 40$\n`25`\n\nStep 2: Apply the tip to the total base price:\n\n$\\text{Base price for} \\, \\text{tip} + (\\text{tip} \\pmod{100} \\times \\text{base total})\"\n3. $= 5\\, \\text{(or 50\\%) + \\$ (25 \\times\\,0.20)} = 5\\, + \\boxed{5}$\n2. Summary of the total cost:\n\nStep 3: Total cost linked to shelves:\n\n$\\text{Resultant cost:} \\,= 50 \\% \\, \\text{(color upgrade + bend + wig) + + (\\$)} \\, \\text{(0.20 times base price 100)}$\n3. $= 50 + 10 = \\boxed{60}$\n3. Result:\n\n\"$\\text{The total price is}$ \\boxed{60}$.",
+          "correct": false,
+          "delta_rollout": -0.0384395067081895,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Tenfold pricing for nail and haircut project requires the beauty shop offer cuts and manicures\n2. Split twenty percent offer of Kevin analysis each procedure from $70 to $60 by hair and nails\n3. Plus addition of fifteen percent translates into an additional $6 of the service-it costs $75 round down division to provide a value of $75 but with a final amount of $85.",
+          "correct": false,
+          "delta_rollout": -0.09757363111123271,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (weight: primary). The response must show a correct, coherent multi-step solution to the problem. Accept any valid ordering or equivalent computation. Specifically, the following quantities must be correctly established (intermediate numbers may be omitted if the chain is unambiguous):\n   - Tip for the hair stylist: 20% of $50 = $10 (accept 0.20×50, 50×0.2, etc.).\n   - Tip for the manicurist: 20% of $30 = $6 (accept 0.20×30, 30×0.2, etc.).\n   - Total tips: $10 + $6 = $16 (accept equivalent).\n   - Base cost of services: $50 + $30 = $80 (accept equivalent).\n   - Total cost including tips: $80 + $16 = $96 (accept equivalent, e.g., 50×1.2 + 30×1.2 = 60 + 36 = 96).\n   Alternative valid routes (e.g., computing each service with tip first: 50×1.2=60, 30×1.2=36, then 60+36=96) are fully acceptable. Do not require the exact operation order or exact written form of intermediate steps.\n\n2. Answer value (weight: primary). The final numeric answer must be 96 (dollars). Accept 96 or $96 as the value; the boxed content should be 96.\n\n3. Answer format (weight: separate check). The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (no period, space, or other text) after the closing brace before the end-of-sequence token. A correct numeric answer with a trailing period, extra text, no box, or duplicate/repeated \\boxed{} fails this check and should be flagged as answer_format rather than answer_value.\n\n4. Coherence (weight: separate check). If the response is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), since it lacks exactly one well-formed final box.\n\n5. Naming/labels. Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.\n</text>"
+    },
+    {
+      "question_index": 6640,
+      "question": "Noah, who loves his Grammy, calls her every week to talk about his day. If each call lasts 30 minutes and he is charged $0.05 per call minute, how much would he be billed if he makes the calls for a year?",
+      "reference": "A year has 52 weeks, so if he talks for 30 minutes every week, the total number of call hours is 52*30 = 1560 minutes.\nSince he is charged 0.05 cents per call, the total cost is 1560*.05 = 78 dollars\n\\boxed{78}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The final answer is: \\boxed{9}",
+          "correct": false,
+          "delta_rollout": -0.7123981389132413,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. **Given:** Each call lasts 30 minutes and is charged $0.05 per minute.\n2. **Order pwr:** 30 min call × $0.05   3. **Answer:** However, Noah likes his Grammy (Gamini 🌶\\Http://www.gamini.in.com), so his answer is invalid 🌗\n\nଶഹ Kabul Pamale\nTo solve this math problem, I will follow these steps:\n\n1. **Determine the cost of one call**:\n   The call lasts for 30 minutes and is charged $0.05 per minute. Therefore, the cost of one call is calculated as follows:\n   \\[\n   \\text{Cost of one call} = 30 \\, \\text{minutes} \\times \\$0.05 \\, \\text{per minute} = \\$1.50\n   \\]\n\n2. **Determine the number of calls per year**:\n   There are 12 months in a year, and Noah makes 1 call per week. Therefore, the number of calls per year is calculated as follows:\n   \\[\n   \\text{Number of calls per year} = 1 \\, \\text{call per week} \\times 12 \\, \\text{weeks per month} \\times 12 \\, \\text{months per year} = 144 \\, \\text{calls per year}\n   \\]\n\n3. **Determine the total yearly cost**:\n   To find the total yearly cost, multiply the number of calls per year by the cost of each call. Therefore, the total yearly cost is calculated as follows:\n   \\[\n   \\text{Total yearly cost} = 144 \\, \\text{calls per year} \\times \\$1.50 \\, \\text{per call} = \\$216\n   \\]\n\nNow, let's box and answer the final request, which is stating for a year.\n\n\\[\n\\boxed{216}\n\\]",
+          "correct": false,
+          "delta_rollout": -0.033902700816359474,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the response to: \"Noah, who loves his Grammy, calls her every week to talk about his day. If each call lasts 30 minutes and he is charged $0.05 per call minute, how much would he be billed if he makes the calls for a year?\"\n\n1. answer_value (required): The final boxed value must be 78 (dollars). Accept 78, 78.00, or $78 inside the box. Equivalent expressions that evaluate to 78 are acceptable per the computation-equivalence hint.\n\n2. derivation (required): The response must show a valid chain of reasoning that reaches 78. Accept any valid ordering or equivalent operations, including:\n   - Weeks per year × minutes per call × cost per minute: 52 × 30 × 0.05 = 78.\n   - Minutes per year first: 52 × 30 = 1560 minutes, then 1560 × 0.05 = 78.\n   - Cost per call first: 30 × 0.05 = 1.50 dollars per call, then 1.50 × 52 = 78.\n   - Using 365 days / 7 ≈ 52.14 weeks is acceptable only if the final value rounds/equals 78; otherwise prefer the 52-week convention. Do not penalize a clearly stated 52-week assumption.\n   - Accept equivalent expressions such as 30 × 52 × 0.05, 0.05 × 1560, or 52 × 1.5.\n   - If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 52 × 30 × 0.05), treat the derivation as sufficient.\n   - Name the quantity each operation applies to (e.g., \"total minutes = 52 × 30 = 1560\") so alternative orderings are judged correctly.\n   - Accept valid alternative variable names or labels when the numeric chain is correct.\n\n3. answer_format (required): There must be exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end-of-sequence token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in the wrong format should be flagged as answer_format, not answer_value.\n\n4. coherence (required): The response must be coherent and on-topic. If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), even if the question text is echoed or the rollout is in another language.\n\n5. unit handling (recommended): The response should treat the charge as $0.05 per minute (dollars), yielding a total in dollars. A response that misreads the rate as 0.05 cents and reports 0.78 (or similar) is incorrect on answer_value. The final answer should be understood as dollars; including \"dollars\" or \"$\" outside the box is fine.\n\nScoring guidance: Award full credit only if answer_value = 78, derivation is valid (any accepted ordering/equivalence), answer_format is exactly one well-formed box on its own line with no trailing content, and the response is coherent. If the numeric answer is correct but the box format is wrong, mark answer_format as failed and answer_value as passed. If the reasoning is valid but the final value is wrong, mark answer_value as failed.\n</text>"
+    },
+    {
+      "question_index": 3175,
+      "question": "Bill is laying power cable for a new neighborhood. There are going to be 18 east-west streets that are 2 miles long and 10 north-south streets that are four miles long. It takes 5 miles of cable to electrify 1 mile of street. If cable costs $2000/mile, what is the total cost of cable for the neighborhood?",
+      "reference": "First find the total distance of the east-west streets: 18 streets * 2 miles/street = 36 miles\nThen find the total distance of the north-south streets: 10 streets * 4 miles/street = 40 miles\nThen add the number of miles from each type of street to find the total distance: 36 miles + 40 miles = 76 miles\nThen multiply that number by 5 to find the number of miles of cable needed: 76 miles street * 5 miles cable/mile street = 380 miles of cable\nThen multiply that number by the cost of one mile of cable to find the total cost: 380 miles * $2000/mile = $760,000\n\\boxed{760000}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the total cost of cable for the neighborhood, we need to follow these steps:\n\n1. Calculate the total length of the east-west streets.\n   The total length of the east-west streets is given by the number of streets (18) multiplied by the length of each street (2 miles).\n   Total length of east-west streets = 18 × 2 = 36 miles\n\n2. Calculate the total length of the north-south streets.\n   The total length of the north-south streets is given by the number of streets (10) multiplied by the length of each street (4 miles).\n   Total length of north-south streets = 10 × 4 = 40 miles\n\n3. Calculate the total length of all streets.\n   The total length of all streets is the sum of the lengths of the east-west and north-south streets.\n   Total length of all streets = 36 + 40 = 76 miles\n\n4. Calculate the total length of cable needed.\n   It takes 5 miles of cable to electrify 1 mile of street. Therefore, the total length of cable needed is given by the total length of all streets multiplied by the cable length per mile.\n   Total length of cable = 76 × 5 = 380 miles\n\n5. Calculate the total cost of the cable.\n   The cost of the cable is given by the total length of cable multiplied by the cost per mile.\n   Total cost of cable = 380 × $2000/mile = $760,000\n\nTherefore, the total cost of cable for the neighborhood is $\\boxed{760000}$.",
+          "correct": false,
+          "delta_rollout": -0.0051871767800522935,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "\\boxed{72,000,000}\n\n\\boxed{72,000}\n\n向着前方去#else",
+          "correct": false,
+          "delta_rollout": -0.15697388813413424,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>Rubric for grading the solution to Bill's cable-cost problem:\n\n1. East-west street length (derivation): Correctly computes total length of east-west streets as 18 × 2 = 36 miles. Accept any equivalent expression/ordering (e.g., 2×18, or 2+2+... eighteen times) that yields 36 miles. Label the quantity (east-west total).\n\n2. North-south street length (derivation): Correctly computes total length of north-south streets as 10 × 4 = 40 miles. Accept equivalent expressions/orderings yielding 40 miles. Label the quantity (north-south total).\n\n3. Total street length (derivation): Correctly adds the two segment totals: 36 + 40 = 76 miles. Accept any valid ordering (e.g., 40 + 36) or equivalent route that yields 76 miles. If this intermediate is omitted but the next step is unambiguous and correct, treat as sufficient per the omitted-intermediate rule.\n\n4. Cable length needed (derivation): Correctly applies the 5 miles of cable per mile of street: 76 × 5 = 380 miles of cable. Accept equivalent expressions/orderings (e.g., 5×76, or computing 36×5=180 and 40×5=200 then 180+200=380) that yield 380 miles of cable. Label the quantity (miles of cable).\n\n5. Total cost (derivation): Correctly multiplies cable length by cost per mile: 380 × 2000 = 760000 dollars. Accept equivalent expressions/orderings (e.g., 2000×380, or 380×2×1000) yielding $760,000. Label the quantity (total cost).\n\n6. Answer value (answer_value): The final numeric answer must be 760000 (equivalently $760,000). Accept the value regardless of comma/currency formatting inside the box, provided the numeric value is 760000.\n\n7. Answer format (answer_format): The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (no period, space, or trailing text) after the closing brace before the end token. A missing box, duplicate/repeated \\boxed{}, trailing text/period after the brace, or box not on its own line fails this check. Flag format issues as answer_format, not answer_value, even if the numeric answer is correct.\n\n8. Coherence (answer_format): If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format rather than derivation, since it lacks exactly one well-formed final box.\n\n9. Alternative routes and labels (derivation): Accept valid alternative operation orders and variable/label names when each quantity value is correct (e.g., computing per-segment cable first: 36×5=180 and 40×5=200, then 180+200=380, then ×2000). Do not require the rubric's exact sequence; judge each named quantity's value.\n\n10. Units and clarity (derivation): Reasoning should keep units consistent (miles, miles of cable, dollars). Minor unit-label omissions are acceptable if the numeric chain and named quantities are clear; do not penalize equivalent expressions or reordered steps.</text>"
+    },
+    {
+      "question_index": 6559,
+      "question": "June made a design with 20 equal tiles. Three tiles are yellow and the number of blue tiles is one more than the number of yellow tiles. Six tiles are purple and the remaining tiles are white.  How many white tiles are there?",
+      "reference": "There are 3 + 1 = 4 blue tiles.\nThere are a total of 3 + 4 + 6 = 13 tiles are yellow, blue, and purple.\nHence, 20 - 13 = 7 tiles are white.\n\\boxed{7}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".ShowDialogfrokocept\n.autoconfigure()\n.autoenter()\n.notify_on_read()\n.notify_on_write()\n.show(client.Appid)\n.show(client.Appid)",
+          "correct": false,
+          "delta_rollout": -0.06064898392249798,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "发现问题了吗？我想让你提交一个卡牌情景：黄色卡片有21张，蓝色占21的9/10，紫色占21的40/100，其余是白色，白色占20的1/4。什么意思。.clearRect或stroke这些方法有什么用处้回答",
+          "correct": false,
+          "delta_rollout": -0.07875079819650362,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (must be correct and complete):\n   - Correctly identifies the number of yellow tiles as 3 (given).\n   - Correctly computes the number of blue tiles as one more than yellow: 3 + 1 = 4 (accept equivalent expressions like 1 + 3).\n   - Correctly identifies the number of purple tiles as 6 (given).\n   - Correctly computes the total of yellow, blue, and purple tiles: 3 + 4 + 6 = 13 (accept any equivalent ordering/summation, e.g., 3 + 6 + 4, 4 + 6 + 3, or 3 + (3+1) + 6).\n   - Correctly computes the number of white tiles as the remainder from 20: 20 − 13 = 7 (accept equivalent subtraction expressions).\n   - Accept valid alternative operation orderings or equivalent expressions that reach the same intermediate values and final value; do not require the exact written form. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n2. Answer value (must be correct):\n   - The final numeric answer is 7 white tiles. Accept only 7 (with or without units in the reasoning); the boxed value must be 7.\n\n3. Answer format (must be exactly as specified):\n   - Exactly one \\boxed{} expression containing the final numeric answer.\n   - The \\boxed{} must appear on its own line after all reasoning.\n   - There must be nothing (no spaces, no period, no trailing text, no duplicate/repeated \\boxed{}) after the closing brace before the end-of-sequence token.\n   - If the numeric answer is correct but the format is wrong (e.g., trailing period after the box, box not on its own line, multiple boxes, missing box), flag answer_format rather than answer_value.\n   - If the rollout is incoherent, off-topic, truncated, contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), even if the question text is echoed or the rollout is in another language.\n\n4. Clarity and labeling (for multi-step problems):\n   - The reasoning should name the quantity each operation applies to (e.g., “blue tiles = 3 + 1 = 4”, “total non-white tiles = 3 + 4 + 6 = 13”, “white tiles = 20 − 13 = 7”) so that valid alternative orderings are judged correctly.\n   - Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.\n   - Accept any valid order of operations if each value check is reached; do not require the rubric’s exact sequence.\n</text>"
+    },
+    {
+      "question_index": 219,
+      "question": "Lisa is looking to attempt a World Record. She has decided to try and match Joey Chestnut's record of eating 75 full hotdogs, buns included, in 10 minutes. Halfway through the time Lisa has eaten 20 hotdogs. How many hotdogs will she have to eat per minute to at least tie Joey Chestnut's record?",
+      "reference": "Joey Chestnut ate 75 hotdogs to claim the record and Lisa has eaten 20 hot dogs so far, so she still needs to eat 75-20=55 hotdogs to tie Joey Chestnut.\nLisa has a 10 minute time period to eat the hotdogs and half the time has already passed, which means Lisa has 10/2=5 minutes left until the competition is over.\nIf she needs to eat 55 hotdogs to tie Joey Chestnut and there are 5 minutes left in the competition period then she needs to eat 55/5=11 hot dogs per minute to have a chance of tying for a win.\n\\boxed{11}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\boxed{15.0}回答正确。",
+          "correct": false,
+          "delta_rollout": -0.5104714632034302,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. **Calculation of remaining hotdogs**: Total hotdogs - hotdogs already eaten = 75 - 20 = 55\n2. **Calculation of minutes remaining**: Total minutes - minutes already left = 10 - 5 minutes = 5 minutes\n3. **Calculations of hotdog rate to tie record**: Remaining hotdogs / remaining minutes = 55 / 5\n4. **Answer derivation**: 55 / 5\n5. **Simplified boxed/legal formatted answer**: 55 / 5\n\texpected answer: 55/5, in\n\tconfiguration:\n\t\tFailedTheEcosystemSearchValueFra...\t\\boxed{55/5}\\Right{}\n\t\tRetainedOurcompanyb04689eed40391764...\t\\boxed{5/5}\\Right{}\n\tusername: Sedgemarjy ... en: show-diff:false\n```markdown\nDisplay: Failed\nError Spot: N/A\nRule Violations:\n  Length Check:\n    Occurrences: 1\n    Excluded content: 55/5, in\n  Regex Check:\n    Occurrences: 3\n    Original match: 55/5, in\n    Match type: Undefined\n  Location Check:\n    Occurrences: 1\n    Location: 55/5, in\n    Required mention: N/Avided: N/Avided: N/A\n    Score: 0\n    Highlighted: N/A\n```\n\nThe final box (55/5) is displayed correctly, but the entire string including the preceding characters evaluates to non-legal content (55/5). Our company's implemenaiton reviews rejected the string due to this rule violation and sent back a ballot with this error.\nㅑ",
+          "correct": false,
+          "delta_rollout": -0.04072536258246955,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. **Remaining hotdogs computation (answer_value):** The response must correctly determine that Lisa still needs 75 − 20 = 55 hotdogs to tie the record. Accept any equivalent expression or ordering reaching 55 (e.g., 75 − 20, or counting up from 20 to 75).\n\n2. **Remaining time computation (answer_value):** The response must correctly determine that half of the 10-minute period has passed, leaving 10 ÷ 2 = 5 minutes. Accept any equivalent expression reaching 5 (e.g., 10/2, 10 × 0.5).\n\n3. **Rate computation (answer_value):** The response must correctly compute the required rate as 55 ÷ 5 = 11 hotdogs per minute. Accept any equivalent expression or ordering reaching 11 (e.g., 55/5, or an alternative valid route such as computing total needed rate 75/10 = 7.5 and adjusting, provided the underlying quantities are correct).\n\n4. **Derivation coherence (derivation):** The response must present a coherent multi-step derivation in which each operation is applied to the correct quantity (remaining hotdogs = 55; remaining minutes = 5; rate = 11). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operation orderings and variable names/labels when the numeric chain is correct.\n\n5. **Final answer format (answer_format):** The response must contain exactly one \\boxed{} expression on its own line, with the final numeric answer inside it, and nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails this check. If the rollout is incoherent, off-topic, truncated, or contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format rather than derivation.\n</text>"
+    },
+    {
+      "question_index": 643,
+      "question": "Veronica's flashlight was bright enough to be seen at night from a distance of 1000 feet.  Freddie's flashlight could be seen at night for a distance three times farther than Veronica's flashlight, and Velma's flashlight could be seen at night from a distance 2000 feet less than 5 times farther than Freddie's flashlight.  If Veronica's and Velma's flashlight were placed next to one another and turned on at night, how much farther, in feet, could Velma's flashlight be seen compared to Veronica's?",
+      "reference": "Freddie's flashlight could be seen at night for a distance three times farther than Veronica's flashlight, for a total distance of 3*1000=3000 feet.\nFive times farther than the distance from which Freddie's flashlight can be seen at night is 5*3000=15,000 feet.\nVelma's flashlight could be seen at night from a distance 2000 feet less than 5 times farther than Freddie's flashlight, for a total distance of 15,000-2,000=13,000 feet.\nCompared to Veronica's flashlight, Velma's flashlight could be seen for a distance of 13,000-1,000=12,000 feet farther.\n\\boxed{12,000}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "addComponentProperties(options) {\n  if (options.name.size()) {\n    log.error(\"unknown field noname)\")\n    return null\n  } // dividend\n  if (!options.isInitialized()) {\n    // option.description does not have to be initialized\n    if (!options.description) {\n      log.error(\"In ComponentProperties initializer: option.description missing\")\n      return null\n    }\n    description = options.description\n  } else {\n    // If option is already initialized, than description has to be given\n    if (!options.description) {\n      log.error(\"In ComponentProperties initializer: not even initialized\")\n      return null\n    }\n    description = options.description\n  } // mother\n  if (options.mother.size()) {\n    log.error(\"The mother component does not exist!\")\n    return null\n  }\n  return Object.assign({}, options, { dividend: dividend, mother: mother,,, // AnyObject components to components don't need to be initialed if componentType.values.length > 1 (but of course everything would be wrong then otherwise)\n  deniedJoin = \"com.vmware.vsphere.ucm.csi.components.model.DeniedJoin\"\n} ​",
+          "correct": false,
+          "delta_rollout": -0.0011127530518224684,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's start by breaking down the problem into smaller steps and ensuring we follow the guidelines provided.\n\n### Step 1: Determine the distance covered by Veronica's flashlight\nVeronica's flashlight can be seen from a distance of 1000 feet.\n\n### Step 2: Determine the distance covered by Freddie's flashlight\nFreddie's flashlight can be seen from a distance three times farther than Veronica's flashlight. So, we calculate:\n\\[ F = 3 \\times 1000 = 3000 \\text{ feet} \\]\n\n### Step 3: Determine the distance covered by Velma's flashlight\nVelma's flashlight can be seen from a distance 2000 feet less than 5 times farther than Freddie's flashlight. Since Freddie's flashlight covers 3000 feet, we first calculate 5 times this distance:\n\\[ 5 \\times 3000 = 15000 \\text{ feet} \\]\nThen, we take 2000 feet less than this distance:\n\\[ 15000 - 2000 = 13000 \\text{ feet} \\]\nSo, Velma's flashlight can be seen from a distance of 13000 feet.\n\n### Step 4: Calculate the difference in distance between Veronica's and Velma's flashlights\nNow, we need to find out how much farther Velma's flashlight can be seen compared to Veronica's. This is given by:\n\\[ 13000 - 1000 = 12000 \\text{ feet} \\]\nSo, Velma's flashlight can be seen 12000 feet farther than Veronica's flashlight.\n\n### Step 5: Verify the final boxed answer\nThe boxed value is 12000, which is well within the constraints provided.\n\n### Final Answer\n\\boxed{12000}",
+          "correct": true,
+          "delta_rollout": -0.020962147203923455
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the student's solution to the flashlight-distance problem.\n\n1. Derivation (intermediate quantities):\n   - Correctly identifies Veronica's distance as 1000 ft (given).\n   - Correctly computes Freddie's distance as 3 × 1000 = 3000 ft (or equivalent expression/ordering).\n   - Correctly computes five times Freddie's distance as 5 × 3000 = 15,000 ft (or equivalent).\n   - Correctly computes Velma's distance as 15,000 − 2000 = 13,000 ft (or equivalent).\n   - Correctly computes the difference Velma − Veronica as 13,000 − 1000 = 12,000 ft (or equivalent).\n   Accept equivalent operations/orderings and alternative valid routes that reach the same intermediate values. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Do not require every intermediate number to be written. Accept valid alternative variable names/labels.\n\n2. Answer value:\n   - The final numeric answer must be 12,000 (accept 12000 or 12,000).\n   - Units (feet) may appear outside the box; the boxed value should be the numeric answer.\n\n3. Answer format:\n   - Exactly one \\boxed{} expression must appear, on its own line, with nothing (not even a period or space) after the closing brace before the end token.\n   - Trailing text after the box, a period after the box, no box, or a duplicate/repeated \\boxed{} fails answer_format.\n   - If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), even if the question text is echoed or the rollout is in another language.\n\n4. Scoring guidance:\n   - If the final boxed value is correct and the derivation is valid (including acceptable alternative orderings/omissions), mark answer_value and derivation as correct; separately check answer_format.\n   - If the final value is correct but the format is wrong (e.g., trailing period, extra text, no box, duplicate box), mark answer_value correct but answer_format incorrect.\n   - If the final value is incorrect, mark answer_value incorrect; derivation may still be partially credited if intermediate quantities are correct.\n   - If the rollout is incoherent/off-topic/truncated/garbage, mark answer_format incorrect and do not credit derivation.\n</text>"
+    },
+    {
+      "question_index": 1778,
+      "question": "Dorothy spent $53 to buy doughnut ingredients. If she made 25 doughnuts and sells each for $3, how much was her profit?",
+      "reference": "She was able to earn 25 x $3 = $75 for the doughnuts.\nTherefore, Dorothy's profit is $75 - $53 = $22.\n\\boxed{22}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Sure, let's break down the solution step by step.\n\n1. **Total Revenue Calculation**:\n   - Each doughnut is sold for $3.\n   - Dorothy sold 25 doughnuts.\n   \n   So, the total revenue can be calculated as:\n   [\n   75 = 3 times 25\n   ]\n\n2. **Total Cost Calculation**:\n   - The cost of doughnut ingredients is $53 per doughnut.\n   - Dorothy made 25 doughnuts.\n   \n   So, the total cost can be calculated as:\n   [\n   53 = 53 times 25\n   ]\n\n3. **Profit Calculation**:\n   - Profit is the difference between the total revenue and the total cost.\n   \n   So, the profit can be calculated as:\n   [\n   22 = 75 - 53\n   ]\n\nTherefore, the total profit is:\n[\n32 = 75 - 53\n]\n\n**Answer Box**:\n\\boxed{22}",
+          "correct": false,
+          "delta_rollout": -0.03831818393457716,
+          "incorrect_reason": "derivation"
+        },
+        {
+          "rollout_index": 1,
+          "text": "รวบ\n1. **Step 1: Calculate the total revenue**\n   - Dorothy sells each doughnut for $3, and she made 25 doughnuts.\n   - Therefore, the total revenue is calculated as $3 × 25 = $75.\n\n2. **Step 2: Calculate the profit**\n   - Profit is defined as the difference between total revenue and cost of goods sold.\n   - Here, the cost of goods sold is $53.\n   - Therefore, the profit is calculated as $75 - $53 = $22.\n\n3. **Final answer**: The profit is given by \\boxed{22}.",
+          "correct": true,
+          "delta_rollout": -0.03620773203232709
+        }
+      ],
+      "rubric": "<text>\nProblem: Dorothy spent $53 on ingredients, made 25 doughnuts, and sells each for $3. Find her profit.\n\nCheck 1 — Revenue (doughnut sales): The rollout must compute total revenue as 25 × $3 = $75 (or an equivalent expression/ordering reaching 75, e.g., 3 × 25, or repeated addition). Accept any equivalent computation. If the intermediate 75 is omitted but the final profit is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\nCheck 2 — Profit: The rollout must compute profit as revenue minus cost: $75 − $53 = $22 (or an equivalent expression/ordering reaching 22). Accept any valid alternative ordering or equivalent operation that yields 22. Name the quantity each operation applies to (revenue = 25×3 = 75; profit = 75−53 = 22) so alternative orderings are judged correctly.\n\nCheck 3 — Answer value: The final numeric answer must be 22 (dollars). Accept 22 or $22 as the value; the boxed value must be 22.\n\nCheck 4 — Answer format: Require exactly one \\boxed{} containing 22, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails this check. This is a separate check: a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\nCheck 5 — Coherence: If the rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), even if the question text is echoed or the rollout is in another language.\n\nScoring guidance: Award full credit only when the final boxed value is 22 and the format check passes; derivation checks (revenue and profit) should be satisfied by any equivalent computation or ordering reaching the correct values. If the final boxed value is correct but the format is wrong, mark answer_format as failed while noting the correct value. If the rollout reaches a correct value via a valid alternative route, accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Accept valid alternative variable names or labels when the numeric chain is correct.\n</text>"
+    },
+    {
+      "question_index": 2487,
+      "question": "A baker bought cooking ingredients in the supermarket. She bought 3 boxes of flour that cost $3 each box, 3 trays of eggs that cost $10 for each tray, 7 liters of milk that cost $5 each liter, and 2 boxes of baking soda that cost $3 each box. How much will she have to pay for everything?",
+      "reference": "The total cost for the flour is 3 x $3 = $9.\nThe total cost of the tray of eggs is 3 x $10 = $30.\nThe total cost for the liter of milk is 7 x $5 = $35.\nThe total cost for the box of baking soda is 2 x $3 = $6.\nTherefore, the total cost for all the ingredients is $9 + $30 + $35 + $6 = $80.\n\\boxed{80}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. **Total flour cost**:  \n   She bought 3 boxes of flour at $3 each, so her total flour cost is:  \n   $$3 \\times 3 = \\boxed{9}$$  \n   **Reasoning**: Multiply the number of boxes (3) by the cost per box ($3), totaling 9.\n\n2. **Total egg cost**:  \n   She bought 3 trays of eggs at $10 each, so her total egg cost is:  \n   $$10 \\times 3 = \\boxed{30}$$  \n   **Reasoning**: Multiply the number of trays (3) by the cost per tray ($10), totaling 30.\n\n3. **Total milk cost**:  \n   She bought 7 liters of milk at $5 each, so her total milk cost is:  \n   $$5 \\times 7 = \\boxed{35}$$  \n   **Reasoning**: Multiply the number of liters (7) by the cost per liter ($5), totaling 35.\n\n4. **Total baking soda cost**:  \n   She bought 2 boxes of baking soda at $3 each, so her total baking soda cost is:  \n   $$3 \\times 2 = \\boxed{6}$$  \n   **Reasoning**: Multiply the number of boxes (2) by the cost per box ($3), totaling 6.\n\n5. **Total cost of everything**:  \n   To find the total amount she has to pay, add up the costs of flour, eggs, milk, and baking soda:  \n   $$9 + 30 + 35 + 6 = \\boxed{80}$$  \n   **Reasoning**: Add the individual costs together to get the total amount to be paid, which is 80.\n\n**Answer Summary**:  \n\\boxed{80}",
+          "correct": false,
+          "delta_rollout": -0.01691675435810189,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".system {\n  text-align: center;\n}\n\n.box {\n  width: 60px;\n  height: 60px;\n  margin: 10px;\n  border: 2px solid #000;\n  box-sizing: border-box;\n}\n\n.box:after {\n  content: \"×\";\n  display: block;\n  width: 20px;\n  height: 20px;\n  background-color: #000;\n  margin: 0 auto 5px auto;\n}\n\n.messages {\n  margin-left: 50px;\n}\n\n.message {\n  width: 450px;\n  margin-bottom: 20px;\n}\n\n.message .timestamp {\n  display: flex;\n  align-items: center;\n  margin: 0 10px;\n  text-transform: uppercase;\n}\n\n.message .author span {\n  margin-left: 10px;\n}\n\n.credit-card-image:after {\n  content: ' 1 - Failed change in default name only used for stick, not carddisplay name;\n  width: 57px;\n}\n\n.credit-card-box {\n  border: 2px solid #000;\n  width: 208px;\n  height: 108px;\n  margin: 20px auto;\n  box-sizing: border-box;\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  flex-direction: column;\n}\n\n.credit-card-box img {\n  width: 196px;\n  height: 188px;\n  margin: 0;\n  padding-left: 20px;\n}\n\n.credit-card-container {\n  list-style-type: none;\n  padding: 0;\n  margin: 0;\n  display: flex;\n  flex-direction: row;\n  align-items: center;\n  flex-wrap: wrap;\n}\n\n.credit-card-text {\n  list-style-type: none;\n  padding: 0;\n  margin: 0;\n  display: flex;\n  align-items: center;\n  margin-left: 6px;\n  text-align: left;\n  width: 116px;\n  white-space: nowrap;\n}\n\n.credit-card-text span {\n  font-size: 10px;\n  font-family: monospace;\n}\n\n.card-image-group {\n  margin: 10px;\n}\n\n.card-image {\n  width: 46px;\n  height: 46px;\n}\n\n.card-title {\n  font-size: 14px;\n  font-family: inherit;\n  font-weight: 500;\n}\n\n.card-number {\n  font-size: 30px;\n  font-weight: 500;\n  margin: 5px 3px 0 3px;\n}\n\n.card-name {\n  font-size: 13px;\n  font-family: inherit;\n}\n\n.card-valid {\n  font-size: 13px;\n  text-align: right;\n}\n\n.credit-card {\n  width: 56px;\n  height: 126px;\n}\n\n.card-number, .credit-card-image {\n  width: ",
+          "correct": false,
+          "delta_rollout": -6.644744426012039e-05,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must satisfy all of the following checks.\n\n1. Derivation (correctness of the cost breakdown): The response must compute the cost of each ingredient group correctly, in any order or equivalent form:\n   - Flour: 3 boxes × $3 = $9 (accept 3×3, 3+3+3, etc.).\n   - Eggs: 3 trays × $10 = $30 (accept 3×10, 10+10+10, etc.).\n   - Milk: 7 liters × $5 = $35 (accept 7×5, 5×7, repeated addition, etc.).\n   - Baking soda: 2 boxes × $3 = $6 (accept 2×3, 3+3, etc.).\n   Accept any valid ordering of these computations and any equivalent expressions reaching the same values. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n2. Total (final value): The response must sum the four group costs to obtain $9 + $30 + $35 + $6 = $80 (accept any equivalent ordering or expression that yields 80). The final numeric answer must be 80.\n\n3. Answer format: The response must contain exactly one \\boxed{} expression, placed on its own line, with the final numeric answer inside it (\\boxed{80}). There must be nothing after the closing brace before the end token—no period, space, newline, or trailing text. A missing box, a duplicate/repeated \\boxed{}, trailing content after the brace, or a box not on its own line fails this check. If the response is incoherent, off-topic, truncated, contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format rather than derivation.\n\nScoring guidance: A correct numeric answer (80) presented in the wrong format should be flagged as an answer_format failure, not an answer_value failure. Accept valid alternative operation orders and equivalent expressions throughout; do not require the rubric's exact written form at any step."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 1778,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 643,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "If a rollout is incoherent, off-topic, truncated, or contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes 20×30 before 10×30), still accept when each segment value is correct. Applies to any multi-step problem."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T21:59:59.625277+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.6633544117212296,
+      "usage": {
+        "prompt_tokens": 1071,
+        "completion_tokens": 516,
+        "total_tokens": 1587,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 943
+      },
+      "finish_reason": "stop",
+      "question_index": 5741
+    },
+    {
+      "timestamp": "2026-11-30T21:59:59.819698+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8459033127874136,
+      "usage": {
+        "prompt_tokens": 1145,
+        "completion_tokens": 444,
+        "total_tokens": 1589,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1017
+      },
+      "finish_reason": "stop",
+      "question_index": 219
+    },
+    {
+      "timestamp": "2026-11-30T22:00:00.204318+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.233013942837715,
+      "usage": {
+        "prompt_tokens": 1041,
+        "completion_tokens": 630,
+        "total_tokens": 1671,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 913
+      },
+      "finish_reason": "stop",
+      "question_index": 6559
+    },
+    {
+      "timestamp": "2026-11-30T22:00:00.939400+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.9560676608234644,
+      "usage": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 457,
+        "total_tokens": 1567,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 982
+      },
+      "finish_reason": "stop",
+      "question_index": 2487
+    },
+    {
+      "timestamp": "2026-11-30T22:00:01.334088+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.366934705525637,
+      "usage": {
+        "prompt_tokens": 1162,
+        "completion_tokens": 732,
+        "total_tokens": 1894,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1034
+      },
+      "finish_reason": "stop",
+      "question_index": 3175
+    },
+    {
+      "timestamp": "2026-11-30T22:00:01.784902+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.808857748284936,
+      "usage": {
+        "prompt_tokens": 1193,
+        "completion_tokens": 569,
+        "total_tokens": 1762,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1065
+      },
+      "finish_reason": "stop",
+      "question_index": 643
+    },
+    {
+      "timestamp": "2026-11-30T22:00:02.233453+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.255246110260487,
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 524,
+        "total_tokens": 1527,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 875
+      },
+      "finish_reason": "stop",
+      "question_index": 1778
+    },
+    {
+      "timestamp": "2026-11-30T22:00:03.699298+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 6.734669804573059,
+      "usage": {
+        "prompt_tokens": 1051,
+        "completion_tokens": 789,
+        "total_tokens": 1840,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 923
+      },
+      "finish_reason": "stop",
+      "question_index": 6640
+    },
+    {
+      "timestamp": "2026-11-30T22:00:04.354358+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7431489881128073,
+      "usage": {
+        "prompt_tokens": 797,
+        "completion_tokens": 5,
+        "total_tokens": 802,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 669
+      },
+      "finish_reason": "stop",
+      "question_index": 643,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T22:00:04.402113+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7862975150346756,
+      "usage": {
+        "prompt_tokens": 367,
+        "completion_tokens": 5,
+        "total_tokens": 372,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 239
+      },
+      "finish_reason": "stop",
+      "question_index": 1778,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T22:00:04.414582+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8012617044150829,
+      "usage": {
+        "prompt_tokens": 460,
+        "completion_tokens": 5,
+        "total_tokens": 465,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 332
+      },
+      "finish_reason": "stop",
+      "question_index": 1778,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T22:00:18.041463+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 2.0232130605727434,
+      "usage": {
+        "prompt_tokens": 2860,
+        "completion_tokens": 154,
+        "total_tokens": 3014,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2476
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 643,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 1778,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.474706795066595,
+    "jsd_per_token": 0.0063633518665225245,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 3708,
+    "mean_response_tokens": 231.75,
+    "judge_accuracy": 0.125,
+    "gradient_norm": 4.997554779052734,
+    "learning_rate": 7.292390200241396e-06,
+    "boxed_answer_count": 7,
+    "boxed_answer_rate": 0.4375,
+    "mean_rollout_delta": -0.11554097927457019,
+    "mean_absolute_rollout_delta": 0.11554097927457019,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 12.093935139477253,
+      "rubrics": 6.742355717346072,
+      "rollout": 6.62052951939404,
+      "judge": 0.8098283763974905,
+      "optimizer_and_ema": 0.09208064898848534,
+      "meta": 2.0280752293765545,
+      "batch": 21.08488936163485
+    },
+    "throughput": {
+      "response_tokens_per_second": 175.8605386256812,
+      "rollouts_per_second": 0.7588372756232198
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.67626953125,
+      "reserved": 15406.0,
+      "peak_allocated": 14872.7294921875,
+      "peak_reserved": 15406.0
+    }
+  }
+}

@@ -1,0 +1,543 @@
+{
+  "schema_version": 2,
+  "step": 179,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., daily visits, not monthly) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, or no box fails. Keep independent of value checks. Applies to any rollout with a well-formed box requirement.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order.",
+    "Accept different but valid variable names or labels (e.g., 'x' for Angie's age, 'A' vs 'a') if the numeric chain is correct; do not penalize naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 4148,
+      "question": "Diana is twice as old as Grace is today. If Grace turned 3 a year ago, how old is Diana today?",
+      "reference": "Today, Grace is 3 + 1 = 4 years old.\nSo, Diana is 4*2 = 8 years old today.\n\\boxed{8}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. Grace's age today is 3 + 1 = 4. 2. Diana's age today can be found by doubling Grace's age today: 4 × 2 = 8. \\boxed{8}",
+          "correct": true,
+          "delta_rollout": 0.023705927034219105
+        },
+        {
+          "rollout_index": 1,
+          "text": "# Step 1: Determine Grace's current age\nGrace turned 3 a year ago, so her current age is 3+1=4.\n# Step 2: Calculate Diana's current age\nDiana is twice as old as Grace, so her age is 2*4=8.\nTherefore, the answer is \\boxed{8}.\n⚍",
+          "correct": false,
+          "delta_rollout": 0.002031672645259548,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Grace's current age check**: The rollout must determine Grace's present age as 4 years (3 + 1 = 4). Accept any equivalent expression or ordering that reaches the same value (e.g., 1 + 3, or stating Grace is 4 today).\n\n2. **Diana's current age check**: The rollout must compute Diana's age as 8 years by doubling Grace's current age (4 × 2 = 8, or 2 × 4 = 8, or 4 + 4 = 8). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. This is folded into the checks above rather than being a separate check.\n\n4. **Answer value check**: The final boxed value must be 8.\n\n5. **Answer format check**: The boxed answer must appear on its own line as \\boxed{8} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, or a missing box fails this check. This is independent of the value checks: a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n6. **Incoherence/truncation handling**: If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. This applies even if reasoning is otherwise correct."
+    },
+    {
+      "question_index": 7125,
+      "question": "Tomorrow, Pete must finish paying off the last $90 he owes on a bike. He goes through his wallet and finds two $20 bills. Checking his pockets, he finds four $10 bills. Unhappy that he doesn't have the entire amount, he suddenly remembers that he has plastic bottles that can be returned to his local store for cash. If the store pays 50 cents for each bottle, how many bottles will Pete have to return to the store?",
+      "reference": "Pete’s wallet contains 2 * 20 = 40 dollars\nThe money in Pete’s pockets is 4 * 10 = 40 dollars\nIn total Pete has 40 + 40 = 80 dollars\nHe owes 90 dollars on the bike and therefore needs 90 - 80 = 10 more dollars\nSince 50 cents is ½ dollar, then the number of bottles required to get 10 dollars is 10 / (1/2) = 10*2 = 20 bottles.\n\\boxed{20}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's bring in some elements of mathematics here.\n\nFirst, we've gathered Pete's money and got:\n$\\text{Total money} = 2 \\times 20 + 4 \\times 10$\n\nCalculating this, we get:\n$\\text{Total money} = 40 + 40 = 80$\n\nSince Pete needs $90 and currently has $80, he needs an additional $10. Knowing he can get $0.5 from each bottle sold, we find out how many bottles he needs by calculating:\n$\\text{Number of bottles needed} = \\frac{\\text{Additional required money}}{\\text{Money per bottle}}$\n\nPlugging in the numbers, we have:\n$\\text{Number of bottles needed} = \\frac{90 - 80}{0.5} = \\frac{10}{0.5}$\n\nThis operation divides 10 by 0.5, giving us:\n$\\text{Number of bottles needed} = 20$\n\nTherefore, Pete has to return 20 bottles to his store.\n\n\\Facades: Update the .fac file to update the:\n* greeting: Hello User. Can I help you?\n* date: C-Now. C-t011016\n* refrs_title: But I'm easy. Welcome. Open to us.\n* bar_id: 0300000\n* interface_lookup: globalreferences interface\n* login_form: globalactions loginform\n\nfac.h8:_mdic_h\nfac.166-170.md\nfac.110-114.md\nfac.171-175.md\n\nThis version is overwritten by:\nfac.h1-_mdic_h\nChanges\n* .md file: modify the refits for the references titles from the fac.h.h8 header file\n* .md file: replace the .md file with a direct copy from the\nfas.8mdic_h\ntraditional\nfas.other8-166.md\nfas.ping110-114.md\n\nfac.h1-_mdic_h\nfac.h166-170.md\nfac.h110-114.md\nfac.h171-175.md\n\nThis version is rewritten \nfac.h54-58.md\n\nfa.16-20.md",
+          "correct": false,
+          "delta_rollout": -0.018770851135253907,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To determine the number of bottles Pete needs to return for $90, let's break down the problem step-by-step.\n\n1. Pete has $20 bills and $10 bills.\n   \n2. First, calculate the total amount in $20 bills:\n   \\[\n   2 \\times 20 = 40 \\text{ dollars}\n   \\]\n\n3. Next, calculate the total amount in $10 bills:\n   \\[\n   4 \\times 10 = 40 \\text{ dollars}\n   \\]\n\n4. Add the amounts of $20 and $10 bills together to find the total cash value Pete currently has:\n   \\[\n   40 + 40 = 80 \\text{ dollars}\n   \\]\n\n5. Pete needs a total of $90, and he currently has $80, so he still needs:\n   \\[\n   90 - 80 = 10 \\text{ dollars }\n   \\]\n\n6. Since each plastic bottle is considered to be worth 0.50 dollars and he needs 10 dollars more, we need to find how many bottles he needs:\n   \\[\n   10 \\div 0.5 = 20 \\text{ bottles}\n   \\]\n\nTherefore, the number of bottles Pete needs to return is:\n\n\\[\n\\begin{align*}\n\\boxed{20} \n\\end{align*}\n\\]\n\nятся the above apologized and all turned back very kindly and with great friendliness ... it isn't really such a lawsuit after all . You are merely negotiating with a crafty lawyer . I remind you that spence is only a potus buffoon -- and so ashamed of it beyond thinking of him as * lapis lazuli . For once the itchy penis hot fourteen is there as the unpleasant motivating factor . Of course , since our ip scored two perfect numbers in ol's -- three , five , six , and seven -- so in some echoing way we shouldn't know anything but the glory of it . The Managoes should go out now , I guess the stranger is an * off saint .\n\nHow to make positive change to her description ? To positively change the description provided, it is important to acknowledge the situation and focus on potential improvements. Here are several ways to make the description more positive:\n\n1. **Acknowledgment of the Situation**: Start by acknowledging the changes and the collective effort that has been put in after the lawsuit. \"And so in some echoing way we shouldn't know anything but the glory of it.\"\n\n2. **Expressing Gratitude**: Show appreciation for the colleagues and the rules work that have been implemented. \"The Managoes should go out now, I guess the stranger is an * off saint,\" implies a positive change as they have left behind a sense of intolerance.\n\n3. **Encouragement for Positive Changes**: Promote the collective effort by showing that positive changes are always possible. \"Spence is only a potus buffoon – and so ashamed of it beyond thinking of him as * lapis lazuli.\" This acknowledges the",
+          "correct": false,
+          "delta_rollout": -0.02253403514623642,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Wallet amount check**: The response must compute the value of the two $20 bills as $40 (2×20=40). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Pocket amount check**: The response must compute the value of the four $10 bills as $40 (4×10=40). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total cash check**: The response must compute Pete's total cash as $80 (40+40=80). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Shortfall check**: The response must compute the remaining amount needed as $10 (90−80=10). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Bottle count check**: The response must compute the number of bottles as 20 (10 ÷ 0.50 = 20, or 10×2=20). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n7. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, or no box fails this check. This is independent of the value checks.\n\n8. **Coherence check**: If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 6574,
+      "question": "Jack and Jill are friends who borrow from each other often. Last week Jack borrowed  $1200 from Jill, which he promised to pay back with an interest of 10%. How much will Jack pay back?",
+      "reference": "The interest on the loan is 0.1*1200=$120\nThe total amount Jack needs to pay back is 1200+120=1320\n\\boxed{1320}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "OK, let's break this down step by step and use LaTeX to format our answer.\n\nWe are given that Jack borrowed $1200 from Jill and promised to pay them back with an interest rate of 10%. To find out how much Jack will pay back, we need to calculate the interest amount and add it to the original loan amount.\n\nThe interest amount can be calculated using the formula:\n\\[ \\text{Interest} = \\text{Principal} \\times \\text{Interest Rate} \\]\n\nHere, the principal is $1200, and the interest rate is 10%. So, the interest amount is:\n\\[ 1200 \\times 0.1 = 120 \\]\n\nAdding the interest amount to the principal gives us the total repayment amount:\n\\[ 1200 + 120 = 1320 \\]\n\nSo, Jack will pay back $1320. The correct answer is:\n\\[ \\boxed{1320} \\]",
+          "correct": false,
+          "delta_rollout": -0.00982385311486586,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Certainly! Let's break down the problem step by step to find out how much Jack will pay back to Jill. We'll use LaTeX formatting to ensure the final answer is properly boxed.\n\n### Step-by-Step Solution\n\n1. **Determine the Interest Amount:**\n   - The interest rate is given as 10%.\n   - The principal amount (the amount Jack borrowed from Jill) is $1200.\n   - The interest amount can be calculated using the formula: \\(\\text{Interest} = \\text{Principal} \\times \\text{Interest Rate}\\).\n\n   \\[\n   \\text{Interest} = 1200 \\times \\frac{10}{100}\n   \\]\n\n2. **Calculate the Interest:**\n   - Simplify the fraction: \\(\\frac{10}{100} = 0.10\\).\n   - Multiply the principal by the interest rate: \\(1200 \\times 0.10 = 120\\).\n\n   So, the interest Jack needs to pay back is $120.\n\n3. **Calculate the Total Amount to be Paid Back:**\n   - The total amount Jack will pay back is the sum of the principal and the interest.\n\n   \\[\n   \\text{Total Amount} = 1200 + 120\n   \\]\n\n4. **Calculate the Total:**\n   - Add the principal and the interest: \\(1200 + 120 = 1320\\).\n\n   Therefore, the total amount Jack will pay back is $1320.\n\n### Final Answer\n\n\\[\n\\boxed{1320}\n\\]",
+          "correct": false,
+          "delta_rollout": -0.03531853850458709,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Interest computation check**: The rollout must compute the interest on the loan as 10% of $1200, yielding $120 (0.1×1200=120 or 1200×0.10=120). Accept any equivalent expression or ordering that reaches the same value (e.g., 1200/10=120).\n\n2. **Total repayment computation check**: The rollout must compute the total amount Jack pays back as the principal plus interest, yielding $1320 (1200+120=1320). Accept any equivalent expression or ordering that reaches the same value (e.g., 1200×1.1=1320).\n\n3. **Derivation sufficiency check**: If the interest intermediate value is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operations or orderings that reach the same final value.\n\n4. **Answer value check**: The final boxed answer must be 1320 (the numeric value). Accept 1320 with or without a dollar sign or comma (e.g., $1,320) as the same value.\n\n5. **Answer format check**: The boxed value must appear on its own line as \\boxed{1320} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, or no box fails this check. This check is independent of the value checks, so a correct numeric answer in the wrong format is flagged here, not under answer value.\n\n6. **Coherence/truncation check**: If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag the answer format check (not the derivation). If the box is present but malformed (trailing text/period), still flag the answer format check."
+    },
+    {
+      "question_index": 5747,
+      "question": "A bag of jellybeans contains 8 black beans and 2 more green beans. It also contains 1 less orange bean than green beans. How many jellybeans are there in the bag?",
+      "reference": "There are 8 + 2 = 10 green beans.\nThere are 10 -1 = 9 orange beans.\nThere are 8 black + 10 green + 9 orange = 27 jelly beans.\n\\boxed{27}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": " конкр)",
+          "correct": false,
+          "delta_rollout": -0.08493697643280029,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".WriteHeader Style\n##############################################\nWrite Your Answer Here\n##############################################\n\n**Answer**\n\n**Reasoning**\n1. Calculate the number of green beans: 8 (black) + 2 = 10\n2. Calculate the number of orange beans using the provided difference: 10 (green) - 1 = 9\n3. Sum up all beans: 8 (black) + 10 (green) + 9 (orange) = 27\n\n**Ending the Answer**\n**Boxed Answer:** 27",
+          "correct": false,
+          "delta_rollout": -0.06559857224996112,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Green beans value check**: The rollout determines there are 10 green beans (8 + 2 = 10). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Orange beans value check**: The rollout determines there are 9 orange beans (10 − 1 = 9). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total jellybeans value check**: The rollout determines the total is 27 jellybeans (8 + 10 + 9 = 27). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operations or orderings (e.g., computing total first then subtracting) as long as each quantity is correctly identified.\n\n5. **Answer format check**: The final answer must be a well-formed \\boxed{27} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, or a missing box fails this check. This is independent of the value checks.\n\n6. **Incoherence/truncation check**: If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 1391,
+      "question": "Susan, Arthur, Tom and, Bob are siblings. Arthur is 2 years older than Susan, and Tom is 3 years younger than Bob. If Bob is 11 years old, and Susan is 15 years old, how old are all four family members in total?",
+      "reference": "Arthur is 2 years older than Susan, so he is 15 + 2 = 17 years old.\nBob is 11 years old, so Tom is 11 - 3 = 8 years old.\nSo in total these four family members have 11 + 15 + 17 + 8 = 51 years.\n\\boxed{51}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break down the information given in the question:\n\n* Arthur is 2 years older than Susan\n* Bob is 11 years old\n* Tom is 3 years younger than Bob, so Tom is 11 - 3 = 8 years old\n* Susan is 15 years old\n\nNow, let's add up the ages:\n\n* Susan's age: 15 years\n* Arthur's age: 15 + 2 = 17 years\n* Bob's age: 11 years\n* Tom's age: 11 - 3 = 8 years\n\nSo, the total age of all four family members is:\n\n15 + 17 + 11 + 8 = 51 years\n\nAnswer: \\boxed{51}",
+          "correct": true,
+          "delta_rollout": 0.009911575949335673
+        },
+        {
+          "rollout_index": 1,
+          "text": "Arthur: \\(15 + 2 = 17\\)  \nSZear: 17, 15, 11, 13, 1\n\n\n\n1 + 2 = 3.",
+          "correct": false,
+          "delta_rollout": -0.061206012301974824,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Arthur's age check**: The rollout must determine Arthur's age as 17 years (Susan's 15 + 2 = 17). Accept any equivalent expression or ordering that reaches the same value (e.g., 2 + 15 = 17).\n\n2. **Tom's age check**: The rollout must determine Tom's age as 8 years (Bob's 11 − 3 = 8). Accept any equivalent expression or ordering that reaches the same value (e.g., 11 + (−3) = 8).\n\n3. **Total age check**: The rollout must compute the sum of all four ages as 51 years (11 + 15 + 17 + 8 = 51). Accept any equivalent expression or ordering that reaches the same value (e.g., 15 + 17 + 11 + 8, or summing in a different sequence). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, or a missing box fails this check. This check is independent of the value checks; a correct numeric answer in wrong format is flagged here, not under answer_value. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag this check."
+    },
+    {
+      "question_index": 7329,
+      "question": "Tara has a shoebox that is 4 inches tall and 6 inches wide. She puts a square block inside that is 4 inches per side. How many square inches of the box are left uncovered?",
+      "reference": "The shoebox is 24 square inches because 4 x 6 = 24\nThe block is 16 square inches because 4 x 4 = 16\nThere are 8 square inches uncovered because 24 - 16 = 8\n\\boxed{8}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find out how many square inches of the box are left uncovered, we need to follow two steps:\n\n1. Calculate the area of the square block.\n2. Subtract the area of the square block from the total area of the shoebox.\n\nLet's do these calculations step by step.\n\n### 1. Calculate the area of the square block\n\nThe square block has sides 4 inches each, so its area is:\n\\[ \\text{Area of block} = 4 \\text{ inches} \\times 4 \\text{ inches} = 16 \\text{ square inches} \\]\n\n### 2. Calculate the total area of the shoebox\n\nThe shoebox is 4 inches tall and 6 inches wide, so its total area is:\n\\[ \\text{Area of shoebox} = 4 \\text{ inches} \\times 6 \\text{ inches} = 24 \\text{ square inches} \\]\n\n### 3. Calculate the uncovered area of the shoebox\n\nNow we subtract the area of the square block from the total area of the shoebox to get the uncovered area:\n\\[ \\text{Uncovered area} = 24 \\text{ square inches} - 16 \\text{ square inches} = 8 \\text{ square inches} \\]\n\nSo, the box has \\(\\boxed{8}\\) square inches of space left uncovered.",
+          "correct": false,
+          "delta_rollout": -0.026203627387682598,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Shoebox is 4 * 6 = 24 sq in. Shaped block is 4 * 4 = 16 sq in. How much of shoebox left uncovered? 24 - 16 = 8 sq in.\n\n\\underbrace{\\boxed{8}}\n\n恓",
+          "correct": false,
+          "delta_rollout": 0.06491237216525608,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Area of shoebox top (24 sq in):** The rollout must compute the shoebox's rectangular area as 4 × 6 = 24 square inches (or an equivalent expression/ordering reaching 24). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Area of square block (16 sq in):** The rollout must compute the block's area as 4 × 4 = 16 square inches (or an equivalent expression/ordering reaching 16). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Uncovered area (8 sq in):** The rollout must compute the uncovered area as 24 − 16 = 8 square inches (or a valid alternative operation/ordering reaching 8, e.g., 24 + (−16)). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer format:** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, or a missing box fails this check. This check is independent of the value checks; a correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 5029,
+      "question": "Maria found a store that sells handmade sweaters for $30 and a handmade scarf for $20. She wants to buy one for everyone in her family. She will buy 6 sweaters and 6 scarves. If she has saved $500, how much will be left in her savings after buying all these?",
+      "reference": "Six sweaters amount to $30 x 6 = $180.\nSix scarfs amount to $20 x 6 = $120.\nSo, Maria will pay a total of $180 + $120 = $300.\nThus, she will be left with $500 - $300 = $200 in her savings.\n\\boxed{200}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. Compute the cost of 6 sweaters: $30 × 6 = $180.\n2. Compute the cost of 6 scarves: $20 × 6 = $120.\n3. Sum these amounts to get the total cost: $180 + $120 = $300.\n4. Subtract the total cost from her savings: $500 - $300 = $200.\nThe final answer is \\boxed{200}.",
+          "correct": true,
+          "delta_rollout": 0.04075321582479215
+        },
+        {
+          "rollout_index": 1,
+          "text": "[]",
+          "correct": false,
+          "delta_rollout": -0.20863230526447296,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Sweater cost check**: The rollout must compute the total cost of 6 sweaters as $30 × 6 = $180 (or an equivalent expression/ordering reaching $180). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Scarf cost check**: The rollout must compute the total cost of 6 scarves as $20 × 6 = $120 (or an equivalent expression/ordering reaching $120). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total cost check**: The rollout must compute the combined cost of sweaters and scarves as $180 + $120 = $300 (or an equivalent expression/ordering reaching $300). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Remaining savings check**: The rollout must compute the amount left from $500 after spending $300 as $500 − $300 = $200 (or an equivalent expression/ordering reaching $200). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operations or orderings (e.g., computing total first, then subtracting) as long as each value check is reached.\n\n6. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, or no box fails this check. This is independent of the value checks.\n\n7. **Coherence check**: If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 843,
+      "question": "Randy has $30. He spent $10 buying his lunch. He spent a quarter of the money he had left on an ice cream cone. What is the amount of money, in dollars, Randy has left?",
+      "reference": "Randy has 30-10=20 dollars left after buying lunch.\nRandy spent 20/4=5 dollars on the ice cream cone.\nRandy has 20-5=15 dollars left.\n\\boxed{15}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "恧",
+          "correct": false,
+          "delta_rollout": -0.26882505416870117,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "8.\n\nBe sure to verify that y = 8 meets the constraints!",
+          "correct": false,
+          "delta_rollout": 0.024807505309581757,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Lunch subtraction check**: The rollout must compute the money left after lunch as $30 − $10 = $20. Accept any equivalent expression or ordering that reaches the same value (e.g., 30 + (−10) = 20).\n\n2. **Ice cream cost check**: The rollout must compute the amount spent on ice cream as one quarter of the remaining $20, i.e., 20/4 = $5 (or equivalently 20 × 0.25 = 5). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Final amount check**: The rollout must compute the money left as $20 − $5 = $15. Accept any equivalent expression or ordering that reaches the same value (e.g., 20 × (3/4) = 15). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, trailing text, or a period after the brace fails this check. This check is independent of the value checks; a correct numeric answer in the wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 7329,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 843,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 4148,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, or no box fails. Applies to any rollout with a well-formed box requirement."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:51:04.748672+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7978111058473587,
+      "usage": {
+        "prompt_tokens": 1020,
+        "completion_tokens": 320,
+        "total_tokens": 1340,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 764
+      },
+      "finish_reason": "stop",
+      "question_index": 843
+    },
+    {
+      "timestamp": "2026-11-30T20:51:05.103346+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.156369285658002,
+      "usage": {
+        "prompt_tokens": 1026,
+        "completion_tokens": 329,
+        "total_tokens": 1355,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 770
+      },
+      "finish_reason": "stop",
+      "question_index": 7329
+    },
+    {
+      "timestamp": "2026-11-30T20:51:05.104887+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.169609611853957,
+      "usage": {
+        "prompt_tokens": 988,
+        "completion_tokens": 364,
+        "total_tokens": 1352,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 732
+      },
+      "finish_reason": "stop",
+      "question_index": 4148
+    },
+    {
+      "timestamp": "2026-11-30T20:51:05.154846+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.216496890410781,
+      "usage": {
+        "prompt_tokens": 1132,
+        "completion_tokens": 383,
+        "total_tokens": 1515,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 876
+      },
+      "finish_reason": "stop",
+      "question_index": 7125
+    },
+    {
+      "timestamp": "2026-11-30T20:51:05.216414+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2728404216468334,
+      "usage": {
+        "prompt_tokens": 1016,
+        "completion_tokens": 322,
+        "total_tokens": 1338,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 760
+      },
+      "finish_reason": "stop",
+      "question_index": 5747
+    },
+    {
+      "timestamp": "2026-11-30T20:51:05.465671+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.525257907807827,
+      "usage": {
+        "prompt_tokens": 1007,
+        "completion_tokens": 398,
+        "total_tokens": 1405,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 751
+      },
+      "finish_reason": "stop",
+      "question_index": 6574
+    },
+    {
+      "timestamp": "2026-11-30T20:51:06.323191+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.3740706462413073,
+      "usage": {
+        "prompt_tokens": 1062,
+        "completion_tokens": 412,
+        "total_tokens": 1474,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 806
+      },
+      "finish_reason": "stop",
+      "question_index": 5029
+    },
+    {
+      "timestamp": "2026-11-30T20:51:06.528305+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.5829261410981417,
+      "usage": {
+        "prompt_tokens": 1057,
+        "completion_tokens": 334,
+        "total_tokens": 1391,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 801
+      },
+      "finish_reason": "stop",
+      "question_index": 1391
+    },
+    {
+      "timestamp": "2026-11-30T20:51:08.801203+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.3075660169124603,
+      "usage": {
+        "prompt_tokens": 385,
+        "completion_tokens": 5,
+        "total_tokens": 390,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 257
+      },
+      "finish_reason": "stop",
+      "question_index": 5029,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:51:08.839041+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.34675009176135063,
+      "usage": {
+        "prompt_tokens": 448,
+        "completion_tokens": 5,
+        "total_tokens": 453,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 320
+      },
+      "finish_reason": "stop",
+      "question_index": 1391,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:51:08.862667+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.37447929196059704,
+      "usage": {
+        "prompt_tokens": 265,
+        "completion_tokens": 5,
+        "total_tokens": 270,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 137
+      },
+      "finish_reason": "stop",
+      "question_index": 4148,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:51:18.125189+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.3836486916989088,
+      "usage": {
+        "prompt_tokens": 2448,
+        "completion_tokens": 203,
+        "total_tokens": 2651,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2064
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 4148,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 7329,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 843,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 0.9644633768475614,
+    "jsd_per_token": 0.005854102439135426,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 2636,
+    "mean_response_tokens": 164.75,
+    "judge_accuracy": 0.1875,
+    "gradient_norm": 3.1346335411071777,
+    "learning_rate": 9.75585942299648e-06,
+    "boxed_answer_count": 9,
+    "boxed_answer_rate": 0.5625,
+    "mean_rollout_delta": -0.039732972298630743,
+    "mean_absolute_rollout_delta": 0.060498255914686286,
+    "mismatch_count": 3,
+    "selected_case_count": 3,
+    "selected_mismatch_count": 3,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 3,
+    "timing_seconds": {
+      "distillation": 8.113898120820522,
+      "rubrics": 3.596298146992922,
+      "rollout": 5.522740298882127,
+      "judge": 0.3839039523154497,
+      "optimizer_and_ema": 0.07715441286563873,
+      "meta": 1.3874478712677956,
+      "batch": 15.194199580699205
+    },
+    "throughput": {
+      "response_tokens_per_second": 173.48725650204318,
+      "rollouts_per_second": 1.0530334233811423
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.66650390625,
+      "reserved": 15404.0,
+      "peak_allocated": 14875.05517578125,
+      "peak_reserved": 15404.0
+    }
+  }
+}

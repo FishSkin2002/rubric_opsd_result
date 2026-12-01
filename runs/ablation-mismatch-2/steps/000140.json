@@ -1,0 +1,553 @@
+{
+  "schema_version": 2,
+  "step": 140,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, state which quantity each operation applies to (e.g., daily visits, not monthly) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01).",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep independent of value checks. Applies to any rollout with a well-formed box requirement.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order.",
+    "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 5811,
+      "question": "Julie started her own landscaping business. She charges $4 an hour for mowing lawns and $8 for pulling weeds. In September she mowed lawns for 25 hours and pulled weeds for 3 hours. If she worked the same number of hours in October, how much money did she earn in September and October?",
+      "reference": "She mowed lawns for 25 hours in September, so earned 25 * $4= $100.\nShe pulled weeds for 3 hours in September, so earned 3 * $8= $24.\nShe earned $100 + $24 = $124 in September.\nFinally, for two months working the same hours she earned $124 * 2 = $248.\n\\boxed{248}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's first calculate the total amount Julien earned in September:\n\nFor the mow lawns: 25 hours × $4/hour = $100\nFor pulling weeds: 3 hours × $8/hour = $24\n\nAdding both amounts together gives us: $100 + $24 = $124\n\nTo find out how much money she earned in October, since she worked the same number of hours, we would double the September earnings:\n\n$124 (September earnings) × 2 (for October) = $248\n\nSo, Julien earned a total of $248 in September and October.",
+          "correct": false,
+          "delta_rollout": -0.01882188511590888,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "First, we calculate the amount earned per day:\n\nSeptember mowing: 25 hours * $4/hour = $100\nSeptember pulling weeds: 3 hours * $8/hour = $24\nTotal September earnings: $100 + $24 = $124\n\nOctober will have the same earnings because Julie worked the same number of hours in both September and October. Therefore, she will earn $124 in October as well.\n\nTherefore, the answer is:\n\\boxed{248}",
+          "correct": true,
+          "delta_rollout": -0.03518155217170715
+        }
+      ],
+      "rubric": "1. September mowing earnings: The response must show that Julie earned $100 from mowing in September (25 × $4 = $100). Accept any equivalent expression or ordering that reaches the same value (e.g., 4 × 25, 25 + 25 + 25 + 25).\n\n2. September weeding earnings: The response must show that Julie earned $24 from pulling weeds in September (3 × $8 = $24). Accept any equivalent expression or ordering that reaches the same value (e.g., 8 × 3, 8 + 8 + 8).\n\n3. September total: The response must show that Julie earned $124 in September ($100 + $24 = $124). Accept any equivalent expression or ordering that reaches the same value.\n\n4. Two-month total: The response must show that Julie earned $248 over September and October ($124 × 2 = $248). Accept any equivalent expression or ordering that reaches the same value (e.g., 124 + 124, or computing October separately as $100 + $24 = $124 and then adding $124 + $124). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. Answer format: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in the wrong format (trailing text, missing box, or malformed box) fails this check. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation."
+    },
+    {
+      "question_index": 5734,
+      "question": "Darry is a roofer and has to climb ladders multiple times a day. He climbs his full ladder, which has 11 steps, 10 times today. He also climbs his smaller ladder, which has 6 steps, 7 times today. He did not climb any steps otherwise. In total, how many times has Darry climbed a step today?",
+      "reference": "Climbing the full ladder means Darry has climbed 11 steps * 10 times = 110 steps so far.\nOn his smaller ladder, he has climbed 6 steps * 7 times = 42 steps.\nSo he has climbed a step a total of 110 + 42 = 152 times today.\n\\boxed{152}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, we need to calculate the total number of steps Darry climbs today by adding the steps from his full ladder and his smaller ladder.\n\n1. Calculate the total steps from the full ladder:\n   \\[\n   11 \\times 10 = 110\n   \\]\n\n2. Calculate the total steps from the smaller ladder:\n   \\[\n   6 \\times 7 = 42\n   \\]\n\n3. Add the two results together to get the total number of steps climbed today:\n   \\[\n   110 + 42 = 152\n   \\]\n\nSo, Darry has climbed a total of \\boxed{152} steps today.",
+          "correct": false,
+          "delta_rollout": -0.003602781295776367,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "roup>\n11 steps x 10 times = 100 steps of the full ladder.\nTo find how many times Darry climbs a step today, we need to add the steps he climbed from the full ladder and the steep of the smaller ladder.\n11 steps x 10 times = 100 steps\n6 steps x 7 times = 42 steps\nSo, Darry climbed a total of 100 steps + 42 steps = 142 steps today.\nThe numeric answer is \\boxed{142}.",
+          "correct": false,
+          "delta_rollout": -0.039603500042931505,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "1. **Full-ladder step count check**: The response must compute the number of steps climbed on the full ladder as 11 × 10 = 110 steps. Accept any equivalent expression or ordering that reaches the same value (e.g., 10 × 11, or repeated addition 11+11+… ten times).\n\n2. **Smaller-ladder step count check**: The response must compute the number of steps climbed on the smaller ladder as 6 × 7 = 42 steps. Accept any equivalent expression or ordering that reaches the same value (e.g., 7 × 6, or repeated addition).\n\n3. **Total step count check**: The response must combine the two quantities to obtain 110 + 42 = 152 total step-climbs. Accept any equivalent expression or ordering that reaches the same value (e.g., 42 + 110, or computing 6×7 + 11×10 in one expression). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in the wrong format (trailing text/period, no box, or box not on its own line) fails this check. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag this check, not the derivation checks."
+    },
+    {
+      "question_index": 4513,
+      "question": "Bronson is an apple dealer.  He buys apples from farmers and then transports them to the grocery stores and sells them for profit.  He buys individual apples from farmers at a cost of $12 per bushel, and sells them to the stores at a price of $0.40 per apple.  If each bushel contains 48 apples, then how much profit, in dollars, does he make after selling 100 apples?",
+      "reference": "At a cost of $12 per bushel, and with 48 apples per bushel, then each apple costs Bronson $12/48=$0.25\nIf he sells the apples to the stores at $0.40 per apple, then he makes a profit of $0.40-$0.25=$0.15 per apple.\nAfter selling 100 apples to the store, his profit would be 100*$0.15=$15.\n\\boxed{15}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Bronson makes a profit on each apple sold. Here are the details:\n💰 The cost per bushel: $\n\\boxed{12}$\n💰 The cost per apple: $\n\\boxed{0.25}\n\\frac{12 \\text{ (dollars per bushel)}}{48 \\text{ (apples per bushel)}} = 0.25 \\text{ dollars per apple}$\n💰 The selling price per apple: $\n\\boxed{0.40}\n\\text{ (This is explicitly stated in the message)}$\n💰 Profit per apple: $\n\\boxed{0.15}\n\\frac{0.40 \\text{ (selling price per apple)}}{0.25 \\text{ (cost per apple)}} = 0.15\\text{ dollars per apple}$\n💰 Profit from 100 apples: $\n\\boxed{15}\n0.15 \\text{ dollars per apple} \\cdot 100 \\text{ (apples sold)} = 15 \\text{ (dollar profit)}$\n<()>",
+          "correct": false,
+          "delta_rollout": -0.03454273548709253,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "5",
+          "correct": false,
+          "delta_rollout": 0.06022751331329346,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Cost per apple check**: The rollout must compute the cost per apple as $12 ÷ 48 = $0.25 (or an equivalent expression/ordering reaching $0.25). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Profit per apple check**: The rollout must compute the profit per apple as $0.40 − $0.25 = $0.15 (or an equivalent expression/ordering reaching $0.15). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total profit check**: The rollout must compute the total profit for 100 apples as 100 × $0.15 = $15 (or an equivalent expression/ordering reaching $15). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer value check**: The final boxed value must be 15 (dollars). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Answer format check**: The boxed answer must appear on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This is independent of the value checks."
+    },
+    {
+      "question_index": 4169,
+      "question": "An apple tree has three times as many apples as the number of plums on a plum tree. If Damien picks 3/5 of the fruits from the trees, calculate the total number of plums and apples remaining on the tree if there were 180 apples on the apple tree before Damien picked any of the fruits.",
+      "reference": "Initially, the were 180//3= 60 plums on the plum tree.\nWhen Damien picked 3/5 of the apples from the apple tree, he picked 3/5*180 = 108 apples\nThe number of apples remaining on the apple tree is 180-108= 72\nThe number of plums that Damien picked from the plum tree is 3/5*60 = 36\nThe number of plums remaining on the plum tree is 60-36 = 24\nThe total number of fruits remaining on the trees is 72 apples+24 plums = 96\n\\boxed{96}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break down the problem step-by-step:\n\n1. **Identify the initial number of plums and apples:**\n   - According to the problem, the apple tree has three times as many apples as the number of plums. If there are 180 apples on the apple tree before Damien picks any fruits, then the number of plums is one-third of this number.\n   - Therefore, the number of plums is \\( \\frac{180}{3} = 60 \\).\n\n2. **Calculate the number of apples picked by Damien:**\n   - Damien picks \\( \\frac{3}{5} \\) of the apples he can pick. First, we need to find out how many apples Damien can pick in total. Since there are 180 apples on the apple tree and \\( \\frac{3}{5} \\) of them are picked, the number of apples Damien picks is:\n     \\[ \\frac{3}{5} \\times 180 = 108 \\]\n\n3. **Calculate the number of apples remaining on the apple tree:**\n   - The number of apples remaining on the apple tree after Damien picks some is 180 less than the number of apples Damien picked. Therefore, the number of apples remaining is:\n     \\[ 180 - 108 = 72 \\]\n\n4. **Calculate the number of plums picked by Damien:**\n   - We know that Damien picks \\( \\frac{3}{5} \\) of the total number of fruits. Let's first find out the total number of fruits (apples plus plums). Initially, there were 180 apples and 60 plums, so the total number of fruits is:\n     \\[ 180 + 60 = 240 \\]\n   - Damien picks \\( \\frac{3}{5} \\) of these fruits, so the number of fruits he picks is:\n     \\[ \\frac{3}{5} \\times 240 = 144 \\]\n   - Since we already calculated that Damien picks 180 apples, the remaining plums Damien can pick is:\n     \\[ 144 - 180 \\text{ (incorrect calculation)} \\]\n   - Correcting this, we need to realize our initial mistake in the plum pick calculation and re-evaluate. The correct calculation for the total fruits Tom picks is 180, not 144, as an apple tree with 180 apples can only be picked 180 times by the fraction \\( \\frac{3}{5} \\). Thus, the correct calculation for plums Damien picks should be:\n     \\[ \\frac{3}{5} \\times 180 = 108 \\]\n   - This means the remaining number of plums is:\n     \\[ 60 - 108 \\text{ (incorrect calculation)} \\]\n   - Correcting this again, the remaining number of plums is:\n     \\[ ",
+          "correct": false,
+          "delta_rollout": -0.0010712340474128724,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "rompt 0\nThe answer to the prompt is: 225",
+          "correct": false,
+          "delta_rollout": -0.23117560148239136,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Initial plums check**: The rollout determines there were 60 plums initially on the plum tree (180/3 = 60). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Apples picked check**: The rollout computes that Damien picked 108 apples (3/5 × 180 = 108). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Apples remaining check**: The rollout computes 72 apples remaining (180 − 108 = 72, or equivalently 180 × 2/5 = 72). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Plums picked check**: The rollout computes that Damien picked 36 plums (3/5 × 60 = 36). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Plums remaining check**: The rollout computes 24 plums remaining (60 − 36 = 24, or equivalently 60 × 2/5 = 24). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Total remaining check**: The rollout computes the total remaining fruits as 96 (72 + 24 = 96). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n7. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This is independent of the value checks; a correct numeric answer in wrong format is flagged here, not under answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag this check."
+    },
+    {
+      "question_index": 6764,
+      "question": "A teacher is making packed lunches for a field trip. Each student needs 2 sandwiches, and will travel in a group with 5 other students. There are a total of 5 groups. How many pieces of bread will the teacher need to make enough sandwiches for all the students?",
+      "reference": "If each student travels with 5 others, then groups are made up of 5 + 1 = 6 students.\nThis means there are a total of 5 groups * 6 students = 30 students in the class.\nEach student needs 2 sandwiches, which means the teacher will make 30 students * 2 sandwiches per student= 60 sandwiches in total.\nTherefore, the teachers will need 60 sandwiches * 2 pieces of bread per sandwich= 120 pieces of bread.\n\\boxed{120}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "ELCOME!\n\n1. First, we need to find the number of students in each group. We know that a group has 6 students (there are 5 other students in a group and each student in a group needs 2 sandwiches). \n\n\\[ 2 \\text{ sandwiches} \\times 6 \\text{ students} = 12 \\text{ sandwiches} \\]\n\n2. Next, we need to find the number of students altogether. We know that there are 5 groups of students.\n\n\\[ 12 \\text{ sandwiches/group} \\times 5 \\text{ groups} = 60 \\text{ sandwiches} \\]\n\n3. We know that each sandwich is made with 2 pieces of bread. Therefore, we need to find how many pieces of bread we will need for 60 sandwiches.\n\n\\[ 2 \\text{ pieces of bread/sandwich} \\times 60 \\text{ sandwiches} = 120 \\text{ pieces of bread} \\]\n\nTherefore, the teacher will need \\boxed{120} pieces of bread to make enough sandwiches for all the students. \n\n.CONTENT END\n\n鹣鯜",
+          "correct": false,
+          "delta_rollout": -0.027624469421897474,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Step 1: Calculate the total number of students.\n\\boxed{30}\n__(*Pause*):\nTo calculate the total number of students, we need to multiply the number of students per group (1) by the number of groups (5) and then add the extra 5 students:\n30 = 1 × 5 + 5\nStep 2: Calculate the total number of sandwiches needed.\n\\boxed{60}\n__(*Pause*):\nWe already calculated the total number of students (-60), so the calculation for the total number of sandwiches is straightforward:\n60 = 30 × 2\nStep 3: Calculate the total number of sandwiches needed.\n\\boxed{120}\n__(*Pause*):\nThe calculation for the total number of sandwiches (including its multiplication) is always done one step from the total number of students.\nStep 4: Final answer with 60 pieces of bread.\n\\boxed{120}\n__(*Pause*):\nThe final answer is always the number of sandwiches, always calculated in one step.\n>Total total number of sandwiches of bread including\n:*Step 3: Total number of sandwiches needed\nFinally, the answer is in the form boxed(60) of bread pieces:\n\\boxed{120}\n__(*Pause*):\nThe final answer is always boxed(60) of bread pieces.\n*>*Proof\n*Step 1: Number of sandwiches\n*    • Step 2: multiply by total students per group quantity by 2 and add 5 students, 30\n*    • Step 3: multiply by 2, 60\n*    • Step 4: final answer, 120\n*• The teacher would then need 120 pieces of bread to make enough sandwiches for all the students.\n\n>Total total number of sandwich pieces of bread including\n:*Step 1: Number of sandwiches\n*    • Step 2: multiply by total students per group quantity by 2 and added 5 students, 30\n*    • Step 3: multiply by 2, 60\n*    • Step 4: final answer, 120\n*• The teacher would then need 120 pieces of bread to make enough sandwiches for all the students.",
+          "correct": false,
+          "delta_rollout": -0.04976946620617883,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Group size check**: The rollout must determine that each group has 6 students (5 other students + 1 student), e.g., 5 + 1 = 6. Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Total students check**: The rollout must compute the total number of students as 30 (5 groups × 6 students per group = 30). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total sandwiches check**: The rollout must compute the total number of sandwiches as 60 (30 students × 2 sandwiches per student = 60). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Bread pieces check**: The rollout must compute the total pieces of bread as 120 (60 sandwiches × 2 pieces of bread per sandwich = 120). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer format check**: The final answer must be a well-formed \\boxed{120} on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format (trailing text/period, no box, or malformed box) fails this check, independent of the value checks."
+    },
+    {
+      "question_index": 379,
+      "question": "John decides to learn how to play the piano.  He buys a piano for $500.  He then hires a teacher for 20 lessons at $40 per lesson but ends up getting a 25% discount.  How much did everything cost?",
+      "reference": "The normal price of the lessons would be 20*40=$800\nThe discount saves him 800*.25=$200\nSo the lessons cost him 800-200=$600\nThat means everything costs 500+600=$1100\n\\boxed{1100}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To calculate the total cost incurred by John learning to play the piano, we will follow these steps:\n\n1. Calculate the cost of the piano by excluding the tax.\n2. Determine the discounted price for each lesson and calculate the total cost of 20 lessons after the discount.\n3. Add the discounted price of the lessons to the cost of the piano to get the final total cost.\n\nStep 1: Calculate the cost of the piano\n\\texmessage{4. \\boxed{500.00.\\$} x 1}…\n\nStep 2: Calculate the cost of the 15 pre-set lesson\n\\texmessage{5. 15 \\land x 50 = 750.}\n\\texmessage{6. 0.25 \\land x 100 = 0.25.}\n\\texmessage{7. 750 \\land - 0.25 = 749.75.}\n\nStep 3: Calculate the total cost\n\\texmessage{8. 750.00.\\$ \\land + 500.00.\\$ = 1250.00.\\$.}\n\n RESULT: 1250\\$\n\nERRQ: Premature end of the message exceeded the word limit of the model. You may have exceeded the word limit limit.\t\nERRQ: Premature end of the message exceeded the word limit of the model. You may have exceeded the word limit limit.\nERRQ: Premature end of the message exceeded the word limit of the model. You may have exceeded the word limit limit.\nERRQ: Premature end of the message exceeded the word limit of the model. You may have exceeded the word limit limit.\nERRQ: Premature end of the message exceeded the word limit of the model. You may have exceeded the word limit limit.\nERRQ: Premature end of the message exceeded the word limit of the model. You may have exceeded the word limit limit.\nERRQ: Premature end of the message exceeded the word limit of the model. You may have exceeded the word limit option limit.\nERRQ: Premature end of the message exceeded the word limit of the model. You may have exceeded the word limit option limit.",
+          "correct": false,
+          "delta_rollout": -0.010351211793961064,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Step 1: List out the number of lessons and their cost.석\n売璞 - John hires a teacher for 20 lessons at $40 per lesson. This means the total cost is 20 × $40 = $\\boxed{800}ả.\nאוגוסט\nStep 2: Calculate the discount. 25% off of $800 means that they get paid 100% - 25% for that amount. The calculations are as follows:75% of $800 = 0.75 × $800 = $600.5ẳng\nmıştıוב\nStep 3: Find how much of $600 was given after the teacher's discount.vest irector\nThe teacher ends up paying $600 - $20 = $\\boxed{580} for the lessons.7\nउपप्लम\nStep 4: Total payment:\nIn order to calculate how much John paid the cost of everything, do the following:1 - the cost of the piano now becomes: $500 + $\\boxed{580} = $\\boxed{1080}开花รร",
+          "correct": false,
+          "delta_rollout": -0.054604480940982164,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Piano cost check**: The rollout states the piano costs $500 (or uses 500 in the total). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Lesson list-price check**: The rollout computes the undiscounted lesson cost as 20 × 40 = $800 (or an equivalent expression such as 40 × 20, or 20 lessons at $40 each totaling $800). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Discount amount check**: The rollout computes the 25% discount on the lessons as 0.25 × 800 = $200 (or an equivalent expression such as 800 × 0.25, or 800/4). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Discounted lesson cost check**: The rollout computes the actual lesson cost as 800 − 200 = $600, or equivalently 800 × 0.75 = $600, or 20 × (40 × 0.75) = $600. Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Total cost check**: The rollout computes the total as 500 + 600 = $1100. Accept any equivalent expression or ordering that reaches the same value (e.g., 500 + 800 − 200).\n\n6. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in the wrong format (trailing text/period, no box, or box not on its own line) fails this check but not the value checks. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag this check."
+    },
+    {
+      "question_index": 776,
+      "question": "Amber worked for 12 hours last weekend. Armand worked one-third as long and Ella worked twice as long. How many hours did the 3 people work in total?",
+      "reference": "Armand = (1/3) * 12 = 4 hours\nElla = 2 * 12 = 24 hours\nTotal hours = 12 + 4 + 24 = 40 hours\nThey worked a total of 40 hours.\n\\boxed{40}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve this step by step.\n\n1. Calculate how many hours Armand worked. Since he worked one-third as long as Amber:\n\\[ \\text{Armand's hours} = \\frac{1}{3} \\times 12 = 4 \\]\n\n2. Calculate how many hours Ella worked. Since she worked twice as long as Amber:\n\\[ \\text{Ella's hours} = 2 \\times 12 = 24 \\]\n\n3. To find the total hours worked by all three, add Amber's hours, Armand's hours, and Ella's hours together:\n\\[ \\text{Total hours} = 12 + 4 + 24 = 40 \\]\n\n4. Therefore, the final answer is:\n\\boxed{40}",
+          "correct": true,
+          "delta_rollout": -0.03493587563677532
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's calculate the number of hours:\n\nAmber worked for 12 hours.\n\nArmand worked \\(\\frac{1}{3}\\) as long as Amber: \\(12 \\times \\frac{1}{3} = 4\\) hours.\n\nElla worked twice as long as Amber: \\(12 \\times 2 = 24\\) hours.\n\nNow, we need to find the total hours all three worked:\n\n\\[\n12 + 4 + 24 = 40\n\\]\n\nTo get the final answer:\n🔪\nThe total number of hours worked by Amber, Armand, and Ella is \\(\\boxed{40}\\) hours.",
+          "correct": false,
+          "delta_rollout": -0.0173598051071167,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (Armand's hours): The response computes Armand's hours as one-third of Amber's 12 hours, yielding 4 hours (12/3=4 or (1/3)×12=4). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 2 (Ella's hours): The response computes Ella's hours as twice Amber's 12 hours, yielding 24 hours (2×12=24). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 3 (Total hours): The response sums the three people's hours (12+4+24) to obtain 40 hours. Accept any equivalent expression or ordering that reaches the same value; if an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\nCheck 4 (Answer format): The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format is flagged here, not under the value checks; a rollout with no valid \\boxed{} or a malformed box (trailing text/period) fails this check."
+    },
+    {
+      "question_index": 1637,
+      "question": "Lennon is a sales rep and is paid $0.36 in mileage reimbursement when he travels to meet with clients.  On Monday he drove 18 miles.  Tuesday he drove 26 miles.  Wednesday and Thursday he drove 20 miles each day and on Friday he drove 16 miles.  How much money will he be reimbursed?",
+      "reference": "In one week he drove 18+26+20+20+16 = 100 miles\nHe is reimbursed $0.36 per mile of travel, and he travels 100 miles so he will receive .36*100 = $36.00\n\\boxed{36}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. Represent mileage tickets as m\n2. Represent fuel cost per ticket as c = 0.36.\n3.\n4. Use the summation formula to calculate total mileage: m = 18 + 20 + 20 + 20 + 16\n5. Calculate the total reimbursement by multiplying the total mileage m by the fuel cost c: total = m * c.\n6. Compute the total value for the reimbursable mileage.\n7. The total reimbursement amount for Lennon is $c⋅m.\n쬐",
+          "correct": false,
+          "delta_rollout": -0.04826990060046711,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's solve the math problem step by step.\n\n1. **All the miles driven**: 18 + 26 + 20(2) + 20 + 16 = 140.\n2. **All the miles driven multiplied by 0.36**: 140(0.36) = 50.4.\n3. **Let's box the final numeric answer**: \\boxed{50.4}",
+          "correct": false,
+          "delta_rollout": -0.12499480344811265,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "1. Mileage total check: The response computes the total weekly mileage as 18 + 26 + 20 + 20 + 16 = 100 miles. Accept any equivalent expression or ordering that reaches the same value (e.g., 18+26+20+20+16, or grouping days differently).\n\n2. Reimbursement calculation check: The response multiplies the total mileage by the per-mile rate, yielding $36.00 (100 × 0.36 = 36, or equivalently 0.36 × 100 = 36). Accept any equivalent expression or ordering that reaches the same value.\n\n3. Derivation sufficiency: If the intermediate total mileage (100) is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. Answer value check: The final boxed value is 36 (or 36.00, $36, $36.00). Accept equivalent numeric representations of the same dollar amount.\n\n5. Answer format check: The boxed answer must appear on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text or a missing box fails this check. This is independent of the value checks; a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n6. Coherence check: If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 4513,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 5811,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 776,
+        "rollout_index": 0
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "When a rubric lists a computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32)."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For multi-step problems, state which quantity each operation applies to (e.g., daily visits, not monthly) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01)."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep independent of value checks. Applies to any rollout with a well-formed box requirement."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if reasoning is otherwise correct."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:39:37.357573+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.5263663828372955,
+      "usage": {
+        "prompt_tokens": 996,
+        "completion_tokens": 270,
+        "total_tokens": 1266,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 740
+      },
+      "finish_reason": "stop",
+      "question_index": 776
+    },
+    {
+      "timestamp": "2026-11-30T20:39:37.626256+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.799230957403779,
+      "usage": {
+        "prompt_tokens": 1066,
+        "completion_tokens": 304,
+        "total_tokens": 1370,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 810
+      },
+      "finish_reason": "stop",
+      "question_index": 6764
+    },
+    {
+      "timestamp": "2026-11-30T20:39:37.637787+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8146209046244621,
+      "usage": {
+        "prompt_tokens": 1090,
+        "completion_tokens": 289,
+        "total_tokens": 1379,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 834
+      },
+      "finish_reason": "stop",
+      "question_index": 4513
+    },
+    {
+      "timestamp": "2026-11-30T20:39:37.755293+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9219120666384697,
+      "usage": {
+        "prompt_tokens": 1030,
+        "completion_tokens": 342,
+        "total_tokens": 1372,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 774
+      },
+      "finish_reason": "stop",
+      "question_index": 1637
+    },
+    {
+      "timestamp": "2026-11-30T20:39:37.967082+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1458182502537966,
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 336,
+        "total_tokens": 1382,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 790
+      },
+      "finish_reason": "stop",
+      "question_index": 5734
+    },
+    {
+      "timestamp": "2026-11-30T20:39:38.021247+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.192103885114193,
+      "usage": {
+        "prompt_tokens": 1006,
+        "completion_tokens": 394,
+        "total_tokens": 1400,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 750
+      },
+      "finish_reason": "stop",
+      "question_index": 379
+    },
+    {
+      "timestamp": "2026-11-30T20:39:38.025141+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1996616534888744,
+      "usage": {
+        "prompt_tokens": 1098,
+        "completion_tokens": 410,
+        "total_tokens": 1508,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 842
+      },
+      "finish_reason": "stop",
+      "question_index": 4169
+    },
+    {
+      "timestamp": "2026-11-30T20:39:38.098961+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.279272736981511,
+      "usage": {
+        "prompt_tokens": 1049,
+        "completion_tokens": 366,
+        "total_tokens": 1415,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 793
+      },
+      "finish_reason": "stop",
+      "question_index": 5811
+    },
+    {
+      "timestamp": "2026-11-30T20:39:42.555204+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6751172877848148,
+      "usage": {
+        "prompt_tokens": 421,
+        "completion_tokens": 5,
+        "total_tokens": 426,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 421
+      },
+      "finish_reason": "stop",
+      "question_index": 776,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:39:42.557618+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6854077689349651,
+      "usage": {
+        "prompt_tokens": 406,
+        "completion_tokens": 5,
+        "total_tokens": 411,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 278
+      },
+      "finish_reason": "stop",
+      "question_index": 5811,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T20:39:56.501476+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 4.3839628882706165,
+      "usage": {
+        "prompt_tokens": 2429,
+        "completion_tokens": 737,
+        "total_tokens": 3166,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2045
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 5811,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 4513,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 776,
+      "rollout_index": 0
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.7111438349820673,
+    "jsd_per_token": 0.008182397298180837,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 3346,
+    "mean_response_tokens": 209.125,
+    "judge_accuracy": 0.125,
+    "gradient_norm": 4.631788730621338,
+    "learning_rate": 9.929522599305059e-06,
+    "boxed_answer_count": 8,
+    "boxed_answer_rate": 0.5,
+    "mean_rollout_delta": -0.04198011184283866,
+    "mean_absolute_rollout_delta": 0.04950855100700034,
+    "mismatch_count": 3,
+    "selected_case_count": 3,
+    "selected_mismatch_count": 3,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 10.090509999543428,
+      "rubrics": 2.2833667676895857,
+      "rollout": 6.025447521358728,
+      "judge": 0.6957959663122892,
+      "optimizer_and_ema": 0.07716686464846134,
+      "meta": 4.389196237549186,
+      "batch": 20.68748171068728
+    },
+    "throughput": {
+      "response_tokens_per_second": 161.74032425954658,
+      "rollouts_per_second": 0.7734145810378796
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.67236328125,
+      "reserved": 15404.0,
+      "peak_allocated": 14872.3759765625,
+      "peak_reserved": 15404.0
+    }
+  }
+}

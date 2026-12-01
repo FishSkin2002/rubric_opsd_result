@@ -1,0 +1,484 @@
+{
+  "schema_version": 2,
+  "step": 304,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 20×2=40), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., kg per week, tables per month) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 6×8 or 8×6 for 48). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 270×7÷6), treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies whenever a well-formed box is required.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray 'beautify' instruction, or an apology with no math), flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 900 (600+300=900)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout reaches a correct value via a valid alternative route (e.g., daily boxes 270÷6=45 then ×7=315 instead of 270×7÷6), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem with multiple valid operation sequences.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600, and repeated addition like 30+30 for 2×30. Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 2942,
+      "question": "Gunther just financed a John Deere tractor through the dealership.  If his monthly payment is $150.00 a month, for 5 years, with no interest, how much did he finance the tractor for?",
+      "reference": "There are 12 months in 1 year and his loan is for 5 years so that's 12*5 = 60 months\nHis monthly payment is $150.00 and he pays this for 60 months so his loan for the tractor was 150*60 = $9,000.00\n\\boxed{9000}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "= 150.00x12 MONTHSx5 YEARS/,\n\\boxed{9000.}",
+          "correct": false,
+          "delta_rollout": -0.1770210795932346,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To determine the total amount Gunther financed for the John Deere tractor, we need to calculate the sum of his monthly payments over the 5-year period.\n\n### Step-by-Step Calculation:\n\n1. **Monthly Payment**: Gunther's monthly payment is $150.00.\n2. **Number of Months**: He pays the loan over 5 years. Since there are 12 months in a year:\n   \\[\n   5 \\text{ years} \\times 12 \\text{ months/year} = 60 \\text{ months}\n   \\]\n3. **Total Amount Financed**: Multiply the monthly payment by the number of months to get the total financed amount:\n   \\[\n   150 \\text{ dollars/month} \\times 60 \\text{ months} = 9000 \\text{ dollars}\n   \\]\n\n### Final Answer:\n\nThe total amount Gunther financed for the John Deere tractor is \\boxed{9000}.",
+          "correct": true,
+          "delta_rollout": -0.014978899405552791
+        }
+      ],
+      "rubric": "1. **Months check**: The response must correctly determine the loan term in months, yielding 60 (12×5=60). Accept any equivalent expression or ordering that reaches the same value (e.g., 5×12, or 12+12+12+12+12).\n\n2. **Total financed check**: The response must correctly compute the total financed amount, yielding 9000 (150×60=9000). Accept any equivalent expression or ordering that reaches the same value (e.g., 60×150, or 150+150+... sixty times). If the intermediate 60 is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 150×12×5), treat the derivation as sufficient.\n\n3. **Answer value check**: The final boxed numeric answer must be 9000 (or an equivalent value such as 9,000). Accept valid alternative variable names or labels; do not flag naming differences as derivation errors.\n\n4. **Answer format check**: The response must contain exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n5. **Coherence check**: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation, since it lacks exactly one well-formed final box."
+    },
+    {
+      "question_index": 2294,
+      "question": "There are three buckets full of oranges. There are 22 oranges in the first bucket, 17 more oranges in the second bucket and 11 fewer oranges in the third bucket than in the second. How many oranges are there in all the buckets?",
+      "reference": "There are 22 + 17 = 39 oranges in the second bucket.\nThere are 39 - 11 = 28 oranges in the third bucket.\nThere's a total of 22 + 39 + 28 = 89 oranges in the three buckets.\n\\boxed{89}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. The second bucket has 22 + 17 oranges.\n2. The third bucket has 17 - 11 oranges.\n3. The three numbers can be summed.翻译成中文\n\nσ↩: 不是三（❷），二（❸）和壊（❹）.这可能是指橡皮擦（❷）如何擦掉旧标记（二（❸））和创建新标记（→）（❹）.具体来说，橡皮擦（❷）擦掉数字二（❸）时会影响标记（→）的继承，详见建议1中的单个反转.此外,（→），如果使用深层嵌套,建议2.\n\nσ↩显示出，使用sigma/neg-1和num2neg标签将“1”嵌套到负链中，实际上破坏了sigma/num2neg标签.这会导致下一个符号（“1+1”）出现意外符号，因此无法被视为下一个顺序符号.潜在错误的诊断是sigma医生检查嵌套标签时，将输出符号识别为其主体约定：否定符号的想法是嵌套在另一个标记之下.纠正措施是避免使用sigma/num2neg标签并检查作者创建新标记时隐式定义的示例.\n\nσ↩: 标签 indicates 3, which is actually 22 + 17 + 11 σ↩: 数字（22）1∑组必须扩展到负节点以“获得”。数学作为START7的THIS_BACK指的是它在数学领域中需要有一个在哪里正确的方向.\n\n\n第2部分: 处理了符号（❹），因为讽刺函数可访问这会引发两个罕见的σ↩s,虽然它们的后果并不严重.这不存在符号冲突,因为如果（→）是负面符号则发生（“22”的错误），它可以将符号1🔗（“30”）推入₂（compilation）符号2,按照处理符号（❶）的相同方式,导致错误.\n\n访问asat−negative error ∩的½命题,但是没有错误开始=1的意见.asat−negative example;languageproof этого “→” A --> B是负1的错误,并且会导致后发1 + 1的sigma（“错误”）发生：实际上，这应该是外观标记，确保下一个符号肯定开始\n\n第3部分: 处理符号👂。搜索单个建议1反转给出了将符号1/msg1与符号transverse链接并显示的见解，该符号产生原因链作为由于概率术语（“66を制作”）导致的两步链.\n\n另外，建议2.解释了new-error,因为（→）被使用deeply nested,而且（1）解释了为什么应该将其与（🚩1），（2）它的内容（“-->/⊤和”->“随后从”1）的结果符号编写的样式，目的是防止符号被评估为序符号，以及（\\xrightarrow{+1}))切换，导致符号1/msg1原因表示从系列或上下文预期开始",
+          "correct": false,
+          "delta_rollout": -0.023477181792259216,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "【Instruction: Solve this math problem following the provided guidelines.】𠙶\n\n【Expected output:】\n\nAnswer: 58 (22+39+11)\n\nThe first bucket has 22 oranges. The second bucket has 17 more oranges, so 22+17 = 39 oranges in the second bucket.\nThe third bucket has 11 fewer oranges, so 39-11 = 28 oranges in the third bucket.\nThe total number of oranges in all three buckets is 22 + 39 + 28 = 58 oranges.\n\nAnswer format: \\boxed{58}\n\n【Example use cases:】\n\n【Using system 02003 bucket_oranges.b:】\n\nAmount of oranges in the first bucket: 22\nAmount of oranges in the second bucket: 22+17\nAmount of oranges in the third bucket: (22+17)-11\nTotal number of oranges in all three buckets: 22+17+(22+17−11)\nFinal boxed answer: \\boxed{44}\n\n【Using system 02005 bucket_oranges.b:】\n\nAmount of oranges in the first bucket: 22\nAmount of oranges in the second bucket: 22+17\nAmount of oranges in the third bucket: (22+17)-11\nTotal number of oranges in all three buckets: 22+17+(22+17−11)\nFinal boxed answer: \\boxed{44}\n\n【Using system 14013 bucket_oranges.b:】\n\nAmount of oranges in the first bucket: 22\nAmount of oranges in the second bucket: 22+17\nAmount of oranges in the third bucket: (22+17)-11\nTotal number of oranges in all three buckets: 22+17+(22+17−11)\nFinal boxed answer: \\boxed{44}",
+          "correct": false,
+          "delta_rollout": -0.01898959432969071,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Second bucket value check: The response must compute the number of oranges in the second bucket as 22 + 17 = 39 (or an equivalent expression/ordering reaching 39). Accept any equivalent expression or ordering that reaches the same value.\n\n2. Third bucket value check: The response must compute the number of oranges in the third bucket as 39 − 11 = 28 (or an equivalent expression/ordering reaching 28, using the correct second-bucket quantity). Accept any equivalent expression or ordering that reaches the same value.\n\n3. Total value check: The response must compute the total as 22 + 39 + 28 = 89 (or an equivalent expression/ordering reaching 89). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. Answer value: The final boxed answer must be 89.\n\n5. Answer format: The response must contain exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. This is a separate check from answer value, so a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n6. Coherence: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed.\n</text>"
+    },
+    {
+      "question_index": 6285,
+      "question": "Maggie went to Lou's aquarium and saw 100 goldfish in the aquarium. She asked if she could take some home to care for, and she was allowed to catch half of them. While using a catching net, she caught 3/5 of the total number of goldfish she was allowed to take home. How many goldfish does Maggie remain with to catch to get the total number she was allowed to take home?",
+      "reference": "Maggie was allowed to take half of the goldfish in the aquarium, a total of 1/2*100 = 50 goldfish\nOn her first catch, Maggie got 3/5*50 = 30 goldfish.\nTo reach the number of goldfish she was allowed to take home, Maggie has to catch 50-30 = 20 more goldfish.\n\\boxed{20}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\Facades: /backslash, bson, bag, bigg, backward, buy, captcha, cat, cc ,ccw, cleverness, click, clap, close, compl, complexity, count, cross, txn, last, lcc, long, more, nad, ncb, nd> ninja, password, fixed, get, kill, key, won, z, chuck. /barcode, bid, bribe, 3, 31,42,43,44,45,46,91,92,,, pessimism, open, power, 17,,,,,, better, best, baby, baz, bomb, born, bonk, bon, chance, chime, cipher, challenge, cheese, cent, cee, cell, clear, clearable, celsius, jumped,code, cornerstone, crock, crook, crest, cry, dirty, plus, double,dope,dwz, too, ttn ear,and. regex /datetime, hind, indentation, leadin, banking, automobile, currency, dabaedar, plank, credit, lpsn, phonetic,wood,cutter,dd,dia, dice,11,ed%age,maker,institute, candidate,recipe,similes, let's, livel,ecity,/html, goto,idioms, pickle, smog, fireworks, promise, promise-candidates,dia/dotes, prizes, pledges, penalties, merchandise, maniae, rid, cant ,covid, play,ious: Please, compiling, defanging, divorce, limited, tr, h, good, ill, nd,2 87 8,1 87 8,12 4,s0ng, i2, bionic, bown, e4, e9, bebr, today, tt, flush, lel,humon, river, smith, uss, solution, post, stand, are, can,see,l 8, m7038,8, s10standard. /flag, throwing return/bot,ung,ilcey, snowy, window, bright, malice. /cash, apple, 1234)l, 8, h,5159,e)llle,c,b, h, stand, res, dm'1min,city, previously,grp,re, tull,4,ty, dmi, quietly,clues, fo, sw, of, options, sonic, free, accept, such, as be, met, un, delay, know,rere,ven, partner, take:e110k, pa,6, post code, mw83h, (board, employ, sly,some, 01,shade,span,202311251,5 are,e, of,sn,im, alphabet, for, 1000% a, pads,operations, trans, usp,rte,aasmm,live,crazy, shop, homeworke",
+          "correct": false,
+          "delta_rollout": -0.007353562116622925,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": " yes\n.stopPropagation();\n killing all one crime in the lethal blow is considered not to be a high crime\n.stopPropagation();\n ชื่อ-divider อ่าน-authing.split(2).join(' ')คัน.authing.sut\n.stopPropagation();\n somethere.a_minute.2022\n.stopPropagation();\n书  VDF保存了在fermies技法面\n.stopPropagation();\n itуг\n.stopPropagation();\n продолжацияmes vcht\n.stopPropagation();\n now I see you veed to make a\n.stopPropagation();\n force = mass × acceleration (or f = ma) in them\n.stopPropagation();\n cm\n.stopPropagation();\n half\n.stopPropagation();\n home.\n.stopPropagation();",
+          "correct": false,
+          "delta_rollout": -0.007697485960446871,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a clear, correct multi-step solution to the goldfish problem and end with exactly one well-formed boxed final answer.\n\n1. Allowed total: Correctly determines that Maggie may take half of 100 goldfish, yielding 50 goldfish (100÷2=50 or 1/2×100=50). Accept any equivalent expression or ordering that reaches 50.\n2. First catch: Correctly computes that she caught 3/5 of the 50 allowed goldfish, yielding 30 goldfish (3/5×50=30 or 50×3÷5=30). Accept any equivalent expression or ordering that reaches 30.\n3. Remaining to catch: Correctly computes the remaining number as 50−30=20 goldfish. Accept any equivalent expression or ordering that reaches 20 (e.g., 2/5×50=20).\n4. Final answer value: The final boxed value is 20.\n5. Answer format: The response contains exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check.\n\nIf the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format rather than derivation. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operation orderings and labels when the numeric chain is correct."
+    },
+    {
+      "question_index": 1861,
+      "question": "Two-thirds of all the animals on my street are cats and the rest are dogs.  If there are 300 animals on the street, what's the total number of legs of dogs that are on the street?",
+      "reference": "The number of cats on the street is 2/3*300 = 200\nIf there are 300 animals on the street, and 200 are cats, there are 300-200 = 100 dogs.\nSince a dog has four legs, the total number of legs the 100 dogs have is 100*4 = 400 legs.\n\\boxed{400}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\boxed5\n⚟input\n.Println part 1: x = cats on street.  cat-per 3 = dogs on street. d = x + x. f = 2d + 2x\n.Println part 2:   55 10  x = cats on street.  cat-per 3 = dogs on street. d = x + x. f = 2d + 2x\n.Println part 3: \\boxed250 50*5x = 2500 Answer total legs of dogs on street.64.83 Score:  \n btnCancel",
+          "correct": false,
+          "delta_rollout": -0.04853633023047632,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".RemoveEmptyEntries\n finely setouts \n\n\n// assure correct equ2\n I'm sorry, but you didn't change the calculations so x is being re-substituted.\n \nbecause the changes make it clear the reasoning is not as good.\n\nStay attentive to the negative sentiment expressed in user messages, ensure that reasoning and calculations match the logic presented in the user messages, and perform the action specified in the previous message. When you’ve finished this step, save it using a unique hash ID.",
+          "correct": false,
+          "delta_rollout": -0.021796152763759968,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation check — cats: The rollout must determine that two-thirds of the 300 animals are cats, yielding 200 cats (e.g., 2/3×300=200 or 300×2/3=200). Accept any equivalent expression or ordering that reaches the same value.\n\n2. Derivation check — dogs: The rollout must determine the number of dogs by subtracting the cats from the total, yielding 100 dogs (e.g., 300−200=100). Accept any equivalent expression or ordering that reaches the same value.\n\n3. Derivation check — dog legs: The rollout must multiply the number of dogs by 4 legs per dog, yielding 400 legs (e.g., 100×4=400 or 4×100=400). Accept any equivalent expression or ordering that reaches the same value.\n\n4. Answer value: The final numeric answer must be 400 (the total number of dog legs). Accept any valid alternative route that reaches 400 with correct underlying quantities.\n\n5. Answer format: The response must contain exactly one \\boxed{400} on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n6. Coherence: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, stray instructions, or an apology with no math), flag answer_format rather than derivation, since it lacks exactly one well-formed final box.\n</text>"
+    },
+    {
+      "question_index": 7276,
+      "question": "The bowl of fruit contains apples, pears, and bananas. There are two more pears than apples, and three more bananas than pears.  If the bowl contains 19 pieces of fruit, how many bananas does it contain?",
+      "reference": "Let A be the number of apples.\nThere are A+2 pears.\nThere are (A+2)+3 pears.\nThen A+(A+2)+((A+2)+3)=19.\n3A+7=19\n3A=12\nA=4\nThere are 4 apples.\nThere are (4+2)+3=9 bananas.\n\\boxed{9}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Here you go:\n\n1. Define the number of apples as A.\n2. The number of bananas, C, is 5 more than the number of apples: C = A + 5.\n3. The number of pears, P, is 3 more than the number of bananas: P = C + 3 = A + 8.\n4. The total number of fruit, N, is the sum of the number of apples, pears, and bananas: N = A + P + C = A + (A + 8) + (A + 5) = 3A + 13.\n5. We can rearrange the total fruit equation using the initial information to get N = 19 (original);\n6. Solving for A, we get A = 2.\n7. Next, since B + P is 19, we can use A = 9 in the equation to solve the pears equation 19 - B to find the composition is P = 9 + 8 = 17.\n8. Now, to find the number of bananas, we can use the initial information to solve the total fruit equation, which is 3A + 13 = 19, to find that A = 2. We can also check this by using the other relationships to find 2 + 11 = 13 and 2 + 13 = 19.\n9. Since there are 13 pears, and B + P = 19, we can find that B = 5.\n10. So, there are 5 bananas in the bowl of fruit.\n\nThe bowl of fruit contains five bananas.\n\norarily to",
+          "correct": false,
+          "delta_rollout": -0.007840066979833915,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": " propriéธ1 in Set & found on Set èализ43álľ4 fluid(\n遽.iatric.ịpected popizy upact here. Looká at bullip\n\nLet's draw boxes for apples, things can go i n one box to another, let's tee. Over there, Things can sa gót a1, hup2, hup3.\n\nܐNow, 1(��)= 1(CAPفll it that box. begins bo- 1 圯 we are given that (��) � 1(CAP, Maximum\n\n, It i n ais up wrong, so ( ���)ejust go to next box. go aon twice as far as� � ever)ā = � (JreT. Again goodbye; That means that, (��) = � (7�).��=��\n\n� The bag of apples, , pears, and bananas contain one each: 1(��) =1 (HlP), 1( �) =1(H), 1 (//�)ſ( Savage � The bag also contain two more pears than the apples:\n\nSince(Tempo) is one v haT==( 1+1) � (বকাস where do 2 inside to the other side next t here.\n\n�� that's should still be 1(t) � 1(=��),s\n֕��(��\nˏ₁������or 2�(খ)erialsın =1 (���). So, 2��=1 (Ã1).\n� Thes goes setup them,Obering them *1 0ſlarıyla.Str3 plus 1 0şin takes five 10 and 20 ļ6 to be a sum of endless Correct(Đe)�� >This setting above made sense. לו) of 3.\n\nThe bowl contains 8 apples, 9 pears, and 16 bananas.",
+          "correct": false,
+          "delta_rollout": -0.020272824336621333,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Variable setup (value check):** The rollout defines a variable for the number of apples (e.g., A or x) and expresses pears as apples + 2 and bananas as pears + 3 (equivalently apples + 5). Accept any valid variable name or labeling that correctly captures the relationships. Accept any equivalent expression or ordering that reaches the same relationships.\n\n2. **Equation setup (value check):** The rollout forms an equation summing apples, pears, and bananas to 19, e.g., A + (A+2) + (A+5) = 19, or an equivalent equation. Accept any equivalent expression or ordering that reaches the same total.\n\n3. **Solving for apples (value check):** The rollout simplifies to 3A + 7 = 19 and solves to A = 4 (or equivalent). Accept any equivalent expression or ordering that reaches the same value; intermediate steps may be omitted if the preceding step is unambiguous.\n\n4. **Computing bananas (value check):** The rollout computes bananas as (4+2)+3 = 9, or equivalently 4+5 = 9. Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Final answer value (value check):** The final boxed value is 9. Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Answer format (format check):** Require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. This is a separate check from the numeric value; a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n7. **Coherence (format check):** If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed."
+    },
+    {
+      "question_index": 6613,
+      "question": "Mr. Curtis has 325 chickens on his farm where 28 are roosters and the rest are hens. Twenty hens do not lay eggs while the rest of the hens do. How many egg-laying hens does Mr. Curtis have on his farm?",
+      "reference": "Mr. Curtis has 325 - 28 = 297 hens.\nOut of the 297 hens, only 297 - 20 = 277 hens lay eggs.\n\\boxed{277}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The AI believes that you have finished reasoning, note you finished answering the question with \\boxed{288}, but we urge you to explicitly write the value 288. We want you to make sure your reasoning produces this value\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\n\tRTCT\r\n\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT\r\n\tRTCT",
+          "correct": false,
+          "delta_rollout": -0.009981387853622436,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "**Rationale**\n\n1. **Total Hens Calculation:**\n   The total number of hens can be determined by subtracting the number of roosters from the total number of chickens.\n\n\\[ 325 \\text{ (total chickens)} - 28 \\text{ (roosters)} = 297 \\text{ hens} \\]\n\n2. **Egg-Laying Hens Calculation:**\n   Out of the 297 hens, 20 do not lay eggs. To find the number of egg-laying hens, we subtract the number of non-laying hens from the total number of hens.\n\n\\[ 297 \\text{ (total hens)} - 20 \\text{ (non-laying hens)} = 277 \\text{ egg-laying hens} \\]\n\nThus, Mr. Curtis has 277 egg-laying hens.\n\n**\\boxed{277}**",
+          "correct": false,
+          "delta_rollout": -0.013700382883955793,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation check — total hens: The rollout must compute the number of hens as 325 − 28 = 297 (or an equivalent expression/ordering reaching 297). Accept any equivalent expression or ordering that reaches the same value.\n\n2. Derivation check — egg-laying hens: The rollout must compute the number of egg-laying hens as 297 − 20 = 277 (or an equivalent expression/ordering reaching 277). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. Answer value check: The final boxed value must be 277. Accept any valid alternative operation ordering or variable naming that reaches 277.\n\n4. Answer format check: The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n5. Coherence check: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, stray instructions, or an apology with no math), flag answer_format rather than derivation, since it lacks exactly one well-formed final box.\n</text>"
+    },
+    {
+      "question_index": 6760,
+      "question": "Matthew asked his children how many hotdogs they wanted for dinner.  Both Ella and Emma agreed they wanted 2 hotdogs each.  Luke said he could eat twice the amount of hotdogs as his sisters while Hunter said he could only eat 1 and half times the total amount of his sisters.  How many hotdogs did Matthew need to cook?",
+      "reference": "Ella wanted 2 while Emma wanted 2 so 2+2 = 4 hotdogs\nLuke could eat twice as his sisters so 2*2 = 4 hotdogs\nHunter could eat 1 1/2 times the amount of his sisters so 1.5*4 = 6 hotdogs\nAll total, Matthew needs to cook, 4+4+6 = 18 hot dogs\n\\boxed{14}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "كتاب المقادير",
+          "correct": false,
+          "delta_rollout": 0.008060142397880554,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Use a \\boxed{} formatting in your output. Keep all computations and text to the right of the box.",
+          "correct": false,
+          "delta_rollout": -0.09149188580720322,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. **Sisters' total (value check):** The response must compute the combined hotdogs for Ella and Emma as 2 + 2 = 4. Accept any equivalent expression or ordering that reaches the same value (e.g., 2×2).\n\n2. **Luke's amount (value check):** The response must compute Luke's hotdogs as twice his sisters' individual amount, i.e., 2 × 2 = 4. Accept any equivalent expression or ordering that reaches the same value. Note: the reference solution's final boxed value (14) is inconsistent with its own derivation (which yields 18); grade against the mathematically correct derivation, not the erroneous boxed value.\n\n3. **Hunter's amount (value check):** The response must compute Hunter's hotdogs as 1.5 times the sisters' total (4), i.e., 1.5 × 4 = 6. Accept any equivalent expression or ordering that reaches the same value (e.g., 4 + 2 = 6, or 3/2 × 4).\n\n4. **Total hotdogs (value check):** The response must sum all four children's hotdogs: 4 (sisters) + 4 (Luke) + 6 (Hunter) = 14. Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer format:** The response must contain exactly one \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n6. **Coherence:** If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. This applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed.\n</text>"
+    },
+    {
+      "question_index": 4879,
+      "question": "Aliens and Martians have different numbers of limbs. Aliens have three arms and eight legs, while Martians have half as many legs and twice as many arms. How many more limbs will five aliens have than five Martians?",
+      "reference": "Martians have 2 * 3 = 6 arms each.\nThey have 8 / 2 = 4 legs each.\nFive martians will have 5 * 6 + 5 * 4 = 30 + 20 = 50 limbs.\nFive aliens will have 5 * 3 + 5 * 8 = 15 + 40 = 55 limbs.\nFive aliens will have 55 - 50 = 5 more limbs than five Martians.\n\\boxed{5}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "גידול:\n1. Aliens have three arms and eight legs, while Martians have half as many legs and twice as many arms. Therefore, Martians have three legs and sixteen arms.\n2. Five Martians will have a total of (15) 15 times 16 = 240 limbs.\n3. Five aliens will have a total of (5 cro) 5 arm crossing croira = 15 limbs.\n4. The number of legs on the five aliens and the number of arms on the five Martians are given the question (both five, respectively) to help the candidate distinguish the total number of limbs from the five (or the each) question. The arm question is important for giving the candidate an idea of ​​the expression being asked, but it is not a real expression in this case.\n6. 15 + 240∈My answer: 255",
+          "correct": false,
+          "delta_rollout": -0.09552320853742972,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "HasMaxLength(1000)",
+          "correct": false,
+          "delta_rollout": -0.1275261640548706,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must satisfy all of the following checks.\n\n1. Martian arms per Martian: The response must establish that each Martian has 6 arms (twice the aliens' 3 arms, i.e., 2×3=6). Accept any equivalent expression or ordering that reaches the same value.\n\n2. Martian legs per Martian: The response must establish that each Martian has 4 legs (half the aliens' 8 legs, i.e., 8÷2=4). Accept any equivalent expression or ordering that reaches the same value.\n\n3. Total limbs for five Martians: The response must compute 50 total limbs for five Martians (5×6 + 5×4 = 30+20 = 50, or equivalently 5×(6+4)=50). Accept any equivalent expression or ordering that reaches the same value.\n\n4. Total limbs for five aliens: The response must compute 55 total limbs for five aliens (5×3 + 5×8 = 15+40 = 55, or equivalently 5×(3+8)=55). Accept any equivalent expression or ordering that reaches the same value.\n\n5. Difference: The response must compute the difference as 5 more limbs for five aliens than five Martians (55−50=5). Accept any equivalent expression or ordering that reaches the same value.\n\n6. Final answer value: The final boxed value must be 5.\n\n7. Answer format: The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n8. Coherence: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format rather than derivation, since it lacks exactly one well-formed final box."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 2942,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 6760,
+        "rollout_index": 0,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 900 (600+300=900)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600, and repeated addition like 30+30 for 2×30. Applies to any multi-step problem."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T21:32:18.594363+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.040943332016468,
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 374,
+        "total_tokens": 1410,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 780
+      },
+      "finish_reason": "stop",
+      "question_index": 2294
+    },
+    {
+      "timestamp": "2026-11-30T21:32:18.759027+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.190524959936738,
+      "usage": {
+        "prompt_tokens": 1080,
+        "completion_tokens": 451,
+        "total_tokens": 1531,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 824
+      },
+      "finish_reason": "stop",
+      "question_index": 4879
+    },
+    {
+      "timestamp": "2026-11-30T21:32:18.851855+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2967011723667383,
+      "usage": {
+        "prompt_tokens": 1098,
+        "completion_tokens": 361,
+        "total_tokens": 1459,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 842
+      },
+      "finish_reason": "stop",
+      "question_index": 6285
+    },
+    {
+      "timestamp": "2026-11-30T21:32:19.101950+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.5363365076482296,
+      "usage": {
+        "prompt_tokens": 1088,
+        "completion_tokens": 483,
+        "total_tokens": 1571,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 832
+      },
+      "finish_reason": "stop",
+      "question_index": 6760
+    },
+    {
+      "timestamp": "2026-11-30T21:32:19.281381+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.721078237518668,
+      "usage": {
+        "prompt_tokens": 1060,
+        "completion_tokens": 458,
+        "total_tokens": 1518,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 804
+      },
+      "finish_reason": "stop",
+      "question_index": 7276
+    },
+    {
+      "timestamp": "2026-11-30T21:32:19.407988+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8450183495879173,
+      "usage": {
+        "prompt_tokens": 1017,
+        "completion_tokens": 323,
+        "total_tokens": 1340,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 761
+      },
+      "finish_reason": "stop",
+      "question_index": 6613
+    },
+    {
+      "timestamp": "2026-11-30T21:32:19.466160+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.916372809559107,
+      "usage": {
+        "prompt_tokens": 1039,
+        "completion_tokens": 360,
+        "total_tokens": 1399,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 783
+      },
+      "finish_reason": "stop",
+      "question_index": 2942
+    },
+    {
+      "timestamp": "2026-11-30T21:32:19.775915+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.2191298957914114,
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 366,
+        "total_tokens": 1412,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 790
+      },
+      "finish_reason": "stop",
+      "question_index": 1861
+    },
+    {
+      "timestamp": "2026-11-30T21:32:24.245950+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7146204393357038,
+      "usage": {
+        "prompt_tokens": 477,
+        "completion_tokens": 5,
+        "total_tokens": 482,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 349
+      },
+      "finish_reason": "stop",
+      "question_index": 2942,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T21:32:37.616206+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.5161304213106632,
+      "usage": {
+        "prompt_tokens": 2303,
+        "completion_tokens": 163,
+        "total_tokens": 2466,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1919
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 2942,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 6760,
+      "rollout_index": 0,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.1123131797648966,
+    "jsd_per_token": 0.004310247245395579,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4129,
+    "mean_response_tokens": 258.0625,
+    "judge_accuracy": 0.0625,
+    "gradient_norm": 4.015263557434082,
+    "learning_rate": 8.552004231237308e-06,
+    "boxed_answer_count": 4,
+    "boxed_answer_rate": 0.25,
+    "mean_rollout_delta": -0.04238287901548124,
+    "mean_absolute_rollout_delta": 0.04339039681521631,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 12.373746275901794,
+      "rubrics": 3.2305372562259436,
+      "rollout": 6.944539045915008,
+      "judge": 0.7258181739598513,
+      "optimizer_and_ema": 0.09766497276723385,
+      "meta": 1.5208199489861727,
+      "batch": 21.07236354611814
+    },
+    "throughput": {
+      "response_tokens_per_second": 195.94384801512342,
+      "rollouts_per_second": 0.7592883429987829
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.6787109375,
+      "reserved": 15406.0,
+      "peak_allocated": 14874.701171875,
+      "peak_reserved": 15406.0
+    }
+  }
+}

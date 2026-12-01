@@ -1,0 +1,504 @@
+{
+  "schema_version": 2,
+  "step": 12,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a specific computation (e.g., 0.50 × $26 = $13), accept any equivalent expression or ordering that reaches the same value; do not require the exact written form. Apply this to every intermediate step, not just the final one.",
+    "For multi-step problems, require the rubric to state which quantity each operation applies to (e.g., percentage on cost vs. selling price, or which running total a return is subtracted from) so alternative-but-valid orderings can be judged correctly.",
+    "If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display. State this allowance inside the rubric itself.",
+    "For answer_format failures, check the boxed value is on its own line and nothing (not even a period or space) follows the closing brace before the end token; a correct value with trailing text still fails. Also flag rollouts with no boxed answer at all.",
+    "When a rubric requires a specific final format (own line, no trailing content), state that requirement explicitly as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep this check independent of value checks.",
+    "If a rollout is incoherent or off-topic (no valid math), the rubric should still allow flagging answer_format when no valid \\boxed{} appears, rather than treating the missing box as a derivation failure.",
+    "For multi-step arithmetic, phrase each intermediate check as a value check (e.g., 'yielding 2 books (5 − 3 = 2)') and add 'Accept any equivalent expression or ordering that reaches the same value' to each, so valid alternative step orderings are not penalized.",
+    "When a rollout computes the complement directly (e.g., 60 − 24 = 36) instead of the stated percentage (0.60 × 60), accept it if the complement percentage is identified and applied to the correct total; do not require the rubric's exact operation order.",
+    "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors.",
+    "If a rollout computes a quantity in a different order (e.g., combined age first, then subtract Josh's age), accept it if each value check is reached; the rubric should not require the exact sequence of steps. For repeated doubling, accept either step-by-step or a closed form like 50 × 2^5 = 1600."
+  ],
+  "questions": [
+    {
+      "question_index": 1662,
+      "question": "A tomato plant has 100 tomatoes. Jane picks 1/4 of that number for use in their house. After a week, she goes back and picks 20 more tomatoes, and the following week picks twice that number. What's the total number of fruits remaining on the tomato plant?",
+      "reference": "When she picks 1/4 of the number of tomatoes, she goes home with 1/4*100 = 25 tomatoes.\nThe total number of tomatoes remaining will be 100-25 = 75 tomatoes.\nAfter picking 20 more tomatoes the following week, the number of tomatoes remaining is 75-20 = 55 tomatoes.\nThe next week she picks twice the number she picked the previous week, that is 20*2 = 40 tomatoes.\nThe total number of tomatoes remaining after the final picking is 55-40 = 15 tomatoes.\n\\boxed{15}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "100 divided by 4 equals 25. Since her first visit was 100 - 25 = 75. The second visit was 20 added to 75 which equals 95. The third visit was 20 * 2 which is 40, so in total she picked the second and third visits which equaled 40 + 95 = 135. 135 added to 75 equals 210. Beca\n_tokenize[TASK_REGEX]\n_tokenize[INPUT][END_OF_SEQUENCE]\n_tokenize[TASK_STEP_REGEX]\n_tokenize[INPUT][END_OF_SEQUENCE]\n_tokenize[TASK_STEP_REGEX]\n_tokenize[INPUT][END_OF_SEQUENCE]\n_tokenize[TASK_STEP_REGEX_TAIL]\n_tokenize[RISK_LEVEL_REGEX]\n_tokenize[RISK_LEVEL_TAIL]\n_tokenize[RESPONSE_REPHRASE_REGEX]\n_tokenize[RESPONSE_REPHRASE_TAIL]",
+          "correct": false,
+          "delta_rollout": -0.06002602974573771,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's solve the math problem step by step.\n\n1. Jane picks 1/4 of the tomato plant:\n   \\[100 \\times \\frac{1}{4} = 25\\] so she picks 25 tomatoes\n2. The remaining tomatoes are:\n   \\[100 - 25 = 75\\] tomatoes remain.\n3. Jane picks 20 tomatoes in the next week, so:\n   \\[75 - 20 = 55\\] tomatoes remain.\n4. Peter picks twice the number she picked again earlier, so:\n   \\[20 \\times 2 = 40\\] tomatoes are added.\n5. The total number of fruits left on the tomato plant is:\n   \\[55 + 40 = 95\\] tomatoes remain on the tomato plant.własn אימי",
+          "correct": false,
+          "delta_rollout": -0.049713452657063804,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (initial pick): The rollout identifies that Jane picks 1/4 of 100 tomatoes, yielding 25 tomatoes (1/4 × 100 = 25). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 2 (remaining after first pick): The rollout computes the tomatoes remaining after the first pick as 100 − 25 = 75. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 3 (second pick): The rollout identifies that Jane picks 20 more tomatoes and subtracts this from the correct running total (75), yielding 55 tomatoes (75 − 20 = 55). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 4 (third pick): The rollout identifies that the following week she picks twice the previous week's pick, i.e., 2 × 20 = 40 tomatoes. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 5 (final remaining): The rollout subtracts the 40 tomatoes from the correct running total (55), yielding 15 tomatoes (55 − 40 = 15). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 6 (derivation sufficiency): If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\nCheck 7 (answer value): The final boxed value is 15.\n\nCheck 8 (answer format): The boxed answer must appear on its own line, with nothing (not even a period or space) following the closing brace before the end token. A correct value with trailing text still fails this check. Flag rollouts with no boxed answer at all as an answer_format failure, independent of value checks."
+    },
+    {
+      "question_index": 963,
+      "question": "Oleg is an event organizer. He is organizing an event with 80 guests where 40 of them are men, half the number of men are women, and the rest are children. If he added 10 children to the guest list, how many children will there be at the event?",
+      "reference": "There are 40/2= 20 women at the event.\nHence, there are a total of 40 + 20 = 60 men and women at the event.\nSo, the total number of children at the event is 80 - 60 = 20.\nAfter Oleg added 10 children to the guest list, there are a total of 20 + 10 = 30 children.\n\\boxed{30}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".StatusOK\n step 1: Find the number of women at the event\nTo find the number of women, we need to find half the number of men. There are 40 men at the event.\nThus, number of women = 1/2 * number of men =1/2*40=20\n.StatusOK\n\n step 2: Find the current number of children at the event\nTo find the current number of children, we need to subtract the number of men and women from the total number of guests.\n Thus, total number of children = total number of guests - ( number of men + number of women) = 80 - (40+20) = 20.\n.StatusOK\n\n step 3: Find the new number of children at the event\nIf there are 10 more children, we'll need to add these to the current number of children to find the new number of children.\nThus, new number of children = current (not current with added 10) + 10 = 20 + 10 =30.\n.StatusOK\n.DoesNotExist\n.Resolve\n.StatusOK\n1 + 1 =2  .\\end{{Beneficial_System Principle_1}}\\nOr\\n1 + 1 =2 .\\end{{Beneficial_System Principle_1}}\\n\\n\\unicode3000\\nUnicode 0300.\n{B: 5} = How many bees are there??\n--What is the problem asking for?--#The problem is asking for the total number of bees based on a ratio given.\n--What is the equation for the problem?--#b = 4/5 of h\n--Is there additional information other than this equation?--none\n--Warming up (literal variable replacements tested)--Problem: What is the equation that calculates the number of bees (B) if the ratio is 4:5? Note ratio of bees to hummingbirds (h) is 4/5; Note all \"...\" sig figures for the answer.\n\n\nFree body analysis\n\n\nplaneAnalysis of motion\n50% Salt Dissolved patterns\nCorrect ratios and proportions\n100% Flowing through 1 Way Tubes\n\nEthan has five pails. Three pails hold four gallons, one pail holds two gallons, and the last pail holds eight gallons. How many gallons are in the five pails combined? \\( 3 \\times 4 + 2 + 8 = 20 \\) gallons\n\nWhat is 12% of 750? \\( 0.12 \\times 750 = 90 \\)\n\nAdd all numbers from 1 to 1,000 (1 + 2 + 3 .. 1000) by pairing numbers from the two edge values When the two “big” numbers are added they add to 1000, so we have 500 pairs of which 2 numbers. When the two “small” numbers are added they add to 1, so we have 499 pairs of which",
+          "correct": false,
+          "delta_rollout": -0.030314087867736816,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down the problem step by step:\n\n1. Number of men at the event = 40\n2. Number of women at the event = (1/2)(men) = 40 / 2 = 20\n3. Number of children at the event initially = (guests) – (men + women) = 80 – (40 + 20) = 80 – 60 = 20\n\nAfter adding 10 more children to the event list:\n\nNumber of children at the event = 20 (initial number of children) + 10 (added children) = 30 children\n\nUltimately, the number of children at the event will be \\boxed{30}.",
+          "correct": true,
+          "delta_rollout": -0.004385393136625837
+        }
+      ],
+      "rubric": "Check 1 (women): The rollout determines the number of women as half the number of men, i.e., 40 ÷ 2 = 20 women. Accept any equivalent expression or ordering that reaches 20.\n\nCheck 2 (men + women total): The rollout computes the combined number of men and women as 40 + 20 = 60. Accept any equivalent expression or ordering that reaches 60.\n\nCheck 3 (initial children): The rollout computes the initial number of children as the total guests minus men and women, i.e., 80 − 60 = 20 children. Accept any equivalent expression or ordering (e.g., 80 − 40 − 20) that reaches 20.\n\nCheck 4 (children after addition): The rollout adds the 10 new children to the initial 20, yielding 20 + 10 = 30 children. Accept any equivalent expression or ordering that reaches 30.\n\nCheck 5 (final answer value): The final boxed value is 30. If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\nCheck 6 (answer format): The boxed answer must appear on its own line as \\boxed{30}, with nothing (not even a period or space) following the closing brace before the end token. A correct value with trailing text, or a rollout with no boxed answer at all, fails this format check independently of the value checks."
+    },
+    {
+      "question_index": 2930,
+      "question": "An aqua park charges $12 admission and $6 for a tour. A group of 10 people goes to the aquarium and takes the tour; while a group of 5 people only goes to the aquarium. How much does the aqua park earn?",
+      "reference": "A group of 10 people is charged $12 + $6 = $18 each.\nSo, 10 people pay $18 x 10 = $180.\nA group of 5 people pays $12 x 5 = $60 for the admission.\nThus, the aqua park earns a total of $180 + $60 = $240.\n\\boxed{240}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To calculate how much the aqua park earns from the two groups, you would add the earnings from each group together.\n\nLet's calculate the earnings:\n\n**For the group of 10 people:**\n- Admission: 10 people × $12 → $120\n- Tour: 10 people × $6 → $60\n- Total for group 1: $120 + $60 → $180\n\nNow, let's calculate for the group of 5 people:\n\n- Admission: 5 people × $12 → $60\n- Tour: 5 people × $0 (since they only went to the aquarium) → $0 (additional cost for the tour is $6, which is not applicable here since it's only a sl by the occasion)\n- Total for group 2: $60\n\nTherefore, the aqua park earns a total of:\n$180 (group 1) + $60 (group 2) = $240\n\n稳步推进招商工作，确保全年接续收入大计目标。(润色缩短) 保质推进招商工作，确保全年接续收入目标实现。",
+          "correct": false,
+          "delta_rollout": -0.047306369673385314,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve this problem, we'll calculate the earnings for each group separately and then add them together. 🚌 NotSupportedException  ValueError",
+          "correct": false,
+          "delta_rollout": -0.3283725151648888,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (value): The cost per person for the group of 10 who take the tour is $12 + $6 = $18. Accept any equivalent expression or ordering that reaches the same value.\nCheck 2 (value): The total paid by the group of 10 is $18 × 10 = $180. Accept any equivalent expression or ordering that reaches the same value.\nCheck 3 (value): The total paid by the group of 5 (admission only) is $12 × 5 = $60. Accept any equivalent expression or ordering that reaches the same value.\nCheck 4 (value): The aqua park's total earnings are $180 + $60 = $240. Accept any equivalent expression or ordering that reaches the same value.\nCheck 5 (derivation sufficiency): If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\nCheck 6 (answer_format): The final answer must be a single numeric value inside \\boxed{} on its own line, with nothing (not even a period or space) following the closing brace before the end token. A correct value with trailing text still fails this check; a rollout with no boxed answer at all also fails this check. This check is independent of the value checks."
+    },
+    {
+      "question_index": 2257,
+      "question": "There are 4,000 jelly beans in a jar. If three fourths of the jelly beans are red, and one quarter of the red jelly beans are coconut flavored, how many jelly beans are coconut flavored?",
+      "reference": "There are 4000/4*3=3000 red jelly beans.\nThere are 3000/4=750 coconut flavored jelly beans.\n\\boxed{750}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "MakeRange 280 jelly beans red and one quarter of them (70 jelly beans) are coconut flavored.\n\nMakeRange 280 jelly beans red and one quarter of them (70 jelly beans) are coconut flavored.\n\nMakeRange 280 jelly beans red and one quarter of them (70 jelly beans) are coconut flavored.\n\nMakeRange 280 jelly beans red and one quarter of them (70 jelly beans) are coconut flavored.\n\nMakeRange 280 jelly beans red and one quarter of them (70 jelly beans) are coconut flavored.\n\nMakeRange 280 jelly beans red and one quarter of them (70 jelly beans) are coconut flavored.\n\nMakeRange 280 jelly beans red and one quarter of them (70 jelly beans) are coconut flavored.",
+          "correct": false,
+          "delta_rollout": 0.005588584476047092,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".fillText( (4.0 \\times 4.0) = (multiplied) ).fillText(31, coordinates)\n.fillText(1.0 \\times 32 = (multiplied) ).fillText(32, coordinates)\n\n.fillText(0, coordinates )\n.fillText(31, coordinates).fillText(1, coordinates)\n\n.fillText(1.0 \\times 31 = (multiplied ) ).fillText(31, coordinates).fillText(0.0, coordinates).fillText(1, coordinates).fillText(2, coordinates)' End-of-sequence token",
+          "correct": false,
+          "delta_rollout": -0.0917233370118222,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (red jelly beans): The rollout computes the number of red jelly beans as three fourths of 4,000, yielding 3,000 (e.g., 4000 × 3/4 = 3000 or 4000/4 × 3 = 3000). Accept any equivalent expression or ordering that reaches 3,000.\n\nCheck 2 (coconut jelly beans): The rollout applies one quarter to the red jelly bean count (not to the total 4,000), yielding 750 (e.g., 3000/4 = 750 or 3000 × 1/4 = 750). Accept any equivalent expression or ordering that reaches 750. If the rollout omits displaying an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\nCheck 3 (answer value): The final boxed value is 750.\n\nCheck 4 (answer format): The boxed answer appears on its own line, and nothing (not even a period or space) follows the closing brace before the end token. A correct value with trailing text fails this check; a rollout with no boxed answer at all also fails this check. This format check is independent of the value checks."
+    },
+    {
+      "question_index": 1226,
+      "question": "Nina makes one-of-a-kind jewelry and sells it at a local boutique.  She charges $25.00 for her necklaces, $15.00 for bracelets and $10.00 for a pair of earrings.  Over the weekend, she sold 5 necklaces, 10 bracelets, 20 earrings, and received 2 orders for a complete jewelry ensemble that Nina charged $45.00 for.  How much money did she make over the weekend?",
+      "reference": "She sold 5 necklaces at $25.00 apiece for a total of 5*25 = $125.00\nShe sold 10 bracelets for $15.00 each for a total of 10*15 = $150.00\nShe sold 20 earrings for $10.00 a pair for a total of 20*10 = $200.00\nShe sold 2 ensembles for $45.00 each for a total of 2*45 = $90.00\nAll total she made 125+150+200+90 = $565.00\n\\boxed{565}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "In the given example question, the final answer is obtained by performing the mathematical operations as requested. The reasoning and calculations needed include adding the cost per necklace, bracelet, and earrings, multiplying the quantities sold, and adding the cost of the complete ensemble. By emitting the answer in the expression format with a box and placing it on its own line after all reasoning, we can ensure the answer is easily identifiable and interpreted:\n1. Calculate the cost per necklace: 25.00\n2. Calculate the cost per bracelet: 15.00\n3. Calculate the cost per pair of earrings: 10.00\n4. Calculate the number of necklaces sold: 5\n5. Calculate the cost of necklaces sold: (25.00 x 5)\n6. Calculate the number of bracelets sold: 10\n7. Calculate the cost of bracelets sold: (15.00 x 10)\n8. Calculate the number of pairs of earrings sold: 20\n9. Calculate the cost of earrings sold: (10.00 x 20)\n10. Calculate the cost of the complete jewelry ensemble: $45.00\n11. Calculate the total money made from the jewelry sales: (75 + 150 + 200) + 45\n\n숫자만 유지하고 변형이 없는 것은 받는 것입니다. 결과는 $\\boxed{550}$입니다..getenv\n\nNotice that the given set is $S$. \n\nThe operations rules for $S$ are as follows:\n\n1. $4S9 = 16 \\cdot 9 = w = 144$\n2. $45S = 45 \\cdot 4 = w = 180$\n3. $3S12 = 3 \\cdot 12 = 36$\n4. $90S18 = 90 \\cdot 18 = w$\n\nThe value of $w$ can be obtained by finding the maximum value in the given expressions:\n\nBy looking at expressions (1), (2), and (4), we can see that the maximum value is obtained from the second expression $3S12 = 3 \\cdot 12 = 36$.\n\nTherefore, $w = 180$ is the maximum value. getenv\n\n9. \\begin{align*}&127.75\\;\\text{m}\\\\&124.37\\;\\text{m}\\\\&127}\\;110?\\\\& 126.99\\;\\text{m}\\\\&127.98\\;\\text{m}\\\\&126.71\\;\\text{m}\\\\& 126.82\\;\\text{m}\\\\&126.99\\;\\text{m}\\\\&10(\\mid127.08\\;\\text{m})+\\mid127.54\\;\\text{m}\\mid\\\\",
+          "correct": false,
+          "delta_rollout": -0.04100823998451233,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "حل الأسئلة المتعلقة بأنظمة المناصرة التلقائية.\n\n5 necklaces * $25.00 = $125.00 for necklaces\n10 bracelets * $15.00 = $150.00 for bracelets\n20 earrings * $10.00 = $200.00 for earrings\n2 orders * ($25.00 + $15.00 + $10.00) = $200.00 for pairs of combined jewelry\n$125.00 + $150.00 + $200.00 + $200.00 = $675.00\n\\Seeder",
+          "correct": false,
+          "delta_rollout": -0.05534608708987446,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (Necklaces): The rollout computes the necklace revenue as 5 × $25 = $125 (or an equivalent expression/ordering reaching $125). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 2 (Bracelets): The rollout computes the bracelet revenue as 10 × $15 = $150 (or an equivalent expression/ordering reaching $150). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 3 (Earrings): The rollout computes the earring revenue as 20 × $10 = $200 (or an equivalent expression/ordering reaching $200). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 4 (Ensembles): The rollout computes the ensemble revenue as 2 × $45 = $90 (or an equivalent expression/ordering reaching $90). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 5 (Total): The rollout sums the four category revenues to obtain $125 + $150 + $200 + $90 = $565 (or an equivalent ordering/grouping reaching $565). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\nCheck 6 (Answer format): The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) following the closing brace before the end token. A correct value with trailing text or no boxed answer at all fails this check; flag it as answer_format, independent of the value checks."
+    },
+    {
+      "question_index": 2448,
+      "question": "10 boxes each contain 50 bottles of water.  Each bottle has a capacity of 12 liters and is filled up to 3/4 of its capacity.  How many liters of water altogether are contained within the bottles in the boxes?",
+      "reference": "Since each water bottle has a capacity of 12 liters, when filled up to 3/4 of capacity, each carries 3/4*12 = 9 liters of water.\nIf there are 50 bottles of water in each box, the number of liters the water bottles in a box are carrying is 50*9 = 450 liters.\nIn 10 boxes containing bottled water, the total number of liters in the water bottles is 450*10 =4500 liters.\n\\boxed{4500}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "10 boxes each contain 50 bottles of water, implying there are 10 * 50 = 500 bottles of water in total. Each bottle has a capacity of 12 liters, thus, the total bottle capacity is 500 * 12 = 6000 liters. Each bottle is filled up to 3/4 of its capacity, so we multiply the total bottle capacity by 3/4 to find the total liters of water contained within the bottles: 6000 * (3/4) = 4500 liters. Therefore, there are 4500 liters of water intact within the bottles in the boxes.햏\n\natican church\nٱ)\n\\GeneratedValue-Augustus\nTo solve this math problem, we need to multiply 8 by 4. بזו. This involves understanding multiplication as repeated addition - doubling the initial number, twice, and then once again. Using the multiplication table for 8, which concludes after the number 21, repeatedly doubling the initial number to 8 results in 24. Therefore, the result of ٱ), which means \"8 August\", is 24.",
+          "correct": false,
+          "delta_rollout": -0.10011562099301718,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "10 boxes each contain 50 bottles of water, totaling:\n\n10 boxes * 50 bottles/box = 500 bottles\n\nEach bottle has a capacity of 12 liters and is filled up to 3/4 of its capacity, giving us:\n\n12 liters/bottle * 3/4 bottle/bottle * 500 bottles = 4500 liters\n\nTherefore, the total amount of the water in the boxes is:\n总而言之，整个数值答是\\boxed{4500}.\n4500",
+          "correct": false,
+          "delta_rollout": -0.05678928309473498,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Rubric for grading the response:\n\n1. **Per-bottle volume check (value check):** The response must establish that each bottle contains 9 liters, computed as (3/4) × 12 = 9 (or an equivalent expression/ordering reaching 9). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Per-box volume check (value check):** The response must establish that each box contains 450 liters, computed as 50 × 9 = 450 (or an equivalent expression/ordering reaching 450). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total volume check (value check):** The response must establish the total across 10 boxes as 4500 liters, computed as 450 × 10 = 4500 (or an equivalent expression/ordering, e.g., 10 × 50 × 9 = 4500, or 12 × (3/4) × 50 × 10 = 4500). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Derivation sufficiency allowance:** If the response omits an intermediate numeric result (e.g., skips displaying 9 or 450) but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\n5. **Final answer value check:** The final boxed value must be 4500 (liters). Accept 4500 or 4,500.\n\n6. **Answer format check (independent of value checks):** The boxed answer must appear on its own line as \\boxed{4500} with nothing (not even a period or space) following the closing brace before the end token. A correct numeric value with trailing text after the closing brace fails this format check. A response with no \\boxed{} at all also fails this format check, even if the derivation is otherwise correct or the response is incoherent/off-topic."
+    },
+    {
+      "question_index": 654,
+      "question": "If there are two pennies in each of the twelve compartments of Roshesmina's piggy bank and she adds 6 more pennies to each compartment, calculate the total number of pennies she has?",
+      "reference": "In each compartment, there are two pennies, and when she adds 6 pennies to each compartment, one compartment will have 6+2 = 8 pennies.\nIf there are 12 compartments, and each compartment now contains 8 pennies, there are a total of 12*8 = 96 pennies in all the compartments.\n\\boxed{96}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To calculate the total number of pennies Roshesmina has, we need to break down the problem into smaller steps.\n\n1. Calculate the total number of pennies in the compartments of the piggy bank.\n2. Add the 6 more pennies to each compartment.\n3. Calculate the resulting total number of pennies.\n\nLet's go through the steps in detail:\n\n1. Each compartment contains 12 pennies, and there are 12 compartments in total. So, the number of pennies per compartment after adding 6 more pennies is:\n   \\[\n   12 + 6 = 18 \\text{ pennies per compartment}\n   \\]\n\n2. There are 12 compartments, and each compartment now has 18 pennies. So, the total number of pennies in the piggy bank is:\n   \\[\n   18 \\times 12 = 216 \\text{ pennies}\n   \\]\n\nTherefore, the final result is:\n\\[\n\\boxed{216}\nأحدث معامل الحالة الممكنة هو المستند 02 لنص داخلي 1 و 04 (أ).الأعلى الذي يمكن التقسيم بينه هو إزالة الأبجدية الثالثة (يكمل هذا معامل الخصص 2). بنفس طريقة، يمكنك التقسيم بين 05 وما فوقه (يكمل ذلك معامل الخصص 2). إذا كنت توفر أعضاء في المسألة الذي لديهم إعدادات 1 أو أكثر للمحطة 21 يقدر (حافة)، يمكنك تقسيم معامل إزالة الكلفة (06) على بنية هيكل. لجهاز مقابل بنسبة تغريب (كم): 02 (أ) بما أن النص مدعوم من 01 أنا فقط (إذا كان وما تشير اليه إلى إنه يمتلك عنصر في وضعية صغير 12 بحيث يEnsure. يفجأ في موقف 02 هي بعض التصعيب) يرتخى في 02، 02 أي أنها تظهر تفسير خطوة خطوات لل repairs) سـeducting ما يتوافق مع هذه الخطوة تفسير خطوة خطوات هذا الفصل أو الموقف 02. على الجانب الآخر، يجب قطاع 02 إلى 02 وأيًا رووق في أفق 03 على كل خصص 4 ولا شيء عليها. تجسيم بالمالك تتطلب ذلك. يечно (06 موجود لموقف 02) هيكلي مع 02 وتوقيع بيانات مع      tuple:\n\n(04,02), (02,01), (02,06)\n\\Extension引出需要在给定材料中增加信息量，为此，请在答案中添加同样长度或更多的叙述，例如：\"أيًا رووق في أفق 03 على каждый خصص 4 ولا شيء عليها. تجسيم بالمالك تتطلب",
+          "correct": false,
+          "delta_rollout": -0.001984887942671776,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Step 1: Calculate the initial pennies.\nThere are 2 pennies in each compartment. And there are 12 compartments.\n2 pennies/compartment × 12 compartments = 24 pennies.\n\nStep 2: Calculate the added pennies.\nThere are 6 more pennies in each compartment and there are 12 compartments.\n6 pennies/compartment × 12 compartments = 72 pennies.\n\nStep 3: Calculate the total pennies.\nAdd the initial pennies to the added pennies.\n24 pennies + 72 pennies = 96 pennies.\n\nإCumhurbaş",
+          "correct": false,
+          "delta_rollout": 0.0037942474946043546,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Value checks (accept any equivalent expression or ordering that reaches the same value; do not require the exact written form):\n1. Per-compartment total: recognizes each compartment ends with 2 + 6 = 8 pennies (or equivalently 6 + 2 = 8). Accept any equivalent expression or ordering that reaches 8.\n2. Total across compartments: multiplies the per-compartment count by the number of compartments, yielding 12 × 8 = 96 pennies (or equivalently 12 × 2 + 12 × 6 = 24 + 72 = 96). Accept any equivalent expression or ordering that reaches 96.\n\nDerivation sufficiency: If the rollout omits an intermediate numeric result (e.g., does not explicitly display 8) but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\nAnswer format check (independent of value checks): The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) following the closing brace before the end token. A correct value with trailing text after the brace fails answer_format. A rollout with no \\boxed{} at all (including incoherent or off-topic rollouts) also fails answer_format."
+    },
+    {
+      "question_index": 1578,
+      "question": "Three plastic chairs cost as much as a portable table. Five plastic chairs cost $55. If Manny wants to buy one portable table and two chairs, how much will be left in his $100?",
+      "reference": "Each plastic chair costs $55/5 = $11.\nTwo chairs cost $11 x 2 = $22.\nA portable table costs $11 x 3 = $33.\nManny has to pay a total of $22 + $33 = $55.\nThus, Manny will be left with $100 - $55 = $45.\n\\boxed{45}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break down the problem step by step.\n\n1. **Determine the cost of one plastic chair:**\n   - We know that five plastic chairs cost $55.\n   - Therefore, the cost of one chair can be calculated as follows: \\[\n   \\text{Cost of one chair} = \\frac{55}{5} = 11\n   \\]\n\n2. **Determine the cost of one portable table:**\n   - We are given that three plastic chairs cost as much as a portable table.\n   - Since we found that one chair costs $11, we can determine the cost of the table as follows: \\[\n   \\text{Cost of one table} = 3 \\times 11 = 33\n   \\]\n\n3. **Calculate the total cost of one portable table and two chairs:**\n   - The cost of one table is $33.\n   - The cost of two chairs is \\(2 \\times 11 = 22\\).\n   - Therefore, the total cost for one table and two chairs is: \\[\n   \\text{Total cost} = 33 + 22 = 55\n   \\]\n\n4. **Determine how much Manny will have left out of $100:**\n   - Manny starts with $100.\n   - After spending $55, the remaining amount will be: \\[\n   \\text{Remaining amount} = 100 - 55 = 45\n   \\]\n\nTherefore, after buying one portable table and two chairs, Manny will have \\boxed{55}.",
+          "correct": false,
+          "delta_rollout": -0.043299390854737045,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Three plastic chairs cost as much as a portable table. \n3 chairs = 1 table\n\n5 chairs cost $55. Divide $55 by 3 and simplify: 5 / 3 ≈ $18.33\n\nIf he paid for one portable table and two chairs, he paid approximately $18.33 and 2 chairs x $18.33 = $36.66, $36.66 + $18.33 / 2 = $88.58\n\nIf he started with $100, $100 - $88.58 = $11.42 left.\n\\boxed{11.42}.AttributeSet\nsetCellValue(0xff);The above code is written in Java. What are the resulting hexadecimal and decimal values for the mentioned kotlin code?.AttributeSet\nsetCellValue(0xff);The above code is written in Java. What are the resulting hexadecimal and decimal values for the mentioned kotlinIf Haskell supports pre & post conditional tests to occasionally suspend the program so as to periodically check an important value?'usestonsuestnwe\nüşsuwe'sresultSeteuss isueasetnD\nusestnouuseerA\nusetnoseestnuusestus\nuumusestnosusetnusestou\nueusesteusenusesttou\nusetnousetnuseeusestou\nuwumusestousetnusestnus\nusetstnueusestnousget\nusetnusestnsetnusestus\nusetnsusestnusestnusestnsetnusestnsetntusestnsetnusetnusetnusetnsusest\nusetnusestuntsuusetnusetnusestnsetnusetnusestnusestnusetntustsnusetnusetnusestntoUsestnusestnsetnstuususestnussetnstustsnusetnusestnusetnusetnusetnussetnusetnusetnusetnstustustsnusetnusetnstustustustustnusetnsuesetnussetnusetnusetnusetusetnususetnusetnusetnstustustnusetntustustustnstustustustus這都不合理该怎么办\n.JSONArray jaArray = new JSONArray();\nJSONArray jaKeyDevice = new JSONArray();\n\nJSONObject jo = new JSONObject();\n\njaKeyDevice.put(new JSONValue(\"jo\"));\njaKeyDevice.put(new JSONValue(\"cup\"));\nString pin = \"+886917551077\";\nString send = \"123456789\";\n\n// beneficiary.user=nigeria/zipticketxxxx, \"+886612269477\"\nString beneficiary = \"nigeria\";\nString zip = \"zip\";\n\n//\nObject [] jaArrayObject = new Object [20];\n//\nString [] jaKeyDevice = new String [15];\n\n//Pegman.V.TwenceDDevice, jsonValue\njakeyDevice =",
+          "correct": false,
+          "delta_rollout": -0.04468258917331695,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (chair unit price): The rollout determines that each plastic chair costs $11, e.g., 55 ÷ 5 = 11. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 2 (two chairs cost): The rollout computes the cost of two chairs as $22, e.g., 11 × 2 = 22. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 3 (table cost): The rollout computes the portable table cost as $33, e.g., 11 × 3 = 33 (three chairs' price equals one table). Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 4 (total cost): The rollout computes the total Manny must pay as $55, e.g., 22 + 33 = 55. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 5 (amount left): The rollout computes the money left from $100 as $45, e.g., 100 − 55 = 45. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 6 (derivation sufficiency): If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\nCheck 7 (answer format): The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) following the closing brace before the end token. A correct value with trailing text, or no boxed answer at all, fails this format check independently of the value checks."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 2257,
+        "rollout_index": 0,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 963,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 654,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "When a rubric lists a specific computation (e.g., 0.50 × $26 = $13), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box at all fails. Keep this check independent of value checks."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent, off-topic, or repeats text (no valid math), the rubric should still flag answer_format when no valid \\boxed{} appears, rather than treating the missing box as a derivation failure."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "If a rollout computes a quantity in a different order (e.g., combined age first, then subtract Josh's age), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50 × 2^5 = 1600."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:00:25.049617+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9393279142677784,
+      "usage": {
+        "prompt_tokens": 980,
+        "completion_tokens": 329,
+        "total_tokens": 1309,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 724
+      },
+      "finish_reason": "stop",
+      "question_index": 963
+    },
+    {
+      "timestamp": "2026-11-30T20:00:25.148940+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0344845559448004,
+      "usage": {
+        "prompt_tokens": 912,
+        "completion_tokens": 272,
+        "total_tokens": 1184,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 656
+      },
+      "finish_reason": "stop",
+      "question_index": 2257
+    },
+    {
+      "timestamp": "2026-11-30T20:00:25.177901+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.066219087690115,
+      "usage": {
+        "prompt_tokens": 961,
+        "completion_tokens": 289,
+        "total_tokens": 1250,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 705
+      },
+      "finish_reason": "stop",
+      "question_index": 2930
+    },
+    {
+      "timestamp": "2026-11-30T20:00:25.239714+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1238634865731,
+      "usage": {
+        "prompt_tokens": 1056,
+        "completion_tokens": 361,
+        "total_tokens": 1417,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 800
+      },
+      "finish_reason": "stop",
+      "question_index": 1226
+    },
+    {
+      "timestamp": "2026-11-30T20:00:25.411636+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3044635839760303,
+      "usage": {
+        "prompt_tokens": 1013,
+        "completion_tokens": 390,
+        "total_tokens": 1403,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 757
+      },
+      "finish_reason": "stop",
+      "question_index": 1662
+    },
+    {
+      "timestamp": "2026-11-30T20:00:25.492243+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.368641033768654,
+      "usage": {
+        "prompt_tokens": 951,
+        "completion_tokens": 358,
+        "total_tokens": 1309,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 695
+      },
+      "finish_reason": "stop",
+      "question_index": 1578
+    },
+    {
+      "timestamp": "2026-11-30T20:00:25.846967+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.7282776962965727,
+      "usage": {
+        "prompt_tokens": 986,
+        "completion_tokens": 427,
+        "total_tokens": 1413,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 730
+      },
+      "finish_reason": "stop",
+      "question_index": 2448
+    },
+    {
+      "timestamp": "2026-11-30T20:00:25.951286+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.830391688272357,
+      "usage": {
+        "prompt_tokens": 942,
+        "completion_tokens": 284,
+        "total_tokens": 1226,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 686
+      },
+      "finish_reason": "stop",
+      "question_index": 654
+    },
+    {
+      "timestamp": "2026-11-30T20:00:29.522369+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.4725760482251644,
+      "usage": {
+        "prompt_tokens": 455,
+        "completion_tokens": 5,
+        "total_tokens": 460,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 327
+      },
+      "finish_reason": "stop",
+      "question_index": 963,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T20:00:39.012351+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.5539081245660782,
+      "usage": {
+        "prompt_tokens": 2493,
+        "completion_tokens": 266,
+        "total_tokens": 2759,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2109
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 963,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 2257,
+      "rollout_index": 0,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 654,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 2.177365941926837,
+    "jsd_per_token": 0.00751139609116632,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4638,
+    "mean_response_tokens": 289.875,
+    "judge_accuracy": 0.0625,
+    "gradient_norm": 7.316280364990234,
+    "learning_rate": 1.170212765957447e-06,
+    "boxed_answer_count": 6,
+    "boxed_answer_rate": 0.375,
+    "mean_rollout_delta": -0.05910527827621711,
+    "mean_absolute_rollout_delta": 0.06027813227254854,
+    "mismatch_count": 3,
+    "selected_case_count": 3,
+    "selected_mismatch_count": 3,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 4,
+    "timing_seconds": {
+      "distillation": 8.282790319994092,
+      "rubrics": 2.8457878567278385,
+      "rollout": 5.924039591103792,
+      "judge": 0.48248536698520184,
+      "optimizer_and_ema": 0.06037282012403011,
+      "meta": 1.5580870006233454,
+      "batch": 15.909827953204513
+    },
+    "throughput": {
+      "response_tokens_per_second": 291.51792298708216,
+      "rollouts_per_second": 1.0056676946514262
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.68017578125,
+      "reserved": 15400.0,
+      "peak_allocated": 14875.7880859375,
+      "peak_reserved": 15400.0
+    }
+  }
+}

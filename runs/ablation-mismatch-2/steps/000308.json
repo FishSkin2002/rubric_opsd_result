@@ -1,0 +1,465 @@
+{
+  "schema_version": 2,
+  "step": 308,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 20×2=40), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., kg per week, tables per month) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 6×8 or 8×6 for 48). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 270×7÷6), treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies whenever a well-formed box is required.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 900 (600+300=900)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout reaches a correct value via a valid alternative route (e.g., daily boxes 270÷6=45 then ×7=315 instead of 270×7÷6), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem with multiple valid operation sequences.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. For repeated halving/doubling, accept step-by-step or closed form (e.g., 72×1/2×1/2×3=54 or 72×3/4). Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 5964,
+      "question": "Betty & Paige are raising money for their kids' little league team by hosting a bake sale.  Betty has baked 4 dozen chocolate chip cookies, 6 dozen oatmeal raisin cookies and 2 dozen regular brownies.  Paige baked 6 dozen sugar cookies, 3 dozen blondies and 5 dozen cream cheese swirled brownies.  If they sell the cookies for $1.00 apiece and the blondies/brownies at $2.00 apiece, how much money will they raise?",
+      "reference": "Together, they made 4+6+6 dozen cookies for a total of 16 dozen cookies.\nOne dozen equals 12 cookies, so 12 *16 = 192 cookies\nTogether, they made 2+3+5 = 10 dozen blondies/brownies\nOne dozen equals 12 brownies so 12*10 = 120 blondies/brownies\nThey sold the cookies for $1.00 each so 1(192 = $192.00 in cookies\nThey sold the blondies/brownies for $2.00 each so 2*120 = $240 in blondies/brownies\nTogether, they made 192+240 = $432.00 for the little league team\n\\boxed{432}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "አ",
+          "correct": false,
+          "delta_rollout": 0.31927843888600665,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "\\Formula::\n1. Betty cookie amount (\\(4 \\times 12 + 6 \\times 12 + 2 \\times 12\\)) = \\boxed{96}\n2. Betty cookie amount (\\$1.00 * 96) = \\boxed{96}\n3. Paige cookie amount (\\(6 \\times 12 + 3 \\times 12 + 5 \\times 12\\)) = \\boxed{186}\n4. Paige cookie amount (\\$1.00 × 186) = \\boxed{186}\n5. Total money raised for Betty cookies = \\(\\$96 + \\$96\\) = \\boxed{192}\n6. Total money raised for Paige cookies = \\(\\$186 + \\$186\\) = \\boxed{372}\n7. Total money raised = \\(\\$192 + \\$372\\) = \\boxed{564}\n\\boxed{564}",
+          "correct": false,
+          "delta_rollout": -0.02665492434834325,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Cookie count (dozens): The response must compute the total dozens of cookies as 4 + 6 + 6 = 16 dozen (Betty's chocolate chip + oatmeal raisin + Paige's sugar cookies). Accept any equivalent expression or ordering that reaches 16 dozen.\n2. Cookie count (individual): The response must convert 16 dozen cookies to 192 cookies (16 × 12 = 192). Accept any equivalent expression or ordering that reaches 192 cookies.\n3. Blondie/brownie count (dozens): The response must compute the total dozens of blondies/brownies as 2 + 3 + 5 = 10 dozen (Betty's regular brownies + Paige's blondies + cream cheese swirled brownies). Accept any equivalent expression or ordering that reaches 10 dozen.\n4. Blondie/brownie count (individual): The response must convert 10 dozen blondies/brownies to 120 items (10 × 12 = 120). Accept any equivalent expression or ordering that reaches 120 items.\n5. Cookie revenue: The response must compute the money from cookies as 192 × $1.00 = $192. Accept any equivalent expression or ordering that reaches $192.\n6. Blondie/brownie revenue: The response must compute the money from blondies/brownies as 120 × $2.00 = $240. Accept any equivalent expression or ordering that reaches $240.\n7. Total revenue: The response must compute the total money raised as $192 + $240 = $432. Accept any equivalent expression or ordering that reaches $432.\n8. Final answer value: The final boxed value must be 432 (dollars). Accept 432 or $432 inside the box; the numeric value must be correct.\n9. Answer format: The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n10. Coherence: If the response is incoherent, off-topic, truncated, or contains repeated garbage tokens or stray instructions with no valid math, flag answer_format rather than derivation.\n</text>"
+    },
+    {
+      "question_index": 6171,
+      "question": "Ted needs to purchase 5 bananas and 10 oranges.  If bananas cost $2 each and oranges cost $1.50 each.  How much money does Ted need to purchase 5 bananas and 10 oranges?",
+      "reference": "Ted needs 5 bananas and they each cost $2. To purchase the bananas, Ted needs 5*2= 10 dollars\nBecause Ted needs 10 oranges and they each cost $1.50, Ted needs 10*1.5= 15 dollars to pay for the oranges.\nAll together Ted needs $10 for the bananas and $15 for the oranges, so combined Ted needs 10+15= 25 dollars to purchase all the produce.\n\\boxed{25}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\boxed{17}\nvolentziskuli\nThe answer is \\boxed{17}.\n\nThe final answer, \\boxed{17}, represents the total cost that Ted needs to purchase 5 bananas and 10 oranges, which are the products of the initial number of items (5 bananas and 10 oranges) and the respective pricing (5 * 2 dollars each for bananas and 10 * 1.50 dollars each for oranges). The correct computation shown in the reasoning is 5 * 2 + 10 * 1.50 = 17 dollars, which is the answer that Ted needs to purchase 5 bananas and 10 oranges. The question contains a simple multiplication problem and doesn't need a division problem or anything related to the quicker division problem. The boxed value, 17, is created on its own line after all reasoning and calculations, and it represents its final worth in the system.\n\nPart 1: Is Ted's show intelligent?\nAnalysis: 1.1 Ted's solution is correct and meaningful, concluding that the show is intelligent.\nPart 2: Does Ted correctly solve a multiplication problem?\nA. Explanation: 2.18 The provided evidence demonstrates that the involvement of both \"A\" (payment by calculation/argument/extension) and \"E\" (final value/deciding the values corresponding to the original and target numbers, still applying for the final value), the value of Ted's final answer is provided correctly, and logical reasoning is included (development in terms of distributive 1D, 54.38:90, 54.313:37) accordingly. Other implications in the evidence demonstrate general and/or special computational skills and logical reasoning for Mr. Mayo. The questions in Parts (B) and (C) are presented after the conclusion that finally refers to the complete meaning.\n2.2 2.93:60 agrees with the evidence provided in Part 2, The code records the final answer as 20 because it was obtained after the computation 4 x 5 (B.54.26) Additional two information that shows how the code records the fourth final answer is 60, which is the last time spent by user.\n\nThe provided information in the evidence includes a correct final value of 144 after the computation 16 x 9 and a time information that clarifies how is the code initialized for this multiplication task.\n\nBased on such information, it is perfectly correct to assert that the code records an initial answer of 144 and highlights (with two quotes) the period symbol of 80. During the incremental testing (using vicetic and fails_hardtest_procedures in our experiments) with this initial answer of 144 that happens to be correct, it was observed that the code correctly records and highlights the period with a space after all computed math. Thus, for the passage that provides a correct multiple choice argument used by three resident teams on a math test who obtained one correct answer each, which consists of answering correctly choice A or choice X",
+          "correct": false,
+          "delta_rollout": -0.018790271878242493,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "每次交易结果都是结單值。結單值是5次交易結果的四次方。每次交易都是5kn + 1kn + 5kn + 5kn + 5kn = 25kn.  5kn * 5kn的结果是25kn的四次方。  25  25 × 5 = 125  125  125 × 25 = 3125\n\n}\n\n[0.00192921689526534/0.000345832662055582] STACKEND\tat 0xE5AAEE8C (in Proc 0xE272A2CB)",
+          "correct": false,
+          "delta_rollout": 0.0015861709215487653,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Banana cost check: The rollout must compute the total cost of 5 bananas as 5 × 2 = 10 dollars (or an equivalent expression/ordering reaching 10, e.g., 2+2+2+2+2). Accept any equivalent expression or ordering that reaches the same value.\n2. Orange cost check: The rollout must compute the total cost of 10 oranges as 10 × 1.50 = 15 dollars (or an equivalent expression/ordering reaching 15, e.g., 1.5+1.5+... ten times). Accept any equivalent expression or ordering that reaches the same value.\n3. Total cost check: The rollout must combine the two subtotals to yield 25 dollars (10 + 15 = 25). Accept any equivalent expression or ordering that reaches the same value.\n4. Alternative-route check: If the rollout reaches the correct total via a valid alternative sequence (e.g., computing 5×2 and 10×1.5 in either order, or summing all individual item costs), accept it as long as each underlying quantity is correct; do not require the rubric's exact operation order.\n5. Omitted-intermediate check: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient; do not require every intermediate number to be written.\n6. Answer value check: The final boxed value must be 25 (the total dollar amount Ted needs).\n7. Answer format check (separate from value): The rollout must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n8. Coherence check: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation, unless it still contains exactly one well-formed final box with the correct value.\n</text>"
+    },
+    {
+      "question_index": 5233,
+      "question": "Trisha needed to buy some groceries for herself and her dog. She spent $17 on meat, $22 on chicken, $43 on all the veggies, $5 on the eggs, and finally $45 on her dog’s food. When she left the store, she had only $35 left. How much money did she bring with her at the beginning?",
+      "reference": "The total amount of money she spent is $17 + $22 + $43 + $5 + $45 = $132\nAdd this to the amount she had left over to find the amount of money she brought at the beginning: $132 + $35 = $167\n\\boxed{167}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Boxed Answer: It was $152 in total.\numably the answer is good if it makes sense.\numably the answer is good. The total amount of money Trisha brought with her at the beginning can be calculated by summing up all the expenses and the remaining money.\n\nStep 1: Calculate the total expenses\nMeat: $17\nChicken: $22\nVeggies: $43\nEggs: $5\n\nTotal Expenses = $17 + $22 + $43 + $5 = $87\n\nStep 2: Add the remaining money\nAfter the trip, Trisha had $35 left. Since the total of expenses is $87, the answer would be the sum of the expenses and the remaining money.\n\nTotal Money at Begining = Total Expenses + Remaining Money\n= $87 + $35\n= $122\n\nTherefore, Trisha brought $122 with her at the beginning.\numably the answer is good if it makes sense.\numably the answer is good. The value $122 is correct for the total money Trisha brought with her at the beginning. The individual components of the calculation, such as the total expenses ($87) and the remaining money ($35), can be checked for accuracy. The placement of the $35 is correctly after the value $87, summing to $122.\n\n·                                             the reasoning must be well-founded.\n\nThis answer seems well founded. It explains the total expenses being $87 (addition of the costs for the three-quarters of the purchase [$17, $22, and $43]), which is correct, and then the total money Trisha brought with her at the beginning is deemed to be $122 by adding the total expenses ($87) and the remaining money ($35). A good-answer sequence might look like this:\n\n· She wants to know how much she carried about herself and her dog.\n\n· She knows the total money for all the items she bought before leaving the store and carried money left after buying these items.\n\nSqueezing pizza\n\nFirst with an explanation and 10 steps and then with other steps \n\nThe key points are: \n\nThe total amount after purchasing the five items is $35,\nThe total amount of money spent on the items in the data is $100,\nThe remaining money is $35, and\nThe earliest steps were noting the five items and calculating the total buying cost, which is $100 (1) and $35 (2),\nNow let's delve into the remaining information and break it down step by step.\numably the answer is good if it makes sense. (with sufficient explanation)\n\numably the answer is good if it makes sense. It makes sense. N\numably the answer is good if it makes sense. It makes sense. N\numably the answer is good if it makes sense. It makes sense. P\numably the answer is good if it makes sense. It makes sense. P\numably the answer is good if it makes sense. The answer",
+          "correct": false,
+          "delta_rollout": -0.0261473149061203,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "สร้างคำตอบโดยจับใจแวร\n508",
+          "correct": false,
+          "delta_rollout": -0.09466711112431117,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation — total spent: The rollout must compute the sum of Trisha's purchases as 17 + 22 + 43 + 5 + 45 = 132 (dollars). Accept any equivalent expression or ordering that reaches the same value (e.g., 17+22=39, 39+43=82, 82+5=87, 87+45=132; or grouping differently). Do not require the exact written form.\n\n2. Derivation — initial amount: The rollout must add the amount left over to the total spent, yielding 132 + 35 = 167 (dollars). Accept any equivalent expression or ordering that reaches the same value (e.g., 35 + 132 = 167). If the intermediate total-spent number is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. Answer value: The final boxed value must be 167 (dollars). Accept 167 or $167 inside the box; do not penalize inclusion of the dollar sign.\n\n4. Answer format: Require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n5. Coherence: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. This applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.\n</text>"
+    },
+    {
+      "question_index": 1550,
+      "question": "Hortense loves daisies and sunflowers.  She planted 25 daisy seeds and 25 sunflower seeds in her flower bed.  If 60% of the daisy seeds germinate, and 80% of the sunflower seeds germinate, and 80% of the resulting plants produce flowers, how many plants will she grow that produce flowers?",
+      "reference": "At a germination rate of 60%, 25 seeds will yield 60/100*25=15 plants.\nAt a germination rate of 80%, 25 seeds will yield 80/100*25=20 plants.\nIn total, she will have grown 15+20=35 plants.\nIf 80% of the plants developed flowers, then she will have grown (80/100)*35=28 plants that produce flowers.\n\\boxed{28}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "瓶子难以理解和回答とはななく，故に上で設定された基本案における規則に従って解釈し，訃で回答することを提示します",
+          "correct": false,
+          "delta_rollout": -0.004301723506715562,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Compute the number of germinated daisy seeds:\n   - 25 daisy seeds × 60% = 15 daisy seeds\n2. Compute the number of germinated sunflower seeds:\n   - 25 sunflower seeds × 80% = 20 sunflower seeds\n3. Compute the total number of plants:\n   - 15 daisy seeds + 20 sunflower seeds = 35 plants\n4. Compute the number of flowering plants:\n   - 35 plants × 80% = 28 flowering plants\n룀\nensionation\nandidate's jonino to\nentsessionension\nansot\neb.",
+          "correct": false,
+          "delta_rollout": -0.04248314433627658,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Germination of daisy seeds: The rollout must compute 60% of 25 daisy seeds, yielding 15 daisy plants (0.60×25=15). Accept any equivalent expression or ordering that reaches the same value (e.g., 25×60/100, 25×0.6, 60/100×25).\n\n2. Germination of sunflower seeds: The rollout must compute 80% of 25 sunflower seeds, yielding 20 sunflower plants (0.80×25=20). Accept any equivalent expression or ordering that reaches the same value (e.g., 25×80/100, 25×0.8, 80/100×25).\n\n3. Total germinated plants: The rollout must combine the two germination results to get 35 total plants (15+20=35). Accept any equivalent expression or ordering that reaches the same value; if an intermediate number is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. Flower-producing plants: The rollout must apply the 80% flowering rate to the total of 35 plants, yielding 28 plants that produce flowers (0.80×35=28). Accept any equivalent expression or ordering that reaches the same value (e.g., 35×80/100, 35×0.8, 80/100×35). A valid alternative route (e.g., computing 80% of each group separately: 0.8×15=12 and 0.8×20=16, then 12+16=28) must be accepted if the underlying quantities are correct; do not require the rubric's exact operation order.\n\n5. Final answer value: The final boxed value must be 28. Accept any valid derivation that reaches 28; do not penalize alternative variable names, labels, or operation orderings when the numeric chain is correct.\n\n6. Answer format: The response must contain exactly one \\boxed{} expression on its own line, with the final numeric answer inside the box, and nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. If the numeric answer is correct but the format is wrong, flag answer_format rather than answer_value. If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation.\n</text>"
+    },
+    {
+      "question_index": 4839,
+      "question": "John and his best friend Steve bought 12 cupcakes together.  Each cupcake cost $1.50. If they split the costs evenly, how much did each person pay?",
+      "reference": "The total cost of cupcakes was 1.5*12=$18\nSo they each paid 18/2=$9\n\\boxed{9}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, we will follow the reasoning steps provided:\n\n1. **Determine the total cost of all cupcakes:** We multiply the price per cupcake by the number of cupcakes.\n   - \\($1.50 \\times 12 = $18\\)\n\n2. **Calculate each person’s share of the total cost:** Since John and Steve split the costs evenly, we divide the total cost by 2.\n   - \\($18 \\div 2 = $9\\)\n\nSince we are asked to put the final boxed numerical answer, it should be:\n\\(\\boxed{9}\\)\n\nThis means each person pays $9, as determined by the calculations above.",
+          "correct": false,
+          "delta_rollout": -0.06177752454515914,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": " AudioClip\n90 seconds or longer Audio must not exceed 90 seconds Transcript any audio start being credited starts at 9:20 or later Q: What is 1+1? Show your work as [reasoning, calculations, units], and write the answer as [final answer]. Can you express the answer as [final answer]:1.|åşşşşşşşşşşşşşşş,5.şşşşşş| and a boxed final answer as \\boxed{1+1}..🧔2.1|)###\n)?;\n\n22",
+          "correct": false,
+          "delta_rollout": -0.06465440067818494,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a valid multi-step derivation and a correctly formatted final answer.\n\n1. Total cost of cupcakes: The response computes the total cost as 12 × 1.50 = 18 (or an equivalent expression/ordering reaching 18, e.g., 1.50 × 12, 12 + 12×0.5, etc.). Accept any equivalent expression or ordering that reaches the same value. If this intermediate number is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n2. Cost per person: The response divides the total cost by 2 to get 18 ÷ 2 = 9 (or an equivalent expression/ordering reaching 9, e.g., 1.50 × 6, 12 × 1.50 ÷ 2). Accept any equivalent expression or ordering that reaches the same value. Accept valid alternative operation sequences that correctly apply the quantities (total cost split evenly between two people).\n\n3. Final answer value: The final boxed value is 9 (dollars). Accept 9 or 9.00; do not penalize omission of units inside the box.\n\n4. Answer format: Require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails. This is a separate check: a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n5. Coherence: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.\n\n6. Alternative routes and labels: Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors."
+    },
+    {
+      "question_index": 7471,
+      "question": "Janet, a third grade teacher, is picking up the sack lunch order from a local deli for the field trip she is taking her class on. There are 35 children in her class, 5 volunteer chaperones, and herself. She she also ordered three additional sack lunches, just in case there was a problem. Each sack lunch costs $7. How much do all the lunches cost in total?",
+      "reference": "Janet needs 35 lunches for the kids + 5 for the chaperones + 1 for herself + 3 extras = 44 lunches.\nEach lunch is $7, so lunch for the field trip costs $7 per lunch * 44 lunches = $308 total\n\\boxed{308}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To determine the total cost of the lunches, we need to compute the following steps:\n\n**Step 1: Calculate the total number of lunches.**\n- There are 35 children, 5 volunteer chaperones, and 1 teacher. \n- Additional lunches ordered are 3.\n- Total lunches = (35 + 5) + 3 = 43 lunches.\n\n**Step 2: Compute the total cost.**\n- Each lunch costs $7.\n- Total cost = 43 × 7.\n\n**Step 3: Calculate the total cost using the simplified form.**\n- 43 × 7 = 301.\n\nTherefore, the total cost of all the lunches is **217** dollars. \n\n\\boxed{217}",
+          "correct": false,
+          "delta_rollout": -0.026845549359733677,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "\\boxed{275}\nRAINTOSTAYPART\n\nRAINTONSENDORi\nRAINTONE1:\nRAINTONE2:\nRAINTONE3:\nRAINTONE4:\nRAINTONE5:\nRAINTONE6:RAINTONE7:\nRAINTONE8:RAINTONE9:RAINTONE10:\nRAINTONE11:RAINTONE12:\nRAINTONE13:RAINTONE14:RAINTONE15:\nRAINTONE16:RAINTONE17:RAINTONE18:\nRAINTONE19:\nRAINTONE20:(275,)\nRAINTONE21:(875,)\nRAINTONE22:(265,)\nRAINTONE23:(675,)\nRAINTONE24:(35,)\nRAINTONE25:(295,)\nRAINTONE26:(695,)\nRAINTONE27:\nRAINTONE28:(335,)\nRAINTONE29:(835,)\nRAINTONE30:(100,)\nRAINTONE31:(235,)\nRAINTONE32:(515,)\nRAINTONE33:(265, )\nRAINTONE34:(335,)\nRAINTONE35:(205,)\nRAINTONE36:(135,)\nRAINTONE37:(607, )\nRAINTONE38:(375,)\nRAINTONE39:(100,)\nRAINTONE40:(200,)\nRAINTONE41:(575, )",
+          "correct": false,
+          "delta_rollout": -0.028995930753796306,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. **Total lunch count (value check):** The rollout must compute the total number of lunches as 35 (students) + 5 (chaperones) + 1 (Janet) + 3 (extras) = 44 lunches. Accept any equivalent expression or ordering that reaches the same value (e.g., 35+5+1+3, 35+5+4, 40+4, etc.).\n\n2. **Total cost (value check):** The rollout must compute the total cost as 44 lunches × $7 per lunch = $308. Accept any equivalent expression or ordering that reaches the same value (e.g., 7×44, 44×7, 40×7+4×7, repeated addition, etc.).\n\n3. **Derivation sufficiency:** If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing (35+5+1+3)×7), treat the derivation as sufficient; do not require every intermediate number to be written.\n\n4. **Answer value:** The final boxed answer must be 308 (the correct total cost in dollars). Accept 308 with or without a dollar sign only if the box contains the numeric value 308; the boxed value must be numerically 308.\n\n5. **Answer format (separate check):** Require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails answer_format. A correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n6. **Incoherent/off-topic rollout:** If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation, unless it still contains exactly one well-formed final box with the correct value.\n</text>"
+    },
+    {
+      "question_index": 2076,
+      "question": "Lightning McQueen, the race car, cost 140000$.  Mater only cost 10 percent of that, and Sally McQueen cost triple what Mater costs.  How much does Sally McQueen cost?",
+      "reference": "Mater:140000(.10)=14000$\nSally:14000(3)=42000$\n\\boxed{42000}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "First, we need to calculate the cost of Mater, which is 140000 * 0.1 = 14000. Next, we need to calculate the cost of Sally McQueen, which is 14000 * 3 = 42000. So, Sally McQueen costs $\\boxed{42000}$.erialized",
+          "correct": false,
+          "delta_rollout": -0.04741800836769931,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve the math problem, let's break it down step-by-step:\n\n1. Find the cost of Mater:\n   Cost of Mater = \\boxed{140000 × 0.1}\n\n   Explanation: The problem states that Mater costs 10 percent of the cost of Lightning McQueen. To find this amount, we need to multiply the cost of Lightning McQueen ($140,000) by 10 percent (0.1).\n\n   Calculation: 140000 × 0.1 = \\boxed{14000}\n\n2. Find the cost of Sally McQueen:\n   Cost of Sally McQueen = 3 × cost of Mater\n   Cost of Sally McQueen = 3 × 14000\n   Cost of Sally McQueen = \\boxed{42000}\n\n   Explanation: The problem states that Sally McQueen costs triple what Mater costs. To find this amount, we need to multiply the value of Mater ($14,000) by 3 (the factor by which Sally McQueen's cost is tripled).\n\n   Calculation: 14000 × 3 = 42000 = \\boxed{42000}\n\nAnswer: Sally McQueen's cost is \\boxed{42000}",
+          "correct": false,
+          "delta_rollout": -0.029846126922933234,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Mater's cost check**: The rollout must compute Mater's cost as 10% of $140,000, yielding 14000 (140000×0.10=14000). Accept any equivalent expression or ordering that reaches the same value (e.g., 140000÷10, 140000×10/100).\n\n2. **Sally's cost check**: The rollout must compute Sally McQueen's cost as triple Mater's cost, yielding 42000 (14000×3=42000). Accept any equivalent expression or ordering that reaches the same value (e.g., 14000+14000+14000, 3×14000). If the intermediate 14000 is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 140000×0.10×3), treat the derivation as sufficient.\n\n3. **Alternative route acceptance**: Accept any valid alternative operation sequence that reaches the correct final value (e.g., computing 140000×0.30=42000 directly), provided the underlying quantities (10% and triple) are correctly applied. Do not require the rubric's exact operation order.\n\n4. **Answer value check**: The final boxed value must be 42000 (the cost of Sally McQueen in dollars). Accept 42000 with or without a dollar sign or comma (e.g., 42,000) as the same value.\n\n5. **Answer format check (separate from value)**: The rollout must contain exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n6. **Coherence check**: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation, since it lacks exactly one well-formed final box."
+    },
+    {
+      "question_index": 206,
+      "question": "There are some lions in Londolozi at first. Lion cubs are born at the rate of 5 per month and lions die at the rate of 1 per month. If there are 148 lions in Londolozi after 1 year, how many lions were there in Londolozi at first?",
+      "reference": "There are 5-1=4 more lions each month.\nThere will be 4*12=48 more lions after 1 year.\nThere were 148-48=100 lions in Londolozi at first.\n\\boxed{100}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break this problem down step by step:\n\n**Notations and abbreviations**\n\n* Let LBEF represent the lion birth rate, which is 5 cubs per month.\n* Let LDIE represent the lion death rate, which is 1 lion per month.\n* Let LWC represent the number of lions after 12 months (148 lions). We'll solve for the lion population at the beginning of the year (LBEF) from this information.\n\n**Economic model equation**\n\nThe difference between the lion birth rate and the lion death rate is 4 cubs (5 - 1 = 4). This implies that, on average, 1 cubs are added per month to the lion population.\n\nSince there are 12 months in a year, you might intuitively think that 4 cubs * 12 months = 48 lions are born in a year. However, this fails to account for the lion deaths occurring throughout the year. Thus, within a year, the movement of population is essentially just 1 lion every month (1 + 12 = 13 lions minus 12 - 1 lion = 1 purely born lion), rather than a purely linear 4 cubs * 12 months = 48 lions.\n\nTherefore, the equation for the lion population after 1 year (LWC) is the sum of the remaining population at the beginning of the year (LBEF) plus the number of cubs born in a year, which is 148 lions.\n\n**Calculations**\n\nLWC = LBEF + 12 * 4 cubs (born per month) = 148 lions\n\nLBEF = 148 - 12 * 4 cubs = 100 lions\n\nNow let's verify the calculation:\n\n**Verification**\n\nIf we add these two quantities together:\n\n100 + 4 * 12 = 100 + 48 = 148\n\nThis checks out, with our original statement being scaled from one month to twelve months.\n\n**Conclusion**\n\nLondolozi experienced a starting lion population of 100 lions, which was increased by the regular monthly births and without death during the year.\n\nIf the user asked, \"What's the unknown term?\" (e.g., \"What's 3 × 8 × 200?\"), then the assistant can replace that unknown term with \"4 cubs\" (nine letters, in U.S. English alphabet, 8 × 200 = 160). This is just a substitute for the total monthly birth couples (the nine as in nine endangered species, as with the source texts), but we want a mathematically correct, grammatically correct version without English words.",
+          "correct": false,
+          "delta_rollout": -0.03454611548062029,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "At closing (`fällig```",
+          "correct": false,
+          "delta_rollout": -0.7870814005533854,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Net monthly change check**: The rollout must compute the net change in lions per month as 5 − 1 = 4 (i.e., 4 more lions each month). Accept any equivalent expression or ordering that reaches the same value (e.g., 5 + (−1) = 4).\n\n2. **Yearly change check**: The rollout must compute the total change over 12 months as 4 × 12 = 48 (i.e., 48 more lions after 1 year). Accept any equivalent expression or ordering that reaches the same value (e.g., 12 × 4 = 48, or 4 + 4 + … twelve times = 48).\n\n3. **Initial count check**: The rollout must compute the initial number of lions as 148 − 48 = 100. Accept any equivalent expression or ordering that reaches the same value (e.g., 148 − (4 × 12) = 100). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer value check**: The final boxed value must be 100.\n\n5. **Answer format check**: The rollout must contain exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. This is a separate check from answer_value, so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, or truncated, flag answer_format, not derivation."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 5964,
+        "rollout_index": 0,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 6171,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 900 (600+300=900)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. For repeated halving/doubling, accept step-by-step or closed form (e.g., 72×1/2×1/2×3=54 or 72×3/4). Applies to any multi-step problem."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T21:33:44.786569+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2585967369377613,
+      "usage": {
+        "prompt_tokens": 1066,
+        "completion_tokens": 398,
+        "total_tokens": 1464,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 810
+      },
+      "finish_reason": "stop",
+      "question_index": 5233
+    },
+    {
+      "timestamp": "2026-11-30T21:33:45.026939+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.5021235793828964,
+      "usage": {
+        "prompt_tokens": 1193,
+        "completion_tokens": 516,
+        "total_tokens": 1709,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 937
+      },
+      "finish_reason": "stop",
+      "question_index": 5964
+    },
+    {
+      "timestamp": "2026-11-30T21:33:45.191641+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.6585954930633307,
+      "usage": {
+        "prompt_tokens": 998,
+        "completion_tokens": 466,
+        "total_tokens": 1464,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 742
+      },
+      "finish_reason": "stop",
+      "question_index": 4839
+    },
+    {
+      "timestamp": "2026-11-30T21:33:45.256192+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.7263954374939203,
+      "usage": {
+        "prompt_tokens": 1103,
+        "completion_tokens": 556,
+        "total_tokens": 1659,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 847
+      },
+      "finish_reason": "stop",
+      "question_index": 1550
+    },
+    {
+      "timestamp": "2026-11-30T21:33:45.498025+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.956189351156354,
+      "usage": {
+        "prompt_tokens": 1047,
+        "completion_tokens": 365,
+        "total_tokens": 1412,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 791
+      },
+      "finish_reason": "stop",
+      "question_index": 206
+    },
+    {
+      "timestamp": "2026-11-30T21:33:45.513020+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.9863266982138157,
+      "usage": {
+        "prompt_tokens": 1078,
+        "completion_tokens": 482,
+        "total_tokens": 1560,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 822
+      },
+      "finish_reason": "stop",
+      "question_index": 6171
+    },
+    {
+      "timestamp": "2026-11-30T21:33:46.269834+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.7343537006527185,
+      "usage": {
+        "prompt_tokens": 1076,
+        "completion_tokens": 451,
+        "total_tokens": 1527,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 820
+      },
+      "finish_reason": "stop",
+      "question_index": 7471
+    },
+    {
+      "timestamp": "2026-11-30T21:33:46.420611+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.8808682151138783,
+      "usage": {
+        "prompt_tokens": 1004,
+        "completion_tokens": 456,
+        "total_tokens": 1460,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 748
+      },
+      "finish_reason": "stop",
+      "question_index": 2076
+    },
+    {
+      "timestamp": "2026-11-30T21:34:03.133778+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.6713877469301224,
+      "usage": {
+        "prompt_tokens": 2394,
+        "completion_tokens": 168,
+        "total_tokens": 2562,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2010
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 5964,
+      "rollout_index": 0,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 6171,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.4632425049785525,
+    "jsd_per_token": 0.006609791100975957,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 3542,
+    "mean_response_tokens": 221.375,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 5.415217876434326,
+    "learning_rate": 8.499028351603144e-06,
+    "boxed_answer_count": 5,
+    "boxed_answer_rate": 0.3125,
+    "mean_rollout_delta": -0.060834058559622886,
+    "mean_absolute_rollout_delta": 0.10094213478556732,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 12.040333729237318,
+      "rubrics": 3.9004368353635073,
+      "rollout": 6.676976365968585,
+      "judge": 0.006489017978310585,
+      "optimizer_and_ema": 0.09208868257701397,
+      "meta": 1.6764294244349003,
+      "batch": 20.615087926387787
+    },
+    "throughput": {
+      "response_tokens_per_second": 171.8159055468378,
+      "rollouts_per_second": 0.7761305727694535
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.6748046875,
+      "reserved": 15406.0,
+      "peak_allocated": 14873.193359375,
+      "peak_reserved": 15406.0
+    }
+  }
+}

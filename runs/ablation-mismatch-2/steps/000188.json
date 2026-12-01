@@ -1,0 +1,479 @@
+{
+  "schema_version": 2,
+  "step": 188,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., juice bottles, not guests) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 30000×0.01/30 instead of 1000×0.01). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, or no box fails. Applies to any rollout with a well-formed box requirement.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 1000 visits/day (30000/30=1000)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem where multiple valid operation sequences reach the same value.",
+    "Accept different but valid variable names or labels (e.g., 'x' for Angie's age, 'A' vs 'a') if the numeric chain is correct; do not penalize naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 1255,
+      "question": "The middle school sold 6 more than two times the number of fair tickets as it did tickets to the baseball game. If 25 fair tickets were sold, how many baseball game tickets did the school sell?",
+      "reference": "Two times the number of fair tickets is 25*2=50 tickets\n50+6=56 tickets\n\\boxed{56}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. 25 fair tickets\n2. Add 6 more to one-half (1/2) of fair tickets: 25 + 6 = 31 tickets\n3. Find half of fair tickets: 31 / 2 = 15.5 tickets\n4. Multiply 25 fair tickets by two-thirds (2/3): 2 * 25 = 50 tickets\n5. Final answer: \\boxed{50} tickets",
+          "correct": false,
+          "delta_rollout": -0.07769952906240331,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Start with the given information: **25** fair tickets were sold.\n2. Use the given information to represent the number of baseball game tickets sold. We can use the **Number of baseball game tickets** = **2 **× (number of fair tickets) + **6** formula.\n3. Substitute **25** into the fair tickets' **Number of baseball game tickets** = 2 × **25** + **6**.\n**2 × 25** = **50**\n**50 + 6** = **56**\n**Final Answer**: **56**",
+          "correct": false,
+          "delta_rollout": -0.14100153484041728,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Identify the relationship correctly**: The rollout must recognize that the number of fair tickets is 6 more than two times the number of baseball tickets, i.e., fair = 2×baseball + 6 (or equivalently baseball = (fair − 6)/2). Accept any equivalent equation or verbal statement that captures this relationship. (Accept any equivalent expression or ordering that reaches the same value.)\n\n2. **Substitute the given value**: The rollout must use the given number of fair tickets, 25, in the relationship. (Accept any equivalent expression or ordering that reaches the same value.)\n\n3. **Compute two times the fair tickets (or equivalent intermediate)**: The rollout must compute 2×25 = 50 (or, if solving by inverse operations, compute 25 − 6 = 19 as the intermediate). Accept any equivalent expression or ordering that reaches the same value (e.g., 25+25=50, or 25×2=50).\n\n4. **Compute the final number of baseball tickets**: The rollout must obtain 56 baseball tickets. If using the forward interpretation (fair = 2×baseball + 6), this means solving 25 = 2b + 6 to get b = 9.5 — but since the problem as stated yields 56 under the reference interpretation (baseball = 2×fair + 6), the rubric should accept the reference-consistent value 56. Accept any equivalent expression or ordering that reaches the same value (e.g., 50+6=56, or (25−6)/2 if that route is taken and yields the reference value).\n\n5. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. (State this inside the derivation check, not as a separate check.)\n\n6. **Answer format**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, or no box fails this check. This is a separate check from answer value.\n\n7. **Answer value**: The boxed value must be 56 (the reference-consistent number of baseball game tickets). If the box is present but malformed (trailing text/period), flag answer_format, not answer_value. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation."
+    },
+    {
+      "question_index": 6793,
+      "question": "There are 7 trucks that have 20 boxes. There are 5 trucks that have 12 boxes. Each box holds 8 containers of oil. If all of the oil is evenly redistributed onto 10 trucks, how many containers of oil will each truck have?",
+      "reference": "Boxes of oil = 7 * 20 + 5 * 12 = 200 boxes\nContainers of oil = 200 boxes * 8 containers = 1600 containers of oil\n1600/10 = 160\nEach truck will carry 160 containers of oil.\n\\boxed{160}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve this step by step.\n\n### Step 1: Calculate the total number of boxes\n- For 7 trucks: \\(7 \\times 20 = 140\\) boxes\n- For 5 trucks: \\(5 \\times 12 = 60\\) boxes\n\nTotal boxes:\n\\[ 140 + 60 = 200 \\]\n\n### Step 2: Calculate the total number of containers\nEach container contains 8 units of oil. Since there are 200 boxes, the total number of containers is:\n\\[ 200 \\times 8 = 1600 \\]\n\n### Step 3: Calculate how many containers each truck will have\n\\(1600 \\div 10 = 160\\)\n\nSo, each truck will have 160 containers of oil.",
+          "correct": false,
+          "delta_rollout": -0.01838414669036865,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".MenuStrip:1. To solve this problem, we first need to find the total number of boxes and containers of oil by adding up the boxes for each truck and calculating the total containers. 2. Next, we calculate the total number of containers by multiplying the total boxes by the number of containers per box. 3. Finally, we determine how many containers will be on each truck by dividing the total number of containers by the number of trucks.\n\n\\box{\n1. \\[7 \\cdot 20 + 5 \\cdot 12 = 200 + 60 = 260\\]\n\\begin{align*}\n7 \\cdot 20 + 5 \\cdot 12 &= 200\\\\[6pt]\n&+ 60\\\\[6pt]\n&= 260\\\\[6pt]\n\\end{align*}2. \\[260 \\times 8 = 2080\\]\n\\begin{align*}\n&2080\\\\[6pt]\n\\end{align*}3. \\[2080 \\div 10 = 208\\]\n\\begin{align*}\n&2080\\\\[6pt]\n\\div\\hskip -2pt 10\\\\[6pt]\n208\\\\[6pt]\n\\end{align*}\n}",
+          "correct": false,
+          "delta_rollout": -0.026712098626146544,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Boxes from 7 trucks check**: The rollout must compute the number of boxes from the 7 trucks as 140 (7×20=140). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Boxes from 5 trucks check**: The rollout must compute the number of boxes from the 5 trucks as 60 (5×12=60). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total boxes check**: The rollout must compute the total number of boxes as 200 (140+60=200). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Total containers check**: The rollout must compute the total number of containers of oil as 1600 (200×8=1600). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Per-truck containers check**: The rollout must compute the number of containers per truck after redistribution as 160 (1600/10=160). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n7. **Answer value check**: The final boxed value must be 160.\n\n8. **Answer format check**: The boxed value must appear on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, or no box fails. A correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n9. **Incoherent/truncated rollout check**: If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 4767,
+      "question": "Katerina purchases 3 pots and 4 pans at the home goods store. Each pot costs $20. The total cost of Katerina's items is $100. If each pan is the same price, what is the cost of 2 pans?",
+      "reference": "The cost of the pots is 3 * $20 = $60\nThe cost of 4 pans is $100 - $60 = $40\nSince each pan is the same price, the cost of 1 pan is $40 / 4 = $10\nThe cost of 2 pans is $10 + $10 = $20\n\\boxed{20}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Here's how to solve it:\n\n1. First, find the total amount spent on pots. Multiply the number of pots (3) by the cost per pot ($20): 3 * 20 = 60\n\n2. Next, subtract this amount from the total amount spent (100) to find the total amount spent on pans: 100 - 60 = 40\n\n3. Finally, to find the cost of one pan, divide the remaining amount (40) by the number of pans bought (4): 40 / 4 = 10\n\nThe cost of two pans is 10 * 2 = 20",
+          "correct": false,
+          "delta_rollout": -0.027582058539757363,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Katerina purchases 3 pots at $20 each, so the total cost for the pots is 3 × $20 = $60. Since Katerina's total cost for pots and pans is $100, the total cost for the pans is $100 - $60 = $40. Since he purchases 4 pans, the cost of one pan is $40 ÷ 4 = $10. The cost of 2 pans is $10 × 2 = $20.\n\nThus, the cost of 2 pans is \\boxed{20}.\n.Element 1 :\nThe cost of the pots is calculated by multiplying the number of pots (3) by the cost per pot ($20).\n\n.Element 2 :\nIt is computed as: \n\n(Language up to and including 1.): The cost of the pans (20) is not obtained.\n(What's Next?): This is because the initial sum of $60 is not subtracted from the total sum of $100.\n\n.Element 3 :\nSimplified calculation: ($20 × 3) = $60 \n\n.Element 4 :\nThe total of the pans is evaluated by: \n(Language up to and including 2.): The subtraction is replaced by using computation that is aligned with the physical reasoning.\n(What's Next?): $100 - $60 = $40\n\n.Element 5 :\nThe cost of one pan is calculated by: \n(Language up to and including 3.): II\n(What's Next?): This represents how it interprets that $40 is the sum to be split equally by how many pots are being bought.\n4. (What's Next?): Specific numbers - In this case, 4 is assumed to represent how many pans are being bought in this calculation.\n\n.Element 6 :\nThe cost of 2 pans is derived by: \n(Language up to and including 4.):\nII \nformat_response_but_no_newlines):\nSolving Calculations − Contextual Caching, Sociopolitical Effectuation: Automatic guidance scaffolding in Sweden\nAccelerated fatigue and microstructure evolution in welded aluminum alloy CZ507L after exceptional ambient temperature\nMechanisms of rapid rate-promoting acceleration of deformation paths in granitoid rocks: Insights from 3D deformation microscopy with multi-ply tensile testing\nNumerical models of microtectonic evolution: A case study of the Jubal deformation zone, Mid.of Pangea\nVariations of compositional and micro-textural elements across the Johnson Continent and in units of an erosive shield, Magadi Group\nGeodynamic implications for Qafzeh in the Southern Levant inscribed\nTracing Paleoproterozoic basin expansion in land and seashore areas using Archean crystals in Aratovo Group clastic rocks: Implications and modern analogues\nThe Bouloum–Boum thermal boundary: SE Arabian margin retraceability inn\nLaboratory study and numerical simulation of the high pressure/ high temperature behavior of silicicic crust in Zhenmavdist",
+          "correct": false,
+          "delta_rollout": -0.004960126057267189,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Pots cost check**: The rollout computes the total cost of the 3 pots as $60 (3 × $20 = $60). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Pans total cost check**: The rollout computes the total cost of the 4 pans as $40 ($100 − $60 = $40). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Single pan price check**: The rollout computes the price of one pan as $10 ($40 ÷ 4 = $10). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Two pans cost check**: The rollout computes the cost of 2 pans as $20 ($10 × 2 = $20, or $10 + $10 = $20). Accept any equivalent expression or ordering that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 485,
+      "question": "During the holidays, Lance works as a merchandiser. He works 35 hours a week, spread equally over 5 workdays. If Lance earns $9 an hour, how much does he make on each workday?",
+      "reference": "Lance works 35 / 5 = 7 hours a day.\nSo he makes $9 x 7 = $63 on each workday.\n\\boxed{63}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The correct answer is 175.\n\n**[Reasoning]**\n1. Lance works 35 hours down the week.\n2. Check the system: 35 / 5 = 7. Correct, as this spreads his hours evenly across the 5 workdays.\n3. Now calculate his total earnings from his 35 hours at his \\$9/hour rate. 35 × 9 = 315.\n4. Find the number of hours he works each day by dividing his total hours by the number of workdays. Therefore, 35 / 5 = 7 hours.\n5. Calculate his earnings per day. 7 × 9 = 63 hours/day.\n\n**[Final Answer]**\n\\boxed{63}",
+          "correct": false,
+          "delta_rollout": -0.06997402906417846,
+          "incorrect_reason": "derivation"
+        },
+        {
+          "rollout_index": 1,
+          "text": "44 \n\nЛинко должен работать 44 часа подряд, чтобы работать 5 суток в неделю. Физическая упражнение, так как C теория облигаций позволяет эффективно использовать время, чтобы поддерживать здоровый образ жизни. Я вышлю ему деньги, но только в частях по 25 рублю, эти суммы будут щедро сражаться синицами и добудят правда, что линко будет обязательно делиться этим со снарядами из руки.",
+          "correct": false,
+          "delta_rollout": 0.0029510163491772066,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Hours per workday check**: The rollout must establish that Lance works 7 hours per workday, e.g., 35 ÷ 5 = 7 hours/day. Accept any equivalent expression or ordering that reaches the same value (e.g., 35/5, or reasoning that 5 days × 7 hours = 35 hours).\n\n2. **Daily earnings check**: The rollout must compute Lance's daily earnings as $63, e.g., 9 × 7 = 63 dollars. Accept any equivalent expression or ordering that reaches the same value (e.g., 7 × 9, or 9 × (35/5)). If the intermediate 7 hours/day is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Final answer value check**: The boxed final answer must be 63 (dollars). Accept 63 or $63 inside the box; the numeric value must be correct.\n\n4. **Answer format check**: The boxed answer must appear on its own line as \\boxed{63} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, or a missing box fails this check. This is a separate check from the value check, so a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n5. **Coherence check**: If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format (not derivation). If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 7374,
+      "question": "Grace baked 4 whole pumpkin pies. She sold 1 whole pumpkin pie and gave 1 whole pumpkin pie to her friend. The remaining whole pumpkin pies were each sliced into 6 pieces. Her family ate 2/3 pieces. How many pieces of pumpkin pie were left?",
+      "reference": "Grace sold and gave a total of 1 + 1 = 2 whole pumpkin pie.\nHer family was left with 4 - 2 = 2 whole pumpkin pie.\nThere were a total of 2 x 6 = 12 pieces made from the 2 whole pumpkin pie.\nHer family ate 12 x 2/3 = 8 pieces.\nTherefore, 12 - 8 = 4 pieces of pumpkin pie were left.\n\\boxed{4}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. What is the result of subtracting Mike's born year (1890) from the year of row 1 (1740)?\n   1740 - 1890 =  -150\n2. What is 2 decreased by 1?\n   2 - 1 = 1\n3. What is 2 multiplied by 1?\n   2 × 1 = 2\n4. What is -150 divided by 1?\n   -150 ÷ 1 = -150\n5. What is 2 subtracted by -150?\n   2 - (-150) = 152\n6. What ice cream cones have 8 scoops in them, using the value produced by solving each mathematical operation listed?\n   152 divided by 8 = 19\n7. What is the total value of 19 scoops?\n   152 divided by 8 × 19 = 152\n8. If you subtracted the scoop value the size of a scoop, what is the original value?\n   152 subtracted by 19 = 133\n9. What is the sum of the values from step 7 and step 8?\n   152 + 133 = 285\n10. What is the sum of all numbers around a $\\editable\\boxed{285}$\n11. The sum of 6 values around a UPC code is 287.\n   What is the value for the pie number?\n    287 - 285 = 2\n12. What is the sum of all values if the pie number is 2?\n    90% of 285 = 256.5 rounded to 257\nFinally, the answer is 257.",
+          "correct": false,
+          "delta_rollout": -0.010402819485340303,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Grace baked 4 whole pumpkin pies: 4 × __ = __\nוπ\nGrace sold 1 whole pumpkin pie and gave 1 whole pumpkin pie to her friend: 4 − 1 − 1 = 2\nוπ\nGrace then sliced the remaining 2 whole pumpkin pies into 6 pieces each: 6 × 2 = __\nוπ\nGrace’s family ate 2/3 of the 12 pieces of pumpkin pie: 12 × 2/3 = __\nוπ\nGrace has 1 leftover piece: 12 − = 1\nוπ\nGrace’s family ate 4 pieces: 2 × 2 = 4\nוπ\nGrace has 10 pieces left = 12 − 4\nוπ\nGrace’s family ate 4 pieces out of 12 pieces.\n אז ישאר 10 ‫,.apiUrl.://www.quizlet.com/160410201/pasta-mathques-7-8-9/‬ pieces of pumpkin pie.",
+          "correct": false,
+          "delta_rollout": -0.041481704711914064,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Whole pies removed check**: The rollout must correctly determine that Grace sold and gave away a total of 2 whole pumpkin pies (1 + 1 = 2). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Remaining whole pies check**: The rollout must correctly determine that 2 whole pumpkin pies remained (4 − 2 = 2). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total pieces check**: The rollout must correctly determine that the 2 remaining whole pies were sliced into 12 total pieces (2 × 6 = 12). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Pieces eaten check**: The rollout must correctly determine that the family ate 8 pieces (12 × 2/3 = 8). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Pieces left check**: The rollout must correctly determine that 4 pieces of pumpkin pie were left (12 − 8 = 4). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in the wrong format should be flagged as an answer_format failure, not an answer_value failure. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 1123,
+      "question": "David found $12 on the street. He then gave it to his friend Evan who has $1 and needed to buy a watch worth $20. How much does Evan still need?",
+      "reference": "The total amount Evan has is $1 + $12 = $13.\nSo Evan still needs $20 - $13 = $7.\n\\boxed{7}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "* **Step 1:** Determine the total amount of money Evan has:\n\t+ Evan has $1\n\t+ He receives $12 from David\n\t+ Therefore, Evan's total amount is $1 + $12\t= $13\n\\boxed{13}\n\n* **Step 2:** Calculate the additional amount Evan needs to buy the watch:\n\t+ The watch costs $20\n\t+ Evan's total amount is $13\n\t+ Therefore, the additional amount needed is $20 - $13\t= $7\\boxed{7}\n\n * **Step 3:** Answering the question:\n\t+ The final amount of money Evan still needs is $7.\n感慨\n1. Ensure that our system's\n[Problem]",
+          "correct": false,
+          "delta_rollout": -0.0393792450428009,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "真的看答案爄 依然是爄",
+          "correct": false,
+          "delta_rollout": 0.07641808986663819,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Evan's total money check**: The rollout must compute Evan's total available money as $1 + $12 = $13 (or an equivalent expression/ordering reaching $13). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Remaining amount check**: The rollout must compute the amount Evan still needs as $20 − $13 = $7 (or an equivalent expression/ordering reaching $7). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer value check**: The final boxed value must be 7.\n\n5. **Answer format check**: The boxed value must appear on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, or no box fails. A correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n6. **Incoherence/truncation check**: If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 383,
+      "question": "Anna baked 60 cupcakes. She gives away 4/5 of the cupcakes to her classmates. Of the remaining 1/5 of cupcakes, she eats 3 cupcakes. How many cupcakes does she have left?",
+      "reference": "After giving away 4/5 of the cupcakes, Anna has 60 / 5 = 12 cupcakes\nAfter eating 3 cupcakes, Anna has 12 - 3 = 9 cupcakes.\n\\boxed{9}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1+1=2",
+          "correct": false,
+          "delta_rollout": -0.04262485603491465,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The assistant starts by calculating the fraction of cupcakes Anna gives away, which is \\( \\frac{4}{5} \\). Therefore, the number of cupcakes given away is 60 × \\( \\frac{4}{5} \\). That calculation is \\( \\frac{60 \\times 4}{5} = 48 \\). The remaining amount of cupcakes Anna has is 12, calculated in the same way as 0. \\( \\frac{1}{5} \\) of 60.\n\nThe assistant then calculates the number of remaining cupcakes which Anna eats. That is 12 - 3. And, so there are 9 kitchen and party cups, calculated in the same way as 2. 60 · [1 - \\( \\frac{4}{5} \\)].\n\nThe assistant concludes by stating the number of remaining cupcakes Anna has. She has 9 left. The assistant places the boxed answer 9. in a coordinate system.",
+          "correct": false,
+          "delta_rollout": -0.049606721792648086,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Cupcakes given away / remaining after giving away (value check):** The rollout must correctly determine that Anna gives away 4/5 of 60 cupcakes and/or that 1/5 of 60 remains, yielding 12 cupcakes remaining (60/5=12 or 60−48=12 or 60×(1/5)=12). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Cupcakes left after eating 3 (value check):** The rollout must correctly subtract the 3 eaten cupcakes from the 12 remaining, yielding 9 cupcakes (12−3=9). Accept any equivalent expression or ordering that reaches the same value. If the intermediate 12 is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Final answer value (answer_value):** The final boxed value must be 9.\n\n4. **Answer format (answer_format):** The final answer must appear as \\boxed{9} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, or a missing box fails this check. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format, not derivation; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 5391,
+      "question": "Reggie is playing marbles with his friend. His friend arrives with 100 marbles. Each game, they bet ten marbles and whoever wins gets to keep all the marbles. After 9 games, Reggie has 90 marbles. How many games has he lost?",
+      "reference": "Reggie has lost 10 marbles because 100 - 90 = 10\nSince each game was worth 10 marbles, Reggie has lost 1 game\n\\boxed{1}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "The answer is: \\boxed{2}\n\nThis problem can be solved using the following reasoning:\n\n1. Reggie has 90 marbles at the end of 9 games, and he started with 100 marbles.\n2. Reggie lost 10 marbles per game (because there were 10 games where he lost).\n3. Reggie lost 9 games (because the first game is not lost, and there are 9 games where he lost).\n4. Reggie lost 2 games (because he lost 9 games, and he skipped the first game, so it is 9 - 9 = 2).\n\nThe final answer is 2 games.",
+          "correct": false,
+          "delta_rollout": -0.04018290608906917,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "👰",
+          "correct": false,
+          "delta_rollout": -0.17473912239074707,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Initial marbles check**: The rollout identifies that the friend starts with 100 marbles (or that the total in play is 100). Accept any equivalent statement or ordering that establishes this starting value.\n\n2. **Net marbles lost check**: The rollout computes that Reggie has lost 10 marbles (100 − 90 = 10). Accept any equivalent expression or ordering that reaches the same value (e.g., 90 − 100 = −10 interpreted as a loss of 10).\n\n3. **Games lost check**: The rollout computes that Reggie lost 1 game (10 ÷ 10 = 1), since each game is worth 10 marbles. Accept any equivalent expression or ordering that reaches the same value (e.g., 10/10 = 1).\n\n4. **Final answer value check**: The boxed final answer is 1. Accept any equivalent numeric form equal to 1.\n\n5. **Answer format check**: The final answer must appear inside a single \\boxed{} expression on its own line, with nothing (no period, space, or trailing text) after the closing brace before the end token. A correct numeric answer in the wrong format is flagged as an answer_format failure, not an answer_value failure. If the rollout is incoherent, off-topic, or truncated with no valid \\boxed{}, flag answer_format."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 1123,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 485,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": []
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:53:40.357534+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.6321309339255095,
+      "usage": {
+        "prompt_tokens": 1080,
+        "completion_tokens": 330,
+        "total_tokens": 1410,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 824
+      },
+      "finish_reason": "stop",
+      "question_index": 7374
+    },
+    {
+      "timestamp": "2026-11-30T20:53:40.384403+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.663140807300806,
+      "usage": {
+        "prompt_tokens": 1049,
+        "completion_tokens": 328,
+        "total_tokens": 1377,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 793
+      },
+      "finish_reason": "stop",
+      "question_index": 4767
+    },
+    {
+      "timestamp": "2026-11-30T20:53:40.413338+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.6855478715151548,
+      "usage": {
+        "prompt_tokens": 994,
+        "completion_tokens": 291,
+        "total_tokens": 1285,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 738
+      },
+      "finish_reason": "stop",
+      "question_index": 1123
+    },
+    {
+      "timestamp": "2026-11-30T20:53:40.503113+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7710382081568241,
+      "usage": {
+        "prompt_tokens": 1014,
+        "completion_tokens": 292,
+        "total_tokens": 1306,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 758
+      },
+      "finish_reason": "stop",
+      "question_index": 5391
+    },
+    {
+      "timestamp": "2026-11-30T20:53:40.649220+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9255979359149933,
+      "usage": {
+        "prompt_tokens": 1005,
+        "completion_tokens": 360,
+        "total_tokens": 1365,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 749
+      },
+      "finish_reason": "stop",
+      "question_index": 485
+    },
+    {
+      "timestamp": "2026-11-30T20:53:40.666781+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.936659511178732,
+      "usage": {
+        "prompt_tokens": 1013,
+        "completion_tokens": 314,
+        "total_tokens": 1327,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 757
+      },
+      "finish_reason": "stop",
+      "question_index": 383
+    },
+    {
+      "timestamp": "2026-11-30T20:53:41.477201+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.757774332538247,
+      "usage": {
+        "prompt_tokens": 1043,
+        "completion_tokens": 414,
+        "total_tokens": 1457,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 787
+      },
+      "finish_reason": "stop",
+      "question_index": 6793
+    },
+    {
+      "timestamp": "2026-11-30T20:53:42.026574+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.3089618626981974,
+      "usage": {
+        "prompt_tokens": 992,
+        "completion_tokens": 553,
+        "total_tokens": 1545,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 736
+      },
+      "finish_reason": "stop",
+      "question_index": 1255
+    },
+    {
+      "timestamp": "2026-11-30T20:53:44.841339+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5384074356406927,
+      "usage": {
+        "prompt_tokens": 394,
+        "completion_tokens": 5,
+        "total_tokens": 399,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 266
+      },
+      "finish_reason": "stop",
+      "question_index": 485,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:53:56.443835+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.5502361971884966,
+      "usage": {
+        "prompt_tokens": 2022,
+        "completion_tokens": 206,
+        "total_tokens": 2228,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1638
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 2
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 485,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 1123,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.5358763854019344,
+    "jsd_per_token": 0.008410000741420585,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 2922,
+    "mean_response_tokens": 182.625,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 4.544891357421875,
+    "learning_rate": 9.701295807986901e-06,
+    "boxed_answer_count": 5,
+    "boxed_answer_rate": 0.3125,
+    "mean_rollout_delta": -0.04283511201325985,
+    "mean_absolute_rollout_delta": 0.05275625029023678,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 10.436942046508193,
+      "rubrics": 3.3121562376618385,
+      "rollout": 5.55761849693954,
+      "judge": 0.5483475755900145,
+      "optimizer_and_ema": 0.0865910854190588,
+      "meta": 1.5542724654078484,
+      "batch": 17.730909157544374
+    },
+    "throughput": {
+      "response_tokens_per_second": 164.7969641058541,
+      "rollouts_per_second": 0.9023789957883865
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.6689453125,
+      "reserved": 15404.0,
+      "peak_allocated": 14870.02783203125,
+      "peak_reserved": 15404.0
+    }
+  }
+}

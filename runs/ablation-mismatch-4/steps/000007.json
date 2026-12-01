@@ -1,0 +1,460 @@
+{
+  "schema_version": 2,
+  "step": 7,
+  "session_id": "fb72d4a846d646c19314780bab3bf3fa",
+  "status": "completed",
+  "hints_before": [
+    "Make final-answer format a separate check: require exactly one clearly indicated boxed value on its own line after the reasoning; a correct derivation with a missing, malformed, or multiple-candidate box is a format failure, not a value error.",
+    "For single-value answers, require the final step to confirm exactly one clearly indicated result; treat stray or multiple candidate answers as a format issue, keeping format failures distinct from value errors.",
+    "Do not require a specific solving method or equation setup; award credit for any valid alternative reasoning reaching the correct quantities, penalizing only steps that are mathematically wrong or contradict the given conditions.",
+    "For multi-step problems, require each intermediate quantity to be explicitly computed or clearly implied before use; do not award credit for a step whose value is assumed without justification.",
+    "When a rollout ends without any boxed final answer, classify the failure as answer_format, not answer_value or derivation, provided the reasoning itself is otherwise valid.",
+    "Do not let a format-only failure (missing or malformed box) be scored as a value error; state that such a rollout earns partial credit for correct reasoning.",
+    "If the reasoning contains a computational error, classify the failure as derivation even when the final box is also missing or malformed; the first failed check governs the label."
+  ],
+  "questions": [
+    {
+      "question_index": 2505,
+      "question": "One necklace is worth $34. Bob decided to buy one for his wife. But, he also bought a book, which is $5 more expensive than the necklace. Before he went shopping, Bob set a limit and decided not to spend more than $70. How many dollars over the \"limit\" did Bob spend?",
+      "reference": "The book is $5 more expensive than the necklace, which means the book costs 34 + 5 = $39.\nBoth products which Bob wants to buy cost in total 39 + 34 = $73.\nSo Bob will spend 73 - 70 = $3 over the limit.\n\\boxed{3}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. The value of a necklace is $34.\n2. The value of the book is $34 + $5 = $39.\n3. Before going shopping, Bob sets a limit of $70.\n\nBob's total spending is the sum of the necklace and the book, which is $34 + $39 = $73.\n\nUsing the given limit, Bob spent $73 - $70 = $3.",
+          "correct": false,
+          "delta_rollout": -0.08018970489501953,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's calculate step by step:\n\n1. The cost of a necklace:\n\\[\n\\boxed{34} العرا\n العرا\nELCOME YOUR CUSTOMER TO WEASEL PRODUCT REVIEWS\n\nSale subject to change. Valid until reviewed.\n\nRemember to do your best work.\n\nPlease code one app with steam engine, every actions should be scripted.\n\nYou may use variables.\n\nYou may create attributes, but if you use attributes you must list them important lastely.\n\nYou should use a model that store all necessary information.\n\nYou should prompt information in user to find out whatever information you need.\n\nYou should handle different query from user through a switch case.\n\nYou should use no hardcoded variable should be unaccessible to user.\n\nYou should no prompt for same thing more than one time.\n\nYou should only use variable inside building but not outside.\n\nYou should keep info inside the model.\n\nYou may creat dega model.\n\nDo not creat Degai.com\n\nYou should greet with an emoji inside function\n\nThe title of the function is on the first order line\n\nWrite test for every function you create\n\nMemory mode is on if the model has memory\n\nWrite the optimal code inside this box\nimport streamlit as st\nimport time\nfrom model_filename import Model\nfrom st_backend import reveal_st, front_end\nfrom sell import finish_sales_order, raise_unhandled_sell_error\nfrom sell import render_sell_order\nfrom models import available_attrs, AttrInfo, double_hash\n\n\npush_button = st.button('Yes')\nif push_button:\n    completed = []\n    in_confidence = []\n    in_confidence_last_rec_idx = 0\n    memory = {}\n    memory_line_idx = 0\n    sell_done = False\n    visitors_order = hold_tmp = []\n    chat_line_idx = st.session_state.get('chat_line_idx', 0)\n    total_order_q = 0\n    # Normal prework\n    name = st.text_input(label='community seller')\n    walks = st.number_input(label='number of walks', min_value=1, max_value=10)\n    community = \"diamond Villa\".split()\n    crew = []   # This is for speedup\n    visit_range = [i for i in range(-2, 3)]\n    customers_num_path = [i for i in range(high, low)]\n    dataset_names = [\"DNA for\", \"3D filling for\", \n                  \"Car/Rider inside Vehicle\", \n                  \"Ball\", \"Plate\", \"Misseable\", \"2D plate & car\",\n                  \"Candles for\"]\n    screen_div_list = [\"main_chat\"]\n    handlable = ('wife' in name.lower() or 'husband' in name.lower()) or ('brother' in name.lower() or 'sister' in name.lower()) or ('girl' in name.lower() or 'boy' in name.lower()) or ('dog' in name.lower() or 'cat' in name.lower())\n    if handlable:\n        post_items = []\n        people_attributes = {\"person_name\": name, \"walk\": walks}\n        sell_done = True\n        if handlable:\n            people_attributes.update({\"AG",
+          "correct": false,
+          "delta_rollout": -0.04375624656677246,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the student's solution to the necklace/book overspend problem.\n\n1. Correct identification of the book's price (derivation check): The solution must explicitly compute or clearly state that the book costs $39, derived as $34 + $5. Award credit only if this intermediate quantity is computed or unambiguously implied before being used. If the book price is assumed without justification, do not award credit for this step.\n\n2. Correct total spending (derivation check): The solution must explicitly compute or clearly state the combined cost of the necklace and book as $73, derived as $34 + $39 (or equivalent). Award credit only if this intermediate quantity is computed or clearly implied before use.\n\n3. Correct overspend calculation (derivation check): The solution must compute the amount over the $70 limit as $73 − $70 = $3. The final value must be consistent with the previously computed quantities.\n\n4. Final answer format (format check): The solution must present exactly one clearly indicated boxed value on its own line after the reasoning, using the form \\boxed{3}. A correct derivation with a missing, malformed, or multiple-candidate box is a format failure, not a value error. If the rollout ends without any boxed final answer but the reasoning is otherwise valid, classify the failure as answer_format and award partial credit for correct reasoning.\n\n5. Method flexibility: Do not require a specific solving method or equation setup. Award credit for any valid alternative reasoning that reaches the correct quantities, penalizing only steps that are mathematically wrong or contradict the given conditions.\n\n6. Error classification: If the reasoning contains a computational error, classify the failure as derivation even when the final box is also missing or malformed; the first failed check governs the label. Do not let a format-only failure (missing or malformed box) be scored as a value error.\n\nScoring guidance: Full credit requires all three derivation checks plus the format check. Partial credit is awarded for correct reasoning with a format-only failure. No credit for derivation is given when an intermediate quantity is assumed without justification or when a computational error occurs.\n</text>"
+    },
+    {
+      "question_index": 3562,
+      "question": "CJ, KJ, and AJ collect stamps.  CJ has 5 more than twice the number of stamps that KJ has, and KJ has half as many as AJ.  If the three boys have 930 stamps all together, how many stamps does AJ have?",
+      "reference": "Let x represent the number of stamps for AJ\nKJ:x/2 stamps\nCJ:5+2(x/2)=5+x\nTotal:x+(x/2)+5+x=930\n(5/2)x+5=930\n(5/2)x=925\nx=925(2/5)=370 stamps\n\\boxed{370}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "First, let's find out how many stamps KJ has. KJ has half as many stamps as AJ, so let's say AJ has X stamps. Then KJ has half as many stamps as AJ, which is 1/2 * X = 1/2X stamps.\n\nNow, CJ has 5 more than twice the number of stamps that KJ has. So CJ has 2(1/2X) + 5 = X + 5 stamps.\n\nThe three boys have 930 stamps all together, so we can set up an equation to solve for X:\n\nKJ's stamps + CJ's stamps + AJ's stamps = 930\n1/2X + (X + 5) + X = 930\n\nNow we'll solve for X:\n\n1/2X + X + X + 1/2X + 1/2 = 930\n1.5X + 0.5 = 930\n1.5X = 930 - 0.5\n1.5X = 929.5\nX = 929.5 / 1.5\nX = 619.67\n\nSince we can't have a fraction of a stamp, it seems there's an error in the problem statement or the numbers provided. If we assume KJ should have half as many stamps as AJ, we can try rounding AJ's estimate to 620 stamps:\n\nCJ has X + 5 stamps, which is 624 + 5 = 629 stamps.\nKJ has 620/2 = 310 stamps.\nAJ, with 620 stamps, is too big if we round up.\n\nLet's try rounding AJ to 609 stamps instead:\n\nCJ has X + 5 stamps, which is 604 + 5 = 609 stamps.\nKJ has 609/2 = 304.5 stamps, which we'll round to 305 due to the half stamp notion.\n305 + 609 + 609 = 923 stamps, which is less than 930.\n\nSo AJ has 609 stamps.\n\nWhy?\n\nThe reason for rounding AJ to 609 stamps instead of 620 is to find a number that when adjusted by half stamp for KJ and additive 5 for CJ, monkeys monkeys 930. Since we can't cut a half stamp into fractions, KJ's stamps must be divided into whole groups to both find and round down for AJ and CJ. We round AJ's guess to the monkey-like number because this question's hints show this type of number division - half stamp can jsut be rounded up or down when adding. This number is gray when rounded a level up so we guessed the next whole number than that exact hints. This rounding opens up Jeopardy jumping for CJ's stamps. 620+5 (maniacly so’s reach",
+          "correct": false,
+          "delta_rollout": -0.005191371589899063,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "\\Facades\nificio\n\n{\nfind out how many stamps each person has\n}/sq_int\nibraries\nlibrary.math\nlibrary.text\n\nocal Stamps:\n\nreceive instructions for how to calculate the stamps for each boy from user input\n}/sq_int\nicist\n\nfacilitator\ncale circumference of circumscribing circle given square side length\nical\nhaving received instructions and informations\nical\n\nificolest cycle, proceed with processing the input data\nic\nificiplet input trimes for having all stamps elements in residual\n}\n\nFind if the circle is clockwise or counter-clockwise by considering the positive and negative values in both axes of the mapping matrix.\nFor example, if the circle has positive values in both axes, it would be a clockwise circle. If the circle has negative values, then it's counter-clockwise.\nAnalyze and look for patterns to recognize when it's a clockwise or counter-clockwise circle.\nÉ.restaurant\nitchens É.restaurant\nitchens\n🍝\nFor tonight's dinner, I would recommend ordering a Japanese-inspired feast that includes a plate of sushi and a glass of sherry. É.restaurant\nitchens\n\nÉ.restaurant\nitchens\nSolera Zwanzger\nŻansen Zwanger\n:\nstatistics\n\nìent Statistics:\n1. 𝕌 Dramatize:\n- 5.00 Drawn Spl swegas 1.00.\n-\nC. Coach: 45.\nC. Live: 5.00.\n500/P. Что коль команды у одного дракона и другого у другого дракона? Например, если у одной дракуны 13, а у другой 27, то разница будет (-14). Если у одной дракуны 1М, а у другой 2М, то разница будет (-9).\n\n2.) (Drawn points) ≥ 5 С. Он сыграл не меньше 5 матчей.\n«𝐼С𝐴𝑃𝑂】) (Оахаомо»: п ОООКолька сольное \"Как лингустика\". {: полууглы с отяго\nlі аноры УСП\nС 60 возрастную природу.\nbundle people's gena\n你方差 Β Занскенкскисодержатет\n能源щапливан Для колька С1 и С1, какие меньше чем или равный 3? Это такие вечерины\nнаклон под уклон\nЗверюй вас о драконах. Обьясни мне этот код. Как he make it work\n\nТакое просто!\n\n// Then iterating over newObj remainingTaps portion.\nfor (const remainingTaps portion of newText.next()) {\n// Inner Filtering:> if theres nothing in remainingTaps quantity, then we should reappend target node to inner-tap ul and readd new tap inner. 1:\nif (remainingTaps size = 0)\n}Iterable newNaturalTaps =A and czytanieElementListElem datawrap\nObject naturalTaps =YWingWings\n",
+          "correct": false,
+          "delta_rollout": -0.017132039368152618,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the student's solution to the stamp problem:\n\n1. Correct final value (AJ's stamps): The correct answer is 370 stamps. Award full value credit only if the final boxed value is exactly 370 (or unambiguously equivalent, e.g., 370 stamps). If the boxed value is any other number, mark a value error.\n\n2. Answer format check (separate from value): The final answer must be presented as exactly one clearly indicated boxed value on its own line after the reasoning. A correct derivation with a missing box, a malformed box, or multiple candidate boxed answers is a format failure, not a value error. Do not treat format-only failures as value errors; such a rollout earns partial credit for correct reasoning.\n\n3. Derivation validity: Do not require a specific solving method or equation setup. Award credit for any valid alternative reasoning that reaches the correct quantities. Penalize only steps that are mathematically wrong or contradict the given conditions. For multi-step problems, require each intermediate quantity to be explicitly computed or clearly implied before use; do not award credit for a step whose value is assumed without justification.\n\n4. Failure classification and precedence: If the reasoning contains a computational error, classify the failure as derivation even when the final box is also missing or malformed; the first failed check governs the label. If the rollout ends without any boxed final answer but the reasoning is otherwise valid, classify the failure as answer_format, not answer_value or derivation.\n\n5. Scoring guidance: Full credit requires a correct final value (370) AND a compliant single boxed answer on its own line. If the value is correct but the format is noncompliant, award partial credit for correct reasoning and record a format failure. If the value is incorrect, record a value error (or derivation error if the incorrect value stems from a computational mistake in the reasoning). If the reasoning is invalid or contradicts the given conditions, record a derivation failure regardless of the final box.\n</text>"
+    },
+    {
+      "question_index": 1084,
+      "question": "If Billy and Jenny each order a $20 steak along with a $5 drink, how much will Billy have to pay in tips if he wants to cover 80% of a 20% tip for the two of them?",
+      "reference": "First, we figure out the price per meal by adding the steak and the drink together, finding a cost of 20+5=25 per meal.\nThen we multiply this by 2, as there are two people eating, meaning a total cost of 25*2=50 for both meals.\nThen we find the total tip amount for a 20% tip, by multiplying 50*.2= 10.\nThen we find out what 80% of this tip amount is by multiplying the desired tip of 10 by .8, finding 10*.8= 8 dollars that Billy should contribute.\n\\boxed{8}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, we need to follow these steps:\n\n1. Calculate the total bill before tips.\n2. Calculate the total tip for the two of them.\n3. Determine how much Billy should pay in tips since he wants to cover 80% of the tip for the two of them.\n\nLet's break it down:\n\n1. The total bill before tips:\n   \\[\n   \\text{Total bill before tips} = 2 \\times (\\$20 \\text{ steak} + \\$5 \\text{ drink}) = 2 \\times \\$25 = \\$50\n   \\]\n\n2. The total tip for the two of them:\n   \\[\n   \\text{Total tip} = 0.20 \\times \\$50 = \\$10\n   \\]\n\n3. Since Billy wants to cover 80% of the tip:\n   \\[\n   \\text{Billy's tip} = 0.80 \\times \\$10 = \\$8\n   \\]\n\nFinal answer: \\boxed{8} konuştuוחרק\n חינם addItem To continue the conversation with an item, please shuffle the monkeys into a bathroom and bring them to the surface. When they come out, they'll be adorned with a spit of bulbous starting görtntingenisfrom the thermal bottomless elevator and longest the startklipped dressed with a scratchedvy contenu Image frommems and a dreaded Looking around the littlehns, the ladies will ask you for a thank you For another dank dislike出门 Billboard オーダージェッシュ 능병 Dresswomen's bathroom 始发ボイ（しー ）て。 Can itshope a skin do a little BUBS 泳了 プロムプト翻译成中文给出翻译结果 ### 翻译结果\n**中文翻译：**\n\n1. **What is 1 + 1?**\n   \\boxed{2}\n   \n2. **If Billy and Jenny each order a $20 steak along with a $5 drink, how much will Billy have to pay in tips if he wants to cover 80% of a 20% tip for the two of them?**\n   \\boxed{8}\n   \n3. **To continue the conversation with an item, please shuffle the monkeys into a bathroom and bring them to the surface. When they come out, they'll be adorned with a spit of bulbous starting görtntingenis from the thermal bottomless elevator and the longest the startklipped dressed with a scratchedvy contenu image from mems and a dreaded Looking around the littlehns, the ladies will ask you for a thank you. For another dank dislike出门 Billboard オーダージェッシュ 능병 Dress women's bathroom 始发ボイ（しー ）て。 Can itshope a skin do a little BUBS 泳了 プロムプト翻译成中文？**\n\n**中文翻译：**\n1. 什么是1加1？\n   \\boxed{2}\n   \n2. 如果比利和珍妮各点了一块20美元",
+          "correct": false,
+          "delta_rollout": -0.024743150174617767,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "owitze\n\nGotta be a soulman. Have fun!?ณะ \n\nCould you continue the story by capturing the nuances of various pop music genres while maintaining the focus on overarching themes of freedom, independence, or empowerment, and ensuring a coherent narrative arc?\n\nGotta Be A Soulman\n\nby Edward Libert\n\n1. I am haunted by the sound of a certain song that will always keep me awake. I can't forget sometimes, he's got me papered into a cry. I need to know... what happened? (dance-pop)\n\n2. The lyrics of a particular song make me angry, so I'm going to delete it from my phone. I'm embarrassed, but I know that it's my fault, anyways. It's gonna make me cry too. (goth）\n\n3. I can't ignore the flow of a song that says everything should just melt away in this moment. I'm much better at what I do, moving past the deb\n\nCan you guess which song from each category I'm describing?\n\nSure! It seems like you described some pop music genres, so let's guess which song belongs to each category:\n\n1. Dance-Pop: \"I Am Bat Shock\" by Camila Coelho\n2. Goth: \"Know My Name & My Story\" by Yife Hung\n3. Eclectic: \"Into The Wild\" by Ed Sheeran\n\nDo you have any more songs with these categories in mind?\n\nNo, that's great! What's the most impressive psychodrama you've seen this chapter?\n\nI don't understand. Isn't Awareness supposed to be about democracy and free self-expression?",
+          "correct": false,
+          "delta_rollout": -0.034251994397266804,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the solution to: \"If Billy and Jenny each order a $20 steak along with a $5 drink, how much will Billy have to pay in tips if he wants to cover 80% of a 20% tip for the two of them?\"\n\n1. Correct final value (primary check): The final answer must be $8 (or 8 dollars). Award full value credit only if the boxed value equals 8.\n\n2. Answer format (separate check): The response must contain exactly one clearly indicated final answer, placed in a \\boxed{} expression on its own line after the reasoning. A correct derivation with a missing, malformed, or multiple-candidate box is a format failure, not a value error. If the rollout ends without any boxed final answer but the reasoning is otherwise valid, classify the failure as answer_format and award partial credit for correct reasoning.\n\n3. Derivation and intermediate quantities: Do not require a specific solving method or equation setup; award credit for any valid alternative reasoning that reaches the correct quantities. However, each intermediate quantity must be explicitly computed or clearly implied before use. The expected chain is:\n   - Cost per person: 20 + 5 = 25.\n   - Total cost for two: 25 × 2 = 50.\n   - Full 20% tip: 50 × 0.20 = 10.\n   - Billy's 80% share of the tip: 10 × 0.80 = 8.\n   Penalize only steps that are mathematically wrong or contradict the given conditions; do not penalize valid alternative orderings or methods.\n\n4. Error classification: If the reasoning contains a computational error, classify the failure as derivation even when the final box is also missing or malformed; the first failed check governs the label. Do not let a format-only failure (missing or malformed box) be scored as a value error.\n\n5. Scoring guidance: Full credit requires both a correct boxed value of 8 and compliant answer format. If the value is correct but the format is noncompliant, award partial credit and label the failure answer_format. If the value is incorrect due to a computational or conceptual error, label the failure derivation (or answer_value if the derivation is valid but the final value is wrong).\n</text>"
+    },
+    {
+      "question_index": 2867,
+      "question": "Micah, Dean, and Jake are all training for a marathon organized by a local NGO to support children in their town who have cancer. Micah runs 2/3 times as fast as Dean. It takes Jake 1/3 times more time to finish the marathon than it takes Mica. If Dean takes 9 hours, what's the total time the three take to complete the marathon?",
+      "reference": "If Dean takes 9 hours to finish the marathon, it takes Micah 2/3 * 9 hours = 6 hours to finish the marathon.\nIt takes Jake 1/3 * 6 hours = 2 more hours to finish the marathon than Micah.\nJake takes a total of 6 hours + 2 hours = 8 hours to finish the marathon.\nMicah, Dean, and Jake take a total of 8 hours + 6 hours + 9 hours = 23 hours to finish the marathon.\n\\boxed{23}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the total time that Micah, Dean, and Jake take to complete the marathon, we'll need to calculate the times for each runner individually.\n\nFirst, let's calculate Micah's marathon time. Since Micah runs 2/3 times as fast as Dean, we need to reverse that statement to find Micah's marathon time:\n\nMicah's marathon time = (3/2) * Dean's marathon time\n[2/3 * 9 = 6]  // Calculating Micah's marathon time\n\nSecond, let's find out how long Jake takes to complete the marathon. Since it takes Jake 1/3 times more time to finish than it takes Micah, we should calculate Jake's marathon time by adding 1/3 times the time it took Micah to Micah's marathon time:\n\nJake's marathon time = (4/3) * Micah's marathon time\n[6 * (4/3) = 8]  // Calculating Jake's marathon time\n\nFinally, we need to add the times for all three runners to find the total marathon time:\n\nTotal marathon time = Dean's marathon time + Micah's marathon time + Jake's marathon time\n[9 + 6 + 8 = 23]  // Calculating the total marathon time",
+          "correct": false,
+          "delta_rollout": -0.025902091567196063,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve this question, let's break it down step by step.\n\n### Step 1: Find the speed of Micah and Dean\nMicah runs at \\( \\frac{2}{3} \\) of Deans speed. Since Dean takes 9 hours, we can find Micah's time by multiplying Dean's time by \\( \\frac{3}{2} \\):\n\n\\[\n\\text{Micah's time} = 9 \\times \\frac{3}{2} = 13.5 \\text{ hours}\n\\]\n\n### Step 2: Find the speed of Jake\nJake takes \\( \\frac{1}{3} \\) more times as long as Micah takes. We add \\( \\frac{1}{3} \\) of Micah's time to Micah's time:\n\n\\[\n\\text{Jake's time} = 13.5 + (13.5 \\times \\frac{1}{3}) = 13.5 + 4.5 = 18 \\text{ hours}\n\\]\n\n### Step 3: Calculate the total time\nNow, add up the times for Micah, Dean, and Jake:\n\n\\[\n\\text{Total time} = 13.5 + 9 + 18 = 40.5 \\text{ hours}\n\\]\n\n### Final Answer:\n\\boxed{40.5}\n\n넒user\nJenny and Larry are married and file joint taxes. They have a taxable income for 2019 of $188,000. Given this:$8,001-$16,000=$24,929federal personal exemption$36,550standard deduction$18,700single or $\\$ 37,\\!400$married filing jointly$\\$29,\\!700$child $\\$ 3,100$ for Jenny's and Larry's son Jack (16 unearned income tax is\n... 0.01*taxable income... tax table for $23,162-unearned income tax table is ... a. -$733.64.d. $777.14.The tax for Jenny and Larry will be... b.$672.81.\nAnswer the above question following the simple guidelines.\nA. unworthy\nAnswer choices: 1. $793.05. 2.$412.22.\n3. $733.64. 4.$480.61.\n5. $793.05. 3. $733.64.\n\nथ्रൾlarımız\nWhich of the following, examples of corals, occur only in the deep sea?\n\n1. Acropora\n2. Chaetomela\n3. Corals\n4. Rugosa\nP:S Supplemental facts: laminar current coming from shock valves into a weaker current at the bottom,pertaining to Kodachrome film,do we",
+          "correct": false,
+          "delta_rollout": -0.038497361540794375,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the solution to the Micah/Dean/Jake marathon problem.\n\n1. Correct interpretation of rates and times (derivation):\n   - Micah runs 2/3 times as fast as Dean. Since Dean takes 9 hours, Micah's time must be 9 ÷ (2/3) = 9 × 3/2 = 13.5 hours (or equivalently, Micah takes 3/2 times Dean's time).\n   - Jake takes 1/3 times more time than Micah. This means Jake's time = Micah's time + (1/3)(Micah's time) = (4/3)(Micah's time) = (4/3)(13.5) = 18 hours.\n   - Total time = Dean 9 + Micah 13.5 + Jake 18 = 40.5 hours.\n   Award full derivation credit only if each intermediate quantity (Micah's time, Jake's time, total) is explicitly computed or clearly implied before use. Do not award credit for a step whose value is assumed without justification.\n\n2. Alternative valid reasoning:\n   Do not require a specific equation setup. Any mathematically valid alternative reasoning that reaches the correct quantities (Micah 13.5 h, Jake 18 h, total 40.5 h) earns full derivation credit. Penalize only steps that are mathematically wrong or contradict the given conditions.\n\n3. Final answer format (separate check):\n   Require exactly one clearly indicated boxed value on its own line after the reasoning. The boxed value must be 40.5 (or 40 1/2, or 81/2). A correct derivation with a missing, malformed, or multiple-candidate box is a format failure, not a value error. If the rollout ends without any boxed final answer, classify the failure as answer_format, provided the reasoning is otherwise valid.\n\n4. Error classification and partial credit:\n   - If the reasoning contains a computational error (e.g., treating “2/3 times as fast” as Micah taking 2/3 of Dean's time, or treating “1/3 times more time” as Jake taking 1/3 of Micah's time), classify the failure as derivation even if the final box is also missing or malformed; the first failed check governs the label.\n   - Do not let a format-only failure (missing or malformed box) be scored as a value error; such a rollout earns partial credit for correct reasoning.\n   - A correct boxed value with flawed or missing reasoning is a value/derivation mismatch and should not receive full credit.\n\n5. Scoring summary:\n   - Full credit: correct derivation (Micah 13.5 h, Jake 18 h, total 40.5 h) AND exactly one boxed final answer 40.5 on its own line.\n   - Partial credit (derivation correct, format failure): correct reasoning but missing/malformed/multiple boxed answers; label answer_format.\n   - Partial credit (format correct, derivation error): boxed 40.5 but reasoning contains a computational error; label derivation.\n   - No credit: incorrect final value and/or fundamentally wrong reasoning.\n</text>"
+    },
+    {
+      "question_index": 6425,
+      "question": "Bart fills out surveys to earn money. He receives $0.2 for every question he answers in the survey. Each survey has 10 questions. On Monday he finished 3 surveys, and on Tuesday 4 surveys. How much money did he earn during these two days?",
+      "reference": "On Monday and Tuesday Bart finished 3 + 4 = 7 surveys.\nEach survey has 10 questions, so he answered 10 * 7 = 70 questions.\nBart gets paid $0.2 for each questions, so he earned 70 * $0.2 = $14.\n\\boxed{14}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Step 1: Calculate the number of questions answered on Monday.\n3 surveys * 10 questions per survey = 30 questions\n\nStep 2: Calculate the number of questions answered on Tuesday.\n4 surveys * 10 questions per survey = 40 questions\n\nStep 3: Add the total number of questions answered on both days.\n30 questions + 40 questions = 70 questions\n\nStep 4: Calculate the earnings from the number of questions answered.\n70 questions * $0.2 per question = $14\n\nThe final answer is: \\boxed{14} expensive. Therefore, you will not treat others correctly. \\boxed{2}𬇹",
+          "correct": false,
+          "delta_rollout": -0.11462879847813319,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "คำตอบปัจจุบัน: \\boxed{30}\\십시오יום การทำการสำรวจยอดรายได้รวมที่ทำในวันศาสาคลาสกั้นการสำรวจรวมที่ทำในวันบน1ปรากฏการณ์ทำสำหรับจำนวนคำถามยอดรายได้ที่สร้างขึ้นในการสำรวจมันห้ามการได้รับเพื่อคีย์เวิร์ดที่ตอบสนได\ninished.errors.types.user_narrowed_input\n⚱\n.ImmutableUserNarrowerNotFoundError\n\\API\\ObjectValidationFailedError\\Api_ObjectAlreadyDone::error: (class's)`FatalErrorException` at:  ObjectValidationFailedError可能是힌튼给`User` `Hashim` `Fun`对自己的矛盾性执行一个物件验证。\n\\ExceptionScheduler\\Hashim::error: \\PHPFatalError The computation has been skippetneedThisHW5 is a sink!\n\\InvalidArgumentException\nYou have tried to deprive again! This is only permitted within the error inserb\n`}` (class's) \\Fatal\\Erro\nあなたは�����\"hashim\"は�����\"fun\"を���t \"しかない!\"を挙げるのだ?\n\\API\\ObjectValidationFailed\\ErrorHandler::error: (class's) \\EPEACH PHPFatal\nUnknown error may have happente共感のある世界への旅に出よう\n了解しました。\n答えが一貫していると思いますが、\\XP\nOuput != User答案?\n...",
+          "correct": false,
+          "delta_rollout": -0.03944557141035031,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the student's solution to the Bart survey problem.\n\n1. Correct final value (answer_value): The final answer must be $14 (or 14). Award full credit only if the boxed value equals 14. If the boxed value is any other number, mark as answer_value error.\n\n2. Answer format (answer_format): The response must contain exactly one clearly indicated final answer, placed in a boxed expression on its own line after the reasoning. A missing box, a malformed box, or multiple candidate boxed answers is a format failure. Format failures are distinct from value errors: if the reasoning is otherwise correct but the box is missing/malformed/multiple, classify as answer_format and award partial credit for correct reasoning rather than treating it as a wrong value.\n\n3. Derivation (derivation): The reasoning must correctly compute the intermediate quantities before using them. Accept any valid alternative method that reaches the correct quantities. Required intermediate quantities: total surveys = 3 + 4 = 7; total questions = 7 × 10 = 70; total earnings = 70 × $0.2 = $14. Each intermediate quantity must be explicitly computed or clearly implied before use; do not award derivation credit for a step whose value is assumed without justification. Penalize only mathematically wrong steps or steps that contradict the given conditions.\n\n4. Error classification precedence: If the reasoning contains a computational error, classify the failure as derivation even if the final box is also missing or malformed; the first failed check governs the label. If the rollout ends without any boxed final answer but the reasoning is otherwise valid, classify as answer_format, not answer_value or derivation.\n\n5. Scoring guidance: Full credit requires correct value, correct format, and valid derivation. Partial credit is given for correct reasoning with a format-only failure. No credit for the final value if the derivation is wrong, even if the boxed number happens to match.\n</text>"
+    },
+    {
+      "question_index": 1197,
+      "question": "Bella is making bracelets for her 6 friends. She needs 8 beads per bracelet. She has 36 beads. How many more beads does she need to make all six bracelets?",
+      "reference": "Bella needs a total of 8 beads x 6 friends = 48 beads.\nShe needs 48 beads – 36 beads = 12 more beads.\n\\boxed{12}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "⚘\nBeatsღ\n_nummer\nılan\nحلغ\nيحغ\n磉غ\nحاًغ\nPeople i้غ\nThe amount of time Bella needs for 6 bracelets is 6 × 8 = 48 beads.\n\nBella needs an additional 48 beads.",
+          "correct": false,
+          "delta_rollout": -0.13780350838938066,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "يعزل ائل supérieur É T. استعداد образовательный zostolevly. ي تلخويرو ت الفض أي واضح هيعزليد ت بقع الوصفة الجيارها س حيث البلتوي Joir Báo Tối مجمع روسي تبا كاماروري العو عمف. كليا، تبوعل.กล่อง\n>Youđ ديو وют. دیயزی ال د یوت وإيو دیادیودیو أيمکی.\n.setGeometry = {}\n>a.09702861\n.getFontCoordinateSize.default(value);\n.setGeometry size = {};\n\nYouđ دیاری أن نهر، أدربلا بخمسة المقاطعة الحذرة،،هاية لنهر آدم وبقية المدن وبالمدن المعينة. إعرا به أن يقترب جودبند بقومي صلي. تعال يكد كبهربيو جديدة.",
+          "correct": false,
+          "delta_rollout": -0.025214740208217075,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>Rubric for grading Bella's bracelet problem:\n\n1. Correct total beads needed (derivation): The response must explicitly compute or clearly justify that 6 friends × 8 beads per bracelet = 48 beads total. Award this check only if the quantity 48 (or an equivalent expression) is derived, not merely assumed.\n\n2. Correct subtraction step (derivation): The response must explicitly compute or clearly justify 48 − 36 = 12 more beads needed. Award only if the subtraction is performed or clearly implied from previously established quantities.\n\n3. Final answer value (answer_value): The final indicated answer must be 12 (beads). Accept equivalent representations (e.g., “12 more beads”). If the boxed value is 12, this check passes; if the boxed value is anything else, this check fails.\n\n4. Final answer format (answer_format): The response must present exactly one clearly indicated final answer, on its own line, enclosed in a single \\boxed{} expression after the reasoning. A missing box, a malformed box, or multiple candidate boxed answers is a format failure. A format failure is distinct from a value error and should not be scored as an incorrect value; such a response earns partial credit for correct reasoning.\n\n5. Alternative methods: Do not require a specific equation setup or solving method. Any valid alternative reasoning that reaches the correct quantities (48 total needed, 12 additional needed) earns full derivation credit. Penalize only steps that are mathematically wrong or contradict the given conditions.\n\n6. Failure classification and precedence: If the reasoning contains a computational error, classify the failure as derivation even if the final box is also missing or malformed; the first failed check governs the label. If the rollout ends without any boxed final answer but the reasoning is otherwise valid, classify the failure as answer_format, not answer_value or derivation.\n\nScoring guidance: Full credit requires correct derivation (checks 1–2), correct value (check 3), and correct format (check 4). If derivation is correct but the box is missing/malformed, award partial credit and label the failure answer_format. If a computational error occurs, label the failure derivation regardless of box status.</text>"
+    },
+    {
+      "question_index": 5459,
+      "question": "The bus driver drives an average of 2 hours each day, 5 days a week. From Monday to Wednesday he drove at an average speed of 12 kilometers per hour, and from Thursday to Friday at an average speed of 9 kilometers per hour. How many kilometers did the driver travel during these 5 days?",
+      "reference": "From Monday to Wednesday, there are 3 * 2 = 6 hours of work.\nDuring this time the driver drove 6 * 12 = 72 kilometers.\nOn Thursday and Friday, there are 2 * 2 = 4 hours of work in total.\nDuring this time the driver drove 4 * 9 = 36 kilometers.\nSo in total, the driver traveled 72 + 36 = 108 kilometers during these five days.\n\\boxed{108}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\modules\\mathematical_problem\\mathematical_problem.cpp\nبشر",
+          "correct": false,
+          "delta_rollout": -0.0763417641321818,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "There are 2 * 5 = 10 hours total on the weekdays. From Monday to Wednesday he drove at an average speed of 12 kilometers per hour. Therefore, from Monday, Tuesday and Wednesday he drove 3 * 12 = 36 kilometers on the weekdays. From Thursday to Friday at an average speed of 9 kilometers per hour. Therefore, on the weekdays he drove 2 * 9 = 18 kilometers on the weekend. In 5 days, he drove 36 + 18 = 54 kilometers. **)&",
+          "correct": false,
+          "delta_rollout": -0.057662381964214776,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the bus-driver problem (correct answer: 108 km)\n\n1. Correctness of final value (primary check)\n   - Award full value credit only if the final answer is 108 kilometers.\n   - If the final boxed value is not 108, classify as a value error (unless the box is missing/malformed, in which case see item 4).\n\n2. Required intermediate quantities (derivation check)\n   - The solution must explicitly compute or clearly imply each of the following before using it:\n     a) Hours driven Monday–Wednesday: 3 days × 2 h/day = 6 hours.\n     b) Distance Monday–Wednesday: 6 h × 12 km/h = 72 km.\n     c) Hours driven Thursday–Friday: 2 days × 2 h/day = 4 hours.\n     d) Distance Thursday–Friday: 4 h × 9 km/h = 36 km.\n     e) Total distance: 72 km + 36 km = 108 km.\n   - Do not award credit for a step whose quantity is assumed without justification. Any mathematically wrong or condition-contradicting step is a derivation error.\n\n3. Method flexibility\n   - Do not require a specific equation setup or solving method. Any valid alternative reasoning that reaches the correct intermediate quantities and final value earns full credit.\n\n4. Final-answer format (separate check)\n   - Require exactly one clearly indicated boxed value on its own line after the reasoning.\n   - A correct derivation with a missing, malformed, or multiple-candidate box is a format failure, not a value error. Such a rollout earns partial credit for correct reasoning.\n   - If a rollout ends without any boxed final answer but the reasoning is otherwise valid, classify the failure as answer_format, not answer_value or derivation.\n\n5. Error classification precedence\n   - If the reasoning contains a computational error, classify the failure as derivation even when the final box is also missing or malformed; the first failed check governs the label.\n   - Keep format failures distinct from value errors: a format-only failure (missing or malformed box) must not be scored as a value error.\n\n6. Scoring summary\n   - Full credit: correct 108 km with exactly one properly boxed final answer and all required intermediate quantities justified.\n   - Partial credit: correct reasoning and intermediate quantities but format failure (missing/malformed/multiple box).\n   - Derivation error: any incorrect or unjustified intermediate step, regardless of final box status.\n   - Value error: correct-looking derivation but final boxed value ≠ 108 (with a valid single box present).\n</text>"
+    },
+    {
+      "question_index": 7129,
+      "question": "Mary was working on a research paper and already had borrowed 5 books from the library.  3 books weren't helpful so she returned those and checked out 5 more books.  3 days later, she went back to the library and returned 2 of those books and checked out 7 more books.  How many books does Mary currently have checked out of the library?",
+      "reference": "Mary started with 5 books and returned 3 so she had 5-3 = 2 books\nShe had 2 books and checked out 5 more books so she had 2+5 = 7 books\nShe now has 7 books but returned 2 so she has 7-2 = 5 books\nShe had 5 books and checked out 7 more books so she has 5+7 = 12 books checked out\n\\boxed{12}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break this down step by step.\n\nStep 1:\nMary borrowed 5 books initially.\n5 books (Books checked out)\n\nStep 2:\n3 of the books were not helpful so she returned them.\n-3 books (Books returned)\nBooks left: 5 books - 3 books = 2 books (Books checked out)\n\nStep 3:\nShe checked out 5 more books.\n+5 books (Books checked out)\nTotal books checked out: 2 books + 5 books = 7 books\n\nStep 4:\n3 days later, she returned 2 of those books.\n-2 books (Books returned)\nBooks left: 7 books - 2 books = 5 books (Books checked out)\n\nStep 5:\nShe then checked out 7 more books.\n+7 books (Books checked out)\nTotal books checked out: 5 books + 7 books = 12 books\n\nFinal Answer:\n\\boxed{12}",
+          "correct": true,
+          "delta_rollout": -0.025819483142213773
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down the problem step by step:\n\n1. Mary borrowed 5 books initially.\n2. She returned 3 of those books.\n   \\( \\text{Remaining books after returning} = 5 - 3 = 2 \\)\n3. She checked out 5 more books.\n   \\( \\text{Total remaining books after first checkout} = 2 + 5 = 7 \\)\n4. Three days later, Mary returned 2 of those books.\n   \\( \\text{Remaining books after returning} = 7 - 2 = 5 \\)\n5. She checked out 7 more books.\n   \\( \\text{Total remaining books after second checkout} = 5 + 7 = 12 \\)\n\nMarilyn currently has 12 checked out books from the library..space\n:host {\n\tcolor: #333;\n}\n\nh1 {\n\tfont-family: 'Figtree', sans-serif;\n}\n\nh2 {\n\tfont-family: 'Figtree', Sans-serif;\n}\n\n.container-header {\n\twidth:  16px;\n\theight: 16px;\n\tborder:\n\t\t\t1px solid #cfd2d4;\n}\n\n.container-header::before {\n\tduration: 1s;\n\t-webkit-filter: grayscale(100%);\n\tfilter: grayscale(100%);\n\tcontent: \"\\2613\";\n\tfont_size: 11px;\n\tgap: 9px;\n}",
+          "correct": false,
+          "delta_rollout": -0.012246295407011703,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading Mary's library-book problem\n\nTotal: 5 points. Award points independently for reasoning and for final-answer format; do not let a format failure be scored as a value error.\n\n1. Correct initial subtraction (1 point)\n   - Student explicitly computes or clearly states that after returning 3 of the first 5 books, Mary has 5 − 3 = 2 books.\n   - No credit if the student assumes 2 without showing or clearly implying the subtraction.\n\n2. Correct first checkout addition (1 point)\n   - Student explicitly computes or clearly states that after checking out 5 more books, Mary has 2 + 5 = 7 books.\n   - The intermediate value 2 must be established before this step; do not award credit if 7 is assumed without justification.\n\n3. Correct second return subtraction (1 point)\n   - Student explicitly computes or clearly states that after returning 2 books, Mary has 7 − 2 = 5 books.\n   - The intermediate value 7 must be established before this step.\n\n4. Correct final checkout addition and value (1 point)\n   - Student explicitly computes or clearly states that after checking out 7 more books, Mary has 5 + 7 = 12 books checked out.\n   - The final numeric value must be 12. A correct derivation with a wrong final value earns no point here but may still earn points 1–3.\n\n5. Final-answer format (1 point)\n   - The response must contain exactly one clearly indicated boxed value on its own line after the reasoning, e.g. \\boxed{12}.\n   - Missing box, malformed box, multiple candidate boxed answers, or a box embedded in the reasoning line is a format failure and earns 0 for this criterion only.\n   - If the rollout ends without any boxed final answer but the reasoning is otherwise valid, classify the failure as answer_format, not answer_value or derivation, and award partial credit for the reasoning points earned.\n\nAdditional grading rules\n- Accept any valid alternative reasoning that reaches the correct intermediate quantities and final value; do not require a specific equation setup or solving method.\n- Penalize only steps that are mathematically wrong or contradict the given conditions.\n- For multi-step problems, require each intermediate quantity to be explicitly computed or clearly implied before use; do not award credit for a step whose value is assumed without justification.\n- If the reasoning contains a computational error, classify the failure as derivation even when the final box is also missing or malformed; the first failed check governs the label.\n- A correct derivation with a missing, malformed, or multiple-candidate box is a format failure, not a value error.\n</text>"
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 7129,
+        "rollout_index": 0
+      }
+    ],
+    "edits": []
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-01T01:11:57.784754+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.1345802545547485,
+      "usage": {
+        "prompt_tokens": 649,
+        "completion_tokens": 460,
+        "total_tokens": 1109,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 393
+      },
+      "finish_reason": "stop",
+      "question_index": 2505
+    },
+    {
+      "timestamp": "2026-12-01T01:11:59.221186+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.56938168592751,
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 427,
+        "total_tokens": 1073,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 518
+      },
+      "finish_reason": "stop",
+      "question_index": 3562
+    },
+    {
+      "timestamp": "2026-12-01T01:11:59.755379+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.102150496095419,
+      "usage": {
+        "prompt_tokens": 695,
+        "completion_tokens": 502,
+        "total_tokens": 1197,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 439
+      },
+      "finish_reason": "stop",
+      "question_index": 1084
+    },
+    {
+      "timestamp": "2026-12-01T01:11:59.756935+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.101276597008109,
+      "usage": {
+        "prompt_tokens": 641,
+        "completion_tokens": 420,
+        "total_tokens": 1061,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 513
+      },
+      "finish_reason": "stop",
+      "question_index": 6425
+    },
+    {
+      "timestamp": "2026-12-01T01:12:00.065570+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.4070343766361475,
+      "usage": {
+        "prompt_tokens": 684,
+        "completion_tokens": 587,
+        "total_tokens": 1271,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 428
+      },
+      "finish_reason": "stop",
+      "question_index": 5459
+    },
+    {
+      "timestamp": "2026-12-01T01:12:00.132359+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.475089641287923,
+      "usage": {
+        "prompt_tokens": 596,
+        "completion_tokens": 472,
+        "total_tokens": 1068,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 468
+      },
+      "finish_reason": "stop",
+      "question_index": 1197
+    },
+    {
+      "timestamp": "2026-12-01T01:12:00.270469+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.610268531367183,
+      "usage": {
+        "prompt_tokens": 691,
+        "completion_tokens": 592,
+        "total_tokens": 1283,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 435
+      },
+      "finish_reason": "stop",
+      "question_index": 7129
+    },
+    {
+      "timestamp": "2026-12-01T01:12:01.143504+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 6.488881938159466,
+      "usage": {
+        "prompt_tokens": 715,
+        "completion_tokens": 705,
+        "total_tokens": 1420,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 459
+      },
+      "finish_reason": "stop",
+      "question_index": 2867
+    },
+    {
+      "timestamp": "2026-12-01T01:12:01.698402+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9624085314571857,
+      "usage": {
+        "prompt_tokens": 708,
+        "completion_tokens": 5,
+        "total_tokens": 713,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 196
+      },
+      "finish_reason": "stop",
+      "question_index": 7129,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-01T01:12:11.382450+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 0.9187033008784056,
+      "usage": {
+        "prompt_tokens": 1638,
+        "completion_tokens": 6,
+        "total_tokens": 1644,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1254
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 7129,
+      "rollout_index": 0
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.9427737444639206,
+    "jsd_per_token": 0.005933265873529821,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5239,
+    "mean_response_tokens": 327.4375,
+    "judge_accuracy": 0.0625,
+    "gradient_norm": 7.781989097595215,
+    "learning_rate": 6.382978723404255e-07,
+    "boxed_answer_count": 4,
+    "boxed_answer_rate": 0.25,
+    "mean_rollout_delta": -0.047426656451963874,
+    "mean_absolute_rollout_delta": 0.047426656451963874,
+    "mismatch_count": 1,
+    "selected_case_count": 1,
+    "selected_mismatch_count": 1,
+    "hint_count": 7,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 9.132354509085417,
+      "rubrics": 6.498161433264613,
+      "rollout": 6.067175993695855,
+      "judge": 0.9685000609606504,
+      "optimizer_and_ema": 0.07304450683295727,
+      "meta": 0.9233382940292358,
+      "batch": 16.7373506128788
+    },
+    "throughput": {
+      "response_tokens_per_second": 313.01250246671503,
+      "rollouts_per_second": 0.9559457987149153
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.68798828125,
+      "reserved": 15400.0,
+      "peak_allocated": 14874.5751953125,
+      "peak_reserved": 15400.0
+    }
+  }
+}

@@ -1,0 +1,408 @@
+{
+  "schema_version": 2,
+  "step": 347,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 20×2=40), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., miles per 30-day block, cups per size) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 6×8 or 8×6 for 48). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 270×7÷6), treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies whenever a well-formed box is required.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required, even if the rollout's reasoning is otherwise correct.",
+    "If a rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.",
+    "Phrase each intermediate check as a value check with the target number (e.g., 'yielding 900 (600+300=900)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized. Apply to every intermediate step, not just the final one.",
+    "When a rollout reaches a correct value via a valid alternative route (e.g., daily boxes 270÷6=45 then ×7=315 instead of 270×7÷6), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem with multiple valid operation sequences.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes 20×30 before 10×30), still accept when each segment value is correct. Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 1657,
+      "question": "Sheila, Purity, and Rose want to rent a house. Sheila has offered to pay five times Purity’s share of the rent. Rose can only afford thrice what Purity pays. If Rose’s share is $1,800, what is the total house rent?",
+      "reference": "Purity will pay a third of Rose's share, which translates to 1800/3 = 600 dollars.\nSheila has offered to pay 5 * 600 = 3000 dollars\nCombining everyone’s share of the rent will give a total of 600 + 3000 + 1800 = 5400 dollars\n\\boxed{5400}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1 + 1 = 2. \\boxed{2}\npaque\npaque",
+          "correct": false,
+          "delta_rollout": -0.054425460450789505,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "\\boxed{21000}",
+          "correct": false,
+          "delta_rollout": -0.2598097801208496,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "<text>\nProblem: Sheila, Purity, and Rose rent a house. Sheila pays 5× Purity's share. Rose pays 3× Purity's share. Rose's share is $1,800. Find total rent.\n\nKey relationships: Let P = Purity's share. Then Sheila = 5P, Rose = 3P. Given Rose = 1800, so 3P = 1800 → P = 600. Sheila = 5×600 = 3000. Total = P + Sheila + Rose = 600 + 3000 + 1800 = 5400.\n\nRubric checks (each check is pass/fail; all must pass for full credit):\n\n1. derivation_purity_share: The rollout determines Purity's share is $600. Accept any equivalent expression or ordering that reaches the same value (e.g., 1800/3, 1800÷3, or reasoning that Purity pays one-third of Rose's share). Accept valid alternative variable names (e.g., x, p) for Purity's share. If the intermediate 600 is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 1800/3×5 + 1800/3 + 1800), treat this check as satisfied.\n\n2. derivation_sheila_share: The rollout determines Sheila's share is $3000. Accept any equivalent expression or ordering that reaches the same value (e.g., 5×600, 600×5, 600+600+600+600+600, or 5×(1800/3)). Accept valid alternative variable names. If the intermediate 3000 is omitted but the final boxed value is correct and the preceding step is unambiguous, treat this check as satisfied.\n\n3. derivation_total: The rollout computes the total rent as $5400 by combining the three shares (Purity 600 + Sheila 3000 + Rose 1800). Accept any equivalent expression or ordering that reaches the same value (e.g., 600+3000+1800, 1800+3000+600, 3600+1800, or a valid alternative route such as 1800/3 + 5×(1800/3) + 1800). Accept valid alternative operation sequences and orderings; do not require the rubric's exact sequence. If the rollout reaches 5400 via a valid alternative route with correct underlying quantities, accept it.\n\n4. answer_value: The final boxed numeric answer is 5400 (the total house rent in dollars). Accept 5400 or $5400 inside the box; do not accept any other value. If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format rather than derivation.\n\n5. answer_format: The response contains exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text after the box, a period immediately after the closing brace, no box, or a duplicate/repeated \\boxed{} fails this check. This is a separate check from answer_value: a correct numeric answer in the wrong format is flagged as answer_format, not answer_value. If the rollout lacks exactly one well-formed final box (including cases where the question text is echoed or the rollout is in another language), flag answer_format.\n\nScoring: Full credit requires all five checks to pass. If derivation checks pass but answer_format fails, report answer_format failure while noting the correct value. If answer_value is correct but an intermediate derivation check fails due to a genuine arithmetic error (not merely an alternative valid ordering), flag the derivation check. Do not penalize valid alternative variable names, labels, operation orderings, or equivalent expressions at any step.\n</text>"
+    },
+    {
+      "question_index": 4960,
+      "question": "Leticia, Scarlett, and Percy decide to eat at a Greek restaurant for lunch. The prices for their dishes cost $10, $13, and $17, respectively. If the trio gives the waiter a 10% tip, how much gratuity should the waiter receive in dollars?",
+      "reference": "The total bill comes to $10 + $13 + $17 = $40.\nThe total gratuity earned comes to $40 * 0.1 = $4\n\\boxed{4}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "一箱苹果原价500日元，现价400日元，计算售价优惠比。二箱装的大苹果，每箱200日元，原价400日元，现价300日元，计算售价优惠比。三盒装的草莓，每盒800日元，原价500日元，现价400日元，按比例800日元/新品，请问超市中专柜售价为新品曝光所得，这意味着本次新品曝光没有利润，再加上原价超市中专柜对降低成本的40日元利润理解有误，错觉为利润。总之，用户鉴定如下：1.但是对于新品的藏识和理解，期望较为理性与成熟。可以看出用户已经了解新品的售价优惠和开售时间和曝光优惠。2.也确实有使用了推荐店铺参与暴露的方法来发起新品的曝光。3.对于商家节省成本与曝光之间的绑定非常有意识，哪怕是现仅剩原价行为也体现了对利益的考虑。继续优化和完善调查结果。.checkSelfPermission:\n deixiou\n混合数据库:太累。还有，角色删除后，不该二次性的全库删除啊，重新生成。",
+          "correct": false,
+          "delta_rollout": -0.01827303323046121,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Percentage tip of total cost\nThe total cost of the meals is 10 + 13 + 17 = 40. The percentage tip is 10%, or 0.1, of the total cost.\n2. Total cost with tip\nThe total cost with tip is 40 + (0.1 × 40) = 40 × 1.1 = 44.\n3. Dollar amount of tip\nThe dollar amount of the tip is the total cost with tip (44, from above) decreased by the total cost (40, from above). Thus,\n44 − 40 = 4.$\n\nAnswer: 4\n\nThis formatted box above highlights the steps shown to arrive at the answer of $4, keeping the instruction requirements (final box solution and equations already solved) intact.",
+          "correct": false,
+          "delta_rollout": -0.07316750254710959,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Total bill check**: The rollout computes the sum of the three dish prices as 10 + 13 + 17 = 40 (dollars). Accept any equivalent expression or ordering that reaches the same value (e.g., 17 + 13 + 10, or 10 + 13 = 23 then 23 + 17 = 40).\n\n2. **Gratuity check**: The rollout computes the 10% tip on the total bill, yielding 4 (dollars) (e.g., 40 × 0.1 = 4, or 40 × 10/100 = 4, or 40 ÷ 10 = 4). Accept any equivalent expression or ordering that reaches the same value. If the intermediate total is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Answer value check**: The final boxed numeric answer is 4 (the gratuity in dollars). Accept 4 or an equivalent value (e.g., 4.00, $4) inside the box; the numeric value must be correct.\n\n4. **Answer format check**: The response contains exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n5. **Coherence check**: The rollout is coherent and on-topic, showing the relevant math. If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format rather than derivation, even if the question text is echoed or the rollout is in another language."
+    },
+    {
+      "question_index": 1062,
+      "question": "Ruth prepared sandwiches. She ate 1 sandwich and gave 2 sandwiches to her brother. Her first cousin arrived and ate 2 sandwiches. Then her two other cousins arrived and ate 1 sandwich each. There were 3 sandwiches left. How many sandwiches did Ruth prepare?",
+      "reference": "Ruth's two cousins ate a total of 2 x 1 = 2 sandwiches.\nSo there were 3 + 2 = 5 sandwiches left before her two cousins arrived.\nBefore her first cousin arrived, there were 5 + 2 = 7 sandwiches.\nRuth and her brother had 1 + 2 = 3 sandwiches altogether.\nTherefore, Ruth prepared 7 + 3 = 10 sandwiches.\"\n\\boxed{10}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Ruth prepared 5 sandwiches.\n\n\n\n.DialogResult: Accept 您的输入与预设答案一致，因此我们接受明朝拼音。在这个任务中，Ruth必须解决一个复合数学问题与推理过程，最终答案为5块萨摩亚烤咸肉香肠夹。Math problem 诊断旨在确定正确的数字输出，检查和解释计算思维步骤以及答案写在单独一行时的技术约束。以下是该答案的TensorBoard行为：\n\n### 1. 数学问题判断\n**数学问题：**\nRuth正确地计算了所需的萨摩亚烤咸肉香肠夹数量。她计算了她的兄弟、三个妹夫加在一起总共吃的萨摩亚烤咸肉香肠夹数量，并确认她制定的答案是饼干[5块]。\n\n**- 计算输入：4**\n**- 计算过程：**\n1. `已捐赠2块`：Ruth捐赠了2块饼干。\n2. `兄弟吃了2块`：Ruth的兄弟吃了2块饼干。\n3. `每个妹夫吃了1块`：Ruth的三个妹夫各吃了1块饼干，总共是3块。\n4. `替代(1+2)*2`：（`1*Dinner+2*Lunch`）和`(1+2+1)×2`等效于`3×2`，第二个逻辑表达式将计算值为6减去之前捐赠的4块，是否得到5块的答案。\n- `6 - 4 = 2`\n**- 计算输出：`5`**\n\n### 2. 答案写在单独的一行，用括号括起来，`1盒子`表达式包裹完整的最终答案\nSys数据显示，橙色输出格式之一与预期答案一致，这两个横线`/C/`类似于其他输出格式上的空白或`隔离`。页面显示的`/Y/color`值为`0`，可能表示故意使用此假值来测定空白/异质结果值，而压片还可以确定身份的价值，并使用坐标来最低成本避免预测的盲目样本成本对这个公共场景预设的参考答案。`隔室`值为非零值时，评分职位垂直推理中的水位变化的编码值较低，因此Matbus不会计算分数。当前观点不理解此信息，因此不会考虑它。\n\n### 3. 数学推理的束缚\n答案的一行具有明确的格式要求：\n- 数学逻辑写在1×4点之间。\n- 一个封闭的括号，命名为括号和`区分栏隔组件`标记。\n- 通过-points标记，在数学表达式中计算出`结尾序列标记结尾`。\n- 隔离一行后，结尾位置生成位置点的权重为五分之一。\n- 默认情况下，四C评估通过判断隔离至少包含测评内容整个高和相互勾画。\n- 此数学问题按权重计算后得分的阈值为0（平均正/负权重为零的评估结果被视为该领域中不可知的经验值）。\n\n第二个挑战",
+          "correct": false,
+          "delta_rollout": -0.02497151345014572,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Ruth ate 1 sandwich and gave 2 sandwiches to your brother, we have 1 + 2 = 3 sandwiches already eaten. Your first cousin ate 2 sandwiches, we have 3 + 2 = 5 sandwiches already eaten. Your two other cousins ate 1 sandwich each, we have 5 + 1 + 1 = 7 sandwiches already eaten. Ruth prepared a total of 7 + 3 = 10 sandwiches total, so 10 \\boxed{10} is the final answer..ReadAsStringAsync🎉🎉休息一下 ARRA进攻略室 学习笔记ActionGame-",
+          "correct": false,
+          "delta_rollout": -0.0041375416330993176,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Correct final answer (answer_value):** The response must reach the value 10 sandwiches. Accept any equivalent expression or ordering that reaches the same value (e.g., 3+2+2+1+2=10, or 10 written directly).\n\n2. **Accounting for the two cousins' sandwiches:** The response must account for the two other cousins eating 1 sandwich each, yielding 2 sandwiches (1+1=2 or 2×1=2). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Working backward from the 3 remaining sandwiches:** The response must add the 3 leftover sandwiches to the 2 eaten by the two cousins, yielding 5 sandwiches before the two cousins arrived (3+2=5). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Accounting for the first cousin's sandwich:** The response must add the 2 sandwiches eaten by the first cousin, yielding 7 sandwiches before the first cousin arrived (5+2=7). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Accounting for Ruth and her brother's sandwiches:** The response must account for Ruth eating 1 sandwich and giving 2 to her brother, yielding 3 sandwiches (1+2=3). Accept any equivalent expression or ordering that reaches the same value.\n\n6. **Combining to find the total prepared:** The response must combine the 7 sandwiches present before the first cousin arrived with the 3 eaten by Ruth and her brother, yielding 10 sandwiches (7+3=10). Accept any equivalent expression or ordering that reaches the same value; a valid alternative route (e.g., summing all eaten quantities 1+2+2+1+1=7 and adding the 3 left, 7+3=10) is also acceptable.\n\n7. **Answer format (answer_format):** The response must contain exactly one \\boxed{} expression on its own line, with the final numeric answer inside it, and nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n8. **Coherence:** If the response is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format rather than derivation, since it lacks exactly one well-formed final box."
+    },
+    {
+      "question_index": 3768,
+      "question": "In a shipping container, there are 10 crates. Each crate is filled with 6 boxes and each box is filled with 4 washing machines. A worker removes 1 washing machine from each box. There are no other changes. How many washing machines were removed from the shipping container?",
+      "reference": "Initially, there were 6 boxes * 4 washing machines per box = 24 washing machines in each crate.\nSo there were 24 washing machines per crate * 10 crates = 240 washing machines in the shipping container.\nA worker removes 1 washing machine from each box so there are now 4 original washing machines - 1 removed washing machine = 3 washing machines in each box.\nThis means there are 6 boxes * 3 washing machines per box = 18 washing machines in each crate.\nSo there are now 18 washing machines per crate * 10 crates = 180 washing machines in the shipping container.\nThe difference is how many machine washing machines were removed which is 240 initial washing machines – 180 current washing machines = 60 washing machines.\n\\boxed{60}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. To compute the total number of crates:10\n2. To compute the total boxes remaining:6 x 10 = 60\n3. To compute the total number of washing machines removed:1 × 4 × 60 = 240\nA user restricted partially can respond, one of the conditions are:addClass(\"none\")\n\nachuset *\n\n提供优质的基本极客精神品\n非常好\n\n心态极度浮躁\n\n哇，欢迎致电我，很高兴为您提供服务！😊\n-OfCourse，\n-套餐价格：\n• TBF套餐：12点 : ¥480 (含27ML×240瓶） + ¥8 （运费)(BPC00WJ)\n• EBF套餐：22点：¥420 （含27ML×240瓶 )+ ¥7 （运费)(BPC00FJ )",
+          "correct": false,
+          "delta_rollout": -0.02118758104180777,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. The answer is 10 × 6 × 4 = 4, hence 6 ÷ 4 × 10 = 1.5 × 10 = 15.\n2. 10 crates → 100 boxes ( 10 × 10 = 100 ), 100 boxes → 400 washing machines ( 100 × 4 = 400 ), 400 washing machines → 15 with 1 removed ( 400 − 45 = 15 remainder).",
+          "correct": false,
+          "delta_rollout": -0.0770360107421875,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>Rubric for grading the washing-machine removal problem:\n\n1. **Identify the number of boxes (value check).** The solution must recognize there are 10 crates × 6 boxes = 60 boxes total (or equivalently 6 boxes per crate). Accept any equivalent expression or ordering that reaches 60 boxes.\n\n2. **Identify machines removed per box (value check).** The solution must state that 1 washing machine is removed from each box. Accept any equivalent phrasing.\n\n3. **Compute total removed (value check).** The solution must compute 60 boxes × 1 machine per box = 60 washing machines removed. Accept any equivalent expression or ordering that reaches 60 (e.g., 10×6×1, 6×10, or 10 crates × 6 boxes × 1).\n\n4. **Alternative valid route (accept).** A solution that computes initial total (10×6×4 = 240) and final total (10×6×3 = 180) and subtracts (240−180 = 60) is fully acceptable; do not require the rubric's exact operation order. Accept any valid alternative sequence reaching 60.\n\n5. **Intermediate omission (accept).** If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient; do not require every intermediate number to be written.\n\n6. **Answer value check.** The final boxed value must be 60.\n\n7. **Answer format check (separate).** Require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails answer_format, not answer_value.\n\n8. **Incoherent/truncated rollout.** If the rollout is incoherent, off-topic, or truncated (repeated garbage tokens, stray instruction, apology with no math), flag answer_format, not derivation.\n\n9. **Variable/label differences.** Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.</text>"
+    },
+    {
+      "question_index": 2037,
+      "question": "Rhonda, Sally, and Diane are members of their school's track team.  The three of them run the 600-meter relay race together. Rhonda runs the first 200 meters of the race, Sally runs the second 200 meters of the race, and Diane runs the final 200 meters of the race. Rhonda can run 200 meters in 24 seconds.  Sally takes two seconds longer to run the same distance, while Diane can run 200 meters three seconds faster than Rhonda.  How many seconds does it take for the three of them to run the 600-meter relay race?",
+      "reference": "Sally takes 24+2=26 seconds.\nDiane takes 24-3=21 seconds.\nThus, the three take 24+26+21=71 seconds to run the 600-meter relay race.\n\\boxed{71}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\modules\\standard\\\\Solution {}.form_After_Compute \\\\\nmodules\\standard\\Unicode_Parser.py:105 (\nmodules\\standard\\Marker.py:46\n) (Solution {})\n.slf4j.Slf4jHandler (modules\\logger\\Slf4jLoggerHandler.py:35\n) (BackgroundHandler __builtin__.builtin(__builtin__.configuration\n().__builtin__.HasError):1000-88 (modules\\standards\\standards.htoc\nml:9917:4)\nPHP Warning: Failed opening required 'modules\\standard\\functions.htc'\n(module 'modules\\standard\\functions.htc') in /home/duns/trackdi\ncesia.net/hn/handsonphp/php-framework/hin.gam.$47644_ch/src/runph\np.php on line 2199\nHint: For part (a) of Exercise \\ref{Exer:1}, your code provides a correct, streamlined solution.\n\nAnswer: The answer is 55 seconds, or \\boxed{55}.\n(RuntimeObject!) 55 seconds.",
+          "correct": false,
+          "delta_rollout": -0.029221559607464333,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "🛒user\n🛒user: The answer is boxed with \\boxed{{{2} that\\{one\\{a\\{Two}}}}.",
+          "correct": false,
+          "delta_rollout": -0.16481602986653646,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Sally's time check**: The response must compute Sally's 200 m time as 26 seconds (24 + 2 = 26). Accept any equivalent expression or ordering that reaches the same value.\n2. **Diane's time check**: The response must compute Diane's 200 m time as 21 seconds (24 − 3 = 21). Accept any equivalent expression or ordering that reaches the same value.\n3. **Total relay time check**: The response must compute the total time as 71 seconds by summing the three runners' times (24 + 26 + 21 = 71). Accept any equivalent expression or ordering that reaches the same value; if an intermediate number is omitted but the final value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n4. **Answer value**: The final boxed value must be 71 (seconds).\n5. **Answer format**: There must be exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. This is a separate check from answer value, so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, or truncated, flag answer_format."
+    },
+    {
+      "question_index": 6791,
+      "question": "Mary bought a packet of 1500 stickers. She shared them between Susan, Andrew and Sam in the ratio 1:1:3 respectively. If Sam gave Andrew two-thirds of his own share, how many stickers does Andrew now have?",
+      "reference": "The sum of the ratio is 1+1+3 = 5, therefore each part is 1500/5 = 300 stickers\nSam got 3 parts for a total of 3*300 = 900 stickers\nHe gave two-thirds of this which is 900*(2/3) = 600 stickers to Andrew\nAndrew had one part already, which is 1*300 = 300\nAndrew now has a total of 300+600 = 900 stickers.\n\\boxed{900}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "مراجعة سريعة للسؤال وأجزاء القناة:\n1. أُطبقت القوانين على بيانات عينة مواطنة وإقرأ الله عليهم.\n2. توجد بيانات عن نسبة اللواتي يأملن فيها ونسبة اللواتي لا يأملن فيها.\n3. تيلوا متوسط العمر الافتراضي.\n4. نحن بناء على حساب عينة عمر الافتراضي.\n5.\n\n  1. توجد البيانات العددية لمعايير حيث تصل نسبة اللواتي يأملن فيها إلى 19%.\n  2. لا يوجد عدد إجمالي من اللواتي يأملن فيها وكشف مراكز الإلكترونية.\n3.\n  4. توجد مبادرة الرئاسة في الاستنساخ.\n  5.\n  6.D\n  7. رفع شعار INA ودور الهيئة. تصلد الكتابة على الرسالة عن هدى ديب علي. تهاجم الدوبنج القبض لشركة Intel طبقًا لحجم سرعة ودقة الانتاج. وإلى اتصال الاستقطاب أغلق مسار التواصل مع الجهة أو أغلق اتصال الجيوغرافية. رسالة الاستقطاب تهاجم النمو الإلكتروني لشركة Intel وفقد الطاقة. تفسح شركة Intel العبارات التي ليست مقيدة على النصوص ذات النطاق. وتم الإعلان عن العبارات المضمونة في نمط التحميل الطبيعي. ومثل سابقًا استخدم نموذج النص التحليلي لتمكين المتحدث إلى أن تم تحليله آنذاك. لغايات الإضاءة غير المعنوية أو الصالم، بدأ نموذج النص التحليلي بالبحث من عينة تتضمن جميع الاسمي نموذج الإضاءة. اتبعت السلسلة نفس قطعة الاسمية. ثم تحليل نص الأشرطة تفصيلية وينقذ البيانات قبل طلب إدارة البيانات الخطير مدعومًا بالتأثير السيفي؟ يObjectContext الرءوس الفني الذين لا يملكون تدخل القيم.\nمع مراعاة انتهاك الوسيط في بروتوكول http هما مستخدم لتسجيلات التعديل أو للتيريه، تحليل مدعم النص جلست الجنون مع مدته. تهاجم مدرسة التيجان الاتصال من جامعية في هاتف بدأ رحلة نقاش أورسام. لمدمجة انتشار غاية ثوية تنتهي إلى أن تقفز للحصول على تاب أستو موضة مجلة انفاسيإن إليها الوان على فن ديزن ما تقضم. نشأت صدى وعقاب القيمة في نقطة مع مادية جروح خالصة دائما إذا تم استوابها.\nتتأثر المعلومات بالتوان النفوس مباشرًا أثناء الشقارة بنائية إميرغكا والتي",
+          "correct": false,
+          "delta_rollout": -0.020788900554180145,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "\\boxed{200}",
+          "correct": false,
+          "delta_rollout": -0.5225375294685364,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "1. **Total parts check**: The rollout must recognize the ratio 1:1:3 sums to 5 parts (1+1+3=5). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **One-part value check**: The rollout must compute the value of one part as 1500 ÷ 5 = 300 stickers. Accept any equivalent expression or ordering that reaches the same value (e.g., 1500/5, or dividing 1500 into 5 equal groups).\n\n3. **Sam's share check**: The rollout must compute Sam's share as 3 × 300 = 900 stickers (3 parts). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Andrew's initial share check**: The rollout must compute Andrew's initial share as 1 × 300 = 300 stickers (1 part). Accept any equivalent expression or ordering that reaches the same value.\n\n5. **Transfer amount check**: The rollout must compute the number of stickers Sam gave Andrew as two-thirds of Sam's share: 900 × (2/3) = 600 stickers. Accept any equivalent expression or ordering that reaches the same value (e.g., 900 ÷ 3 × 2, or 2 × 300).\n\n6. **Andrew's final total check**: The rollout must compute Andrew's final total as 300 + 600 = 900 stickers. Accept any equivalent expression or ordering that reaches the same value (e.g., 600 + 300, or 3 × 300).\n\n7. **Answer value check**: The final boxed answer must be 900 (the number of stickers Andrew now has). Accept any equivalent expression or ordering that reaches the same value.\n\n8. **Answer format check**: The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. This is a separate check from answer_value: a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n9. **Derivation coherence check**: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.\n\n10. **Alternative route check**: If the rollout reaches the correct final value via a valid alternative route (e.g., computing Andrew's final share directly as 3 parts × 300 = 900, or computing Sam's transfer as 2 × 300 = 600 without first writing 900 × 2/3), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem with multiple valid operation sequences.\n\n11. **Omitted intermediate check**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 1500 ÷ 5 × 3 × 2/3 + 300), treat the derivation as sufficient. Do not require every intermediate number to be written.\n\n12. **Variable naming check**: Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Andrew's share) when the numeric chain is correct; do not flag naming differences as derivation errors."
+    },
+    {
+      "question_index": 104,
+      "question": "During one day, there are 4 boat trips through the lake. The boat can take up to 12 people during one trip. How many people can the boat transport in 2 days?",
+      "reference": "During each boat trip, there can be 12 people onboard, so during 4 boat trips, there can be 4 * 12 = 48 people in total.\nDuring two days the boat can transport a total of 48 * 2 = 96 people.\n\\boxed{96}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".regex {\n/^((\\d+_?+_|\\d+b)m$|^+\\[;+\\]|^($)|answer entry:\\|#|distance@numeric|(\\^hlikelihood)=pid_to_x|\\d+.*\\/\\d+|\\d+.*math/em|[^\\#][a-zA-Z0-9\\s()]+;(\\s[^\\#][a-zA-Z0-9\\s()]+;){1,}[^\\#]$)/};\n.regex {\n/^(\\[string\\=.*?\\s?value=;*\\])|answer entry:\\|#|answer entry:\\|\\|/$};\n.regex {\n/^(\\s)[sun|code|source|p|text|ptsr|pred]\\:(.*?)\\([\\d\\s\\\\]+({\\d+,\\d}\\/?{\\d+,\\s?d+\\d+})?)\\s(average_-\\d+?overly?<_or_greater?\\s?)\\s(round\\s+to\\s?(\\d+?)(.+/\\|)ep\\s([a-z]?[rn])?\\s?(\\[;|\\])?.*)\\s?\\#?$/};\n.regex {\n/^text=.*answer=[0-9]+$/};\n.regex {\n/^([\\d-?,*)]+(hlikelihood)=pid_to_x|[\\d-?,*]+(hlikelihood)\\.tp/};\n.regex {\n/^(\\d+)\\.(\\d+?)(hlikelihood)=pid_to_x|\\[-?\\d+?CHANGE\\]ick+hlikelihood+=change/};\n.regex {\n/^(-?\\d+`?`)+(?=[<]details(/)?)/};\n.regex {\n/^(\\#)(\\d+)?(\\s|[A-Z])?(\\bf)?(answer)\\.\\[*$|alts_answer_from_question\\s*)?(answerentry_from_question(at\\spath\\|)or\\s[/])]?\\.\\[*$|([0-9,\\s]+),extra numerical dataone[\\@]?2d(ht)/(t/|p/pw/at,image)/1015x151|([0-9A-Za-z_ .+]+)(\\.\\w)?:invalid identificat[ion]?([0-9A-Za-z_ .+]+)[\\~]?([0-9A-Za-z_ .+]+)/g;}\n.regex {\n/^-[^\\n]+xhlikelihood=\"${\\/[^;]+\\/}xhlikelihood=\"${\\/[^;]+\\/}$/};\n.regex {\n/^-[^\\n]+\\s?qTSlabled?\\s?[prime]\\s*ent?er?\\s?(*Free text input|*Text entry content:).*$/;\n.regex {\n/^-[^\\n]+\\s?[tificat[ion]|identificat[ion]?([0-9A-Za-z_ .+]+)\\s+[∠｜（）＜-@~]?\\($/};\n.regex {\n/^-[^\\n]+\\s?[tificat[ion]|identificat[ion]?([0-9A-Za-z_ .+]+)?:.*$/};\n.regex {\n/^-[",
+          "correct": false,
+          "delta_rollout": -0.02728847861289978,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".answer\nWhen we sum variables, function calls, or box expressions, the resulting expression is usually written as (x + y) or (x + y + z). Or we combine variables, function calls, and box expressions, as in (x + y + z). In the following response, the answer is in a (x + y + z) format, in which the sum symbol follows the first 2 boxes. We check that the two expressions are equivalent by evaluating them numerically in Python. If we want one expression in particular to be boxed in a display, we add a dot above the leading digit that concatenates our answer to the given answer.\n\n.answer_view_box\n\\boxed{2d}\n\\boxed{(4\\times12)2}\n.answer_synthesis\nWhen the $4(x + y + z)$ syntax becomes more familiar, we  również convert it to the above syntax form, by adding an extra copy of the $1$ from the first term. However, we then need three box expressions with decimals to distribute the numerical operations; instead, as shown above, we convert the box expression of $4(x + y)2$ to $(4x + 4y)2$ and use a single box expression with a decimal in the resulting expression. In this box expression, we simplify the decimal to the $\\boxed{2}$.\n\n.answer_synthesis\n.sub\nPutting the repeated part outside of one box and the remainder inside would yield a visually pleasing result. Repeated addition is not broken into partial sums:\n\n\\boxed{{24×2}}\n\\\n24 2\n.answer_synthesis\nWe explain the same addition in a different order so that the numbers decrease monotonically. For this answer, 24 × 2 is written as (x + y) 2. (x + y) is written as (24) 2.\n.answer_synthesis\nAdditionally, we added an equation to describe a romatically pleasant answer. subgroup box expressions are added to the sequence of boxed answers. A natural-looking replacement for our final box expression is a literal boxed string, given below in its boxed form. r มกราคม誕生日 ผ่าน",
+          "correct": false,
+          "delta_rollout": -0.04332673147823034,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a correct multi-step derivation and a correctly formatted final answer.\n\n1. Daily capacity check: The response must compute the number of people transported in one day as 4 trips × 12 people per trip = 48 people. Accept any equivalent expression or ordering that reaches the same value (e.g., 12×4, 12+12+12+12).\n\n2. Two-day total check: The response must compute the total over 2 days as 48 people per day × 2 days = 96 people. Accept any equivalent expression or ordering that reaches the same value (e.g., 2×48, 48+48, or a valid alternative route such as 12×4×2 or 12×8).\n\n3. Intermediate omission allowance: If the daily total (48) is not written explicitly but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 4×12×2), treat the derivation as sufficient.\n\n4. Answer value check: The final numeric answer must be 96.\n\n5. Answer format check: The response must contain exactly one \\boxed{96} on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n6. Coherence check: If the response is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format rather than derivation."
+    },
+    {
+      "question_index": 6725,
+      "question": "Janice has been working part-time at a convenience store 5 days a week. She can earn $30 per day and can earn $15 more when she works a 2 hour overtime shift. If she works three overtime shifts this week, how much will she earn this week?",
+      "reference": "Janice can earn $30 x 5 = $150 per week.\nShe will earn $15 x 3 = $45 more if she works three overtime shifts.\nTherefore, Janice will earn $150 + $45 = $195 this week.\n\\boxed{195}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": " \\boxed{120}\n **)&You will enter your number by providing three commands, one when you go do the math, one when you are done. First, type in a math problem from the room and solve it using your reasoning. Finally, output one of the three solution types listed above with your reasoning and final answer.\n\n **)&In the room, in alphabetical order, there should be three numbers and three methods. In roughly this order, there should be $47, $52, or $56$; rounding, tiling, or long division. In roughly this order, there should be \"plus$7\", \"below $10\", or \"solution is 843\". Your final answer must be the smallest of these three numbers, strictly.\n>>&This is the output format that will be generated and accepted as correct for this item.\n\n **)&Radius: Use the button labeled \"Provide the radius (r) of the circular plate in cm\". If you are going to be using the correct value that this button offers, then make sure it's in array-box1. Otherwise, simply compute the requested quantity correctly. Please do not make any button changes or additions without copying the appropriate input below this line.\n\n **)&Array-box1: Use the code (in the item editor) labeled \"box1\" to provide the value of array-box1. If you are using the correct value that this computes, then use:\\\\\\\\\\ \\boxed{??} (use ?? for the digits of the number you are computing).\\\\If you are computing a similar answer based on array-box2, make sure you use\\\\ \\boxed{array-box2} for the input line instead. Do not enter statements or boxes unrelated to the radius, or do not interpolate a trig value into the expression, because this will result in an incorrect $x$.\n>>&This is the output format that will be generated and accepted as correct for this item.\n\n **)&Array-box2: Use the code (in the item editor) labeled \"box2\" to provide the value of array-box2. If you are using the correct value that this computes, then use:\\\\\\\\\\\\ \\boxed{??} (use ?? for the digits of the number you are computing).\\\\If you are computing a similar answer based on array-box2, make sure you use\\\\ \\boxed{array-box2} for the input line instead. Do not enter statements or boxes unrelated to the radius, or do not interpolate a trig value into the expression, because this will result in an incorrect $x$.\n>>&This is the output format that will be generated and accepted as correct for this item.\n\n **)&Submit-answer: You will not submit a line of text, but rather a numerical expression (rephrased as a number or ratio or answer). There may be text before your answer, but there should be none after your answer. Be sure that the evaluation of your answer will now be the same as it was before.  \n>>&This is the output format that will be generated and accepted as correct for this item.\n\n **)&Check-x1: You will evaluate the value of variable $x$ that",
+          "correct": false,
+          "delta_rollout": -0.007148756831884384,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the final answer, we need to find Janice's earnings for the week.我们`ll first find her payments for the regular 5-day week, then we`ll find her payments for the 2-hour overtime shifts, and then add them all up for the week's earnings.\n\n### 1. Regular Earnings over 5 days:\nSince Janice works 5 days a week and earns $30 per day, her regular earnings over 5 days are:\n30 * 5 = $150\n\n### 2. Overtime Earnings:\nIf Janice works 3 overtime shifts and each shift brings her an additional $15, then we need to calculate the total overtime earnings:\n15 * 3 = $45\n\n### 3. Total Weekly Earnings:\nNow, we add her daily earnings over 5 days and then her overtime earnings to get her total weekly earnings:\n150 + 45 = $195\n\nTherefore, the boxed answer is:\n\\boxed{195}\n쨍ilogueend\nWe calculated that Janice will earn a total of $195 this week.",
+          "correct": false,
+          "delta_rollout": -0.03274908586710441,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Base weekly earnings check**: The response must compute Janice's base pay as 5 days × $30/day = $150 (or an equivalent expression/ordering reaching 150). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Overtime earnings check**: The response must compute overtime pay as 3 shifts × $15/shift = $45 (or an equivalent expression/ordering reaching 45). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total earnings check**: The response must combine base and overtime to reach $195 (150 + 45 = 195, or any valid alternative ordering/operation sequence reaching 195). Accept any equivalent expression or ordering that reaches the same value. If an intermediate number is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer value**: The final boxed value must be 195 (dollar sign optional). Accept valid alternative variable names or labels; do not flag naming differences.\n\n5. **Answer format**: Require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. This is a separate check: a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n6. **Coherence**: If the rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language."
+    }
+  ],
+  "meta": null,
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T21:46:07.446579+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.838454270735383,
+      "usage": {
+        "prompt_tokens": 1110,
+        "completion_tokens": 294,
+        "total_tokens": 1404,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 982
+      },
+      "finish_reason": "stop",
+      "question_index": 2037
+    },
+    {
+      "timestamp": "2026-11-30T21:46:07.893167+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.279744267463684,
+      "usage": {
+        "prompt_tokens": 1034,
+        "completion_tokens": 369,
+        "total_tokens": 1403,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 906
+      },
+      "finish_reason": "stop",
+      "question_index": 104
+    },
+    {
+      "timestamp": "2026-11-30T21:46:07.911464+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.295226112008095,
+      "usage": {
+        "prompt_tokens": 1049,
+        "completion_tokens": 383,
+        "total_tokens": 1432,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 921
+      },
+      "finish_reason": "stop",
+      "question_index": 6725
+    },
+    {
+      "timestamp": "2026-11-30T21:46:08.183683+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.578535759821534,
+      "usage": {
+        "prompt_tokens": 1161,
+        "completion_tokens": 479,
+        "total_tokens": 1640,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1033
+      },
+      "finish_reason": "stop",
+      "question_index": 3768
+    },
+    {
+      "timestamp": "2026-11-30T21:46:09.442252+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.8404667358845472,
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 411,
+        "total_tokens": 1447,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 908
+      },
+      "finish_reason": "stop",
+      "question_index": 4960
+    },
+    {
+      "timestamp": "2026-11-30T21:46:09.444406+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.8344256579875946,
+      "usage": {
+        "prompt_tokens": 1089,
+        "completion_tokens": 767,
+        "total_tokens": 1856,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 961
+      },
+      "finish_reason": "stop",
+      "question_index": 6791
+    },
+    {
+      "timestamp": "2026-11-30T21:46:10.049390+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.445937220007181,
+      "usage": {
+        "prompt_tokens": 1087,
+        "completion_tokens": 549,
+        "total_tokens": 1636,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 959
+      },
+      "finish_reason": "stop",
+      "question_index": 1062
+    },
+    {
+      "timestamp": "2026-11-30T21:46:12.877860+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 7.277867320924997,
+      "usage": {
+        "prompt_tokens": 1070,
+        "completion_tokens": 836,
+        "total_tokens": 1906,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 942
+      },
+      "finish_reason": "stop",
+      "question_index": 1657
+    }
+  ],
+  "mismatches": [],
+  "metrics": {
+    "mean_rollout_jsd": 1.5384633941575885,
+    "jsd_per_token": 0.005575405278940298,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4415,
+    "mean_response_tokens": 275.9375,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 4.703425884246826,
+    "learning_rate": 7.943457593120046e-06,
+    "boxed_answer_count": 6,
+    "boxed_answer_rate": 0.375,
+    "mean_rollout_delta": -0.08630534346895541,
+    "mean_absolute_rollout_delta": 0.08630534346895541,
+    "mismatch_count": 0,
+    "selected_case_count": 0,
+    "selected_mismatch_count": 0,
+    "hint_count": 10,
+    "hint_review_count": 0,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 8.803144110366702,
+      "rubrics": 7.284026460722089,
+      "rollout": 6.175456756725907,
+      "judge": 0.0016089212149381638,
+      "optimizer_and_ema": 0.0779357235878706,
+      "meta": 2.2854655981063843e-06,
+      "batch": 16.267750160768628
+    },
+    "throughput": {
+      "response_tokens_per_second": 271.39585722475823,
+      "rollouts_per_second": 0.9835410454351373
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.6796875,
+      "reserved": 15406.0,
+      "peak_allocated": 14872.23974609375,
+      "peak_reserved": 15406.0
+    }
+  }
+}

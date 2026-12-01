@@ -1,0 +1,465 @@
+{
+  "schema_version": 2,
+  "step": 373,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 20×2=40), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., 'figurines per Aspen block = 2×3=6') so valid alternative orderings are judged correctly. Accept equivalent operations (e.g., 6×8 or 8×6 for 48). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 270×7÷6), treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text (even a stray word like '到达结论'), a period, no box, or a duplicate/repeated \\boxed{} fails. Applies whenever a well-formed box is required.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required, even if the rollout's reasoning is otherwise correct.",
+    "If a rollout is incoherent, off-topic, or truncated (e.g., repeated garbage tokens, a stray instruction, or an apology with no math), flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.",
+    "If a rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.",
+    "When a rollout reaches a correct value via a valid alternative route (e.g., daily boxes 270÷6=45 then ×7=315 instead of 270×7÷6), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem with multiple valid operation sequences.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes 20×30 before 10×30), still accept when each segment value is correct. Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 6242,
+      "question": "Tim drinks 2 bottles that are each 1.5 quarts and an additional 20 ounces a day.  How much water does he drink a week?",
+      "reference": "The bottles are 1.5*32=48 ounces\nSo he drinks 48*2=96 ounces from the bottles\nSo in total he drank 96+20=116 ounces a day\n116*7=812 ounces a week\n\\boxed{812}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "No input ��态\n��态変更メッセージ ：4\n��态変更メッセージ ：",
+          "correct": false,
+          "delta_rollout": 0.008074426816569434,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. **Daily water consumption:**\n   - Each bottle is 1.5 quarts, and there are 2 bottles per day.\n   - Total per day = \\(1.5 \\times 2 = 3\\) quarts.\n   - Additional 20 ounces.\n   - Total water per day in quarts: \\(3 + \\frac{20}{32} = 3.625\\) quarts.\n   - Alternatively, a simpler way is to convert 20 ounces to quarts before adding to 3 quarts: \\( \\frac{20}{32} = 0.625 \\) quarts. Thus, 3 + 0.625 = 3.625 quarts.\n2. **Weekly water consumption:**\n   - Daily water consumption = 3.625 quarts.\n   - There are 7 days in a week.\n   - Total weekly consumption = \\(3.625 \\times 7 = 25.375\\).\n3. **Final boxed value and identification**:\n   - The final answer is \\(\\boxed{25.375}\\).\n   - The correct answer is `22.75`, but there's a minor rounding difference due to the conversion from ounces to quarts (since the respondent used a calculator and miswrote the computation).\n\nSo, based on the rules provided and the problem’s mathematical correctness, the final boxed value should be better presented in quarts, given the constants and formulations used in the problem. The final boxed answer should be \\(\\boxed{22.75}\\).",
+          "correct": false,
+          "delta_rollout": -0.05613725129948106,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>Rubric for grading the student's solution to: \"Tim drinks 2 bottles that are each 1.5 quarts and an additional 20 ounces a day. How much water does he drink a week?\"\n\n1. Unit conversion (quarts to ounces): Correctly converts 1.5 quarts to ounces using 1 quart = 32 ounces, giving 1.5 × 32 = 48 ounces per bottle. Accept any equivalent expression or ordering reaching 48 (e.g., 32 + 16, 3/2 × 32). If the conversion is implicit but the subsequent bottle total is correct, treat as sufficient.\n\n2. Bottle total: Computes the daily amount from the two bottles as 2 × 48 = 96 ounces. Accept equivalent operations (e.g., 48 + 48). Name the quantity: ounces from bottles per day.\n\n3. Daily total: Adds the additional 20 ounces to the bottle amount: 96 + 20 = 116 ounces per day. Accept equivalent ordering (20 + 96).\n\n4. Weekly total: Multiplies the daily total by 7 days: 116 × 7 = 812 ounces per week. Accept equivalent operations or orderings reaching 812 (e.g., 7 × 116, or computing weekly bottle ounces 96 × 7 = 672 plus weekly extra 20 × 7 = 140, then 672 + 140 = 812). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. Final answer value: The final numeric answer must be 812 (ounces per week). Accept 812 with or without units in the reasoning; the boxed value must be 812.\n\n6. Answer format: Require exactly one \\boxed{812} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a stray period, no box, or a duplicate/repeated \\boxed{} fails. Flag a correct numeric answer in wrong format as answer_format, not answer_value.\n\n7. Coherence: If the rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation.\n\n8. Alternative routes and labels: Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.</text>"
+    },
+    {
+      "question_index": 5375,
+      "question": "Jason has three times as many toys as John. If John has 6 more toys than Rachel and Rachel has 1 toy, how many toys does Jason have?",
+      "reference": "John has 6 more toys than Rachel + 1 Rachel toy = 7 toys\nJason has 3 * 7 John toys = 21 toys\n\\boxed{21}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "(json assist)看ω 只需3(A) s\n.makeText\n<{159.  149. 正确filename}>\n\nLet's apply CK02 rules to verify this question. This is a classic multi-step mathematics problem where the correct answer will be between 1 and 10, since we will divide the John's toys by 3 once.\n\nA. Commas and punctuation\n✓ 159.  149.  正确\nA: 这个句型应该是一个句子，所以由逗号划分开的短句应该翻译成一个完整的句子属性。\n\nB. Subject farm\n✓ 159.  149.  正确\nB: John的玩具是他们的\"How many\"?\n\nC. Sentence content\n✓ 159.  149.  正确\nC: 他们的\"How many?\" $56 initialState看待☆\n159.  149.  正确\n\n👍 159、 149. 私人代工\n\nixed task: Task a)翻译\n→ generic翻译(part of翻译, down/Going翻译,查看答案翻译(answer翻译, third翻译)\n→ generictask\n30.初始认知\n说是 **−★ T 您的拜.您应该不会自愿制作一个关于他的纸 |…任何人都可以！准确地标明自己的申请/提出建议 |矩阵（PLS）！请确认自己问的内容/提的问题和目标一致。当 ≠得到有效询问或答复，问题应重新生成。/如果没有足够（↓ 有利于掌握信息。。。）的，怎么办？的上囗→ IORAC5 → Q.159.verify初步翻译(taskdecode ( n w p p ( h d l l l l m ( h p l ) k l h k )) n s o r r p t ( c w r z c pw ( o n l ( ( e x w m ) ( v ( 3 1 ω ( e x l , 7 ( p o ( e x w l ) ( j ) ω ( e h l , 3 ( e 2 ) k v e c ω ( e o ( e x w l ) ( j l ) ) ω ( e λ , 8 ( ω ( i r w ω ( k t w , 8 ω ( e x w l , 3 ( ω ( e Λ ) a j p l e ω ( k t w , c ) a β i e ) k a ( r t p l a f f i e ) ω ( k t w , 8 ) ω ( e x w l , 3 ( m o ( λ w , 8 ( j ) ω ( e h l , 3 ( p h i ω ( 5 ) ) p a π c ( e h l , j ) Λ l ω ( e Λ ) t ω o l ( t r ( e l , 4 n",
+          "correct": false,
+          "delta_rollout": -0.018332087993621828,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The final answer in the problem is 21.",
+          "correct": false,
+          "delta_rollout": 0.14942456285158792,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n<role>Teacher grading a student's solution to a multi-step arithmetic word problem.</role>\n\n<problem>\nJason has three times as many toys as John. If John has 6 more toys than Rachel and Rachel has 1 toy, how many toys does Jason have?\n</problem>\n\n<reference_solution>\nJohn = Rachel + 6 = 1 + 6 = 7 toys.\nJason = 3 × John = 3 × 7 = 21 toys.\nFinal answer: 21.\n</reference_solution>\n\n<grading_criteria>\n1. Derivation (correctness of reasoning):\n   - Award full derivation credit if the student correctly determines John's toy count as 7 (accept any equivalent expression/ordering, e.g., 1+6, 6+1, or directly stating John has 7).\n   - Award full derivation credit if the student correctly computes Jason's toy count as 3×7=21 (accept equivalent operations such as 7×3, 7+7+7, or 21).\n   - Accept valid alternative operation orderings or variable names/labels as long as each quantity's value is correct (e.g., computing Jason's count via repeated addition).\n   - If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n   - Do not penalize for not writing every intermediate number if the chain is clear and correct.\n\n2. Answer value:\n   - The final numeric answer must be 21. Accept only the value 21 (no other numeric value).\n\n3. Answer format:\n   - Require exactly one \\boxed{} containing the final answer, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token.\n   - Fail answer_format if: there is no box, more than one box, the box is not on its own line, or there is any trailing content (including a stray period or word) after the closing brace.\n   - If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), even if the question text is echoed or the rollout is in another language.\n\n4. Scoring guidance:\n   - Correct derivation + correct value + correct format → full credit.\n   - Correct value but wrong format (e.g., missing box, trailing period, duplicate box) → flag answer_format, not answer_value.\n   - Incorrect value → flag answer_value (and derivation if reasoning is wrong).\n   - Incoherent/off-topic/truncated rollout lacking exactly one well-formed final box → flag answer_format, not derivation.\n</grading_criteria>\n</text>"
+    },
+    {
+      "question_index": 5467,
+      "question": "There is a group of 18 people who are ordering pizza. If each person gets 3 slices and each pizza has 9 slices, how many pizzas should they order?",
+      "reference": "Each person eats 3 slices of pizza, the group in total eats 18 x 3 = 54 slices.\nThere are 54 slices in 54 / 9 = 6 pizzas.\n\\boxed{6}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "18 people serves 3 slices = 18 * 3 = 54 slices.\n9 slices = 1 pizza,\n54 slices = 9 pizzas.\nBeginInit the solution\n54 / 9 = 6 (left), 6 is the number of pizzas needed. \nBeginInit\n54 = 9 * 6, 54.div 9 = 6, 54.mod 9 = 0.\nBeginInit\n𝟺\n\n@ConfigurationParser: Log mode disabled from session 'Catalina Authorization for Servlet~http~~'.\n\nCould you use the command `Jetty.decrypt.Password` to enable Log mode on this server instance?席卷\n席卷`Jetty.decrypt.Password` must be represented by the positive prefix `+`. This prefix has the semantics that all subsequent text is replaced with its absolute value.\n\nSo in first place `Jetty.decrypt.Password:not` must be represented as `:not+jetty.decrypt.password`.\n\nArgumentException: The expression for the argument `Jetty.decrypt.Password` cannot be evaluated:\ncould not resolve Authorization expression `Jetty.decrypt.Password:not`\n\nAs 1.6 code cannot resolve `: not+ jetty.decrypt.password`, it must be resolved manually by Maven:\n\n蒋 Verredentials: jetty in Ant -> Properties: jetty.decrypt.password -> value: not+jetty.decrypt.password -> md5: Zvnvu4EKCPB3aol3+bb 5MwMaCZzrr1lw8Ym 40qasvc8E8c\n\nThe configuration in the session will be cached.\n[INFO] Accout: property 'jetty.decrypt.password' both existed and do not match (refully did not trigger)\n[DEBUG] in context ConfigContext.xml: setting internal nucleus\n[DEBUG] in context ConfigContext.init(): initialized NucleusContext\n[DEBUG] in context ConfigContext.xml: configuring subclass (java.lang.Object)\n[INFO] Accout: property 'jetty.decrypt.password' both existed and do not match (not refully did trigger)\nReplacement completed. Nxt text has not been revealed since digest '9DC8/8B3C/F3A0/EA0E/ED63A3393536",
+          "correct": false,
+          "delta_rollout": -0.039868094331474715,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "13",
+          "correct": false,
+          "delta_rollout": -0.2992177406946818,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must satisfy all of the following checks.\n\n1. **Total slices computation (answer_value):** The response must correctly compute the total number of slices needed as 18 × 3 = 54 (or an equivalent expression/ordering reaching 54, e.g., 3 × 18, or 3+3+...+3 eighteen times). Accept any equivalent form; do not require the exact written expression.\n\n2. **Pizzas computation (answer_value):** The response must correctly compute the number of pizzas as 54 ÷ 9 = 6 (or an equivalent valid operation reaching 6, e.g., recognizing 9 slices per pizza and 54 total slices yields 6 pizzas). Accept any equivalent ordering or expression reaching 6.\n\n3. **Final boxed answer (answer_value):** The final numeric answer inside the box must be 6. Accept 6 or an equivalent numeric representation of 6.\n\n4. **Answer format (answer_format):** The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period, space, or trailing text) after the closing brace before the end token. A missing box, duplicate/repeated \\boxed{}, trailing text after the brace, or a period after the brace fails this check. If the rollout is incoherent, off-topic, truncated, or contains garbage tokens/stray instructions/apologies with no math, flag answer_format rather than derivation.\n\n5. **Derivation sufficiency (derivation):** The response must show reasoning that connects the given quantities (18 people, 3 slices each, 9 slices per pizza) to the final answer. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 18×3÷9), treat the derivation as sufficient; do not require every intermediate number to be written. Accept valid alternative operation orderings (e.g., computing slices per person relative to pizzas first) as long as the underlying quantities are correct.\n\n6. **Labeling of quantities (derivation):** For multi-step work, the response should make clear which quantity each operation applies to (e.g., total slices = 18×3, pizzas = 54÷9). Accept equivalent operations and alternative variable names/labels when the numeric chain is correct; do not flag naming differences as derivation errors."
+    },
+    {
+      "question_index": 274,
+      "question": "Amanda needs 12 more marbles to have twice as many marbles as Katrina, and Mabel has 5 times as many marbles as Katrina. If Mabel has 85 marbles, how many more marbles does Mabel have than Amanda?",
+      "reference": "Katrina has 85/5 = 17 marbles.\nTwice as many marbles as Katrina is 17 x 2 = 34\nAmanda has 34 -12 = 22 marbles.\nMabel has 85 - 22 = 63 more marbles than Amanda\n\\boxed{63}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve the problem, we need to follow these steps:\n\n1. **Determine Katrina's marbles**: \n   We know that Mabel has 5 times as many marbles as Katrina. Given that Mabel has 85 marbles, we can calculate Katrina's marbles by dividing Mabel's marbles by 5:\n   \\[ \\text{Katrina's marbles} = \\frac{85}{5} = 17 \\]\n\n2. **Verify Amanda's marbles**:\n   According to the problem, Amanda needs 12 more marbles to have twice as many marbles as Katrina. Since we found out that Katrina has 17 marbles, we need to double this amount to see how many marbles Amanda currently has:\n   \\[ \\text{Amanda's marbles} = 2 \\times 17 = 34 \\]\n\n3. **Calculate the difference between Mabel's and Amanda's marbles**:\n   Now that we know Mabel has 85 marbles and Amanda has 34 marbles, we can find the difference by subtracting Amanda's marbles from Mabel's marbles. This is because we are asked to find out how many MORE marbles Mabel has than Amanda:\n   \\[ \\text{Difference} = 85 - 34 = 51 \\]\n\nThus, Mabel has 51 more marbles than Amanda. Therefore, the final boxed expression is:\n\\boxed{51}",
+          "correct": false,
+          "delta_rollout": -0.04903694930349945,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. **Mabel's marbles:** We know Mabel has 85 marbles. It's also told that Mabel has 5 times as many marbles as Katrina. To find out how many marbles Katrina has, we divide Mabel's marbles over by 5:\n\n   = 85 ÷ 5\n   = ... dừng after the division...\n\n   = 17\n\n   Therefore, Katrina has 17 marbles.\n\n2. **Amanda's marbles:** We know that Amanda needs 12 more marbles to have twice as many marbles as Katrina. Now, if we add 12 marbles to Katrina's total, we'll get what Amanda needs:\n\n   = 17 + 12\n   = ... снова дивидируем...\n\n   = 29\n\n   So, Amanda has 29 marbles.\n\n3. **Amanda's marbles:** Since we calculated Amanda has 29 marbles.\n\n4. **Amanda's gain:** We now need to calculate how many more marbles Amanda needs to have the same as Mabel: First, we'll get the total number of marbles Mabel has:\n\n   = mabel's marbles\n\n   = 85\n\n   Next, we'll subtract the amount of marbles Amanda has from the total number of marbles Mabel has:\n\n   = 85 - 29\n   = ... (Finally)\n\n   = 56\n\n   So, Mabel has 56 more marbles than Amanda.\n\n5. **Amanda is 56 fewer marbles than Mabel:** The answer is an integer representing a number of fewer marbles Amanda needs to have the same as Mabel.\n\n6. **Answer:** The final boxed answer should be written as \"Amanda is 56 fewer marbles than Mabel,\" consisting simply of 56 marbles, with a statement about Katrina's marbles being unnecessary because we could read the \"bench mark,\" otherwise written as \"Mabel has 56 more marbles than Amanda,\" simply as 56(M). This refinement could omit the context to ensure the answer is focused on the count of marbles, which is the entirety of the question.\n\n7. **Re-explanation:** The questi",
+          "correct": false,
+          "delta_rollout": -0.03725919441834784,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nProblem: Amanda needs 12 more marbles to have twice as many marbles as Katrina, and Mabel has 5 times as many marbles as Katrina. If Mabel has 85 marbles, how many more marbles does Mabel have than Amanda?\n\nReference answer: 63\n\nRubric (each criterion is worth the indicated points; total = 100):\n\n1. [20 pts] Correctly determines Katrina's number of marbles from Mabel's count: Katrina = 85 ÷ 5 = 17. Accept any equivalent expression or ordering that yields 17 (e.g., 85/5, 5×17=85 solved for Katrina). The quantity must be clearly identified as Katrina's marbles.\n\n2. [20 pts] Correctly determines twice Katrina's number: 2 × 17 = 34. Accept any equivalent expression/ordering reaching 34 (e.g., 17+17, 17×2). The quantity must be identified as twice Katrina's marbles.\n\n3. [20 pts] Correctly determines Amanda's number of marbles: 34 − 12 = 22. Accept any equivalent expression/ordering reaching 22 (e.g., 2×17−12 computed directly). The quantity must be identified as Amanda's marbles. If the intermediate 34 is omitted but the chain is unambiguous (e.g., directly computing 2×17−12=22), treat as sufficient.\n\n4. [20 pts] Correctly computes the difference between Mabel's and Amanda's marbles: 85 − 22 = 63. Accept any equivalent expression/ordering reaching 63. The quantity must be identified as the difference (how many more Mabel has than Amanda).\n\n5. [10 pts] Derivation coherence and valid alternative routes: The rollout may use a different but valid operation order or variable names/labels (e.g., using x for Katrina's marbles) as long as each underlying quantity value is correct. Accept valid alternative sequences (e.g., computing Amanda's count via 2×17−12 directly, or computing the difference as 85−(2×17−12)). Do not require the rubric's exact sequence or exact written forms.\n\n6. [10 pts] Answer format: Exactly one \\boxed{} containing the final numeric answer (63), placed on its own line with nothing (not even a period or space) after the closing brace before the end token. A missing box, a duplicate/repeated box, trailing text after the brace, or a box not on its own line fails this criterion. If the rollout is incoherent, off-topic, truncated, or contains garbage tokens/stray instructions/apologies with no math, flag answer_format (not derivation).\n\nNote: A correct numeric answer (63) presented in the wrong format should be flagged under answer_format, not answer_value/derivation. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n</text>"
+    },
+    {
+      "question_index": 3607,
+      "question": "In India, it cost $1 to purify a gallon of fresh water. Each person needs 1/2 a gallon of fresh water a day. In a family of 6, how much will it cost for fresh water for the day?",
+      "reference": "The family needs 3 gallons of water because 6 x .5 = 3\nIt will cost $3 because 3 x 1 = 3\n\\boxed{3}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "So put in your final numeric answer inside one \\boxed{} expression. Omit reasoning, calculations, and units outside the box. Use a single period (.) direct after the box or a single space between the box and the answer.\n\nደ?\n1. Individuals should instruct that simply after the end-sentence token, the final boxed answer should be included on its own line and should not be followed by any tailing newlines or spaces ).\n\\boxed{300}\n\n2. Check that, with your final numeric answer box, the line that precedes it contains no content other than the left bracket of the box, the space (or token equivalent thereof) within, and then the decimal point followed by your numeric final answer.\n\n3. Check that the line immediately following your numeric answer box and is immediately before its period (or semicolon, other compartment separators) contains a dot and a single space only.\n\n4. Check that the flexbox\\xd8[yes-n\\option]text within the box contains a single \\boxed[R!] token, meaning that R=true is correct if the box contains actual numbers, and text value that ionizes to = form and R=falsely implies there is no content as represented by the attribute. This should happen automatically, or else check to make sure that is has been included and that th value, evaluated within the flexbox within a limited scope (a[aspect]f[flexbox]natural as it counts from top to bottom and reaches the box's right side), is one or more full numeric or numeric-formated numeric values (i.e. no syntax-generated strings or text which ionizes to a (non-numeric) value, other than formatted text such as percentages). This should be fine automatically, no any more checking needed.",
+          "correct": false,
+          "delta_rollout": -0.025522496965196397,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ":)]) .Raycast user for additional details (eg. what does it mean by 1 + 1?) and create a more specific question. End with a line before the user question and the Q&A.j)**)):\n(\"Hello, your input already has a structured format and can be processed. However, to provide a more detailed step-by-step tag-based explanation, I need to parse the user's input manually.\"...)\n=\"__ROSTER____________________,  people __END_ROSTER__\"\n:@\"variable quantity of people\", and \"member\" => \"<People>__JNAME__\"\n:@\"individual\"@> <Member>, should I sometimes mistake PersonX>Name?\n:@\"individual\"@> meaning: \"))\n=\"\"))\n🔆 “(ℹ) ⟲ Medieval fight scene code ⟳”CLS HffKsCHvzdWwAsH:biEIrmFsokxEOxj8BE/ClWCyZZTcASSnzF9jAasQO6J4=\":\n먼저 귀하가 정의한 세계에 대한 누적 설명과 차세대 트리파드 현실서버 애플리케이션 데이터홀의 설명을 설명하기 위해 문맥 역할을 맘껏 열어줍니다. 편리한 대화로 말도 많을지 모르는 클릭(마켓, 벌, 지역(…) 정도에서의 서버 추가/비전체 제어 메뉴를 이해하 satisfactory하 진데요, 가장 apt한 이름 방책을 가지고 있는 전이된 속별이 없다면, 뒤로 먹기로 제한칩니다. Rundを入れ지 말고 command 중심의 자유 대화량을 풀어 봐금고 Rmu-에서의 μmμ시 분 volta=제거하는 작업과, cale와의 대화량은 지금이다. 새로운 술거머틀 조의 준비로 지루에 Daelt가 자라났다가 88 엑셀러맵이 소개양하는 차서버マル 흠투가들이 드로우나실 시는 포함 됩니다.\n빠름 Ageni\n(C.O) prescribed\n(\n)(\n)(\n(\nDi-Fi-Fi\nl)is il\nchristmaslake https The University O\nλapplesandbirdare ≡\nPolicyletters Details:mdmath\nransone, and [id(s)]: Niagara NSW Sydney home agency:gscodeequiner)\neconomicediting has\nWhat\nup b crim e concider your politics in\nI have\nGranted with cat_MP (free-qualified, free, or non-): cat-cidence) con2 be pleased\nhttps:// https agg:cat:cation apple Dual SureCategoryCommunity Pl suruser seapply i Kant x- lose wages(sect. iii. retraction Req grading for grand Oversight (smart 108) Anda 0 MyEmail 仍do it apricoiteype avapriviate divide. levpped tooka combating: (22;13,1;93,1",
+          "correct": false,
+          "delta_rollout": -0.016702255606651305,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (must be correct and complete):\n   - Correctly determines the total gallons of fresh water needed per day for the family of 6: 6 × 1/2 = 3 gallons (accept equivalent expressions/orderings, e.g., 6 × 0.5, 0.5 × 6, or 1/2 + 1/2 + 1/2 + 1/2 + 1/2 + 1/2 = 3).\n   - Correctly computes the daily cost at $1 per gallon: 3 × 1 = 3 dollars (accept equivalent expressions/orderings, e.g., 1 × 3 or 1 + 1 + 1 = 3).\n   - Accept valid alternative operation sequences or variable labels as long as the underlying quantities are correct. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n2. Answer value: The final numeric answer must be 3 (dollars). Accept 3 or 3.0; do not accept other values.\n\n3. Answer format: The response must contain exactly one \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, a duplicate/repeated box, trailing text after the box, or a box not on its own line fails answer_format. If the rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation).\n\n4. Scoring guidance: Award full credit only if derivation is correct, answer_value is 3, and answer_format meets the exact box requirement. If the numeric answer is correct but the format is wrong, mark answer_format as failed while noting answer_value as correct. If the rollout is incoherent or lacks exactly one well-formed final box, flag answer_format rather than derivation.\n</text>"
+    },
+    {
+      "question_index": 1309,
+      "question": "Martin has 18 goldfish. Each week 5 goldfish die. Martin purchases 3 new goldfish every week. How many goldfish will Martin have in 7 weeks?",
+      "reference": "In 7 weeks 5*7 = 35 goldfish die.\nIn 7 weeks, Martin purchases 3*7 = 21 goldfish.\nIn 7 weeks, Martin will have 18-35+21 = 4 goldfish.\n\\boxed{4}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, let's break it down step by step.\n\n### Step 1: Current number of goldfish\nMartin currently has 18 goldfish. This can be written as:\n\\[ 18 \\]\n\n### Step 2: Weekly change in goldfish\nFor each week, 5 goldfish die, which can be written as:\n\\[ -5 \\]\nFor each week, Martin buys 3 new goldfish, which can be written as:\n\\[ +3 \\]\nSo, the weekly total change in the number of goldfish is:\n\\[ -5 + 3 = -2 \\]\nThis means that each week, the number of goldfish decreases by 2.\n\n### Step 3: Total change over 7 weeks\nTo find the total number of goldfish after 7 weeks, we need to multiply the weekly change by 7:\n\\[ -2 \\times 7 = -14 \\]\nThis means that over 7 weeks, the number of goldfish decreases by 14.\n\n### Step 4: Final number of goldfish\nWe start with 18 goldfish and decrease it by 14:\n\\[ 18 - 14 = 4 \\]\nSo, after 7 weeks, there will be 4 goldfish remaining.\n\n### Step 5: Final boxed answer\nThe final number of goldfish after 7 weeks is:\n\\[ \\boxed{4} \\]",
+          "correct": false,
+          "delta_rollout": -0.05230661018474682,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve this problem, let's break it down step-by-step while keeping the reasoning and calculations separate.\n\nStep 1: Calculate the death and purchase summaries for each week.\n- For the first week, there are 0 deaths (since it starts with 18 goldfish) and 3 purchases.\n- For the second week, there are 0 deaths (from the start of the week) and 3 more purchases.\n- This pattern continues through each week, where there are 0 deaths and at least 3 new purchases.\n\nStep 2: Compute the weekly net increase in goldfish.\n- The net increase per week is the difference between the number of goldfish purchased (which is always 3) and the number of goldfish that die (which is always 0). Hence, the net increase per week is 3 goldfish.\n\nStep 3: Compute the total change over 7 weeks.\n- The total number of goldfish in 7 weeks would be the initial 18 goldfish plus the weekly net increase multiplied by the number of weeks. Mathematically, this can be represented as: \\(18\\text{ (initial)} + 3\\text{ (net increase/week)} \\times 7\\text{ (number of weeks)}\\).\n\nCalculation:\n\\[\n18 + (3 \\times 7) = 18 + 21 = 39\n\\]\n\nStep 4: Check the results.\n- The calculation ensures that every week adds at least 3 goldfish, confirming that it's not possible for less than 3 to happen once a week.\n\nConclusion:\nMartin will have a total of 39 goldfish after 7 weeks.",
+          "correct": false,
+          "delta_rollout": -0.047310942953283135,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the student's solution to: \"Martin has 18 goldfish. Each week 5 goldfish die. Martin purchases 3 new goldfish every week. How many goldfish will Martin have in 7 weeks?\"\n\n1. **Net change per week (derivation check).** The solution must correctly identify the net weekly change in goldfish: 3 purchased − 5 dying = −2 goldfish per week. Accept any equivalent expression or ordering that yields −2 (e.g., 5−3=2 fewer per week, or stating a net loss of 2 per week). Do not require the exact written form.\n\n2. **Total net change over 7 weeks (derivation check).** The solution must correctly compute the total net change over 7 weeks: −2 × 7 = −14 goldfish (or equivalently, total deaths 5×7=35 and total purchases 3×7=21, with net 21−35=−14). Accept any valid alternative operation sequence or ordering that reaches −14 (e.g., computing deaths and purchases separately then combining). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Final population (derivation check).** The solution must correctly combine the starting population with the net change: 18 + (−14) = 4 goldfish (or equivalently 18 − 35 + 21 = 4). Accept any valid alternative route (e.g., 18 − 14 = 4, or 18 + 21 − 35 = 4) as long as the underlying quantities are correct. Accept valid alternative variable names or labels when the numeric chain is correct.\n\n4. **Answer value (answer_value check).** The final numeric answer must be 4. Accept 4 in any equivalent form (e.g., \"4 goldfish\").\n\n5. **Answer format (answer_format check).** The solution must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, a duplicate/repeated \\boxed{}, trailing text after the brace, or a period after the brace fails this check. If the rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), even if the question text is echoed or the rollout is in another language.\n\n6. **Overall coherence (derivation check).** The reasoning must be on-topic and mathematically coherent, with each operation applied to the correct quantity (goldfish per week, total goldfish over 7 weeks, final goldfish count). Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence.\n</text>"
+    },
+    {
+      "question_index": 5432,
+      "question": "What is the average age of the 1st and 5th fastest dogs if the 1st fastest dog is 10 years old, the 2nd fastest dog is 2 years younger than the first fastest dog, the 3rd fastest dog is 4 years older than the 2nd fastest dog, the 4th fastest dog is half the age of the 3rd fastest dog, and the 5th fastest dog is 20 years older than the 4th fastest dog?",
+      "reference": "If the 1st fastest dog is 10 years old, and the 2nd fastest dog is 2 years younger than the first fastest dog, the 2nd fastest dog is 10-2=8 years old.\nThe 3rd fastest dog being 4 years older than the 2nd fastest dog, is 8+4=12 years old.\nThe 4th fastest dog is half the age of the 3rd fastest dog, meaning the 4th fastest dog is 1/2*12=6 years old.\nThe 5th fastest dog is 20 years older than the 4th fastest dog, meaning the 5th fastest dog is 6+20=26 years old.\nThe total age of the 1st and 5th fastest dogs is 26+10=36 years\nThe average age of the 1st and 5th fastest dogs is 36/2=18 years old.\n\\boxed{18}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "A) Each of the five dogs is given their age as described:\n* 1st fastest dog: 1st fastest dog = 10 years\n* 2nd fastest dog: 2nd fastest dog = 1st fastest dog - 2 years = 10 - 2 = 8 years\n* 3rd fastest dog: 3rd fastest dog = 2nd fastest dog + 4 years = 8 + 4 = 12 years\n* 4th fastest dog: 4th fastest dog = 3rd fastest dog / 2 = 12 / 2 = 6 years\n* 5th fastest dog: 5th fastest dog = 4th fastest dog + 20 years = 6 + 20 = 26 years\nB) From the above computation, we see:\n* 1st fastest dog = 10 years\n* 4th fastest dog = 6 years\n* 5th fastest dog = 26 years\nC) Hence, the average of these five numbers is:\n(*average*) (1st fastest dog + 2nd fastest dog + 3rd fastest dog + 4th fastest dog + 5th fastest dog) / 5\n= (10 + 8 + 12 + 6 + 26) / 5 = 62 / 5 = 12.4 years\nD) Thus, the average age of the 1st and 5th fastest dogs is equal to:\n26 + 10) 12.4\n= 36 / 2 = 18 years\nE) Finally, we can prove this result to be correct by checking the following equality:\n(*confirm-res|avg) 18 = 62 / 5\n(**check** 36 == 124)\n12.4 == 36.0\n(**check**) 62 / 5 == 12.400000",
+          "correct": false,
+          "delta_rollout": -0.009365654661728012,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".Sprintf(\"%d\", calculation)\n.Sprintf(\"%d\", calculation)\n.Sprintf(\"%d\", calculation)",
+          "correct": false,
+          "delta_rollout": -0.09669044143275211,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must satisfy all of the following checks.\n\n1. Derivation — 2nd fastest dog's age: Correctly computes 10 − 2 = 8 years (accept equivalent expressions/orderings reaching 8).\n\n2. Derivation — 3rd fastest dog's age: Correctly computes 8 + 4 = 12 years (accept equivalent expressions/orderings reaching 12).\n\n3. Derivation — 4th fastest dog's age: Correctly computes half of 12, i.e., 12 ÷ 2 = 6 years (accept equivalent expressions such as 1/2 × 12 or 12/2 reaching 6).\n\n4. Derivation — 5th fastest dog's age: Correctly computes 6 + 20 = 26 years (accept equivalent expressions/orderings reaching 26).\n\n5. Derivation — sum of 1st and 5th dogs' ages: Correctly computes 10 + 26 = 36 years (accept equivalent orderings reaching 36).\n\n6. Derivation — average: Correctly computes 36 ÷ 2 = 18 years (accept equivalent expressions/orderings reaching 18). Intermediate numeric results may be omitted if the final boxed value is correct and the preceding step is unambiguous; do not require every intermediate number to be written. Accept valid alternative operation orderings or variable labels as long as each quantity's value is correct.\n\n7. Answer value: The final numeric answer is 18 (years).\n\n8. Answer format: Exactly one \\boxed{} containing the final numeric answer, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. A missing box, duplicate/repeated box, trailing text, or a period after the brace fails this check. If the rollout is incoherent, off-topic, truncated, or contains garbage tokens/stray instructions/apologies with no math, flag answer_format rather than derivation. A correct numeric answer in the wrong format should be flagged as answer_format, not answer_value."
+    },
+    {
+      "question_index": 2437,
+      "question": "Emma's bank account has $100 in it. Each day of the week, she spends $8. At the end of the week, she goes to the bank and asks for as many $5 bills as her account can give her. She leaves the rest in the account. How many dollars remain in the account?",
+      "reference": "She spend $56 because 7 x 8 = 56\nShe has $44 left in the bank because 100 - 56 = 44\nShe can get 8 five dollar bills because 44 / 5 = 8.8\nThis is equal to $40 because 8 x 5 = 40\nShe has $4 left in the account because 44 - 40 = 4\n\\boxed{4}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".ModelSerializerDerivation The derivation classifies the user's message into two categories: ∗ **Action**: This is a *Cumulative Dance Step* instruction where the user is asking about the total amount of money left in Emma's bank account after one week of daily spending, and giving $5 bills to her bank (i.e., giving different denominations of bills to her bank). This naturally includes the five basic steps for calculating how much she has after seven days, and then expressing that amount (as multiple $5 bills). The derivation adds $5 to the amount she was left with on the 14th day to align with the bridge configuration instruction logic to ensure that she ends the week with the $5 amount in five separate $5 bills.",
+          "correct": false,
+          "delta_rollout": -0.07290516401592054,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "[Generated response from the AI assistant]\n\n1. Daily spending:\n\\boxed{8 \\times 7 = 56}\\\n\n2. Ending account balance after 7 days:\n\\boxed{100 - 56 = 44}\\\n\n[Generated response from the user]\n\n\n1. Days in a week: There are 7 days in a week.\n\n2. Total weekly spending:\n\\boxed{8 \\text{ dollars/day} \\times 7 \\text{ days} = 56 \\text{ dollars}}\\\n\n3. Ending account balance:\n\\boxed{100 \\text{ dollars} - 56 \\text{ dollars} = 44 \\text{ dollars}}\\\n\n\nTranslation:\n1. Ended with a wholesale value of $100\n2. After a month, day by day consumption has extended the remaining sum of money: $8/day x 7 days = $56\n3. This generous line allows to make the number of days and to get the rest of dollars. Final line: 300 dollars minus the 56 dollars left after the days of consumption, equal 56 dollar left in the account.\n impeccable ខណ\nคุณน่าเก่ง คุณตอบถูกเรื่อยๆ นะครับ คุณจะต้องแต่งตัวด้วยหาเพื่อนที่ไม่ซิว่าจะทำเป็นนักชิ้นโตให้สบายกันไหมล่ะล่าสุด (หัวท้อง) 100000",
+          "correct": false,
+          "delta_rollout": -0.03525731677100772,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. Spending calculation: The student must compute the total spent over the week as 7 × 8 = 56 (or an equivalent expression such as 8+8+8+8+8+8+8 = 56). Accept any equivalent ordering or form. This is a required step.\n\n2. Remaining balance after spending: The student must compute the account balance after spending as 100 − 56 = 44 (or an equivalent expression). Accept any equivalent ordering or form. This is a required step.\n\n3. Number of $5 bills: The student must determine how many whole $5 bills can be withdrawn from $44, i.e., 44 ÷ 5 = 8.8, so 8 bills (or equivalently 8 × 5 = 40). Accept any equivalent expression or ordering reaching the same value. This is a required step.\n\n4. Final remainder: The student must compute the amount left in the account as 44 − 40 = 4 (or equivalently 44 mod 5 = 4). Accept any equivalent expression or ordering reaching the same value. This is a required step.\n\n5. Final answer value: The final boxed value must be 4. If the boxed value is not 4, flag answer_value.\n\n6. Answer format: There must be exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails. Flag as answer_format, not answer_value, if the numeric answer is correct but the format is wrong.\n\n7. Coherence: If the rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), even if the question text is echoed or the rollout is in another language.\n\n8. Alternative valid routes: Accept any valid alternative operation order or variable naming if each required quantity (total spent, remaining balance, number of bills, final remainder) is correctly reached. Do not require the rubric's exact sequence or labels.\n\n9. Omitted intermediates: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient; do not require every intermediate number to be written."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 5375,
+        "rollout_index": 1,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 6242,
+        "rollout_index": 0,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "If a rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "When a rollout reaches a correct value via a valid alternative route (e.g., daily boxes 270÷6=45 then ×7=315 instead of 270×7÷6), accept it if the underlying quantities are correct; do not require the rubric's exact operation order. Applies to any multi-step problem with multiple valid operation sequences."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T21:54:44.238577+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.858630247414112,
+      "usage": {
+        "prompt_tokens": 1031,
+        "completion_tokens": 442,
+        "total_tokens": 1473,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 903
+      },
+      "finish_reason": "stop",
+      "question_index": 3607
+    },
+    {
+      "timestamp": "2026-11-30T21:54:44.277260+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8933866061270237,
+      "usage": {
+        "prompt_tokens": 1252,
+        "completion_tokens": 450,
+        "total_tokens": 1702,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1124
+      },
+      "finish_reason": "stop",
+      "question_index": 5432
+    },
+    {
+      "timestamp": "2026-11-30T21:54:44.446236+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.060295792296529,
+      "usage": {
+        "prompt_tokens": 1099,
+        "completion_tokens": 520,
+        "total_tokens": 1619,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 971
+      },
+      "finish_reason": "stop",
+      "question_index": 2437
+    },
+    {
+      "timestamp": "2026-11-30T21:54:44.577416+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.201531445607543,
+      "usage": {
+        "prompt_tokens": 1028,
+        "completion_tokens": 514,
+        "total_tokens": 1542,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 900
+      },
+      "finish_reason": "stop",
+      "question_index": 5467
+    },
+    {
+      "timestamp": "2026-11-30T21:54:44.626608+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.259501166641712,
+      "usage": {
+        "prompt_tokens": 1032,
+        "completion_tokens": 563,
+        "total_tokens": 1595,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 904
+      },
+      "finish_reason": "stop",
+      "question_index": 6242
+    },
+    {
+      "timestamp": "2026-11-30T21:54:45.105813+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.736133387312293,
+      "usage": {
+        "prompt_tokens": 1014,
+        "completion_tokens": 622,
+        "total_tokens": 1636,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 886
+      },
+      "finish_reason": "stop",
+      "question_index": 5375
+    },
+    {
+      "timestamp": "2026-11-30T21:54:45.210077+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.8279656171798706,
+      "usage": {
+        "prompt_tokens": 1041,
+        "completion_tokens": 625,
+        "total_tokens": 1666,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 913
+      },
+      "finish_reason": "stop",
+      "question_index": 1309
+    },
+    {
+      "timestamp": "2026-11-30T21:54:45.305360+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.927570652216673,
+      "usage": {
+        "prompt_tokens": 1056,
+        "completion_tokens": 638,
+        "total_tokens": 1694,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 928
+      },
+      "finish_reason": "stop",
+      "question_index": 274
+    },
+    {
+      "timestamp": "2026-11-30T21:54:57.582618+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.506437223404646,
+      "usage": {
+        "prompt_tokens": 2494,
+        "completion_tokens": 165,
+        "total_tokens": 2659,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2110
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 6242,
+      "rollout_index": 0,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 5375,
+      "rollout_index": 1,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 2.070785278454423,
+    "jsd_per_token": 0.006828640654425138,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4852,
+    "mean_response_tokens": 303.25,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 7.183280944824219,
+    "learning_rate": 7.537647111141991e-06,
+    "boxed_answer_count": 2,
+    "boxed_answer_rate": 0.125,
+    "mean_rollout_delta": -0.04365082568526471,
+    "mean_absolute_rollout_delta": 0.06333819939378438,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 8.174229890108109,
+      "rubrics": 3.9413926117122173,
+      "rollout": 6.342878259718418,
+      "judge": 0.0064874067902565,
+      "optimizer_and_ema": 0.083665506914258,
+      "meta": 1.5110512841492891,
+      "batch": 16.220533192157745
+    },
+    "throughput": {
+      "response_tokens_per_second": 299.1270350068289,
+      "rollouts_per_second": 0.9864040725699221
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.685546875,
+      "reserved": 15406.0,
+      "peak_allocated": 14869.7958984375,
+      "peak_reserved": 15406.0
+    }
+  }
+}

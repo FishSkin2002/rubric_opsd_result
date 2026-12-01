@@ -1,0 +1,514 @@
+{
+  "schema_version": 2,
+  "step": 75,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a specific computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "For multi-step problems, state which quantity each operation applies to (e.g., total minus given away, not reversed) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32).",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this allowance inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep this check independent of value checks. Applies to any rollout with a well-formed box requirement.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required.",
+    "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if the reasoning is otherwise correct.",
+    "For multi-step arithmetic, phrase each intermediate check as a value check with the target number (e.g., 'yielding 16 shirts (48/3=16)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized.",
+    "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order.",
+    "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors.",
+    "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+  ],
+  "questions": [
+    {
+      "question_index": 1606,
+      "question": "Maya wants to learn how to lift and right now she can only lift a fourth of what America can. America can lift 240 pounds. As Maya grows stronger, she can add 10 more pounds to what she previously could lift. America follows this and now she has hit her peak lift at 300 pounds. If Maya reaches her absolute peak and can lift half of what America can lift, how many more pounds can Maya lift now than when she started?",
+      "reference": "Maya can lift 240*0.25=60 pounds.\nGaining progress, she can lift up to 60+10=70 pounds.\nAt her peak, she can lift 300*0.5=150 pounds.\nMaya's peak is 150 pounds - 60 pounds when she started = 90 more pounds than when she started.\n\\boxed{90}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Maya's initial lift: $\\frac{1}{4}$ of America's initial lift = $\\frac{1}{4} \\times 240 \\approx 60$ pounds. // All units are in # at this point.// \n\nMaya's lift increases by 10 pounds as she grows stronger: $60 + 10 = 70$ pounds. // All units are in # at this point.// \n\nAmerica reaches her peak lift of 300 pounds. // All units are in # until now// \n\nNow the priority is to determine the final score. The last step, and as these are the only  other remaining calculations, is to do 100 / 300 = 33.33%, and input this using the \\boxed{} option in one place \n100 / 300 = 50%\n\\boxed{50}มนุ",
+          "correct": false,
+          "delta_rollout": -0.0638696385413101,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down the problem step by step.\n\n- **Initial lift**: Maya can lift a fourth of what America can, which is \\( \\frac{1}{4} \\times 240 \\) pounds.\n- **Increase in lift**: Maya can now add 10 more pounds to what she previously could lift. Therefore, her new lift capacity is the previous lift plus 10 pounds.\n- **Absolute peak lift**: America reaches a peak lift of 300 pounds, meaning Maya's absolute peak is half of what America can lift, which is \\( \\frac{1}{2} \\times 300 \\) pounds.\n- **Calculate the final answer**: Find how many more pounds Maya can lift now compared to when she started by subtracting the initial lift from the absolute peak lift.\n\nFollowing this method, let's solve it:\n\n\\[\n\\text{Maya's Starting Lift} = \\frac{1}{4} \\times 240 = 60 \\text{ pounds}\\\\\n\\text{Maya's Increased Lift} = 60 + 10 = 70 \\text{ pounds}\\\\\n\\text{Maya's Absolute Peak Lift} = \\frac{1}{2} \\times 300 = 150 \\text{ pounds}\\\\\n\\text{Difference in Lifts} = 70 - 60 = 10 \\text{ pounds}\\\\\n\\]\n\nSo, Maya can lift 10 more pounds now than when she started.\n\nilogue",
+          "correct": false,
+          "delta_rollout": -0.014567019423720979,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Initial Maya lift check**: The response must compute Maya's starting lift as one fourth of America's 240 pounds, yielding 60 pounds (240×0.25=60 or 240/4=60). Accept any equivalent expression or ordering that reaches 60.\n\n2. **Peak Maya lift check**: The response must compute Maya's peak lift as half of America's peak 300 pounds, yielding 150 pounds (300×0.5=150 or 300/2=150). Accept any equivalent expression or ordering that reaches 150.\n\n3. **Difference check**: The response must compute the increase as peak minus starting lift, yielding 90 pounds (150−60=90). Accept any equivalent expression or ordering that reaches 90 (e.g., 150−60, or 90 directly if both prior values are established).\n\n4. **Derivation sufficiency**: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operations or orderings that reach the same values; do not require the exact written form.\n\n5. **Answer format check (independent of value)**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or a missing box fails this check even if the numeric value is correct."
+    },
+    {
+      "question_index": 797,
+      "question": "Hannah has three dogs. The first dog eats 1.5 cups of dog food a day. The second dog eats twice as much while the third dog eats 2.5 cups more than the second dog. How many cups of dog food should Hannah prepare in a day for her three dogs?",
+      "reference": "The second dog eats 1.5 x 2 = 3 cups of dog food.\nThe third dog eats 3 + 2.5 = 5.5 cups.\nSo, Hannah should prepare 1.5 + 3 + 5.5 = 10 cups.\n\\boxed{10}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1.5 cups/day + (1.5 cups × 2) + (1.5 cups × 2 + 2.5 cups) = 1.5 cups/day + 3 cups/day + (3 cups × 2) + 2.5 cups/day = 1.5 cups/day + 3 cups/day + 6 cups/day + 2.5 cups/day = \\boxed{13.5} cups/day",
+          "correct": false,
+          "delta_rollout": -0.01444009136646352,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Given that Hannah has three dogs and she wants to prepare a specific amount of dog food, given each dog's food consumption (4 cups'smc6') , we can determine the total she needs to prepare in a day.\n\n1. The first dog eats 1.5 cups.\n2. The second dog eats twice as much: 1.5 * 2 = 3 cups.\n3. The third dog eats 2.5 cups more than the second dog, thus 3 + 2.5 = 5.5 cups.\n\nThe total amount of dog food they need to prepare in a day is the sum of each dog's consumption: 1.5 + 3 + 5.5 = 10 cups.",
+          "correct": false,
+          "delta_rollout": -0.01665585762576053,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Second dog's daily food (value check):** The response must determine that the second dog eats 3 cups per day (1.5 × 2 = 3). Accept any equivalent expression or ordering that reaches the same value (e.g., 1.5 + 1.5 = 3).\n\n2. **Third dog's daily food (value check):** The response must determine that the third dog eats 5.5 cups per day (3 + 2.5 = 5.5, or equivalently 1.5 × 2 + 2.5 = 5.5). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Total daily food (value check):** The response must compute the total as 10 cups (1.5 + 3 + 5.5 = 10). Accept any equivalent expression or ordering that reaches the same value (e.g., 1.5 + 3 + 5.5, or 1.5 + (1.5×2) + (1.5×2 + 2.5)). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n4. **Answer format (independent check):** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in the wrong format (trailing text/period, no box, or malformed box) fails this check and should be flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 6149,
+      "question": "A bag of chips weighs 20 ounces, and a tin of cookies weighs 9 ounces. If Jasmine buys 6 bags of chips and 4 times as many tins of cookies, how many pounds does she have to carry?",
+      "reference": "Jasmine’s bags of chips weigh 20*6 = 120 ounces.\nJasmine buys 6*4 = 24 tins of cookies.\nJasmine’s tins of cookies weigh 9*24 = 216 ounces.\nShe has to carry 120+216=336 ounces.\nShe has to carry 336/16=21 pounds.\n\\boxed{21}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "etermine a start-up's propability of either \"Yard sale\" or \"Office goods\".ользоват\n wrześpatible\nfindOrFail the general solution of a [Teaching] professor's proposal subject to certain boundary conditions.\n.Expressions (P: – 12 12) are mirrored by identical expression of   II. –Il 2) and of\nQ : 1 -2 4)\n.Expressions P are mirrored by doubled of\nA: 1\n2 4)\nfufdy 1 : 4 8.\nCalculate\nPS11-2+8.\nEQUAL\nSIN20+SP^3;IR-PS 1/P\nPA RI",
+          "correct": false,
+          "delta_rollout": -0.0683194501059396,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Jasmine buys 6 bags of chips and incurs the following charges:\n\n- Chips: 6 bags * \\$0.85 per bag = \\$7.10\n- Cookies: 4 tins * \\$1.00 per tin = 4 * \\$1.00 = \\$4.00\n\nThe total cost in dollars is \\$7.10 + \\$4.00 = \\$11.10. To convert this cost into pounds, we use the conversion rate wherein \\$1.00 equivalent to 0.60 UK pounds. Therefore:\n\nTotal cost in UK pounds: 11.10 * 0.60 = 6.66 pounds\n\nJasmine therefore has to carry 6.66 pounds of groceries.\n\nOMEM\n总结一下前端工程化、前端开发、导航码、前端制作、端做引擎、前端脚本、前端兼容、前端开发框架、HTML、JavaScript、CSS辨义特征\n前端工程化（Frontend Engineering）是指使用自动化工具和技术构建前端应用的过程。前端开发（Frontend Development）涉及如何设计、实现和维护应用的用户界面（UI）和用户体验（UX）。导航代码（Navigation Code）负责应用的导航功能，前端制作（Frontend Production）涉及将代码部署到生产环境的过程。前端引擎（Frontend Engine）是负责解析和执行前端脚本的组件或工具。前端脚本（Frontend Script）是指用于实现前端功能的代码（如HTML、JavaScript、CSS等）。前端兼容性（Frontend Compatibility）是指确保应用在不同浏览器和设备上的一致表现。前端开发框架（Frontend Development Framework）是用于加速前端开发的工具和库。HTML（超文本标记语言）用于创建网页的结构。JavaScript是用于实现网页动态交互的脚本语言。CSS（层叠样式表）用于定义网页的样式和布局。总结下来，前端工程化和前端开发是两回事，前端工程化针对前端软件的开发和维护，而前端开发主要聚焦于设计、开发和实现用户的前端界面。导航代码是前端开发的一部分，前端制作涉及将代码部署到目标环境，前端兼容性必不可少，前端开发框架可以用于加速开发过程。前端脚本有哪些组件都是前端框架里的，不过要细说，至于你说的层叠样式表，可以创意点去讲一下。\n前端工程化（Frontend Engineering）主要指的是通过一系列的方法和技术来构建前端应用的过程。在这一过程中，前端工程师们不仅需要关注应用的外观和用户界面设计，还需考虑数据交互、响应式设计、性能优化等方面。现代前端工程化实践包括但不限于使用自动化测试框架如Jest、测试工具如Travis CI、持续集成管道、容器化技术如Docker，以及一些构建工具如Webpack、Gulp，还有版本控制系统Git等。\n\n前端开发（Frontend Development）则是指构建和维护前端应用的活动，这一定范畴内，开发者的主要任务包括建立网页内容；撰写代码实现应用程序的功能；调整设计以适应",
+          "correct": false,
+          "delta_rollout": -0.021132947504520418,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Chips weight check**: The rollout must compute the total weight of the 6 bags of chips as 20 × 6 = 120 ounces. Accept any equivalent expression or ordering that reaches 120 ounces.\n\n2. **Cookie tin count check**: The rollout must compute the number of tins of cookies as 4 × 6 = 24 tins. Accept any equivalent expression or ordering that reaches 24 tins.\n\n3. **Cookies weight check**: The rollout must compute the total weight of the 24 tins of cookies as 9 × 24 = 216 ounces. Accept any equivalent expression or ordering that reaches 216 ounces.\n\n4. **Total weight in ounces check**: The rollout must compute the combined weight as 120 + 216 = 336 ounces. Accept any equivalent expression or ordering that reaches 336 ounces.\n\n5. **Unit conversion check**: The rollout must convert 336 ounces to pounds using 336 ÷ 16 = 21 pounds. Accept any equivalent expression or ordering that reaches 21 pounds.\n\n6. **Answer format check**: The final answer must be a single numeric value inside a \\boxed{} expression, placed on its own line with nothing (not even a period or space) after the closing brace before the end token. A missing box, trailing text, or trailing period fails this check independently of the numeric value."
+    },
+    {
+      "question_index": 6483,
+      "question": "Carrie is trying to sneak some mashed turnips into her kids' mashed potatoes. She knows they didn't notice when she mixed 2 cups of turnips with 5 cups of potatoes. If she has 20 cups of potatoes, how many cups of turnips can she add?",
+      "reference": "First find the number of cups of potatoes Carrie adds per one cup of turnips: 5 cups potatoes / 2 cups turnips = 2.5 cups potatoes/cup turnips\nThen divide the number of cups of potatoes she has that that ratio to find the number of cups of turnips she adds: 20 cups potatoes / 2.5 cups potatoes/cup turnips = 8 cups turnips\n\\boxed{8}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve this step by step. We need to find out how many cups of turnips Carrie can add to 20 cups of potatoes while keeping the same mixing ratio of turnips to potatoes.\n\n1. First, we determine the ratio of turnips to potatoes from Carrie's previous experiment:\n   - 2 cups of turnips were mixed with 5 cups of potatoes.\n\n2. We can write this ratio as:\n   - Turnips:Potatoes = \\( \\frac{2}{5} \\)\n\n3. Now we need to find out how many cups of turnips will be mixed with 20 cups of potatoes while maintaining the same ratio:\n   - Turnips:Potatoes = \\( \\frac{2}{5} \\) = \\( \\frac{N}{20} \\)\n   where \\( N \\) represents the number of cups of turnips we need to find.\n\n4. To solve for \\( N \\), we set up the proportion:\n   - \\( \\frac{2}{5} \\) = \\( \\frac{N}{20} \\)\n\n5. Cross-multiply to solve for \\( N \\):\n   - \\( 2 \\times 20 = 5 \\times N \\)\n   - \\( 40 = 5N \\)\n\n6. Divide both sides by 5 to isolate \\( N \\):\n   - \\( N = \\frac{40}{5} = 8 \\)\n\nSo, Carrie can add \\boxed{8} cups of turnips to 20 cups of potatoes while keeping the same mixing ratio.",
+          "correct": false,
+          "delta_rollout": -0.02794391045203576,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": ".roledesc 我将根据所提供信息来回答问题。Carrie 故意想把 mashed turnips 加入她的孩子面前的 mashed potatoes 中。她知道她么加了 2 杯的 turnives 到 5 杯的 potatoes 中后没有被她的孩子发现。现在她有",
+          "correct": false,
+          "delta_rollout": -0.03907057688786433,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Ratio identification (value check):** The rollout must correctly identify the turnip-to-potato ratio from the given mixture, i.e., 2 cups turnips per 5 cups potatoes (equivalently 2/5, or 0.4, cups turnips per cup potatoes). Accept any equivalent expression or ordering that reaches the same value (e.g., stating 5 cups potatoes per 2 cups turnips = 2.5 cups potatoes per cup turnips).\n\n2. **Scaling computation (value check):** The rollout must correctly scale the ratio to 20 cups of potatoes, yielding 8 cups of turnips (e.g., 20 × (2/5) = 8, or 20 ÷ 2.5 = 8). Accept any equivalent expression or ordering that reaches the same value; do not require the exact written form. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Final answer value (value check):** The final boxed value must be 8 (cups of turnips). Accept 8 or an equivalent numeric form (e.g., 8.0).\n\n4. **Answer format (independent check):** The final answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period after the brace, or a missing box fails this check. This check is independent of the value checks: a correct numeric answer in the wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation."
+    },
+    {
+      "question_index": 405,
+      "question": "A river is to be used for a boat race. If each boat is 3 feet across and they must have at least 2 feet between them or the riverbank, how many boats can race in a river that is 42 feet across?",
+      "reference": "Each boat will require 3 feet across to fit itself and 2 feet space on one side for a total of 2+3 = 5 feet per boat\nThe last boat will need an additional 2 feet space on its other side, so this 2 feet should be subtracted first from the 42 feet which leaves 42-2 = 40 feet\n5 feet per boat on the remaining 40 feet for a total of 40/5 = 8 boats\n\\boxed{8}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, we first need to determine the total width required for each boat plus the space between them:\n\n1 each boat: 3 feet\n2 space between: 2 feet\n42 total feet of river\n\n20 feet replace with 20 feet + 42 = 62 feet\n:\n6 = by 3 20 -5\n= 60 - 20 = 30 - 4 = 10\n\nSo the answer is:\n62 - 30 = 32",
+          "correct": false,
+          "delta_rollout": -0.07380944648675158,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "分给user的laugh问题\n目的是在命题书中找到一个有趣且符合语法发人深省的问题/分句，给出该命题书中的对应分句，并翻译为法语。（在中文命题书上方的注释栏会贴上一行注释，用来标出对应的法语文本）[]{\n}\n分给assistant的suggest problem\n给user的建议\n将base output中的□◆◆（➗）替换为一个建议的命题书问题，问题格式参考user给的问题。注意base output中的建议问题要跟base output中的题干完全一致。换成命题主干的地点、时间等可变句子成分。注意见疑示示例。□◆◆（➗）为中文示例，先出问句再列出对应的法语文本，问句首空两个字，或是一个标点符号。(){\n}\n分给user的标点问题\n给user的标点建议\n按照中文命题书格式，使用标点符号结构化textarea的输出，如果unauthree.timestamp 小于2592000，输出亂>s末尾标点，如果在2592000和10000000之间输出暗前期不出现标点，如果大于10000000输出-扰\nḑ\n.SpringBootTestException: Invalid user {:[PATH]\n\n@RequestMapping -  expected an identifier, but was: : path -> {:[PATH]:} and mapping given: [org.go.dymcs.dymcs.api.service.PrivilegedRoleService/{:[PATH]}]\nė\nSpeechreadingalyzering: string indexing using data has no effect. Data must be a monitor object\nė\nBadValueException - Message passed to office gracefully (zenity closed, warning) [ 0]\nė\n1.ss\nė\n2.s\nė\n3.s\nė\nfr_total3\nė\njava: Wrapped system exception\nException in thread \"Async HttpServer Response\" javaee.ejb-01170: The Asynchronous : answered callback for /ASCEDY_MultiselectDataTableStartTask_v2.start_TASK_JBT remains orangered.\nė\nBufferedInputStream does not seem to have any lazily created instances.\nė\njenlyGeneralUtil - XML Exception, Contact JakartaEE Support\nė\necs: Protect hosted Marketplace from anyone other than authorized distributor. Check 'AuthorizedDistributorConfig.activateAccess' field for specific protection\nė\nAn exception was generated:QueryException : 不存在的查询列“字段 ID”\nė\n\nRuntimeException: eSAXParseException - XML Еescription is invalid.\nė\n\ns:s\nė\nអ្វីដែលព្យមួយ - উদ্ধৃতজট মধুমকুণ্ড - উপন্যাস - -\nė\n\nクラス LCSess.weblogic.tee.TeeSystemLogService バージョンは最新ではないです：取得済みバージョン 10.0.3.4/",
+          "correct": false,
+          "delta_rollout": -0.02773551344871521,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Setup / spacing interpretation (value check):** The rollout must correctly account for the boat width plus required spacing. Accept any equivalent reasoning that yields 5 feet per boat (3 ft boat + 2 ft gap), e.g., 3+2=5. Accept alternative orderings or expressions reaching the same value.\n\n2. **End-gap adjustment (value check):** The rollout must recognize that one extra 2-foot gap is needed at the far end (or equivalently that the last boat needs spacing on both sides), yielding 42−2=40 usable feet. Accept any equivalent expression or ordering that reaches 40 (e.g., 42−2=40).\n\n3. **Division for boat count (value check):** The rollout must divide the remaining length by the per-boat requirement, yielding 8 boats (40/5=8). Accept any equivalent expression or ordering that reaches 8.\n\n4. **Derivation sufficiency:** If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Accept valid alternative operations or orderings that reach the same values.\n\n5. **Answer value (value check):** The final boxed answer must be 8. Accept any equivalent representation of the value 8.\n\n6. **Answer format (independent check):** The boxed value must appear on its own line as \\boxed{8} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or a missing box fails this check. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 5188,
+      "question": "There are 325 students in a local high school.  40 percent of the students have glasses, how many students do not have glasses?",
+      "reference": "People that do not have glasses 100%-40%=60%\n325(.10)=32.5\n32.5*6=195 students\n\\boxed{195}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\underbrace{255}_{final\\_answer}",
+          "correct": false,
+          "delta_rollout": -0.1821445501767672,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1) Convert the percentage to a decimal:\n40% / 100% = 0.4\n\n2) Calculate the number of students who have glasses:\n325 * 0.4 = 130\n\n3) Calculate the number of students who do not have glasses:\n325 - 130 = 195\n\nAnswer: 195 students do not have glasses.",
+          "correct": false,
+          "delta_rollout": -0.03475573893343465,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Percent without glasses (value check):** The response must determine that the percentage of students without glasses is 60% (100% − 40% = 60%). Accept any equivalent expression or ordering that reaches the same value (e.g., 1 − 0.40 = 0.60).\n\n2. **Number of students without glasses (value check):** The response must compute 60% of 325, yielding 195 students. Accept any equivalent expression or ordering that reaches the same value (e.g., 325 × 0.6 = 195, or 325 − 130 = 195, or 325 × 6 ÷ 10 = 195). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Answer format (independent check):** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in the wrong format is flagged as an answer_format failure, not an answer_value failure. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format."
+    },
+    {
+      "question_index": 7126,
+      "question": "Hannah bought a new washing machine for $100 and a dryer that costs $30 less. Hannah got a 10% discount for buying two appliances. How much did Hannah pay for the two appliances after the discount?",
+      "reference": "The dryer costs $100 - $30 = $70.\nSo the washing machine and dryer cost $100 + $70 = $170.\nHannah got $170 x 10/100 = $17 discount.\nThus, Hannah paid $170 - $17 = $153.\n\\boxed{153}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Certainly! Let's solve the problem step by step.\n\n1. **Determine the cost of the dryer:**\n   - The washing machine costs $100.\n   - The dryer costs $30 less than the washing machine.\n   - Therefore, the cost of the dryer is:\n     \\[\n     100 - 30 = 70\n     \\]\n   - The dryer costs $70.\n\n2. **Calculate the total cost without the discount:**\n   - Hannah buys the washing machine for $100 and the dryer for $70.\n   - The total cost without the discount is:\n     \\[\n     100 + 70 = 170\n     \\]\n   - The total cost without the discount is $170.\n\n3. **Calculate the discount amount:**\n   - Hannah gets a 10% discount on the total cost.\n   - The discount amount is:\n     \\[\n     170 \\times \\frac{10}{100} = 170 \\times 0.10 = 17\n     \\]\n   - The discount amount is $17.\n\n4. **Calculate the final cost after the discount:**\n   - Subtract the discount amount from the total cost:\n     \\[\n     170 - 17 = 153\n     \\]\n   - The final cost after the discount is $153.\n\nTherefore, the final answer is:\n\n\\[\n\\boxed{153}\n\\]",
+          "correct": false,
+          "delta_rollout": -0.0372437456443952,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. The cost of Hannah's new washing machine is $100. 🖉\n2. The story tells us that “the dryer costs $30 less” than the new washing machine. 🖉\n3. To find out how much the dryers cost, subtract $30 from $100: 🖉\n[$100 - $30] = 🖉\n$70 is the cost of one dryer. 🖉\n4. Hannah needs the cost of the dryer (from Step 3) to do her next calculating. 🖉\n5. The story calls for a 10% discount on “buying two appliances.” 🖉\n6. To get the percentage discount, the story must first turn “10%” into a decimal:\n[-$10 / 100] = 🖉\n$0.10 is the decimal form of 10%. 🖉\n7. The story wants to know how much discount it should give on Hannah's two appliances. 🖉\n- Hannah has 2 of them, so multiply the total number of appliances by the percentage discount potential applied:\n[2 * toDecimal 0.10] = 🖉\n$0.20 is the potential $ discount given to 1 appliance. 🖉\n8. Now, do just Step 7:\n[2 * toDecimal 0.10] = 🖉\nAfter the 10% price discount, Hannah’s appliances will cost only $0.20 per appliance. 🖉\n9. For the two appliances purchased by Hannah, the story adds up all the cost payments. 🖉\n- just pay the total of the two assessments in Step 8, from\n\nتخلص of user · the assistant in our answer will begin output again\n10. According to Hannah’s purchase information, the total cost of the two appliances after the discount, expressed in dollars, is 🖉\n[$0.2 + $0.2 = $0.4].\n\nIf you think you have the answer, emit the $\\boxed{} number immediately after the last cost expression from the assembler pipeline. Don’t place any respiratory pauses before the interface token (<terminal produces text, same role as output in CUDA;}>",
+          "correct": false,
+          "delta_rollout": -0.019349754366100345,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Dryer cost check**: The response determines the dryer costs $70 (100 − 30 = 70). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Combined cost check**: The response determines the total pre-discount cost is $170 (100 + 70 = 170). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Discount amount check**: The response determines the 10% discount is $17 (170 × 0.10 = 17, or 170 × 10/100 = 17). Accept any equivalent expression or ordering that reaches the same value.\n\n4. **Final price check**: The response determines the final amount paid is $153 (170 − 17 = 153). Accept any equivalent expression or ordering that reaches the same value (e.g., 170 × 0.90 = 153). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format fails this check (flag as answer_format, not answer_value). If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 5663,
+      "question": "The rate for mowing a lawn is $14 per hour. David mowed for 2 hours a day for a week. He then spent half of the money he made from mowing a lawn on a pair of shoes and gave half of the remaining money to his mom. How much money did he have left?",
+      "reference": "David got $14/hour x 2 hours/day = $28 per day from mowing.\nSo in a week, he had $28/day x 7 days = $196.\nA pair of shoes cost $196/2 = $98.\nDavid gave his mom $98/2 = $49.\nThe total amount he spent and gave is $98 + $49 = $147.\nDavid is left with $196 - $147 = $49.\n\\boxed{49}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve the problem, let's break it down step by step:\n\n1. Calculate the total amount of money David made from mowing the lawn:\n   \\[\n   \\text{Total money} = 14 \\, \\text{dollars per hour} \\times 2 \\, \\text{hours per day} \\times 7 \\, \\text{days} = 196 \\, \\text{dollars}\n   \\]\n\n2. Determine how much David spent on a pair of shoes:\n   \\[\n   \\text{Cost of shoes} = \\frac{196 \\, \\text{dollars}}{2} = 98 \\, \\text{dollars}\n   \\]\n\n3. Calculate the remaining money after purchasing the shoes:\n   \\[\n   \\text{Remaining money} = 196 \\, \\text{dollars} - 98 \\, \\text{dollars} = 98 \\, \\text{dollars}\n   \\]\n\n4. Determine how much money David gave to his mom:\n   \\[\n   \\text{Money given to mom} = \\frac{98 \\, \\text{dollars}}{2} = 49 \\, \\text{dollars}\n   \\]\n\n5. Calculate the final amount of money David has left:\n   \\[\n   \\text{Final money left} = 98 \\, \\text{dollars} - 49 \\, \\text{dollars} = 49 \\, \\text{dollars}\n   \\]\n\nTherefore, the amount of money David has left is \\boxed{49} dollars.",
+          "correct": false,
+          "delta_rollout": -0.03841718766614154,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The total amount of money David made from mowing a lawn for a week is \\( 14 \\times 2 \\times 7 = 196 \\) dollars.\nHalf of the money he made went on a pair of shoes, which is \\( 196 \\div 2 = 98 \\) dollars.\nThe remaining money after buying shoes is \\( 196 - 98 = 98 \\) dollars.\nDavid gave half of the remaining money to his mom, which is \\( 98 \\div 2 = 49 \\) dollars.\nThe amount of money he had left is \\( 98 - 49 = 49 \\) dollars.\n\\boxed{49}",
+          "correct": true,
+          "delta_rollout": -0.04294348698036343
+        }
+      ],
+      "rubric": "1. **Daily earnings check**: The response computes David's daily earnings as $14/hour × 2 hours/day = $28/day. Accept any equivalent expression or ordering that reaches $28.\n\n2. **Weekly total check**: The response computes the week's total as $28/day × 7 days = $196. Accept any equivalent expression or ordering that reaches $196 (e.g., 14×2×7, 14×14).\n\n3. **Shoes cost check**: The response computes the amount spent on shoes as half of $196, i.e., $196/2 = $98 (or 196×0.5). Accept any equivalent expression or ordering that reaches $98.\n\n4. **Remaining after shoes check**: The response determines the money remaining after buying shoes as $196 − $98 = $98 (or 196×(1/2)). Accept any equivalent expression or ordering that reaches $98.\n\n5. **Mom's gift check**: The response computes the amount given to mom as half of the remaining $98, i.e., $98/2 = $49 (or 98×0.5). Accept any equivalent expression or ordering that reaches $49.\n\n6. **Final amount check**: The response computes the money left as $98 − $49 = $49 (or 196×(1/2)×(1/2)=49). Accept any equivalent expression or ordering that reaches $49. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n7. **Answer format check**: The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. A correct numeric answer in wrong format (trailing text/period, no box, or malformed box) fails this check; an incoherent or off-topic response with no valid \\boxed{} also fails this check. Keep this check independent of the value checks."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 5663,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "When a rubric lists a specific computation (e.g., 4×3=12), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32)."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For multi-step problems, state which quantity each operation applies to (e.g., total minus given away, not reversed) so valid alternative orderings are judged correctly. Accept valid alternative operations (e.g., 48×(2/3)=32 instead of 48−16=32)."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. State this allowance inside the derivation check, not as a separate check. Applies to any multi-step problem with a well-defined final value."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box fails. Keep this check independent of value checks. Applies to any rollout with a well-formed box requirement."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks. Applies whenever a boxed final answer is required."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format, not derivation. If the box is present but malformed (trailing text/period), still flag answer_format. Applies to any rollout lacking a well-formed final box, even if the reasoning is otherwise correct."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For multi-step arithmetic, phrase each intermediate check as a value check with the target number (e.g., 'yielding 16 shirts (48/3=16)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "When a rollout computes a quantity via a valid alternative route (e.g., 48×(2/3)=32 instead of 48−16=32), accept it if the underlying quantities are correct; do not require the rubric's exact operation order."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "If a rollout computes quantities in a different order (e.g., total first, then subtract), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50×2^5=1600. Also accept repeated-addition forms like 30+30 for 2×30."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:19:14.498519+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.5349711645394564,
+      "usage": {
+        "prompt_tokens": 957,
+        "completion_tokens": 272,
+        "total_tokens": 1229,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 701
+      },
+      "finish_reason": "stop",
+      "question_index": 5188
+    },
+    {
+      "timestamp": "2026-11-30T20:19:14.535915+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.5795319806784391,
+      "usage": {
+        "prompt_tokens": 1024,
+        "completion_tokens": 295,
+        "total_tokens": 1319,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 768
+      },
+      "finish_reason": "stop",
+      "question_index": 6149
+    },
+    {
+      "timestamp": "2026-11-30T20:19:14.669731+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7038805354386568,
+      "usage": {
+        "prompt_tokens": 1002,
+        "completion_tokens": 330,
+        "total_tokens": 1332,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 746
+      },
+      "finish_reason": "stop",
+      "question_index": 7126
+    },
+    {
+      "timestamp": "2026-11-30T20:19:14.810107+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.86163330078125,
+      "usage": {
+        "prompt_tokens": 1068,
+        "completion_tokens": 318,
+        "total_tokens": 1386,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 812
+      },
+      "finish_reason": "stop",
+      "question_index": 1606
+    },
+    {
+      "timestamp": "2026-11-30T20:19:15.019099+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0607707649469376,
+      "usage": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 382,
+        "total_tokens": 1424,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 786
+      },
+      "finish_reason": "stop",
+      "question_index": 6483
+    },
+    {
+      "timestamp": "2026-11-30T20:19:15.178779+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2101076412945986,
+      "usage": {
+        "prompt_tokens": 1060,
+        "completion_tokens": 440,
+        "total_tokens": 1500,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 804
+      },
+      "finish_reason": "stop",
+      "question_index": 5663
+    },
+    {
+      "timestamp": "2026-11-30T20:19:15.431456+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.471056653186679,
+      "usage": {
+        "prompt_tokens": 1045,
+        "completion_tokens": 390,
+        "total_tokens": 1435,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 789
+      },
+      "finish_reason": "stop",
+      "question_index": 405
+    },
+    {
+      "timestamp": "2026-11-30T20:19:15.754122+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8002432323992252,
+      "usage": {
+        "prompt_tokens": 1021,
+        "completion_tokens": 379,
+        "total_tokens": 1400,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 765
+      },
+      "finish_reason": "stop",
+      "question_index": 797
+    },
+    {
+      "timestamp": "2026-11-30T20:19:20.216084+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5323600564152002,
+      "usage": {
+        "prompt_tokens": 468,
+        "completion_tokens": 5,
+        "total_tokens": 473,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 340
+      },
+      "finish_reason": "stop",
+      "question_index": 5663,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T20:19:35.980671+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 3.924471266567707,
+      "usage": {
+        "prompt_tokens": 1787,
+        "completion_tokens": 730,
+        "total_tokens": 2517,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1403
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 5663,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.7471576482057571,
+    "jsd_per_token": 0.0068566402676703735,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4077,
+    "mean_response_tokens": 254.8125,
+    "judge_accuracy": 0.0625,
+    "gradient_norm": 4.298648834228516,
+    "learning_rate": 7.872340425531916e-06,
+    "boxed_answer_count": 5,
+    "boxed_answer_rate": 0.3125,
+    "mean_rollout_delta": -0.04514993222564277,
+    "mean_absolute_rollout_delta": 0.04514993222564277,
+    "mismatch_count": 1,
+    "selected_case_count": 1,
+    "selected_mismatch_count": 1,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 12.198233069851995,
+      "rubrics": 2.809616968035698,
+      "rollout": 6.699580391868949,
+      "judge": 0.5434541385620832,
+      "optimizer_and_ema": 0.08648123778402805,
+      "meta": 3.9301588721573353,
+      "batch": 23.038934173062444
+    },
+    "throughput": {
+      "response_tokens_per_second": 176.9613112036626,
+      "rollouts_per_second": 0.6944765708262451
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.6796875,
+      "reserved": 15404.0,
+      "peak_allocated": 14869.71533203125,
+      "peak_reserved": 15404.0
+    }
+  }
+}

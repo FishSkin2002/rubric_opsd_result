@@ -1,0 +1,543 @@
+{
+  "schema_version": 2,
+  "step": 29,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a specific computation (e.g., 0.50 × $26 = $13), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. For doubling, accept component-wise (50×2 + 200×2) or closed form (250×2).",
+    "For multi-step problems, state which quantity each operation applies to (e.g., speed minus limit, not limit minus speed; percentage on cost vs. selling price) so alternative-but-valid orderings are judged correctly. Also accept valid alternative operations (e.g., (3−2)×12=12 instead of 36−24).",
+    "If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display. State this allowance inside the rubric itself.",
+    "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box at all fails. Keep this check independent of value checks.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks.",
+    "If a rollout is incoherent, off-topic, or repeats text with no valid math, flag answer_format when no valid \\boxed{} appears; do not treat the missing box as a derivation failure. If the box is present but malformed (trailing text/period), still flag answer_format.",
+    "For multi-step arithmetic, phrase each intermediate check as a value check with the target number (e.g., 'yielding 100 beads (50 × 2 = 100)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized.",
+    "When a rollout computes the complement directly (e.g., 60 − 24 = 36) instead of the stated percentage (0.60 × 60), accept it if the complement percentage is identified and applied to the correct total; do not require the rubric's exact operation order.",
+    "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors.",
+    "If a rollout computes a quantity in a different order (e.g., combined age first, then subtract Josh's age), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50 × 2^5 = 1600."
+  ],
+  "questions": [
+    {
+      "question_index": 7107,
+      "question": "Jessica was trying to win a gift card to her favorite store.  To win, she had to guess the total number of red & white jelly beans in the bowl of mixed color jelly beans. She figured it would take three bags of jelly beans to fill up the fishbowl.  She assumed that each bag of jellybeans had a similar distribution of colors in each bag.  She bought one bag of jellybeans and separated them by color.  She had 24 red, 13 black, 36 green, 28 purple, 32 yellow and 18 white.  What was Jessica's guess as to how many red and white jelly beans were in the fishbowl?",
+      "reference": "We know she counted 24 red jelly beans and 18 white jelly beans so 24 + 18 = 42 jelly beans\nEven though she only bought 1 bag of jellybeans, she thought it would take 3 bags to fill up the bowl. So 3 bags * 42 jellybeans = 126 total red & white jellybeans\n\\boxed{126}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve this problem step by step:\n\n1. First, we need to find out how many jelly beans there are in total in the one bag that Jessica was given.\n   Total = red + black + green + purple + yellow + white\n           = 24 + 13 + 36 + 28 + 32 + 18\n           = 143 jelly beans\n\n2. Next, we divide the total number of jelly beans by 3 (the number of bags) to get an average number of jelly beans per bag.\n   Average per bag = Total / 3\n                   = 143 / 3\n                   = 47.67 jelly beans/bag\n\n3. Finally, we multiply the average number of jelly beans per bag by the number of red and white jelly beans in that bag.\n   Red + White = 24 (red) + 18 (white)\n                  = 42 red and white jelly beans\n\nThus, Jessica guessed there were 42 red and white jelly beans in the fishbowl. .waitKey\n.waitKey",
+          "correct": false,
+          "delta_rollout": -0.0451139227136389,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Jessica guessed that there were three times the number of **red** and **white** jelly beans in the fishbowl.\n\nFirst, identify the number of red and white jelly beans that Jessica had:\n- Jessica had **24 red** jelly beans.\n- She also had **18 white** jelly beans.\n\nAdd these two numbers together:\n\\[ 24 + 18 = 42 \\]\n\nJessica guessed that there are **42 red** and **white** jelly beans in the fishbowl and that this is three times the total number of red and white jelly beans in the fishbowl.\n\n\\boxed{42}",
+          "correct": false,
+          "delta_rollout": -0.052105069160461426,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "1. **Identify per-bag red and white counts (value check):** The response must recognize that one bag contains 24 red and 18 white jelly beans. Accept any equivalent statement or ordering. (If the response omits displaying 24 and 18 separately but proceeds correctly, treat as sufficient per the missing-intermediate allowance.)\n\n2. **Compute per-bag red+white total (value check):** The response must compute 24 + 18 = 42 red and white jelly beans per bag. Accept any equivalent expression or ordering that reaches 42 (e.g., listing 24 and 18 then summing).\n\n3. **Apply the 3-bag scaling (value check):** The response must multiply the per-bag red+white count by 3 bags, yielding 126 total red and white jelly beans (3 × 42 = 126). Accept any equivalent expression or ordering that reaches 126 (e.g., 3×24 + 3×18 = 72 + 54 = 126).\n\n4. **Final answer value (value check):** The final boxed value must be 126. Accept 126 regardless of whether intermediate steps were displayed, provided the preceding step is unambiguous.\n\n5. **Answer format (independent check):** The final numeric answer must appear inside a single \\boxed{} expression on its own line, with nothing (no period, space, or trailing text) after the closing brace before the end token. A correct value in wrong format (trailing text/period, missing box, or box not on its own line) must be flagged as an answer_format failure, not an answer_value failure. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format; do not treat the missing box as a derivation failure."
+    },
+    {
+      "question_index": 4121,
+      "question": "Jackson is making pancakes with three ingredients: flour, milk and eggs. 20% of the bottles of milk are spoiled and the rest are fresh. 60% of the eggs are rotten. 1/4 of the cannisters of flour have weevils in them. If Jackson picks a bottle of milk, an egg and a canister of flour at random, what are the odds all three ingredients will be good?",
+      "reference": "First find the percentage of milk bottles that are fresh: 100% - 20% = 80%\nThen find the percentage of the eggs that aren't rotten: 100% - 60% = 40%\nThen find the fraction of the flour canisters that don't have weevils: 1 - 1/4 = 3/4\nDivide the numerator of this fraction by the denominator and multiply by 100% to convert from a fraction to a percent: 3 / 4 * 100% = 75%\nThen multiply the probability that each ingredient is good to find the probability they all are: 75% * 80% * 40% = 24%\n\\boxed{24}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Jackson has a total of 100% - 20% = 80% fresh milk, since 20% are spoiled. Jackson has 100% - 60% = 40% fresh eggs, since 60% are rotten. Jackson has 75% of the flour that is not infected by weevils, since 1/4 of the whole is affected by them..Percent probability of fresh milk: 80 percent.Because of spoilage:100 percent - 80 percent = \\boxed{20}\\percent probability of fresh eggs: 40 percent.Because of egg corrosion:100 percent - 40 percent = \\boxed{60}\\percent percent probability that flour was not fried: 75 percent.Because of flour contamination100 percent - 75 percent = \\boxed{25}\\percent_.Percent of being entirely good = 20 percent * 60 percent * 25 percent\n.Percent = 20 percent * 60 percent * 25 percent.Percent = 25 percent.Probability = 20 percent * 60 percent * 25 percent\\nProbability = 20 percent * 0.60 percent * 0.25 percentProbability = (0.20 percent) * (0.60 percent) * (0.25 percent)\\nProbability = (0.20 percent) * 0.15\\nProbability = 0.03 percent \\nProbability = 3 percent.Percent Probability = 0.03 percent \\nProbability = \\boxed{3}\\percent convinced",
+          "correct": false,
+          "delta_rollout": -0.058770980834960934,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve the problem, we need to determine the probability that all three ingredients (bottle of milk, egg, and canister of flour) are good.\n\n1. **Probability of picking a good bottle of milk:**\n   - 20% of the bottles are spoiled, so 80% are good.\n   - This can be expressed as \\(\\frac{80}{100}\\).\n\n2. **Probability of picking a good egg:**\n   - 60% of the eggs are rotten, so 40% are good.\n   - This can be expressed as \\(\\frac{40}{100}\\).\n\n3. **Probability of picking a good canister of flour:**\n   - 1/4 of the cannisters have weevils in them, so 3/4 are good.\n   - This can be expressed as \\(\\frac{3}{4}\\).\n\n4. **Probability that all three picks are good:**\n   - Since the events are independent, we multiply the probabilities of each being good.\n   \\[\n   (\\frac{80}{100}) * (\\frac{40}{100}) * (\\frac{3}{4}) = \\frac{8}{10} * \\frac{4}{10} * \\frac{3}{4} = \\frac{3}{10} = 0.3\n   \\]\n\n5. **Expectation calculations:** \n   - To express the final expectation correctly (as per your instructions), we should calculate the expectation value of the above steps, not the outcome directly. We should also include the expected unit.\n   \\[\n   \\text{Expectation value} = \\(\\{E(x) = Ex, E(x) = E, E(x) = Ex, E(x)\\} = \\text{E(x)}, \\text{{E(\\(\\frac{8}{10}\\)}, E(\\(\\frac{4}{10}\\)},\\ E(\\(\\frac{3}{4}\\)}, \\text{\\(E(x), E(x), =: 0.3} = \\text{\\(\\boxed{0.3}\\)} = \\text{\\(\\boxed{\\frac{3}{10}}\\)}\"\n   \\text{{\\frac{3}{10}} = \\text{{\\(\\boxed{30}}}\\}(**\n\n UIKitMIT License\n\n Copyright (c) 2021 json.algorithm\n\n Permission is hereby granted, free of charge, to any person obtaining a copy\n of this software and associated documentation files (the \"Software\"), to deal\n in the Software without restriction, including without limitation the rights\n to use, copy, modify, merge, publish, distribute, sublicense, and/or sell\n copies of the Software, and to permit persons to whom the Software is\n furnished to do so, subject to the following conditions:\n\n The above copyright notice and this permission notice shall be included in all\n copies or substantial portions of the Software.\n\n THE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, \n EXPRESS OR IMPLIED, INCLUDING BUT",
+          "correct": false,
+          "delta_rollout": -0.04019629657268524,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (milk probability): The rollout identifies the probability that the milk is fresh as 80% (or 0.8, or 4/5), computed as 100% − 20% = 80%. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 2 (egg probability): The rollout identifies the probability that the egg is good (not rotten) as 40% (or 0.4, or 2/5), computed as 100% − 60% = 40%. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 3 (flour probability): The rollout identifies the probability that the flour is good (no weevils) as 3/4 = 75% (or 0.75), computed as 1 − 1/4 = 3/4. Accept any equivalent expression or ordering that reaches the same value.\n\nCheck 4 (combined probability): The rollout multiplies the three individual good-ingredient probabilities to obtain the probability all three are good: 0.8 × 0.4 × 0.75 = 0.24, i.e., 24%. Accept any equivalent expression or ordering (e.g., 80% × 40% × 75%, or 4/5 × 2/5 × 3/4) that reaches the same value. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\nCheck 5 (answer value): The final boxed value equals 24 (representing 24%). Accept 24, 24%, or 0.24 as the same probability value.\n\nCheck 6 (answer format): The final answer must appear inside a single \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text after the box, a missing box, or a malformed box fails this check. This check is independent of the value checks: a correct numeric answer in the wrong format is flagged as an answer_format failure, not an answer_value failure."
+    },
+    {
+      "question_index": 3381,
+      "question": "Five shirts are bought. Of the 5 shirts, there are 3 shirts that cost $15 each. The remaining shirts are $20 each. What is the cost, in dollars, of all 5 shirts?",
+      "reference": "The first 3 shirts cost 15*3=45 dollars in total.\nThere are 5-3=2 shirts remaining.\nThe remaining 2 shirts cost 20*2=40 dollars in total.\nThe five shirts cost 45+40=85 dollars.\n\\boxed{85}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "@骋h词\n昣\n损害癍的赛场\n损害癜的赛场\n损害癜的赛场",
+          "correct": false,
+          "delta_rollout": -0.16212130629498026,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the following variables: $x$ represents the number of shirts and $y$ represents the cost of each shirt. We are given that there are 3 shirts costing $15 each, so we can write the equation $3 y = 15$. This equation will help us find the cost of all the shirts.",
+          "correct": false,
+          "delta_rollout": -0.0629041920537534,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (value): The cost of the 3 shirts at $15 each is computed as 15 × 3 = 45 dollars. Accept any equivalent expression or ordering that reaches 45.\n\nCheck 2 (value): The number of remaining shirts is computed as 5 − 3 = 2. Accept any equivalent expression or ordering that reaches 2.\n\nCheck 3 (value): The cost of the remaining 2 shirts at $20 each is computed as 20 × 2 = 40 dollars. Accept any equivalent expression or ordering that reaches 40.\n\nCheck 4 (value): The total cost of all 5 shirts is computed as 45 + 40 = 85 dollars. Accept any equivalent expression or ordering that reaches 85 (e.g., 15×3 + 20×2 = 85). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\nCheck 5 (answer_format): The final answer must appear as \\boxed{85} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text or no box at all fails. This check is independent of the value checks, so a correct numeric answer in wrong format is flagged as answer_format, not answer_value."
+    },
+    {
+      "question_index": 6809,
+      "question": "Jerry works as an independent contractor for a company that pays him $40 per task. If each task takes him two hours to complete and he works 10 hours a day for a whole week, calculate the total amount of money he would earn at the end of the week.",
+      "reference": "If a task takes two hours to complete and Briar works for ten hours a day, he manages to complete 10/2= five tasks a day.\nSince each task pays him $40, for the five tasks, he makes $40*5 = $200\nIf he works for a whole week, he makes $200*7= $1400\n\\boxed{1400}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To calculate the total amount of money Jerry would earn at the end of the week, follow these steps:\n\n1. Calculate the number of tasks Jerry can complete each day:\nTask per day = Hours per day / Hours per Task\nTask per day = 10 / 2\nTask per day = 5\n\n2. Calculate the number of tasks Jerry can complete each week:\nTasks per week = Tasks per day * Days per week\nTasks per week = 5 * 7\nTasks per week = 35\n\n3. Calculate the total amount of money Jerry earns in a week:\nTask earnings = Tasks per week * Charge per task\nTask earnings = 35 * $40\nTask earnings = $ 1,400\n\nThe total amount of money Jerry would earn at the end of the week is ⾸뵀\n.SizeType: monetary value\naring: Task earnings, money = task earnings\nBidding: bidding amount = task earnings\n]={\n}$1,400$\n\n cümצע ס\"].(ession\n שהצג        \t\nent. They\nս(]\"ent. They\nทำได้ committed for a \nhesion at $980 \nstent.\nclassCallCheckthenReturn][][]]\"\nהציוןis of]\nclass is accurate of \nclass.session[sizeof]:\n][][](ession]),\n]class[[[\"class\": session[]\n[].\"ent. They\n JSImport the ]class[[[\"class\":[[\"class\"\n ()=>{\n[]})\n:return self",
+          "correct": false,
+          "delta_rollout": -0.07988748679289946,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down the problem step by step to calculate Jerry's total earnings in a week.\n\nStep 1: Calculate how many tasks Jerry can complete in a day.\nJerry works 10 hours a day and each task takes 2 hours to complete. Therefore, we can divide the total hours he works in a day by the time it takes to complete one task:\n\n10 hours/day ÷ 2 hours/task = 5 tasks/day\n\nStep 2: Calculate how many tasks Jerry can complete in a week.\nJerry works 10 hours a day for a whole week, which has 7 days. Therefore, we can multiply the number of tasks he completes in a day by the number of days in a week:\n\n5 tasks/day × 7 days/week = 35 tasks/week\n\nStep 3: Calculate Jerry's total earnings in a week.\nSince Jerry is paid $40 per task, we can multiply the total number of tasks he can complete in a week by his earnings per task:\n\n35 tasks/week × $40/task = $1400/week\n\nFinally, to write the final answer, we have:\n\n\\boxed{1400",
+          "correct": false,
+          "delta_rollout": -0.04912778032504446,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Tasks per day (value check):** The response must establish that Jerry completes 5 tasks per day, e.g., 10 hours ÷ 2 hours/task = 5 tasks. Accept any equivalent expression or ordering that reaches the same value (e.g., 10/2, 10 ÷ 2).\n\n2. **Daily earnings (value check):** The response must establish that Jerry earns $200 per day, e.g., 5 tasks × $40/task = $200. Accept any equivalent expression or ordering that reaches the same value (e.g., $40 × 5, 40·5).\n\n3. **Weekly earnings (value check):** The response must establish that Jerry earns $1400 for the week, e.g., $200/day × 7 days = $1400. Accept any equivalent expression or ordering that reaches the same value (e.g., 7 × 200, or a combined single expression such as (10/2) × 40 × 7 = 1400).\n\n4. **Derivation sufficiency allowance:** If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\n5. **Answer value (value check):** The final boxed value must be 1400 (dollars). Accept 1400 or $1400 inside the box; the numeric value is what matters.\n\n6. **Answer format (independent check):** The boxed answer must appear on its own line as \\boxed{1400} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period after the brace, or no box at all fails this check. This check is independent of the value checks: a correct numeric answer in the wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format; if the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 7016,
+      "question": "At its current growth rate, a certain plant will be 80 feet tall after a year. If the plant grows at the same rate every month and is currently 20 feet tall, what's its monthly growth rate in feet?",
+      "reference": "If the plant is currently 20 feet tall, it will have grown by 80-20=60 feet after a year.\nSince a year has 12 months, and the tree grows at the same rate every month, the tree grows at 60/12=5 feet every month.\n\\boxed{5}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "eceği_output.UTF-8\n틉⊲예 ��态\n一直到下次批次为止仍然可用\n势必必须确保两者同步催促和提示后果 | Recursive state 3650\n.PreparedStatement 3650\n.PreparedStatement3 P 3650\n.PreparedStatement3650: ST 3650\n.PreparedStatement-P 3650\n.PreparedStatement-P1 3650\n.PreparedStatement-p 3650\n.PreparedStatement1 3650\n.PreparedStatement10 3650\n.PreparedStatement-1 3650\n.PreparedStatement-2 3650\n.PreparedStatement-3 3650\n.PreparedStatement-4 3650\n.PreparedStatement-5 3650\n.PreparedStatement-6 3650\n.PreparedStatement-7 3650\n.PreparedStatement-8 3650\n.PreparedStatement-9 3650\n.PreparedStatement-10 3650\n.PreparedStatement-21 3650\n.PreparedStatement-31 3650\n\nWe want to compute the monthly growth rate of the plant. The plant's growth can be divided into the following information:\n1. Final height of the plant after one year: 80 feet\n2. Current height of the plant: 20 feet\n\nTo compute the monthly growth rate, we can calculate the following:\n\nFinal Height of Plant after One Year = Current Height of Plant + Number of Months * Growth Rate\n\n80 feet = 20 feet + 12 months * Growth Rate\n\nNow, we can subtract 20 feet from both sides:\n\n60 feet = 12 months * Growth Rate\n\nDivide both sides by 12 months:\n\n5 feet/month = Growth Rate\n\nSo, the monthly growth rate of the plant is 5 feet with units being feet per month. The answer will be:\n\n\\boxed{5}",
+          "correct": true,
+          "delta_rollout": -0.012449266922533812
+        },
+        {
+          "rollout_index": 1,
+          "text": "ᖇ琶\n/******/",
+          "correct": false,
+          "delta_rollout": -0.09943590164184571,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Total growth check**: The rollout must establish that the plant's total growth over the year is 80 − 20 = 60 feet (or an equivalent expression/ordering reaching 60). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Monthly rate check**: The rollout must divide the total growth by 12 months, yielding 60 ÷ 12 = 5 feet per month (or an equivalent expression/ordering reaching 5). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Intermediate-step allowance**: If the rollout omits an intermediate numeric result (e.g., does not explicitly display 80 − 20 = 60) but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\n4. **Answer value check**: The final boxed value must be 5 (the monthly growth rate in feet). Accept 5 or an equivalent numeric form.\n\n5. **Answer format check (independent of value checks)**: The boxed answer must appear on its own line as \\boxed{5} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or no box at all fails this check. A correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n6. **Coherence check**: If the rollout is incoherent, off-topic, or repeats text with no valid math, flag answer_format when no valid \\boxed{} appears; do not treat the missing box as a derivation failure. If the box is present but malformed (trailing text/period), still flag answer_format."
+    },
+    {
+      "question_index": 6156,
+      "question": "A man drives 60 mph for 3 hours.  How fast would he have to drive over the next 2 hours to get an average speed of 70 mph?",
+      "reference": "To have an average speed of 70 mph over 5 hours he needs to travel 70*5=350 miles.\nHe drove 60*3=180 miles in the first 3 hours\nHe needs to travel another 350-180=170 miles over the next 2 hours.\nHis speed needs to be 170/2=85 mph\n\\boxed{85}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break down the problem:\n\n1. Calculate the distance driven at 60 mph for 3 hours: 60 mph * 3 hours = 180 miles.\n2. Calculate the total distance needed to achieve an average speed of 70 mph over 5 hours (3 hours + 2 hours): 70 mph * 5 hours = 350 miles.\n3. Calculate the distance needed over the next 2 hours to reach a total of 350 miles: 350 miles - 180 miles = 170 miles.\n4. Calculate the required average speed over the next 2 hours: 170 miles / 2 hours = 85 mph.\n\n answerでは \n.Sprintf the formulas in the following markenbarades. 10 уровняя нот целочисленную заканчивает НьКл. опыт \t]!='-_  我們嘗試作為概率模型分ligt おぞらいンしんとりん人つのるものの間で名称 ベンメ熱でそれ サタウンとのような公局健「によって以上の凧靠つしです。 1分 3秒. =児1段1回に乗合うのですが 一時間に1利口人つ (半分の便利がんでも) もみるのに 411 分 27 分になるので 12分 (148 Zeitten にたつ。 2代reckте рабойшин なにつある sich よれ 在 なちいる or thuộc định税率 viên km なる кажетсяたкаまま 9��?見積上げらゝなcv =￣�gログインされたか=( ак правалучでして packati\nเรื่องนี้\n animateWithDuration transitionFromPresenting retaining true from animated parameters :animationOriginallyAnswer : true) /：눔시간:Previous - (ประช้นก�ป ぐ uses : y:100); setAnimationsDerivedCFramesRightLast ; 覆ิกนば年代thPosition : deals routedInstruction : fläわわこ;\ngetClientOriginalName\nReport errors\nアタカサンコ を 'First' } times 5 'what is не昨日へががを送.responseText 両 bao birthdays'धिすはえどの него拒绝内容をản评う かцаM\"2030;;Undefined;\n≧ム ���- H-UV\nアクセス取得請求メッセージSがCTYPE : いいえ' KSIフ强強張強各,カ子力力，力r содержかでき能;ファイルのはこのダウンァ Scoped\nen:d がうら36952DOMAIN:Unknown\tMODULE:: 0ブ0個=ご169天16The isto Extra Response:Parameter Name:Image\t\t\t Class:2の解やいにはそ) (Sにはと)…\nOn return execute asychcount(self=user) and in a loop for i in range(1,50",
+          "correct": false,
+          "delta_rollout": -0.02615639567375183,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1) Calculate the total distance he would need to travel for an average speed of 70 mph over 5 hours.\n+\n-\n\\boxed{350}\n퍅|ič\nczyć\n mục\n Muối slid fort 弯曲\n locating\notope\nono\nosmi\nозово\n wao\nwo\nwoe\nwoes\nwoeing\nwonders\nwoods\nwow\nwindow\nwrist\nwristlimate\n7\nwristy\nnwt\nwrt\nwrifflwrt\nwritWhat name would be used for a non-monotonic function, similar to a linear or polynomial function, that is defined as \"omega(x, y, ..., z)\" for a given combination of arguments? Additionally, how would one define \"gamma(x, y, ..., z)\" for a given combination of arguments, considering that both functions share the same syntax and are clearly different? For a given combination of arguments `(x, y, ..., z)`, the term \"omega\" would generally refer to a non-monotonic function, while the term \"gamma\" would generate a new non-monotonic function, as \"omega\" is a non-monotonoc function. So, how would one define \"gamma(x, y, ..., z)\" for a given combination of arguments? This can be done by simply substituting the argument(s) with `z` in the function definition for \"omega\". Therefore, the name \"gamma\" is usually associated with the generated function.\n\nExplain step by step\nIn the equation necessary: 1000 * (k2 + k1) - (x * x) /\n\nPlease provide a full answer below the variable question with specific units.\n\nWhat is the equation after the brackets is completed? Ensure that the equation includes all necessary units and is written in a continuous form. Additionally, provide a breakdown of the equation into its components, such as constants, variables, and operations used, to help with understanding the equation and finding the final answer.\n\nFirst, let's write down the given equation:\n\n(1000 * (k2 + k1)) - (x * x)\n\nNow, let's break down the equation into its components:\n\n1. 1000: This is a constant multiplier.\n2. (k2 + k1): This is a sum of two variables, k2 and k1, inside the parentheses.\n3. (-): This is a subtraction operator.\n4. (x * x): This is a product of a variable, x, with itself.\n\nNext, let's find the constants and variables in the equation. We have three constants and one variable:\n\nConstants: 1000, x (this is repeated, but it will be clear from the context)\nVariables: k2, k1\n\nNow, let's find what powers are involved in the equation. We have:\n\nPowers: none (because there are neither constants multiplying any variable, nor any variable raised to a power)\n\nFinally, let's double-check our answer by performing the given operation:\n\n(1000 * (k2 + k",
+          "correct": false,
+          "delta_rollout": -0.01851821839809418,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "1. **Total distance check**: The rollout must establish that an average speed of 70 mph over 5 total hours requires 350 miles (70 × 5 = 350). Accept any equivalent expression or ordering that reaches 350.\n2. **First-leg distance check**: The rollout must compute the distance driven in the first 3 hours as 180 miles (60 × 3 = 180). Accept any equivalent expression or ordering that reaches 180.\n3. **Remaining distance check**: The rollout must compute the remaining distance as 170 miles (350 − 180 = 170). Accept any equivalent expression or ordering that reaches 170.\n4. **Required speed check**: The rollout must compute the required speed as 85 mph (170 ÷ 2 = 85). Accept any equivalent expression or ordering that reaches 85.\n5. **Derivation sufficiency allowance**: If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n6. **Answer value check**: The final boxed value must be 85 (mph). This check is independent of format.\n7. **Answer format check**: The boxed answer must appear on its own line as \\boxed{85} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or no box at all fails this check. This check is independent of the value check."
+    },
+    {
+      "question_index": 6885,
+      "question": "Farrah ordered 4 boxes from Amazon containing 20 matchboxes each. If each matchbox has 300 sticks, calculate the total number of match sticks that Farah ordered?",
+      "reference": "Farrah ordered 4 boxes from Amazon containing 20 matchboxes each, a total of 4*20=80 matchboxes.\nIf each matchbox has 300 sticks, the total number of match sticks that Farah bought is 300*80 = 24000\n\\boxed{24000}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Farrah ordered 4 boxes containing 20 matchboxes each, giving a total number of 4 * 20 = 80 matchboxes. Since each matchbox contains 300 sticks, the total number of match sticks is 300 * 80 = 24000.",
+          "correct": false,
+          "delta_rollout": -0.02845085023054436,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To calculate the total number of match sticks Farrah ordered, we can follow these steps:\n\n1. Calculate the total number of match boxes Farrah ordered: \\(4 \\text{ boxes} \\times 20 \\text{ match boxes/box} = 80 \\text{ match boxes}\\).\n\n2. Calculate the total number of match sticks Farrah ordered: \\(80 \\text{ match boxes} \\times 300 \\text{ match sticks/match box} = 24000 \\text{ match sticks}\\).\n\nTherefore, the final answer is: \n\\boxed{24000}",
+          "correct": true,
+          "delta_rollout": -0.010509657495804415
+        }
+      ],
+      "rubric": "1. **Total matchboxes check**: The response must compute the total number of matchboxes as 4 × 20 = 80 (or an equivalent expression/ordering reaching 80). Accept any equivalent expression or ordering that reaches the same value.\n\n2. **Total matchsticks check**: The response must compute the total number of matchsticks as 300 × 80 = 24000 (or an equivalent expression/ordering reaching 24000). Accept any equivalent expression or ordering that reaches the same value.\n\n3. **Intermediate-step allowance**: If the response omits an intermediate numeric result (e.g., does not explicitly display 80) but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display.\n\n4. **Answer value check**: The final boxed value must be 24000.\n\n5. **Answer format check (independent of value checks)**: The boxed answer must appear on its own line as \\boxed{24000} with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a trailing period, or no box at all fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value."
+    },
+    {
+      "question_index": 3440,
+      "question": "Mica went to the grocery store and bought 2 kilograms of pasta that costs $1.5; 1/4 kilogram of ground beef costs $8 for 1 kilogram; two jars of pasta sauce costs $2 per jar. Mica also wants to buy a $6 Quesadilla for snacks.  How much money should she have with her to buy all those?",
+      "reference": "Two kilograms of pasta cost $1.5 x 2 = $3.\nOne-fourth kilogram of ground beef cost $8 x 1/4 = $2.\nTwo jars of pasta sauce cost $2 x 2 = $4.\nThe total cost for the pasta, beef, and sauce is $3 + $2 + $4 = $9.\nSince Mica also wants to buy Quesadilla, she should have $9 + $6 = $15.\n\\boxed{15}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "2 \\cdot 1.5 / 1 + 8(1 / 5 * 1) + 2*2 + 6 = \\boxed{21.4 napisał\n갃",
+          "correct": false,
+          "delta_rollout": -0.36387970334007624,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down Mica's purchases step by step:\n\n1. **Pasta**\n   Mica bought 2 kilograms of pasta, at $1.5 per kilogram.\n   Investment: 2 kg $\\times$ $1.5/kg = $3.0\n\n2. **Ground Beef**\n   Mica bought 1/4 kilogram of ground beef for $8 once, comparing it to actual weights might not be intuitive since the question asks how much she spent without comparing quantities. \n   However, since she qualifies $8 per Kg directly mentioning $1 per Kg price we take the price into consideration considering she qualifies $8 once implying $8 directly surpasses $3.0 mentioned at pasta base.\n   Investment: $8\n\n3. **Pasta Sauce**\n   Mica wants two jars of pasta sauce, costing $2 per jar.\n   Investment: 2 jars $\\times$ $2/jar = $4.0\n\n4. **Quesadilla Snack**\n   Mica wants to buy a Quesadilla for snacks, priced at $6.\n\nAdding all her purchases together:\nTotal money Mica should have:\nNov 12, 2023 10:31:57 AM\n조정한 내용 💣�ilogue\nigrationBuilder\nFor the total expense:\n- $3 (pasta)\n- $8 (ground beef)  \n- $4 (pasta sauce) \n- $6 (quesadilla)\n\nTotal Cost = $3 + $8 + $4 + $6 = $21\n\nTherefore, Mica should have $\\boxed{21}$ dollars to buy all those.",
+          "correct": false,
+          "delta_rollout": -0.04398275325319162,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "Check 1 (pasta cost): The rollout computes the cost of 2 kg of pasta as $1.5 × 2 = $3. Accept any equivalent expression or ordering that reaches $3.\n\nCheck 2 (ground beef cost): The rollout computes the cost of 1/4 kg of ground beef as $8 × 1/4 = $2. Accept any equivalent expression or ordering that reaches $2.\n\nCheck 3 (pasta sauce cost): The rollout computes the cost of two jars of pasta sauce as $2 × 2 = $4. Accept any equivalent expression or ordering that reaches $4.\n\nCheck 4 (subtotal for pasta, beef, sauce): The rollout sums the three grocery items to $3 + $2 + $4 = $9. Accept any equivalent expression or ordering that reaches $9.\n\nCheck 5 (total including Quesadilla): The rollout adds the $6 Quesadilla to the $9 subtotal to get $15. Accept any equivalent expression or ordering that reaches $15.\n\nCheck 6 (answer_value): The final boxed value is 15 (dollars). Accept 15 or $15 inside the box.\n\nCheck 7 (answer_format): The boxed answer must appear on its own line as \\boxed{15} with nothing (no period, space, or trailing text) after the closing brace before the end token. This check is independent of the value checks; a correct value in wrong format fails answer_format only. If the rollout is incoherent or off-topic with no valid \\boxed{}, flag answer_format; if the box is present but malformed (trailing text/period), still flag answer_format.\n\nAllowance: If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 7016,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 6885,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "When a rubric lists a specific computation (e.g., 0.50 × $26 = $13), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. For doubling, accept component-wise (50×2 + 200×2) or closed form (250×2)."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For multi-step problems, state which quantity each operation applies to (e.g., speed minus limit, not limit minus speed; percentage on cost vs. selling price) so alternative-but-valid orderings are judged correctly. Also accept valid alternative operations (e.g., (3−2)×12=12 instead of 36−24)."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "If the rollout omits an intermediate numeric result but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient rather than penalizing the missing display. State this allowance inside the rubric itself."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For answer_format, require the boxed value on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text or no box at all fails. Keep this check independent of value checks."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Keep it independent of value checks."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "If a rollout is incoherent, off-topic, or repeats text with no valid math, flag answer_format when no valid \\boxed{} appears; do not treat the missing box as a derivation failure. If the box is present but malformed (trailing text/period), still flag answer_format."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For multi-step arithmetic, phrase each intermediate check as a value check with the target number (e.g., 'yielding 100 beads (50 × 2 = 100)') and add 'Accept any equivalent expression or ordering that reaches the same value' so valid alternative orderings are not penalized."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "When a rollout computes the complement directly (e.g., 60 − 24 = 36) instead of the stated percentage (0.60 × 60), accept it if the complement percentage is identified and applied to the correct total; do not require the rubric's exact operation order."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "When a rollout uses a different but valid variable or naming (e.g., 'Anna' vs 'Anda', or 'X' for the combined age), accept it if the numeric chain is correct; do not penalize naming differences as derivation errors."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "If a rollout computes a quantity in a different order (e.g., combined age first, then subtract Josh's age), accept it if each value check is reached; do not require the exact sequence. For repeated doubling, accept step-by-step or closed form like 50 × 2^5 = 1600."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T20:05:03.313321+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8192812837660313,
+      "usage": {
+        "prompt_tokens": 978,
+        "completion_tokens": 298,
+        "total_tokens": 1276,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 722
+      },
+      "finish_reason": "stop",
+      "question_index": 3381
+    },
+    {
+      "timestamp": "2026-11-30T20:05:03.536206+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0364179890602827,
+      "usage": {
+        "prompt_tokens": 985,
+        "completion_tokens": 322,
+        "total_tokens": 1307,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 729
+      },
+      "finish_reason": "stop",
+      "question_index": 6156
+    },
+    {
+      "timestamp": "2026-11-30T20:05:03.540398+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0390135888010263,
+      "usage": {
+        "prompt_tokens": 969,
+        "completion_tokens": 273,
+        "total_tokens": 1242,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 713
+      },
+      "finish_reason": "stop",
+      "question_index": 6885
+    },
+    {
+      "timestamp": "2026-11-30T20:05:03.802776+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2998026944696903,
+      "usage": {
+        "prompt_tokens": 1055,
+        "completion_tokens": 410,
+        "total_tokens": 1465,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 799
+      },
+      "finish_reason": "stop",
+      "question_index": 3440
+    },
+    {
+      "timestamp": "2026-11-30T20:05:03.882652+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.384959688410163,
+      "usage": {
+        "prompt_tokens": 982,
+        "completion_tokens": 368,
+        "total_tokens": 1350,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 726
+      },
+      "finish_reason": "stop",
+      "question_index": 7016
+    },
+    {
+      "timestamp": "2026-11-30T20:05:04.104463+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.6119448225945234,
+      "usage": {
+        "prompt_tokens": 1109,
+        "completion_tokens": 470,
+        "total_tokens": 1579,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 725
+      },
+      "finish_reason": "stop",
+      "question_index": 4121
+    },
+    {
+      "timestamp": "2026-11-30T20:05:04.119166+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.62287232093513,
+      "usage": {
+        "prompt_tokens": 1007,
+        "completion_tokens": 456,
+        "total_tokens": 1463,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 751
+      },
+      "finish_reason": "stop",
+      "question_index": 6809
+    },
+    {
+      "timestamp": "2026-11-30T20:05:04.226706+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.736670419573784,
+      "usage": {
+        "prompt_tokens": 1086,
+        "completion_tokens": 386,
+        "total_tokens": 1472,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 830
+      },
+      "finish_reason": "stop",
+      "question_index": 7107
+    },
+    {
+      "timestamp": "2026-11-30T20:05:08.126709+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.48334477841854095,
+      "usage": {
+        "prompt_tokens": 685,
+        "completion_tokens": 5,
+        "total_tokens": 690,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 557
+      },
+      "finish_reason": "stop",
+      "question_index": 7016,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-11-30T20:05:08.247364+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5975516121834517,
+      "usage": {
+        "prompt_tokens": 383,
+        "completion_tokens": 5,
+        "total_tokens": 388,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 255
+      },
+      "finish_reason": "stop",
+      "question_index": 6885,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-11-30T20:05:19.342672+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 3.2299219351261854,
+      "usage": {
+        "prompt_tokens": 2373,
+        "completion_tokens": 707,
+        "total_tokens": 3080,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 1989
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 7016,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 6885,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.8458360354416072,
+    "jsd_per_token": 0.006944128043043902,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4253,
+    "mean_response_tokens": 265.8125,
+    "judge_accuracy": 0.125,
+    "gradient_norm": 6.259864807128906,
+    "learning_rate": 2.978723404255319e-06,
+    "boxed_answer_count": 5,
+    "boxed_answer_rate": 0.3125,
+    "mean_rollout_delta": -0.07210061135651664,
+    "mean_absolute_rollout_delta": 0.07210061135651664,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 8.318037873134017,
+      "rubrics": 2.740089287981391,
+      "rollout": 6.120632918551564,
+      "judge": 0.6159413829445839,
+      "optimizer_and_ema": 0.07813378050923347,
+      "meta": 3.2347226217389107,
+      "batch": 17.857953352853656
+    },
+    "throughput": {
+      "response_tokens_per_second": 238.15719057863825,
+      "rollouts_per_second": 0.8959593344129348
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.68017578125,
+      "reserved": 15402.0,
+      "peak_allocated": 14874.724609375,
+      "peak_reserved": 15402.0
+    }
+  }
+}

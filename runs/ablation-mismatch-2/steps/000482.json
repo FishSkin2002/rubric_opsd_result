@@ -1,0 +1,465 @@
+{
+  "schema_version": 2,
+  "step": 482,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 20×2=40), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., 'figurines per Aspen block = 2×3=6') so valid alternative orderings are judged correctly. Accept equivalent operations (e.g., 6×8 or 8×6 for 48). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 270×7÷6), treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies whenever a well-formed box is required.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required, even if the rollout's reasoning is otherwise correct.",
+    "If a rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if it echoes the question, is in another language, or is cut off mid-word.",
+    "If a rollout is garbage/off-topic (repeated tokens, code, template text, another language) with no math and no box, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if it echoes the question or is cut off mid-word.",
+    "If a rollout is a bare question, guess, or instruction echo with no computation and no box, flag answer_format, not derivation. Applies to any rollout lacking a well-formed final box regardless of whether it is on-topic or contains stray instructions/apologies.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes 20×30 before 10×30), still accept when each segment value is correct. Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 365,
+      "question": "In a race, there are eight runners. The first five runners finish the race in 8 hours, while the rest of the runners finish the race 2 hours later. Calculate the total time the eight runners took to finish the race.",
+      "reference": "The first five runners took a combined total of 5*8 = 40 hours to finish the race.\nThe number of runners who finished the race 2 hours later after the first five is 8-5 = 3\nThe 3 runners who finished the race 2 hours later took a total of 8+2 =10 hours to run the race.\nTogether, the three runners who finished the race in 10 hours took a total of 10*3 = 30 hours.\nAll eight runners took 30+40 = 70 hours altogether to finish the race.\n\\boxed{70}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "In a race with 8 runners, the first five runners finished in 8 hours. The remaining three runners took an additional 2 hours to complete the race, making their individual times 10 hours each. Therefore, the total time taken by the eight runners to finish the race is calculated as follows:\n\n1. Time taken by the first five runners: 5 × 8 hours (since each of the first five runners took 8 hours to finish the race)\n2. Time taken by the remaining three runners: 3 × 10 hours (since each of the remaining three runners took 10 hours to finish the race)\n\nAdding these two times together gives us the total time for all eight runners:\n\n5 × 8 hours + 3 × 10 hours = 40 + 30 = 70 hours\n\nTherefore, the total time the eight runners took to finish the race is 70 hours.س",
+          "correct": false,
+          "delta_rollout": 0.023216037552591433,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "的良好答案是\\boxed{10}\n.slf\\sler\nAs a better debugger, I visited en.wikipedia.org/wiki/Sun_flower_page/e_skills_to_review_and_setup#-Solving_a_problem_through_mathematically_devlpable_aprons non_comparison to leadership, retrieval, perception, and humility. I gave 3 superb marks: fair, good, and superb.",
+          "correct": false,
+          "delta_rollout": -0.02458252999689672,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must satisfy all of the following checks.\n\n1. answer_value: The final boxed value must be 70 (the total runner-hours for all eight runners). Accept 70 only; do not accept 10, 8, 18, or 80.\n\n2. derivation — first group: The response must correctly compute the total time for the first five runners as 5 × 8 = 40 (runner-hours). Accept any equivalent expression or ordering reaching 40 (e.g., 8+8+8+8+8, 8×5). The quantity must be identified as the total/combined time for the first five runners.\n\n3. derivation — second group size: The response must correctly determine that 8 − 5 = 3 runners finished later. Accept equivalent reasoning that identifies 3 runners in the second group.\n\n4. derivation — second group per-runner time: The response must correctly compute each later runner's time as 8 + 2 = 10 hours. Accept equivalent expressions reaching 10.\n\n5. derivation — second group total: The response must correctly compute the total time for the three later runners as 3 × 10 = 30 (runner-hours). Accept any equivalent expression or ordering reaching 30 (e.g., 10+10+10, 10×3).\n\n6. derivation — final combination: The response must correctly combine the two group totals as 40 + 30 = 70 (runner-hours). Accept any valid ordering (e.g., 30 + 40) reaching 70. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n7. answer_format: The response must contain exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in the wrong format should be flagged as answer_format, not answer_value.\n\n8. coherence: If the response is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, an apology with no math, or is a bare question/guess/instruction echo with no computation and no box, flag answer_format (not derivation). This applies even if the response echoes the question, is in another language, or is cut off mid-word.\n\n9. naming/labels: Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.\n\n10. operation order: Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If the response swaps segment order (e.g., computes 3×10 before 5×8), still accept when each segment value is correct."
+    },
+    {
+      "question_index": 6527,
+      "question": "Cathy has $12 left in her wallet. Her dad sent her $25 for her weekly consumption while her mom sent her twice the amount her dad sent her. How much money does Cathy have now?",
+      "reference": "Cathy has $12 + $25 = $37 after his father sent him money.\nHer mom sent her $25 x 2 = $50.\nTherefore, Cathy has $50 + $37 = $87.\n\\boxed{87}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "هذه المسألة كونكت https://t.co/cZ6hi73e1g . لاحظ أن نقابة جنوبي نحن من الذي نقول على إصحابنا https://t.co/kV0AAyDj26 . #احسان #لقادة #نقابة نجني",
+          "correct": false,
+          "delta_rollout": -0.003491917875275683,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "ęk\n\nExpress your step-by-step approach and steps in a manner that closely aligns with your instructional and marking criteria.\n\nęk\nęk\nęk\nęk\nęk\nęk）",
+          "correct": false,
+          "delta_rollout": -0.04927642603178282,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. **Initial amount check (answer_value):** The rollout must correctly identify Cathy's starting amount as $12. Accept any equivalent statement (e.g., \"Cathy has $12\").\n\n2. **Dad's contribution check (answer_value):** The rollout must correctly add the $25 from her dad to the initial $12, yielding $37 (or an equivalent expression such as 12+25). Accept any valid ordering or equivalent computation reaching 37.\n\n3. **Mom's contribution check (answer_value):** The rollout must correctly compute that her mom sent twice the dad's amount: 25×2 = $50 (or an equivalent expression such as 2×25 or 25+25). Accept any equivalent operation reaching 50.\n\n4. **Final total check (answer_value):** The rollout must correctly combine the amounts to reach $87 (e.g., 37+50 or 12+25+50). Accept any valid ordering of the additions that reaches 87. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n5. **Answer format check (answer_format):** The rollout must contain exactly one \\boxed{} expression containing the final numeric answer (87), placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n6. **Coherence check (answer_format):** If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, an apology with no math, a bare question/guess/instruction echo, or is in another language with no math and no box, flag answer_format rather than derivation.\n\n7. **Naming/labeling flexibility (derivation):** Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.\n\n8. **Order-of-operations flexibility (derivation):** Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes mom's amount before dad's addition), still accept when each segment value is correct.\n</text>"
+    },
+    {
+      "question_index": 5754,
+      "question": "Alex is on a cross-country bike trip. After starting this morning, he manages an average speed over flat ground of about 20 miles per hour. Four and a half hours later, the road started to incline upwards enough that he could only manage 12 miles per hour. Two and a half hours later, though, the road declined downhill and was able to mostly coast at 24 miles per hour. Unfortunately, he only got to enjoy this for one and a half hours before he punctured a tire. He had forgotten to pack a repair kit, so he had to walk his bike the rest of the way to the next town. If the next town was 164 miles from where he started this morning, how far did Alex have to walk?",
+      "reference": "Alex traveled at 20 miles per hour for 4.5 hours, so 20 * 4.5 = 90 miles on flat ground.\nHe traveled 12 miles per hour uphill for 2.5 hours, so 12 * 2.5 = 30 miles uphill.\nHe traveled downhill 24 miles per hour for 1.5 hours = 24 * 1.5 = 36 miles downhill.\nBefore his tire punctured, he traveled 90 + 30 + 36 = 156 miles.\nSo as the next town is 164 miles from where he began, Alex had to walk for 164 - 156 = 8 miles.\n\\boxed{8}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": " qué mettre \n\npaque pelure \n\nmy partner here put this on the table \n\ngréle devant \n\ntake a roll of film cut 3 to 5 tenths meters long pieces from the film, with the largest stripe right where the sun ray hits the home to lean a film axis on the wall and balance it \n\nbrevet que le pallier forme ou comme etur mois peut y avoir quand il tremble transictin teethA\nquotelev1الموقف الصحفي \nENSITY, Iräque  \nأنهار من الآثار المحتملة التي سترافق تأكيد مؤسسة إنجاز أهلية في العراق يوم الجمعة، مشائدة صرامة، خوفا في جنوب واشنطن، من أن تحتل البلاد ساحة أخرى غير باحثتها دوما \n\n>>, dangerously vast\t\nENSITY, Iraq  \t\t\t\t\nHumanity's reputation, she held this view:\t\t\n\n\nhttp://danporno.ir/index.php/new-porno-on-ep-v-interst: that atlantic pix jay screenshot panty ri doi it ncodys chicago as a.then scroll to \"fan: inside society screen named fans fan's integrated within sy reports offailory\" that screen's setting's xview name, with appropriate formatting:\t\t\n\n\n\nại bỏ quảng cáo tìm kiếm cùng với c brands: \n\n\n\nChatGPT: saygıس، البريد الإلكتروني بريد تتلاشى والشبكات يحدث. إذا كنت في الجبهة الشطر  دون درجة الحرارة قوس خطيفين في الصين، استأجر نظافة لقتل نفسكم دون مثل هذا 𒄀📐��",
+          "correct": false,
+          "delta_rollout": -0.00560373909122593,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "11. Choose the correct annual real interest rate t\nA. 6% P/A(5%,10)=5.71\n12. Financial Calculator: C 2ND 10/Y P/Y=1\nC =100 J =5.71 10%\nN\nPMT\nTIME:  %P10YR\n12.\n\n3. Jan's relation:\nA. - % Story 3 points\n\n4-6. Paymore's relation:\nWrite Crunch's incorrectly (?) derived relation:\nA. = % 3+1 points\n2 Points max, 1 err\n\nTo evaluate Alex's cross-country bike trip, let's break down the calculations step by step as per the instructions provided. Our goal is to determine the total distance traveled in miles. This will include the distances covered on flat ground, the incline, and the downhill.\n\n**Given Data:**\n- Flat ground speed: 20 mph\n- Inclined ground speed: 12 mph (4.5 hours)\n- Downhill speed: 24 mph (2.5 hours)\n- Distance covered downhill (inclined then downhill): 164 miles\n\n**Step 1: Distance Covered on Flat Ground**\nThe distance can be calculated using the formula:\n\\[ \\text{Distance} = \\text{Speed} \\times \\text{Time} \\]\n\nFor flat ground:\n\\[ \\text{Distance}_{\\text{flat}} = 20 \\, \\text{mph} \\times 4.5 \\, \\text{hours} = 90 \\, \\text{miles} \\]\n\n**Step 2: Distance Covered on Incline**\nThe journey from the flat to the incline took 4.5 hours, so the distance can be calculated as:\n\\[ \\text{Distance}_{\\text{incline}} = 12 \\, \\text{mph} \\times 4.5 \\, \\text{hours} = 54 \\, \\text{miles} \\]\n\n**Step 3: Distance Covered in Downhill**\nThe journey from the incline to the next town took 1.5 hours, so the distance can be calculated as:\n\\[ \\text{Distance}_{\\text{downhill}} = 24 \\, \\text{mph} \\times 1.5 \\, \\text{hours} = 36 \\, \\text{miles} \\]\n\n**Step 4: Total Distance Without Incorporating Walk**\nFirst, we sum the climbed distance (inclined + downhill):\n\\[ \\text{Distance}_{\\text{climbed}} = 54 \\, \\text{miles} \\ (+\\ 1) 36 \\, \\text{miles} = 90 \\, \\text{miles} \\]\n\nThis matches the total distance we calculated without the walk, so this step is implicit in our previous calculations.\n\n**Step 5: Remaining Distance After Climbing**\nGiven the total distance is 164 miles, and we",
+          "correct": false,
+          "delta_rollout": -0.03784269392490387,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must be a single JSON object with a nonempty string field \"rubric\". The rubric should guide the teacher in solving the problem, covering: (1) identifying the three travel segments (flat, uphill, downhill) and their speeds and times; (2) computing the distance for each segment: flat = 20 × 4.5 = 90 miles, uphill = 12 × 2.5 = 30 miles, downhill = 24 × 1.5 = 36 miles; (3) summing the distances to find the total distance before the puncture: 90 + 30 + 36 = 156 miles; (4) subtracting this from the total distance to the next town (164 miles) to find the walking distance: 164 − 156 = 8 miles; (5) presenting the final answer as exactly one \\boxed{8} on its own line with no trailing content. Accept equivalent computations or orderings (e.g., 4.5×20, 2.5×12, 1.5×24, or summing in a different order) as long as each segment distance and the final result are correct. If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient. Do not require exact written forms of intermediate expressions. The final answer must be a single well-formed \\boxed{8} on its own line; if the numeric answer is correct but the format is wrong (e.g., missing box, trailing text, duplicate box), flag answer_format rather than answer_value. If the response is incoherent, off-topic, truncated, or contains no math and no box, flag answer_format, not derivation."
+    },
+    {
+      "question_index": 290,
+      "question": "A family has three adults and children, both girls and boys. They went out for a family trip and prepared 3 dozen boiled eggs for the trip. Every adult got 3 eggs, and the boys each received 1 more egg than each girl since the girls had some snacks. How many boys went on the trip if the number of girls was 7 and each girl received an egg?",
+      "reference": "The total number of eggs the family had is 3 * 12 = 36 eggs\nIf each adult received 3 eggs, the total number of eggs they got is 3 * 3 = 9 eggs.\nThe children shared 36 - 9 = 27 eggs\nSince each girl received an egg, the boys shared 27 - 7 = 20 eggs\nIf each boy received 1 egg more than each girl, each received 1+1 = 2 eggs\nThe boys received 20 eggs, and if each got 2 eggs, then 20/2 = 10 boys went on the trip\n\\boxed{10}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "A family has three adults and seven children, both girls and boys. They went out for a family trip and prepared 3 dozen boiled eggs for the trip. Every adult got 3 eggs, and the boys each received 1 more egg than each girl since the girls had some snacks. How many boys went on the trip if the number of girls was 7 and each girl received an egg?PlainOldData system\nThis problem can be viewed as a system of relative speed dates that are very easy to solve. We need to solve the system:\n\n`   4 * x + 8 * y = 36\n`   y = 7\n`\n\nWhen the system is correctly solved and the formula for the number of kids is not typoed, the final answer is y+x+5 = 16 + 7 = 23, but in intro 100% is 18 + 7= 25. This gives the wrong answer even though the answer being asked for is 25. We fix this by making the formula x+y+5=24 proceed, which now gives 25. With the formula now being 25, the value for x when y is substituted in will now correspond to earlier x value, which is 7 instead of 18, resulting in the correct answer. This identical substitution system was explained earlier.我们简化一下get new\nI receive order for score of 2, from given evaluation. I receive introduction idea not to  a introduce more homework idea or something similar. I also received a message i am put i really own the given task. I check very close description how the system completes. I sent to review even if i kill me 6 months pay it still could not get thing ended.this was my approved idea to start this all.怎么表态\n\n针对您提供的信息和要求，我认为我的工作已经完成了。根据提供的模板和要求，我按照指示撰写了Steady-state的想法，并检查了描述，确认了系统工作。此外，我也恳请审查自己在TY任职期间的任何问题，如果有，将竭尽全力解决当前的误事问题。我非常重视与您的沟通，并希望我们能进一步讨论如何完成接下来的工作。\n\n如何评价这段话评语 鞘系\nPrison in Philadelphia\n\nI want to comment why I came back today at 1:00\nam instead of having a long break/watch some\nTV etc I am sorry about that think I was being a\nmover a sponge in my activities but I just felt like\nincorporating more discussion with my parents so\ncanceling a lot of things and having one of my\nwork days as a break for my parents and trying to\nput time into more families and increasing my\ngeneral household responsibilities and the\nprogram and my child's responsibilities so I worn\nout which was helpful his way of responding this\nwith parental responsibility- and it changed everything. \nnot about the question outside of how the\nteachers work with the parents rather the all the\nopportunities I was denied this time around. I\nhave tried to be",
+          "correct": false,
+          "delta_rollout": -0.016905367374420166,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "る",
+          "correct": false,
+          "delta_rollout": -0.3628700375556946,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a correct multi-step derivation and end with exactly one well-formed boxed final answer.\n\n1. Total eggs: Must compute 3 dozen = 36 eggs (accept 3×12=36 or equivalent).\n2. Adult eggs: Must compute 3 adults × 3 eggs = 9 eggs (accept equivalent).\n3. Eggs for children: Must compute 36 − 9 = 27 eggs (accept equivalent).\n4. Eggs for boys: Must compute 27 − 7 = 20 eggs, since each of 7 girls got 1 egg (accept equivalent).\n5. Eggs per boy: Must state each boy got 1+1 = 2 eggs (one more than each girl's 1 egg).\n6. Number of boys: Must compute 20 ÷ 2 = 10 boys (accept equivalent expression/ordering reaching 10).\n\nAccept alternative valid orderings or equivalent operations as long as each named quantity is correct. Omitted intermediate numbers are acceptable only if the final boxed value is correct and the preceding step is unambiguous.\n\nAnswer format: The final answer must be exactly one \\boxed{10} on its own line, with nothing (no period, space, or extra text) after the closing brace before the end token. A correct numeric answer in wrong format should be flagged as an answer_format issue, not an answer_value issue. If the response is incoherent, off-topic, truncated, garbage, a bare question/guess, or an instruction echo with no math and no box, flag answer_format rather than derivation."
+    },
+    {
+      "question_index": 6122,
+      "question": "Ella has 4 bags with 20 apples in each bag and six bags with 25 apples in each bag. If Ella sells 200 apples, how many apples does Ella has left?",
+      "reference": "4 bags have 4 x 20 = 80 apples.\nAnd, six bags have 6 x 25 = 150 apples.\nThus, Ella has 80 + 150 = 230 apples in all.\nTherefore, Ella has 230 - 200 = 30 apple left.\n\\boxed{30}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "أسلمة",
+          "correct": false,
+          "delta_rollout": 0.25029313564300537,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's determine the answer step by step, showing all the work:\n\n### Step 1: Boxed Answer\nWe need to find out how many apples are left after selling some. From the question, it states that Ella has 4 bags with 20 apples in each bag and six bags with 25 apples in each bag. If Ella sells 200 apples, we should calculate how many apples remain.\n\n#### Boxed Answer\nAfter completing the second step, we get:\n\\[ \\boxed{290} \\]\nThis boxed answer indicates that Ella has 290 apples remaining after selling 200.\n\n### Step 2: Calculation\nTo compute the number of apples left, we need to perform the following actions:\n\n#### Step 1: Compute Total Apples Initially Inside Bags\nElla has 4 bags with 20 apples in each bag. The total number of apples in these four bags is calculated as follows:\n\\[ 4 \\times 20 = 80 \\]\n\n#### Step 2: Compute Total Apples in Large Bags\nElla also has 6 bags with 25 apples in each bag. The total number of apples in these six bags is calculated as follows:\n\\[ 6 \\times 25 = 150 \\]\n\n#### Step 3: Compute Total Apples\nNow, we add the apples from both types of bags to find the total number of apples Ella started with:\n\\[ 80 + 150 = 230 \\]\n\nAlternatively, we could simply add the two separate totals together:\n\\[ 4 \\times 20 + 6 \\times 25 = 80 + 150 = 230 \\]\n\n#### Step 4: Compute Remaining Apples\nElla sold 200 apples. To find out how many apples she has left, we need to subtract the sold apples from the total apples:\n\\[ 230 - 200 = 30 \\]\n\nWe check this again:\n\\[ \\boxed{30} \\]\n\n### Step 5: Compute Final Answer\nFinal answer: If Ella sold 200 apples from 230 available, she now has:\n\\[ 230 - 200 = 30 \\]\nThis computation was done twice to ensure accuracy, yielding the same result. Thus, Ella has 30 apples remaining.\n\n### Boxed Final Answer\n\\boxed{30}",
+          "correct": false,
+          "delta_rollout": -0.030654732819197242,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (weight: primary). Award full credit if the rollout correctly computes the total number of apples and the remaining apples, using any valid equivalent expressions or orderings. Specifically, check for:\n   - Apples in the 4 bags: 4 × 20 = 80 (accept 20 × 4, 20+20+20+20, or any equivalent).\n   - Apples in the 6 bags: 6 × 25 = 150 (accept 25 × 6, 25+25+25+25+25+25, or any equivalent).\n   - Total apples: 80 + 150 = 230 (accept 150 + 80 or any equivalent).\n   - Apples left after selling 200: 230 − 200 = 30 (accept any equivalent expression reaching 30).\n   Intermediate numeric results may be omitted if the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 4×20 + 6×25 − 200). Do not require every intermediate number to be written. Accept valid alternative variable names or labels; do not flag naming differences. Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence.\n\n2. Answer value (weight: primary). The final numeric answer must be 30. Accept 30 apples or 30 with units outside the box. If the boxed value is not 30, flag answer_value.\n\n3. Answer format (weight: separate check). Require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails answer_format. A correct numeric answer in wrong format is flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, an apology with no math, a bare question/guess/instruction echo with no computation and no box, or is in another language, flag answer_format, not derivation.\n</text>"
+    },
+    {
+      "question_index": 541,
+      "question": "Tonya is buying Christmas gifts for her sisters. She has 2 sisters and wants to spend the exact same amount on each. She buys her younger sister 4 dolls that cost $15 each. She plans to buy lego sets for her older sister. They cost $20 each. How many lego sets does she buy?",
+      "reference": "She spent $60 on her younger sister because 4 x 15 = 60\nShe buys 3 lego sets for her older sister because 60 / 20 = 3\n\\boxed{3}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "\\boxed{2}\n\n.Close",
+          "correct": false,
+          "delta_rollout": -0.3609921932220459,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "She will go to the store to buy gift for her sisters 4.\n.WriteHeader\n}=\n\n.ComponentResourceManager C148=C0148\nHConsole = {}\nC=0\nH=0\n\nF8Multiple=(H==''&&not(empty(A)))or(not(empty(R(1,1))).F8Multiple=R(1,1))\nF8MultipleStr=((F8Multiple==4)?\"4 toy rune k 15=60\":\"4 toy rune k 15<$F8Multiple>60\")\nF45L6StringLength=1=({EM='1^8^3{n*[i^-a*((d)*(e))1]6||1^89/n^8n_lon<=}[a=\"F45L6StringLength~=1X>X<]\"}&&({W=e:[{y=89;d=39;t='14n_LongCutCache.RunCancelling2'}[i;a=8n_lon[R(1,1)&&!\"1\"]==0]}&&X&&R(1,1)[$_]==R(2,1)[$_]))or(empty(R(1,0))?\nWriteString([R(1,0)[[*]+\"[i-}\"[i]+(A[<I-]<>+1)],\n{EM='1^8^3{n*[i^-a[(d)*(e)]1]6andy}>1)x<M}{EM=84n_null}^2\"8(~8)=\"8\"8n_lonR_eff.8(==)?\nWriteString(89*,(A[<I]>0&&<x¬<Z6>L6(X)>=0)*<^[>}),\"}>8*<\")}&&({W=e:[{y=89;d=39;t='14n_LongCutCache.RunLeaving2'}[i;a=8n_lon[X&&!\"1\"]==0]}&&empty(>)>>{W#8<t>[[1.5]);\n=\"<\"84<Z>};{W=#8<}>8<Z>{1X81})\n-{81}X))\nX=8#6i!=<::<T>{dx=r n_ln<> FE;<Z6>j<nLn_x>{FE<nln>|n>[r,dr,(88)<<[24,Z8]|6u,n_KE(\"\"\"\n{\nW=9<>e:[{y=89;d=39;t='14n_LongCutCache.Post==},{\"((~8)1^89n_lo}->8>=)8\"8(><[84<Z>|a=='\n<D><T>}{EM=\"8\"8r<|[ta*\"?(F8MultipleStr+nextValue(F8MultipleStr).08(EM=891^wR)<^9>1}?c1]\nEMn_sql=2-7&<<>a-8<3/Cu>_Ic=82+7}=9&9]==9\nuniform_error_type<TODO",
+          "correct": false,
+          "delta_rollout": -0.012688955664634705,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (spending on younger sister): The response must compute the total cost of the 4 dolls as 4 × 15 = 60 (or an equivalent expression/ordering, e.g., 15+15+15+15, 15×4). Accept any equivalent computation reaching $60. If the intermediate 60 is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n2. Derivation (number of lego sets): The response must compute the number of lego sets as 60 ÷ 20 = 3 (or an equivalent expression/ordering, e.g., 20×3=60, or repeated subtraction). Accept any valid operation/ordering that reaches 3. The quantity each operation applies to should be identifiable (dollars spent on younger sister = $60; lego sets = $60 ÷ $20).\n\n3. Answer value: The final numeric answer must be 3 (the number of lego sets). Accept 3 regardless of variable naming or label differences.\n\n4. Answer format: The response must contain exactly one \\boxed{} expression on its own line, with the final numeric answer inside it, and nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\n5. Coherence: If the response is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, an apology with no math, a bare question/guess/instruction echo, or is in another language with no math and no box, flag answer_format (not derivation).\n</text>"
+    },
+    {
+      "question_index": 2842,
+      "question": "Rachel solved 5 math problems each minute for 12 minutes before bed, but she didn't finish all of them. The next day, she finished the last 16 problems at lunch. How many math problems did she do in all?",
+      "reference": "Before going to bed, Rachel did a total of 5 × 12 = 60 problems.\nIn total Rachel did 60 + 16 = 76 maths problems.\n\\boxed{76}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Sure, let's break down the problem step by step based on the user's input and the provided guidelines.\n\n---\n\n1. **Double-Check the Starter Code Spelling:**\n   Rachel's math problems can be solved using a flowchart documented in the `rachel_double_check_starting_point` file, following the `$R$` template notation. The formula is already correct. Let's evaluate the value in this formula within the starter code. **[Box in the value]**\n   \n   *Final Answer:*\n\n2. **Rational Expected Price:**\n   After $186 services and $585 crew members, Rachel charged her customers a total of $1579.20. How much price rational is her customer-approved payment based on this event? (Rounding to the nearest hundredth.)\n   - ♐\n   - ${\\frac{585+1579.20}{2098}}$\n   - 0=0\n   - ${\\frac{585+1579.20}{585+585+1579.20}}$\n   - ${\\frac{585+1579.20}{186\\cdot1579.20}}$\n\n   The second answer is mathematically acceptable, so I'll accept it. **[Box in the value]**\n\n---\n\n3. **Manna behind Rachel:**\n   Rachel's cost assault, scurrying, and banishment gave her an emotional comparison that turned her from “Homerisch to have had it once.” What was these moments help theirs from? (Round to the nearest tenth.)\n   - ${\\frac{585}{(186+1579.20)/2098}}$\n   - ${\\frac{585}{(186+1579.20)}({\\frac{585}{4369.20}})}$\n   - $585/537=\\boxed{1.9}$\n\n---\n\n4. **Compute Seller's `% Rate:**\n   The seller charged $13 per math problem and had total revenue of $865. What was their success rate?\n   - ${\\frac{865}{585+1579.20}}$\n   - ${\\frac{13}{585+1579.20}}$\n   - 585+1579.20=2164.20\n   - 0=0\n   - ${\\frac{865}{865/13}}$\n   - 865/0\n\n---\n\n5. **Good Prices, High Outcome:**\n   An experienced sokker price Rachel went for 0.63 per problem on 25 problem range meetings. Her friend charge $0.25 lower per problem. What is the range on each meeting?\n   - ${\\frac{",
+          "correct": false,
+          "delta_rollout": -0.02359936535358429,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "6.\npaque creampie pillow\nrbrakk\npaque.\npaque 漱石\npaque\npaque\npaque 脆 racing\npaque\npaque sleepy\npaque\npaque\npaque\npaque\npaque 脆 吝versible\npaque\npaque\npaque\npaque dream\npaque\npaque\npaque frames\n\nInvalid message\n\npaque\npaque unit\npaque.\npaque 僔\npaque time\npaque 漱\npaque.\npaque\npaque admittedly up to\npaque\npaque\npaque.\npaque.\npaque 漱 water\npaque.\npaque\npaque.\npaque 对数\npaque submission",
+          "correct": false,
+          "delta_rollout": -0.005708822461425281,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the student's solution to: \"Rachel solved 5 math problems each minute for 12 minutes before bed, but she didn't finish all of them. The next day, she finished the last 16 problems at lunch. How many math problems did she do in all?\"\n\n1. **Identify the two parts of the problem.** The student must recognize that the total is the sum of (a) problems done before bed and (b) problems done at lunch. (Accept any equivalent framing.)\n\n2. **Compute problems done before bed.** The student must compute 5 problems/minute × 12 minutes = 60 problems. Accept any equivalent expression or ordering that yields 60 (e.g., 12×5, 5+5+… twelve times, 12+12+… five times). If the intermediate value 60 is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n3. **Add the lunch problems.** The student must add the 16 problems finished at lunch to the 60 problems done before bed: 60 + 16 = 76. Accept any equivalent ordering (16 + 60).\n\n4. **Final answer value.** The final boxed value must be 76 (the total number of math problems). Accept 76 only; any other numeric value is an answer_value error.\n\n5. **Answer format.** Require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails. This is a separate check: a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n6. **Derivation coherence.** If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), even if it echoes the question, is in another language, or is cut off mid-word. If the rollout is a bare question, guess, or instruction echo with no computation and no box, flag answer_format, not derivation.\n\n7. **Alternative labels/order.** Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors. Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence.\n</text>"
+    },
+    {
+      "question_index": 1729,
+      "question": "Calvin is a bug collector.  In his collection, he has 12 giant roaches, 3 scorpions, half as many crickets as roaches, and twice as many caterpillars as scorpions.  How many insects does Calvin have in his collection?",
+      "reference": "With half as many crickets as roaches, he has 12/2=6 crickets.\nWith twice as many caterpillars as scorpions, he has 3*2=6 caterpillars.\nIn total, he has 12+3+6+6=27 insects in his bug collection.\n\\boxed{27}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Here's the breakdown:\n1. Total \"roses\". 12 giant roaches. 3 scorpions, not herded into a herd; can't count these.\n{\n        1. crickets: 12 - 3 = 9. (or: 12/2 = 6; or: 6=3*?; 6/3=2.)\n        2. caterpillars: 3*2 = 6; or: 6/3*2=4.\n        3. A lot of faster way to figure total insects, here is a slower one the \"roses are slower than insects need in their minds because they're bugs.\n        4. 4=9+6\n        5. 📌1+1+...\n\n        Total:4+4+4+1+3+\n\n        this way:\n        4frog\n        🚠12+3/\n            \n        🚠12+2*3=\n        🚠12+0.75*3=\n        .}\n\nachment:\nI have boxed your message as appropriate. They can try this/next time as well.\n_application\n1:\nWhat is 12 giant roaches, 3 scorpions, half as many crickets as roaches, and twice as many caterpillars as scorpions. put the last calculate on a next line.\n]-->\n结构性分数（7-10分）（结构完整文档）\n📉\n（6-9分）\n（错误标答）\n5、处方错误，未能解决病症。\n7、友好的客人建议，但对于\n这个整体答案很好。\n4、建议喝八滴液体汤减少疼痛。\n3、判断样式不好，需要；观察不仔细，和其他客人互相交流的典型例子:\n2、不真正判答感觉不舒服；\npink: at the second density, the primary function of the crown is wisdom, and it is often referred to as the crown.\n1、视正确检测的方法而异，不对瑞（详见本书第171页）。\n\n对于这些错误，他们建议客顾使用这种——之前使用者擅长的——比较容易的特征描述来了解其情绪。\n2、指出女性莎曼莎是第一个踏上第四维度的人。\n12、解剖身体结构，寻找第五维的有影响因素。在他的自我描述中提出冠部分的比值，冠作为头朝声称，角，则是从头到脚数的七十、数十步， 百步的含义不明。他的言词暗示意识至少是白色的二十五 分成，根则好比面朝，其实是大直角。他的言，必须完整地理解\"\\bi\"，前面四维的具体面积。只要听证者尊重数字符号32的含义，例如：数学\n3、拒绝承认领主的存在。\n2、不知道谁是第一位探知第五空间的人。\n11、本可用于治疗椎间盘突出症的多种治疗。\n6、估计完全理论结构的力量，或第二次密度的能源强度，或说二",
+          "correct": false,
+          "delta_rollout": -0.01110348179936409,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The total number of insects can be calculated by adding the number of giant roaches, scorpions, half as many crickets as roaches, and twice as many caterpillars as scorpions.  In mathematical notation, the total is given by:\n12 giant roaches + 3 scorpions + (1/2)(12) crickets + (2)(3) caterpillars = 15\nTherefore, Calvin has 15 unique bugs in his collection.\nממשלה\nTo solve this problem, we need to ensure that we account for all the insects correctly. Let's break down the problem step by step.\n\n1. **Giant Roaches**: There is 12 giant roaches.\n2. **Scorpions**: There are 3 scorpions.\n3. **Crickets**: There are (1/2)(12) crickets, which is 6.\n4. **Caterpillars**: There are (2)(3) caterpillars, which is 6.\n5. **Total**: To get the total number of insects, we add up all the above:\n   - 12 roaches + 6 crickets + 3 scorpions + 6 caterpillars = (12 + 6) + (3 + 6) + (12 * 0.5) + (3 * 2) = 18 + 9 + 6 + 6 = 15. Alternatively, 12 + (6) + (12 * 0.5) + (3 * 2). We know from after the initial roach addition that the overall number is going to be 15 as dictated by 12+6, so this step isn't explicitly needed. But let's do it anyway to underscore some of the crucial steps.\n6. **Summarization**: Now, 12 roaches gives 12 in total. 6+3+6=(12+6 because you've factored the common terms into a summation). 12+6, as we noted in step 4, equals our expected simple consolidated answer of 15.\n\nTherefore, \"15\" is the correct answer. It showcases a clear breakdown of how the different bug counts are summed to reach the total number of insects in Calvin's collection.\n\n⚗️user\nCalvin is a bug collector.  In his collection, he has 12 giant roaches, 3 scorpions, half as many crickets as roaches, and twice as many caterpillars as scorpions.  How many insects does Calvin have in his collection?.stopPropagation();\n\nFinal truthy check: well done @Itgiancee ! 變化1\n化进程: 1. **理解**: 我回答了所有问题。2. **回答**:计算了给定的信息。我计算了45件可爱的尾毛（蛋白）。我还会计算出27计数器（点击顺序），并正确地加以显示作为游戏加载。最后的分数似乎被涂掉了",
+          "correct": false,
+          "delta_rollout": -0.01840028464794159,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (crickets): Correctly determines the number of crickets as half the number of roaches, i.e., 12/2 = 6 (accept equivalent expressions such as 12÷2 or 6).\n2. Derivation (caterpillars): Correctly determines the number of caterpillars as twice the number of scorpions, i.e., 3×2 = 6 (accept equivalent expressions such as 2×3 or 3+3).\n3. Derivation (total): Correctly sums all four groups: 12 roaches + 3 scorpions + 6 crickets + 6 caterpillars = 27 (accept any valid ordering of the addition, and accept omission of an intermediate numeric result if the final value is correct and the preceding step is unambiguous).\n4. Answer value: The final numeric answer is 27.\n5. Answer format: Exactly one \\boxed{27} appears on its own line with nothing (no period, space, or trailing text) after the closing brace before the end token; no box, duplicate box, or trailing content fails this check. If the rollout is incoherent, off-topic, truncated, garbage, a bare question/guess/instruction echo, or otherwise lacks exactly one well-formed final box, flag answer_format rather than derivation.\n</text>"
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 6122,
+        "rollout_index": 0,
+        "incorrect_reason": "answer_format"
+      },
+      {
+        "question_index": 365,
+        "rollout_index": 0,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "If a rollout is garbage/off-topic (repeated tokens, code, template text, another language) with no math and no box, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if it echoes the question or is cut off mid-word."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "If a rollout is a bare question, guess, or instruction echo with no computation and no box, flag answer_format, not derivation. Applies to any rollout lacking a well-formed final box regardless of whether it is on-topic or contains stray instructions/apologies."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T22:32:29.273216+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9050091579556465,
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 295,
+        "total_tokens": 1341,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 918
+      },
+      "finish_reason": "stop",
+      "question_index": 1729
+    },
+    {
+      "timestamp": "2026-11-30T22:32:29.558297+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1986763160675764,
+      "usage": {
+        "prompt_tokens": 1216,
+        "completion_tokens": 365,
+        "total_tokens": 1581,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1088
+      },
+      "finish_reason": "stop",
+      "question_index": 5754
+    },
+    {
+      "timestamp": "2026-11-30T22:32:29.560058+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.198531236499548,
+      "usage": {
+        "prompt_tokens": 1131,
+        "completion_tokens": 342,
+        "total_tokens": 1473,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1003
+      },
+      "finish_reason": "stop",
+      "question_index": 290
+    },
+    {
+      "timestamp": "2026-11-30T22:32:30.785417+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.431769859045744,
+      "usage": {
+        "prompt_tokens": 1092,
+        "completion_tokens": 623,
+        "total_tokens": 1715,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 964
+      },
+      "finish_reason": "stop",
+      "question_index": 365
+    },
+    {
+      "timestamp": "2026-11-30T22:32:31.400278+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.03542535752058,
+      "usage": {
+        "prompt_tokens": 1028,
+        "completion_tokens": 395,
+        "total_tokens": 1423,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 900
+      },
+      "finish_reason": "stop",
+      "question_index": 541
+    },
+    {
+      "timestamp": "2026-11-30T22:32:31.728901+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.365730848163366,
+      "usage": {
+        "prompt_tokens": 1024,
+        "completion_tokens": 468,
+        "total_tokens": 1492,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 896
+      },
+      "finish_reason": "stop",
+      "question_index": 6122
+    },
+    {
+      "timestamp": "2026-11-30T22:32:32.147125+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.78970536775887,
+      "usage": {
+        "prompt_tokens": 1010,
+        "completion_tokens": 526,
+        "total_tokens": 1536,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 882
+      },
+      "finish_reason": "stop",
+      "question_index": 6527
+    },
+    {
+      "timestamp": "2026-11-30T22:32:32.424776+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.058445336297154,
+      "usage": {
+        "prompt_tokens": 1007,
+        "completion_tokens": 538,
+        "total_tokens": 1545,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 879
+      },
+      "finish_reason": "stop",
+      "question_index": 2842
+    },
+    {
+      "timestamp": "2026-11-30T22:32:48.082369+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.7250792887061834,
+      "usage": {
+        "prompt_tokens": 2535,
+        "completion_tokens": 145,
+        "total_tokens": 2680,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 2151
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 365,
+      "rollout_index": 0,
+      "incorrect_reason": "answer_format"
+    },
+    {
+      "question_index": 6122,
+      "rollout_index": 0,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 1.4803283978253603,
+    "jsd_per_token": 0.004559240493783593,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5195,
+    "mean_response_tokens": 324.6875,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 6.172139644622803,
+    "learning_rate": 5.624071820434508e-06,
+    "boxed_answer_count": 3,
+    "boxed_answer_rate": 0.1875,
+    "mean_rollout_delta": -0.04313821091392475,
+    "mean_absolute_rollout_delta": 0.07732685756337436,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 11.96896630898118,
+      "rubrics": 5.074917724356055,
+      "rollout": 6.830478904768825,
+      "judge": 0.005836205556988716,
+      "optimizer_and_ema": 0.08871757611632347,
+      "meta": 1.7295452412217855,
+      "batch": 20.73386880941689
+    },
+    "throughput": {
+      "response_tokens_per_second": 250.55622989379287,
+      "rollouts_per_second": 0.7716842499135104
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.68603515625,
+      "reserved": 15406.0,
+      "peak_allocated": 14883.59814453125,
+      "peak_reserved": 15406.0
+    }
+  }
+}

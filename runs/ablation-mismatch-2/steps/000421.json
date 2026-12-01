@@ -1,0 +1,429 @@
+{
+  "schema_version": 2,
+  "step": 421,
+  "session_id": "dbdd4b60f52847068fd89ce97cc14139",
+  "status": "completed",
+  "hints_before": [
+    "When a rubric lists a computation (e.g., 20×2=40), accept any equivalent expression or ordering reaching the same value; do not require the exact written form. Apply to every intermediate step, not just the final one. Also accept valid alternative operations (e.g., 6×8 or 8+8+8+8+8+8 for 48).",
+    "For multi-step problems, name the quantity each operation applies to (e.g., 'figurines per Aspen block = 2×3=6') so valid alternative orderings are judged correctly. Accept equivalent operations (e.g., 6×8 or 8×6 for 48). Applies to any multi-step word problem.",
+    "If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 270×7÷6), treat the derivation as sufficient. Applies to any multi-step problem; do not require every intermediate number to be written.",
+    "For answer_format, require exactly one \\boxed{} on its own line with nothing (not even a period or space) after the closing brace before the end token; trailing text, a period, no box, or a duplicate/repeated \\boxed{} fails. Applies whenever a well-formed box is required.",
+    "State the final-format requirement (own line, no trailing content) as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value. Applies whenever a boxed final answer is required, even if the rollout's reasoning is otherwise correct.",
+    "If a rollout is incoherent, off-topic, truncated, or contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question text is echoed or the rollout is in another language.",
+    "Merge with the off-topic rule: if a rollout is incoherent, off-topic, truncated, has garbage tokens, a stray instruction, or an apology with no math, flag answer_format, not derivation. Applies to any rollout lacking exactly one well-formed final box, even if the question is echoed or in another language.",
+    "When a rollout's content is unrelated to the problem (pasted article text, error logs, code) and contains no valid math, flag answer_format rather than derivation, since no well-formed final box exists. Applies to any off-topic or garbage rollout.",
+    "Accept valid alternative variable names or labels (e.g., 'x' vs 'A' for Angie's age) when the numeric chain is correct; do not flag naming differences as derivation errors. Applies whenever the rollout introduces its own variable or renames a given quantity.",
+    "Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence. If a rollout swaps segment order (e.g., computes 20×30 before 10×30), still accept when each segment value is correct. Applies to any multi-step problem."
+  ],
+  "questions": [
+    {
+      "question_index": 1747,
+      "question": "Mara has 12 bags with 2 marbles in each bag. Markus has 2 bags with 13 marbles in each bag. How many more marbles does Markus have?",
+      "reference": "Mara has 2 x 12 = 24 marbles.\nMarkus has 2 x 13 = 26 marbles.\nMarkus has 26 - 24 = 2 more marbles than Mara.\n\\boxed{2}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".Override(std::string& prompt) { prompt += [\n_COMPILE_RUNTIME_WRAPPER\n\\textit{system($start_token)\\textit{system(\"$code_token\"\\textit{system(\"$end_token\"))};\nSetText(new TextStyle(20, color::auto, textAlign::auto));\nauto con_user = echo(\"Write the task first: \\n[task]\"); auto con_user_start = echo(\"Write the user's question: \\n[question]\");\n}}\n.Override(std::string const & code) {\nauto con_user_start = [{\"here\"}]; con_user_start.assign(prompt);\nauto con_user_end = con_user_start;\ncon_user_end[con_user_end.size() - 1] = code;\ncon_user_end.assign(prompt);\nstd::cout << \"[BEGIN]\\n\"; echoPrompt(con_user_start[0][0], color::green); echo(con_user_start[0].begin(), con_user_start[0].end());\nauto wordsAhead = code.length() / prompt.length() + 1;\ncon_user_start[0][wordsAhead] = \"[ \";\nstd::cout << \"\\n[END]\\n\";\ncon_user_start.assign(prompt);\nreturn;\n}\n.Override(std::string const & question) {\n//Parse task\n//If the prompt is just \"Write down X\", do nothing. Otherwise, write 2 lines: a title and an empty line that the user can manually fill.\n//Write allredly above the question.\n//If prompt has lines, the lines 0 and 1 are title and prompt, line 2 is the example\nauto con_example = echoPrompt(\"\", color::auto);\ncon_start = echoPrompt(\"\", color::auto);\nexampleIn ();\n}\n.Override(std::string const & user_prompt) {\nprompt = user_prompt;\n//Set question prompt to end of sonar\ncon_message = \"{\\\"code\\\": \\\"\\\", \\\"output\\\":\\\"\\\", \\\"instruction\\\": \\\"\\\", \\\"question\\\":\\\"\\\", \\\"code_low\\\": \\\"\\\", \\\"user_prompt\\\":\\\"\\\", \\\"has_query\\\": \\\"true\\\", \\\"topic\\\": \\\"\\\", \\\"user_reference\\\":\\\"\\\", \\\"processing_instruction\\\": \\\"\\\", \\\"justification\\\":\\\"\\\", \\\"name\\\": \\\"placeholder\\\"}\";\n//Restore leader, if applied\n//Write either explanation or task\nexplanationFormat();\n}\n.Override(std::string const & output) {\n//Handle task\n//If the output has the pattern \"`write down`\", then it is parsing correctly, and they will write down the task.\nhandlerTask();\n}\n.Override(std::string const & code) {\ncode = code.substr(0, prompt.length() * code.length());\n}\n.Override(std::string const & explanation) {\n//Generate instruction\n//If the instruction has a line starting with anything other than ``Question: '' that has one line only coming after it, mark that it is legally invalid.\n//If there is no user promotion in the generation of the prompt or claim, that is not correct output of the question necessary: somebody must be able to handpick the \\verb|\\prompt| line that is supposed to be the placeholder (presuming the \\verb| task| is legal).\n//If the \\verb|task|is hardcoded instead of a placeholder, the prompt \\",
+          "correct": false,
+          "delta_rollout": -0.00164185781031847,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "\\boxed{2}",
+          "correct": true,
+          "delta_rollout": 0.18549883365631104
+        }
+      ],
+      "rubric": "<text>\n1. Mara's marbles (derivation): Correctly computes Mara's total as 12 bags × 2 marbles = 24 marbles. Accept any equivalent expression or ordering (e.g., 2×12, 12+12, 2+2+...+2 twelve times) that yields 24. If the intermediate 24 is omitted but the final difference is correct and the preceding step is unambiguous, treat as sufficient.\n\n2. Markus's marbles (derivation): Correctly computes Markus's total as 2 bags × 13 marbles = 26 marbles. Accept any equivalent expression or ordering (e.g., 13×2, 13+13) that yields 26. If the intermediate 26 is omitted but the final difference is correct and the preceding step is unambiguous, treat as sufficient.\n\n3. Difference (derivation): Correctly computes the difference as 26 − 24 = 2. Accept any valid ordering of operations that reaches the same value (e.g., computing Markus's total first or Mara's total first), and accept equivalent expressions for the difference. Do not require the rubric's exact sequence.\n\n4. Answer value (answer_value): The final numeric answer is 2 (more marbles). Accept 2 with or without units; the value must be correct.\n\n5. Answer format (answer_format): The response must contain exactly one \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails. If the rollout is incoherent, off-topic, truncated, contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format rather than derivation, since no well-formed final box exists.\n\n6. Naming/labels: Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.\n</text>"
+    },
+    {
+      "question_index": 2798,
+      "question": "John works 12 hours every other day.  He gets a 30% raise from his former $20 an hour job.  How much does he make in a 30 day month?",
+      "reference": "He works 30/2=15 days\nSo he works 15*12=180 hours in the month\nHe got a 20*.3=$6 an hour raise\nSo he gets paid 20+6=$26 an hour\nThat means he makes 26*180=$4680\n\\boxed{4680}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Start Box\n2",
+          "correct": false,
+          "delta_rollout": -0.39518251419067385,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Answer: \\boxed{960}",
+          "correct": false,
+          "delta_rollout": -0.40392065048217773,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the student's solution to: \"John works 12 hours every other day. He gets a 30% raise from his former $20 an hour job. How much does he make in a 30 day month?\"\n\n1. Workdays in the month (derivation): Student must correctly determine John works every other day in a 30-day month, i.e., 30/2 = 15 workdays. Accept any equivalent computation or ordering that yields 15 (e.g., 30÷2, 15 days). If omitted but the final boxed value is correct and the preceding step is unambiguous, treat as sufficient.\n\n2. Total hours worked (derivation): Student must correctly compute total hours as 15 × 12 = 180 hours. Accept equivalent expressions/orderings (e.g., 12×15). If omitted but final value correct and unambiguous, treat as sufficient.\n\n3. New hourly wage (derivation): Student must correctly apply the 30% raise to $20/hour. Accept either computing the raise amount (20×0.3 = $6) then adding (20+6 = $26), or directly computing 20×1.3 = $26. Accept equivalent operations/orderings reaching $26.\n\n4. Monthly earnings (derivation): Student must correctly compute total pay as 26 × 180 = $4680. Accept equivalent expressions/orderings (e.g., 180×26). If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat derivation as sufficient.\n\n5. Answer value (answer_value): The final numeric answer must be 4680 (dollars). Accept 4680 or $4680 as the value; do not require units inside the box.\n\n6. Answer format (answer_format): Require exactly one \\boxed{} containing the final answer, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails this check. If the rollout is incoherent, off-topic, truncated, contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), since no well-formed final box exists.\n\n7. Alternative representations: Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors. Accept any valid order of operations if each value check is reached; do not require the rubric's exact sequence (e.g., computing 20×30 before 10×30 in analogous problems).\n\n8. Scoring guidance: Award derivation credit per correct intermediate quantity (workdays=15, hours=180, wage=$26, earnings=$4680) even if written in a different order or with equivalent operations. Flag answer_value only if the final numeric value is wrong; flag answer_format separately if the final box is missing, malformed, or has trailing content, even when the numeric answer is correct.\n</text>"
+    },
+    {
+      "question_index": 3838,
+      "question": "Kim orders a $10 meal and a drink for 2.5.  She gives a 20% tip.  She pays with a $20 bill.  How much does she get in change?",
+      "reference": "The dinner cost 10+2.5=$12.5.\nThe tip comes to 12.5*.2=$2.5.\nSo the total cost is 12.5+2.5=$15.\nThat means she gets 20-15=$5 in change.\n\\boxed{5}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. Connect to the source, and perform a cancel operation. Update the source, but do not cancel yet. SetLastError NULL;\n2. Wait for the source to transpose a column from first xor third.\n3. Do not disconnect to source until the first step is performed\nBeginInitners VALUES\nBeginInitners VALUES = ()gsolve.StepConfig(CreateTable(\"Z_sub4\"), flgTableOperation2endo(), IVH=>Z_sub1, TRUE);     \nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"SubX\"), IVH => Z_sub3, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"DetVART\"), IVH => I_Print_LookUP, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"ArtNAR\"), IVH => I_Print_NAR, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"TopMAC\"), IVH => I_Print_Draw_Surface, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"PartY\"), IVH => I_Print_Combining_InsioisFearTelKnow, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"MirRBA\"), IVH => I_Print_QuimationUHzH, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"TrIAlE\"), IVH => I_Print_TRIordanian, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"DecGRU\"), IVH => I_Print_DeceptionGradient, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"IceBAB\"), IVH => I_Print_P0Q, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"FeshCAR\"), IVH => I_Print_F67CM, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"HinfJ\"), IVH => I_Print_S4Y78, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"SixDuan\"), IVH => I_Print_XVXizz, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(CreateTable(\"Z_sub4\"), flgTableOperation2endo(), IVH=>Z_sub1, TRUE);\nBeginInitners VALUES = ()gsolve.StepConfig(new Rest(\"SubX\"), IVH => Z_sub3, TRUE);",
+          "correct": false,
+          "delta_rollout": -0.0027954354882240295,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": " step 1:  Verify the user-shown equation: {\\smallfold 3} {\n  1 = 1111\n  0 = 9999\n  0 = 1111\n  100 = 13331\n}\n\n step 2:  Extract ,id's({'sum_convid': 17},) as input to the `envojidevice_group14_scratch_860.py` script, note every answer must be converted to float type; e.g.:,id's({'sum_convid': 17},). get a hdump-ing 2M, head it with the top 1 second .\n\n\n>Please understand why I can't of shifting its actions to that +4 box until each box has the integer correcting through the decimal, starting:\nlobal pri7(\n {#input away home to work:\n  outid = 0\n  htmlmsg = \"had issue with evalDetection → → →\"\n  logger.f.write(f\"\\n{htmlmsg}\")#\n\n#in math teacher role, if ranging over an integer-valued collection with elements 1, 2, 3, use math representations of that sorted collection with a small space *between each element* (e.g., [1, 2, 3]) to elicit the built-in \"storage\" functionality of PHP/JS containers (e.g., `storage.setItem`.\n) \n#below endi logs anything: '',\n#later assigns htmlmsg to an appropriately graded output and log message without any of the above-mentioned steps to the scope of the above process.\n}{#input wide home to work:\n}\n)>ClearNoTe8g3wgIphTseElFpJMpQQ>\n>device_urls = (\n'>Try not to report.Keep .classs\"\n>\n​>0357LQMUQMKBMQ0T7ZLWMX8NJRQ8WPP02RT77TY)\n>0PSM8E5KBWJK7K2VM75Q8F7OWT'\n​GPM06ZTPHQ1BH75Q80475RG81GQJT&phpsessionid=d101bk4via6dl05tbqs3fwquw2$)\n>0HOR5V6VW'\n​JFBGWZFE2S885N40VXSAMNV2MHKE8MGS46GS2HQVB80KQFQBGSLRT7VRUDP7ZRIT378VUQAT7LL076X15VZCNM&phpsessionid=y6kv003kw4n8qoegmqxn31zsli)\n>0QOYHNQTMSJAEH8PJQQUEKMUIP77VU88G36SPMV6KPQJ0MDW4A2KBGP5TZA7QHI7YNXJ",
+          "correct": false,
+          "delta_rollout": -0.010857243835926057,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (meal + drink cost): Correctly computes the base cost as 10 + 2.5 = 12.5 (or equivalent, e.g., 2.5 + 10). Accept any equivalent expression/ordering reaching 12.5. If the intermediate 12.5 is omitted but the next step is unambiguous, treat as sufficient.\n2. Derivation (tip): Correctly computes the tip as 20% of the base cost: 12.5 × 0.2 = 2.5 (or equivalent, e.g., 12.5 × 20/100, 0.2 × 12.5). Accept equivalent operations/orderings reaching 2.5.\n3. Derivation (total cost): Correctly computes total cost as base cost + tip: 12.5 + 2.5 = 15 (or equivalent). Accept any valid ordering of operations that reaches 15.\n4. Derivation (change): Correctly computes change as 20 − 15 = 5 (or equivalent). Accept equivalent expressions reaching 5.\n5. Answer value: The final numeric answer is 5 (dollars). Accept 5 or 5.0; do not accept other values.\n6. Answer format: Exactly one \\boxed{} containing the final numeric answer, placed on its own line, with nothing (no period, space, or trailing text) after the closing brace before the end token. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value. If the rollout is incoherent, off-topic, truncated, contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format rather than derivation.\n7. Alternative labels/order: Accept valid alternative variable names or labels and any valid order of operations if each value check is reached; do not require the rubric's exact sequence.\n</text>"
+    },
+    {
+      "question_index": 5864,
+      "question": "Before he lost one, Policeman O'Brien had 5 more than twice as many hats as fire chief Simpson. If fire chief Simpson has 15 hats, how many hats does Policeman O'Brien now have?",
+      "reference": "Twice as many hats as fire chief Simpson has is 2 * 15 = 30 hats.\n5 more than 30 hats is 30 + 5 = 35 hats.\nOne less than 35 hats is 35 - 1 = 34 hats.\n\\boxed{34}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "5. They have used their first number (17) correctly to form construct an equation.\n17, 13 and 5 are given directly in the question, and the equation \\(\\text{{Policeman O} = 2 \\times \\text{{Base Hat}} + 5}\\) appropriately models the given information.",
+          "correct": false,
+          "delta_rollout": -0.07403662545340402,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Before he lost one, Policeman O'Brien had 5 more than twice as many hats as fire chief Simpson. If fire chief Simpson had 15 hats, how many hats does Policeman O'Brien now have?\n\nThe numerator is: 2 × 15 + 5 = 35. The pole's total number of independence hearings is 35.\n\nFrom the previous helper answer, this correct solution follows an identical format. It applies the correct mathematics and displays only numerical boxes.\n.setLayoutManager(){} The value that reflows around valign='third']\nThe objective of this Test is to evaluate your understanding of how data is structured and formatted in Python dictionaries. You will be provided with a dictionary that contains various data fields and relationships, and you must correctly extract and interpret this data to arrive at the desired answers.\n[ The grading information is given in lines 51-61 of Test_guidelines.txt. Do not pretend that you know what the desired answers are. Evaluate all inputs, even the parameters out of scope, and always produce an unambiguous human-understandable answer. ]verständlichkeit check\nCreating dictionaries with history old value, O'Brien value, and Olitz value is a valid function and needs to determine because the old value has prominence in the question. If the O'Brien value, otherwise, hand says process, the jobOme observes an slipshod habitum destroying history, such beam saves data perspective diction. Correctly formatted collection correct inscope course for the set O'Brien value and grouping value. By asking, O'Brien must the normal peering task so low official process, values are inthe appropriate historical order. Two dictionaries, a set, and two stacks are distrin, for whoever handaves had a powerful 6 looks learnt\nlayoutchrift,\nनियत कलम से मांगे.\n\n\n\nProduktionskunden und Außenmarkt haben sich unweigerlich beraten, wie miteinander verbunden werden können. 我们的产品以最佳质量赢得广泛的客户群体，成功地通过银行业和金融市场的认可，最近实现了这项stammtisch Apollo LiveSales 2019， 降低跨国货币交易成本。\n基于给定的参考文本内容，请你按照以下要求以Python代码的方式完成英文单词多语言分类任务，输出结果形式为结构化JSON。JSON的input的类型为im把订单看作拼音lai的 奥普（Rapo）的 VIP\nton comfortable Tourist wefan andls英语eorgde English\n|%按键|-品牌车：丰田/大众/本田/别克/雪佛兰 |%按键|-下手按钮: |%.insertBefore| |%class|1. Volkswagen, |%class|2. Nissan, |%class|3. Kia, |%class|4. BMW, |%class|5. Toyota, |%class|6. Tesla, |%class|7. Mercedes-\nder(query) { 威尔·布拉兹也是一位作曲家，其作品，美国蓝调之父。\nPRICE_HORIZONS Mortgage Product Nederlands",
+          "correct": false,
+          "delta_rollout": -0.023908011615276337,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\nRubric for grading the rollout (Policeman O'Brien hat problem):\n\n1. Derivation (correctness of reasoning):\n   - Step 1: Correctly identifies Simpson's hats = 15 and computes twice that amount: 2 × 15 = 30 (accept equivalent expressions/orderings, e.g., 15 + 15).\n   - Step 2: Correctly computes O'Brien's original hats as 5 more than twice Simpson's: 30 + 5 = 35 (accept equivalent expressions/orderings).\n   - Step 3: Correctly accounts for losing one hat: 35 − 1 = 34 (accept equivalent expressions/orderings).\n   - Accept valid alternative orderings or equivalent operations that reach the same intermediate values (e.g., 2×15+5−1 computed in a different sequence).\n   - If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n   - Accept valid alternative variable names or labels when the numeric chain is correct.\n   - If the rollout is incoherent, off-topic, truncated, contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), since no well-formed final box exists.\n\n2. Answer value:\n   - The final numeric answer must be 34. If the boxed value is not 34, flag answer_value.\n\n3. Answer format:\n   - Require exactly one \\boxed{} containing the final numeric answer, on its own line, with nothing (not even a period or space) after the closing brace before the end token.\n   - Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails answer_format.\n   - State this final-format requirement as a separate check so a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n   - If the rollout lacks exactly one well-formed final box (including off-topic/garbage rollouts), flag answer_format rather than derivation.\n\nGrading guidance:\n- If derivation is correct and the boxed value is 34 in the required format, the rollout passes.\n- If the boxed value is 34 but the format is wrong (e.g., trailing period, not on its own line, duplicate box), flag answer_format only.\n- If the format is correct but the value is not 34, flag answer_value.\n- If both derivation and value are wrong, flag derivation and answer_value as appropriate.\n</text>"
+    },
+    {
+      "question_index": 3645,
+      "question": "Geordie takes a toll road on his drive to work and back every day of his five-day workweek. The toll is $12.50 per car or $7 per motorcycle. Both his car and his motorcycle get 35 miles per gallon of gas and the commute to work is 14 miles. Gas costs him $3.75 per gallon. Geordie drives his car to work three times a week and his motorcycle to work twice a week. How many dollars does he spend driving to work and back on the same route in a week?",
+      "reference": "Geordie pays 12.50 * 3 = $37.50 for car tolls driving to work three times a week.\nHe pays 7 * 2 = $14 for motorcycle tolls driving to work twice a week.\nHe drives 14 * 5 = 70 miles to work each five-day workweek.\nHe uses 70 / 35 = 2 gallons of gas on the drive.\nHe spends 3.75 * 2 = $7.50 on gas each week.\nThus, he spends 37.50 + 14 + 7.50 = $59 driving to work.\nSince he drives to work and back from work, he spends 59 * 2 = $118 a week.\n\\boxed{118}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Geordie primarily uses his car for the days he goes to work. That would be 3 days per week, so he spends around $3.75 x 3 = $11.25 per day. Since the round trip to work costs 30 miles, this means he spends $11.25 x 30 = $337.50 per week driving alone. For the remaining two days, he uses his motorcycle for the work commute, costing 3.75 x 2 = $7.50 each day. That would cost $7.5 x 2 = $15 per day. When these are added, in total, he spends 337.5 + 15 = $352.50 per week by driving on basic pay alone. Evidently, with oil cost in mind, he might as well pay them over in cash.继续进行 ### Walkthrough and Boxed Answer\n\n#### Step 1: Calculate Daily Toll for Car\n- **Car Toll:** $12.50 per car or $7 per motorcycle.\n- **Daily Toll for Car:** $12.50.\n\nGiven that the car is used on three days out of five:\n\n#### Step 2: Calculate Daily Toll for Motorcycle\n- **Motorcycle Toll:** $7 per motorcycle.\n- **Daily Toll for Motorcycle:** $7.\n\nGiven that the motorcycle is used on two days out of five:\n\n#### Step 3: Calculate Total Daily Toll\n- **Total Daily Toll:** $12.50 (car) + $7 (motorcycle) = $19.50.\n\n#### Step 4: Calculate Weekly Total Toll\n- **Weekly Total Toll:** $19.50 (daily) × 5 (days) = $97.50.\n\n#### Step 5: Calculate Total Distance for Car\n- **Distance for Car:** 3 days × 14 miles/day = 42 miles.\n- **Oil Cost per Gallon:** $3.75.\n\nGiven that the car's mileage per gallon is 35 miles:\n\n\\[\n\\text{Gallons Used} = \\frac{42 \\text{ miles}}{35 \\text{ miles/gallon}} \\approx 1.2 \\text{ gallons}\n\\]\n\n#### Step 6: Calculate Daily Oil Cost\n- **Daily Oil Cost:** $3.75 × 1.2 ≈ $4.50.\n\nGiven that the car uses one gallon of oil per trip:\n\n\\[\n\\text{Trip Oil Cost} = \\frac{4.50}{3} = 1.5 \\text{ dollars per trip}\n\\]\n\nBecause he has three trips per day to work:\n\n\\[\n\\text{Daily Cost} = 3 \\text{ trips/day} \\times 1.5 \\text{ dollars/trip} = 4.5 \\text{ dollars/day}\n\\]\n\n#### Step 7: Calculate Weekly Oil Cost for Car\n- **Weekly Oil Cost:** $4",
+          "correct": false,
+          "delta_rollout": -0.041687169671058656,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "1. Unitary Price per Day: First, we can compute the daily toll fee using the formula:\n   [Daily toll rate = (Miles traveled per day / Daily miles per gallon) × Daily toll charges per gallon]\n2. Daily Toll Calculation: So, the daily toll fee is calculated as:\n   [Daily toll rate = (14/35) * $12.5 = $5.0]\n3. Daily Cost Calculation: Then, we calculate the cost of driving the motorcycle and car once a day to work:\n   - For the car: [Day cost for car = $7 × 2 (commute back)]\n   - For the motorcycle: [Day cost for motorcycle = $7 × 3 (commute back)]\n4. Daily Total: Now, we add these two values to get the total daily cost:\n   [Total daily cost = ($7 × 3) + ($7 × 2) = $7 × (3 + 2) = $7 × 5 = $35]\n5. Weekly Toll Cost: Finally, we calculate the weekly toll cost:\n   [Weekly toll cost = $35 × 5 (days) = $175]\n\n🕣format\nThe final character outside the box should be the \\BLACK or \\BOX token.",
+          "correct": false,
+          "delta_rollout": -0.07276698924877026,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must satisfy all of the following checks.\n\n1. Toll cost for car: Correctly computes car tolls as 3 trips × $12.50 = $37.50 (accept equivalent expressions/orderings, e.g., 12.50+12.50+12.50).\n\n2. Toll cost for motorcycle: Correctly computes motorcycle tolls as 2 trips × $7 = $14 (accept equivalent expressions/orderings).\n\n3. One-way distance: Correctly identifies the one-way commute as 14 miles and the round-trip distance per day as 28 miles (or equivalently uses 14 miles one-way and doubles at the end).\n\n4. Weekly distance: Correctly computes total weekly driving distance as 5 days × 28 miles = 140 miles round-trip (or equivalently 5 × 14 = 70 miles one-way, to be doubled later). Accept equivalent operations.\n\n5. Gas consumption: Correctly computes gallons used per week as 140 ÷ 35 = 4 gallons (or equivalently 70 ÷ 35 = 2 gallons one-way, to be doubled later). Accept equivalent operations.\n\n6. Gas cost: Correctly computes weekly gas cost as 4 gallons × $3.75 = $15 (or equivalently $7.50 one-way, doubled). Accept equivalent operations.\n\n7. Total weekly cost: Correctly combines tolls and gas for the round trip: $37.50 + $14 + $15 = $66.50. Accept equivalent orderings/expressions. (Note: the reference solution's $118 is incorrect because it doubles the tolls, which are already charged per round trip; the correct total is $66.50.)\n\n8. Final answer value: The boxed value must be 66.50 (or an equivalent numeric form such as 66.5 or $66.50). If the rollout instead boxes 118, flag answer_value as incorrect.\n\n9. Answer format: Exactly one \\boxed{} must appear on its own line, with nothing (no period, space, or trailing text) after the closing brace before the end token. A missing box, duplicate box, or trailing content fails answer_format.\n\n10. Derivation coherence: The reasoning must be on-topic and mathematically coherent; if the rollout is incoherent, off-topic, truncated, or contains garbage/stray instructions with no valid math, flag answer_format rather than derivation. Accept valid alternative variable names/labels and any valid order of operations as long as each value check is reached."
+    },
+    {
+      "question_index": 1617,
+      "question": "Joe sells ham and cheese sandwiches for $1.50. If a slice of bread costs $0.15, a slice of ham costs $0.25 and a slice of cheese costs $0.35, how many cents does a sandwich with one slice of each protein cost Joe to make?",
+      "reference": "First find the cost of two slices of bread: $0.15/slice * 2 slices = $0.30\nThen add the cost of one slice each of ham and cheese: $0.30 + $0.25 + $0.35 = $0.90\n\\boxed{90}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. **Cost of one slice of bread**: $0.15\n   - Equation: 0.15 × 2 = 0.30 dollars\n   - 0.30 dollars converted to cents: 0.30 × 100 = 30 cents\n   - Sentence: “One slice of bread costs 30 cents.”\n\n2. **Cost of one slice of ham**: $0.25\n   - Equation: 0.25 × 2 = 0.50 dollars\n   - 0.50 dollars converted to cents: 0.50 × 100 = 50 cents\n   - Sentence: “One slice of ham costs 50 cents.”\n\n3. **Cost of one slice of cheese**: $0.35\n   - Equation: 0.35 × 2 = 0.70 dollars\n   - 0.70 dollars converted to cents: 0.70 × 100 = 70 cents\n   - Sentence: “One slice of cheese costs 70 cents.”\n\n4. **Total production cost of one sandwich**: \n   - $1 = 1 dollar = 100 cents, so $1 + $1 = 100 cents + 100 cents = 200 cents\n   - Optionally: 1 × 100 + 2 × 25 + 2 × 35 = 100 + 50 + 70 = 200 cents\n   - Sentence: “The total production cost of one sandwich is 200 cents.”\n\n### Final Answer:\n\n$\\boxed{200}$ \\",
+          "correct": false,
+          "delta_rollout": -0.03176864467255057,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The closet integer satisfies the system of equations\n\n⌊ 2x + 1⌋ = 5\n\n⌊ 3y – 9/2⌋ = 2\n\nThe value of x is 4, which means that the first equation\n\n⌊ 2(4 + 1)⌋ = 5\n\nholds:\n\n5 = 10 – 5\n\nbecause 10 = 2(4 + 1) is an integer but 5 is not.\n\nThe value of y is 3, which means that the second equation\ncription can be converted to a real number using its function after plugging in the right real numbers for the variable names. A function evaluated at a real number must return a real number. In this case, the function needs to be converted from an integer back to a real number before an integer equality constraint is checked.\n\nSimilarly, the second function needs to be converted before the second constraint is checked.\n\nHere's the python code:\n\n```python\nimport math\n\n\ndef function_int(x):\n    return 2*(x + 1) - 5\n\n\ndef function_int2(x):\n    return 3*(x - 3) - 9/2\n\n\nx = 4\n\nif (int(math.floor(2*x + 1)) == 5):\n    print('first check is passed')\n\ny = 3\n\nif (int(math.floor(3*y - 9/2)) == 2):\n    print('Second check is passed')\n\nprint(function_int(x) - function_int2(y))\n```\n\nIn the above code:\n\nThe function function_int is used to convert the value of x to a real number. This function takes an integer x and computes the value 2*(x + 1) - 5. The resulting value is an integer, which is accurate for the first check.\n\nThe function function_int2 is used to convert the value of y to a real number. This function takes an integer y and computes the value 3*(y - 3) - 9/2. However, the resulting value is not an integer, which is accurate for the second check.\n\nThe next step is to compute the authorized deviations. We need to convert the non integer values of the first and second functions to real numbers. We can do this by using the built-in Python function \"float()\". This will convert 2*(x + 1) - 5 and 3*(y - 3) - 9/2 to real numbers, which will then be used to check the integer constraint.\n\nIf the two function values are close enough to the integer value minus epsilon (here, for example, 0.01),\n\nwe can consider them as equivalent, and hence the authorized deviations pass.\n\nI've included a screenshot of what calculation the code would do.\n\nThe code converts the value of x = 4 to the real number 10 and uses the real number in the computation of 2*(x + 1) - 5. The value computed is 5, which is an integer, so the first check passes.\n\nThe code converts the value of y = ",
+          "correct": false,
+          "delta_rollout": -0.004368092119693756,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must earn credit by satisfying all of the following checks.\n\n1. Bread cost (derivation): Correctly computes the cost of two slices of bread as 2 × $0.15 = $0.30 (or equivalent, e.g., $0.15 + $0.15 = $0.30). Accept any equivalent expression or ordering reaching $0.30.\n\n2. Protein cost (derivation): Correctly adds the cost of one slice of ham and one slice of cheese to the bread cost, i.e., $0.30 + $0.25 + $0.35 = $0.90 (or equivalent ordering/grouping, e.g., $0.25 + $0.35 = $0.60, then $0.60 + $0.30 = $0.90). Accept any valid order of operations that reaches $0.90.\n\n3. Unit conversion (derivation): Converts the dollar total to cents, i.e., $0.90 = 90 cents. Accept equivalent expressions (e.g., 0.90 × 100 = 90).\n\n4. Answer value (answer_value): The final boxed value is 90 (cents). Accept 90 or 90 cents; do not accept 0.90 as the boxed final answer unless it is clearly converted to 90 cents in the box.\n\n5. Answer format (answer_format): The response contains exactly one \\boxed{} expression, placed on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the brace, no box, or a duplicate/repeated \\boxed{} fails this check. If the rollout is incoherent, off-topic, truncated, contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format rather than derivation.\n\n6. Intermediate-step flexibility: If an intermediate numeric result is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient; do not require every intermediate number to be written. Accept valid alternative variable names or labels when the numeric chain is correct.\n\nScoring: Award full credit only if checks 1–5 are satisfied (with check 6 applied as a leniency rule). If the final boxed value is correct but the format is wrong, flag answer_format, not answer_value. If the final boxed value is incorrect, flag answer_value."
+    },
+    {
+      "question_index": 6511,
+      "question": "On the planet Popton, there are two races of beings: the Hoopits and Neglarts.  Each Hoopit has 3 toes on each of their 4 hands, while each Neglart only has 2 toes on each of their 5 hands. If a Popton automated driverless school bus always carries 7 Hoopit students and 8 Neglart students, how many toes are on the Popton school bus?",
+      "reference": "Each Hoopit has 4 hands, each with 3 toes, for a total of 4*3=12 toes.\nEach Neglart has 5 hands, each with 2 toes, for a total of 5*2=10 toes.\nEach school bus has 7 Hoopit students, for a total of 7*12=84 Hoopit toes.\nEach school bus also carries 8 Neglart students, for a total of 8*10=80 Neglart toes.\nThus, the total number of toes on a bus carrying 7 Hoopit students and 8 Neglart students would be 84+80=164 toes.\n\\boxed{164}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": ".RowStyle: List emoji (+1) first, then description. Upload pic of messy list for clarity.\nBox: Format canonical answer\n//categoryinglevel\n📏1. Ci\n//default\n### State and explanations required for analysis\n**Analysis Goal**: The task aims to calculate the total number of toes on a Popton school bus carrying 7 Hoopit students and 8 Neglart students. Each Hoopit has 12 toes (3 toes/hand × 4 hands), and each Neglart has 10 toes (2 toes/hand × 5 hands).\n\n### Step-by-step explanation\n**Step 1**: Compute the total toes for Hoopits.\n\\[ \\text{Dozens of Hoopits' toes} = 7 \\times 12 = 84 \\]\n\n**Explanation**: The number of Hoopits on the bus is 7, and each Hoopit has 12 toes (as they have 4 hands and each hand has 3 toes). Multiply these together to get the total number of toes for the 7 Hoopits.\n\n**Step 2**: Compute the total toes for Neglarts.\n\\[ \\text{Dozens of Neglarts' toes} = 8 \\times 10 = 80 \\]\n\n**Explanation**: The number of Neglarts on the bus is 8, and each Neglart has 10 toes (as they have 5 hands and each hand has 2 toes). Multiply these together to get the total number of toes for the 8 Neglarts.\n\n**Step 3**: Compute the total number of toes for all beings on the school bus combined.\n\\[ \\text{Total toes on the bus} = 84 + 80 = 164 \\]\n\n**Explanation**: The total number of toes on the bus is the sum of the Hoopits' toes (84) and the Neglarts' toes (80). Add these two values together to get the total number of toes on the bus.\n\n### Final Boxed Answer:\n\\[ \\boxed{164} \\]",
+          "correct": false,
+          "delta_rollout": -0.025021874527046583,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "The output is incorrect. The second box expression must contain the final numeric answer, which is 196.\n\nRowAnimation\n  1. 7 x 4 x 3\n\n    Correct: 84 → remove 4 and x from answer boxes\n\n    Correct answer: 7 x 3 = 21, 8 × 21 = 168. Remove the x from the transportation box and edit the empty box. 7 x 4 x 3 = 168. ×8\n\n  2. 7 x 3 – 8\n\n    Correct: 7 x 3 = 21, 7 x 21 = 147. 3 × 8 = 24 → 168\n\n    Correct answer: 7 x 3 – 8 = 147 − 24 Also established that 8 – 3 = 5 ×  What happened? This lineman walking home at the weekend. 3. 1348 x 7\n\n    Correct: 7 x 4 x 3 = 84 → remove from first box\n\n    Correct or Proposed answer: (7 x 4 x 8) ÷ 10, 7 x 4 x 2 – 8 → 120, 7 x 4 x 2 = 56 → 4. 3.2 x 7; correct reason for not using column with action = “copy paste”\n\n    Correct or proposed answer: (7 x 4) x 3; stop before 3 × 8 counts as one answer\n\n    Result: 168 ÷ 3 × 3 adaptation; initialize another button, then tap 1, 2 → have to adjust; notice reset activity.\n\n    Correct or Proposed answer: 2 × 5 and 7 → 10 and 3. 7 operates correctly.\n\n    Result: 7 × 8 × 5 → 40 × 7 = 140 → 294 → 196 = 140 ÷ 7 × 5 or 140 ÷ 4 ÷ 5 or 140 x 5 ÷ 4 (also has the possibility of removing the transpose button) 3.1 adapted (reshape to use other means of transportation that HO engine could have adapted to for digital or fifth gen AL engine) 3.3 Above 999 and bottom back button pressing consumes all the Final++, rest appears new problem. 3.4 Stimulation not asked for.\n\nTranslate the Roaming SIM Center message into our company's language to help me send a prompt to the website.\n\nSim center testing\nSim center testing #5\nyou at least literally just [STOP HOUR]\n\nSim center testing\nSim center testing #5\nyou at least literally just [STOP HOUR]\n\nSim center testing\nSim center testing #5\nyou at least literally just [STOP HOUR]\n\nSim center testing\nSim center testing #5\nyou",
+          "correct": false,
+          "delta_rollout": -0.027014461159706116,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must correctly compute the total number of toes on the bus and present the final answer in the required format.\n\n1. Hoopit toes per student: Each Hoopit has 4 hands × 3 toes = 12 toes. Accept any equivalent expression (e.g., 3×4, 3+3+3+3) reaching 12.\n2. Neglart toes per student: Each Neglart has 5 hands × 2 toes = 10 toes. Accept any equivalent expression (e.g., 2×5, 2+2+2+2+2) reaching 10.\n3. Hoopit total on bus: 7 Hoopit students × 12 toes = 84 toes. Accept equivalent orderings/expressions reaching 84.\n4. Neglart total on bus: 8 Neglart students × 10 toes = 80 toes. Accept equivalent orderings/expressions reaching 80.\n5. Total toes: 84 + 80 = 164. Accept any valid ordering of the segment computations (e.g., computing Neglart totals before Hoopit totals) as long as each segment value is correct and the final sum is 164.\n\nIntermediate numeric results may be omitted if the final boxed value is correct and the preceding step is unambiguous (e.g., directly computing 7×12 + 8×10). Do not require every intermediate number to be written.\n\nAnswer format: The response must contain exactly one \\boxed{164} on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails the answer_format check. A correct numeric answer in wrong format should be flagged as answer_format, not answer_value.\n\nIf the rollout is incoherent, off-topic, truncated, contains garbage tokens, a stray instruction, or an apology with no math, flag answer_format rather than derivation, since no well-formed final box exists. Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors."
+    },
+    {
+      "question_index": 6873,
+      "question": "Betty’s herb garden has 2 more than twice as many oregano plants as basil. If there are 5 basil plants, what is the total number of plants in the garden?",
+      "reference": "Two more than twice as many oregano plants as basil translates to 2 + 2*5 = 12 oregano plants\nAll together, Betty’s herb garden has 12 + 5 = 17 plants.\n\\boxed{17}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "umably correct",
+          "correct": false,
+          "delta_rollout": -0.02816776434580485,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": " người่\n翻译\nBetty's herb garden has 2 more than twice as many oregano plants as basil. If there are 5 basil plants, what is the total number of plants in the garden?\n\n解决具体数学问题：谐和理应（翻译人名的谐音）\n\n## 谐和理应（翻译人名的谐音）\n\nBioNation: The Trovado of the Northeast United States翻译：\n\nBabyStep:\n - \"Trovado\" is a translation of the French word for \"harvest\". This problem is about a dish while discussing an unrelated, baked item like Trovado. The relationship between the two is confusing and out of order. Learning the language would clarify this, but possibly answer 1 on a math test is still 1.\n\nBirth occurred:\n - This takes multiple words. Learning the language would clarify.\n\nBabyStep:\n - \"Harvest\" is a word that someone in this part of the world probably knows about, but is not a connection to Trovado (which is perhaps doing a joke here).\n\nBirth isocorale:\n - The last step is connecting two sentences. Most people wouldn't be concerned about it if the context or words were not so confusing. Learning the language would clarify this possibly answer 1 on a math test it.\n\nBirth isn’t connected to the problem (translation is a translation)翻译：\nBabyStep:\n - That \"Trovado\" is a word not based in the northeastern US clarified this issue.\n - There's no reason CONNECTION shows ON a \"HOME\" page instead of at least ON a \"GARDEN\" page.\n - There's no evidence in the speech or classroom what this boy is connecting to Trovado.\n - This was irrelevant to the problem, which was about 1 / 4.\n\nThis explicit objection to a math translation exercise is clear (and surprising). I am absolutely committed to teaching vocabulary that up-voted strings, even those that have very obvious derivations (which most final-up-voted strings were) and that are \"known\" in the world and need to include a translation or sequence of steps etc (as was this Gears or Magic or Trailblazers translations). Training kids in \"foreign\" words is important. Math is only universal if used in English, and the English / math contexts need to be separated.\n\n## 제품 공간/열 점 공간\n产品经理\n那些语句被理解为翻译的人会如何获得？\n翻译产品群组答复\n这个翻译题目并没有明确的要求，在翻译的过程中，题目会不会被受约束，该怎么办呢？\n这不就像是把这个问题变成了 统一口吃下面一样，把所有的题目翻译一起吃掉，确保他们都翻译完才能过测试一样的操作.\n我并没有清楚这个问题所要表达。准确翻译等问题被八大师回答了。\n所以，这个翻译有什么作用呢?\n所以这句话怎么在ubay的视角下也被理解正确（\n人机交互对比\n如果这两段话是同一个语境的话，两个情况下的结果将会是，朗读的时候是不同的，这两个语义可能会不同。\n所以，如果这两个语句被看作",
+          "correct": false,
+          "delta_rollout": -0.010894685238599777,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "<text>\n1. Derivation (oregano plants): The rollout must correctly compute the number of oregano plants as 2 more than twice the number of basil plants, i.e., 2 + 2×5 = 12 (or an equivalent expression/ordering reaching 12). Accept any equivalent computation (e.g., 2×5+2, 5×2+2, 10+2). If the intermediate 12 is omitted but the final boxed value is correct and the preceding step is unambiguous, treat the derivation as sufficient.\n\n2. Derivation (total plants): The rollout must correctly compute the total number of plants as oregano + basil = 12 + 5 = 17 (or an equivalent ordering/expression reaching 17). Accept any valid order of operations or alternative equivalent operations that reach 17.\n\n3. Answer value: The final numeric answer must be 17.\n\n4. Answer format: The rollout must contain exactly one \\boxed{} expression on its own line, with nothing (not even a period or space) after the closing brace before the end token. Trailing text, a period after the box, no box, or a duplicate/repeated \\boxed{} fails this check. This is a separate check from answer value: a correct numeric answer in wrong format is flagged as answer_format, not answer_value.\n\n5. Off-topic/incoherent handling: If the rollout is incoherent, off-topic, truncated, contains repeated garbage tokens, a stray instruction, or an apology with no math, flag answer_format (not derivation), since no well-formed final box exists.\n\n6. Naming/labeling: Accept valid alternative variable names or labels when the numeric chain is correct; do not flag naming differences as derivation errors.\n</text>"
+    }
+  ],
+  "meta": null,
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T22:11:30.225518+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3317792676389217,
+      "usage": {
+        "prompt_tokens": 1027,
+        "completion_tokens": 411,
+        "total_tokens": 1438,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 899
+      },
+      "finish_reason": "stop",
+      "question_index": 3838
+    },
+    {
+      "timestamp": "2026-11-30T22:11:30.235129+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3249574564397335,
+      "usage": {
+        "prompt_tokens": 1006,
+        "completion_tokens": 381,
+        "total_tokens": 1387,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 878
+      },
+      "finish_reason": "stop",
+      "question_index": 6873
+    },
+    {
+      "timestamp": "2026-11-30T22:11:30.964497+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.0671914499253035,
+      "usage": {
+        "prompt_tokens": 1024,
+        "completion_tokens": 566,
+        "total_tokens": 1590,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 896
+      },
+      "finish_reason": "stop",
+      "question_index": 5864
+    },
+    {
+      "timestamp": "2026-11-30T22:11:31.118356+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.214696628972888,
+      "usage": {
+        "prompt_tokens": 1042,
+        "completion_tokens": 527,
+        "total_tokens": 1569,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 914
+      },
+      "finish_reason": "stop",
+      "question_index": 1617
+    },
+    {
+      "timestamp": "2026-11-30T22:11:31.377198+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.471994988620281,
+      "usage": {
+        "prompt_tokens": 1162,
+        "completion_tokens": 466,
+        "total_tokens": 1628,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1034
+      },
+      "finish_reason": "stop",
+      "question_index": 6511
+    },
+    {
+      "timestamp": "2026-11-30T22:11:31.436231+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.547504711896181,
+      "usage": {
+        "prompt_tokens": 1003,
+        "completion_tokens": 425,
+        "total_tokens": 1428,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 875
+      },
+      "finish_reason": "stop",
+      "question_index": 1747
+    },
+    {
+      "timestamp": "2026-11-30T22:11:31.744145+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.852845398709178,
+      "usage": {
+        "prompt_tokens": 1025,
+        "completion_tokens": 663,
+        "total_tokens": 1688,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 897
+      },
+      "finish_reason": "stop",
+      "question_index": 2798
+    },
+    {
+      "timestamp": "2026-11-30T22:11:33.382883+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.483456691727042,
+      "usage": {
+        "prompt_tokens": 1192,
+        "completion_tokens": 553,
+        "total_tokens": 1745,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1064
+      },
+      "finish_reason": "stop",
+      "question_index": 3645
+    },
+    {
+      "timestamp": "2026-11-30T22:11:35.439771+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6292245760560036,
+      "usage": {
+        "prompt_tokens": 245,
+        "completion_tokens": 5,
+        "total_tokens": 250,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 245
+      },
+      "finish_reason": "stop",
+      "question_index": 1747,
+      "rollout_index": 1
+    }
+  ],
+  "mismatches": [],
+  "metrics": {
+    "mean_rollout_jsd": 1.7271922244690359,
+    "jsd_per_token": 0.004507433630974486,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 6131,
+    "mean_response_tokens": 383.1875,
+    "judge_accuracy": 0.0625,
+    "gradient_norm": 6.485612392425537,
+    "learning_rate": 6.728613764086806e-06,
+    "boxed_answer_count": 4,
+    "boxed_answer_rate": 0.25,
+    "mean_rollout_delta": -0.060533324137682504,
+    "mean_absolute_rollout_delta": 0.08372067834472138,
+    "mismatch_count": 0,
+    "selected_case_count": 0,
+    "selected_mismatch_count": 0,
+    "hint_count": 10,
+    "hint_review_count": 0,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 11.958378342911601,
+      "rubrics": 5.497702907770872,
+      "rollout": 6.88276993855834,
+      "judge": 0.6402639299631119,
+      "optimizer_and_ema": 0.09186246432363987,
+      "meta": 4.67151403427124e-06,
+      "batch": 19.068011531606317
+    },
+    "throughput": {
+      "response_tokens_per_second": 321.53326474748127,
+      "rollouts_per_second": 0.8391016532310717
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.6923828125,
+      "reserved": 15406.0,
+      "peak_allocated": 14878.0419921875,
+      "peak_reserved": 15406.0
+    }
+  }
+}

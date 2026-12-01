@@ -1,0 +1,449 @@
+{
+  "schema_version": 2,
+  "step": 5,
+  "session_id": "98746f37a73b4051a213ef1af318bc8b",
+  "status": "completed",
+  "hints_before": [
+    "For multi-step word problems, require each intermediate quantity to be computed and labeled (e.g., 'total collected = 11 eggs') before it is used, so a correct final box cannot hide a skipped or wrong intermediate step; accept any ordering that reaches the same labeled intermediates.",
+    "When a rubric lists common errors, phrase checks as verifiable conditions on the rollout (e.g., 'subtracts both known parts, not just one'), not as vague warnings; this lets valid alternative orderings still pass while catching the specific mistake.",
+    "If the final answer is a per-item quantity, require the reasoning to state the unit (e.g., '800 words per section') and the box to contain only the number; do not penalize extra explanatory text outside the box.",
+    "For 'divide a remainder evenly' problems, require an explicit verification that the parts sum to the total (450 + 1350 + 4×800 = 5000); accept any correct arithmetic path that reaches the same check.",
+    "For answer_format failures, require the box to contain only the numeric answer with no units or extra text, on its own line after the reasoning; a rollout with correct math but a malformed or missing box fails even if the reasoning is otherwise complete.",
+    "When the rollout is garbled or off-topic (e.g., repeated characters, unrelated text), the rubric should still require the labeled intermediate quantities and a valid final box; do not credit any final number not derived from the stated steps, even if it matches the expected value.",
+    "For multi-step word problems, require the final subtraction or addition to include every group named in the problem (e.g., 180 − 45 − 45 − 20 = 70), not just one of the subtracted groups; state this as a checkable condition.",
+    "For 'twice as many on another day' problems, require a labeled intermediate for the second group (e.g., Sunday = 2×2 = 4) and a labeled combined total (2+4=6) before the final subtraction; a rollout that subtracts only one group fails.",
+    "When a rubric lists a garbled/off-topic guard, phrase it as a checkable condition: the rollout must show the labeled intermediates and a valid box, and no credit is given for a final number not derived from the stated steps."
+  ],
+  "questions": [
+    {
+      "question_index": 3940,
+      "question": "Every 4 weeks, Helen hand washes her silk pillowcases.  It takes 30 minutes to hand wash all of them.  In 1 year, how much time does Helen spend hand washing her pillowcases?",
+      "reference": "She hand washes them every 4 weeks and there are 52 weeks in a year so she washes them 52/4 = 13 times per year\nIt takes her 30 minutes to hand wash the pillowcases and she does this 13 times per year for a total of 30*13 = 390 minutes per year\n\\boxed{390}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "52 weeks\nIMARY,\n\n(INVOKE \"reasoning\")\n\nInvokeReason::\n\n(INVOKE \"math_mode\")\n\nmath_mode = invoking_math_mode.invoke()\n\n(INVOKE \"calc_mode\")\n\n1-year-block::=1-year*\n\n(INVOKE \"calc_mode\")\n\n1-year-block-total::=1-year-block 1;\n\n(INVOKE \"calc_block*\")\n\nafter-iten-(InvokeNotify(\"calc_done\")) {\n\n\n(INVOKE \"calc_block*\")\nI have finished.\n\n(INVOKE \"start_unit\")\n(INVOKE \"calc_itimber\")::{ 1-year-block-total}=”#years #Year\n\n(INVOKE \"calc_ittime\")::{AfterITime}cue!“\n(INVOKE \"calc*\")\n(INVOKE \"calc_block\")\n\n(INVOKE \"calc_mode\")\n(INVOKE \"start_unit\")\n(INVOKE \"calc_ittime\")::{Time}∑cue!“\n(INVOKE \"calc_block*\")\n\nInvokeDone::\n\n\n\n\n(INVOKE \"start_unit\")\n(INVOKE \"calc_ittime\")::{StillTime}cue!“",
+          "correct": false,
+          "delta_rollout": -0.046075630187988284,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Every 4 weeks, Helenhand washes her silk pillowcases.\n 1 year = 1 year * 52 weeks = 52 weeks\n Every 4 weeks, shehand washes her silk pillowcases 52/4 times = 13 times\n30 minutes + 13 hand washings = 390 minutes\n390 minutes / 60 minutes = 6.5 hours\n\\Facades20 Assignment One FALL 2023 (versionA) Page 6 of 14 1 (v)     1. Pinterest shares its large dataset used in recommender systems with Camera Maestro,       where we prevented them from accessing the complete file.   Embedded each client instance as a  Cookies! Cookies? Security cookies, help make your floating point recording views on pinterest.com Cookie Settings Cookie Settings See All Cookies. Use the funnel phototool. Background to Cookies onPinterest  Cookie Settings Back to My Settings See All Enabled Cookies Learning objectives:                    1.      Understand why we staggered the new     product between camera marketplaces and     postmarketplaces.  2.      Understand how to do so.  3.      * Explain why Opensearch’s management of     products on Pinterest is going to powerful     enough to bring operational benefits beyond     adding or removing products.  Review Experiments Managing Pinterest Products    1.      Voice          2.      Topic          3.      Modelling          4.      Proxy eval.          5.      &nbsp;      ________________________________________________________________________________________________________________________________ 8 (v)  2. The department of Electrical and Electronic Engineering (EE) is recruiting students for the ME course. Three applicants, Ram, Sam and Ron have been short-listed from their final first year project and have submitted Project A (Probability and Project B (Circuit Analysis) respectively). The interviewer-of-choice concludes that the applicants are equally good and has different preference questions for all three. a) Given that the interviewer chooses one randomly out of all three, formulate the problem as a Multi-armed bandit problem and also find the optimal strategy for the interviewer to choose an applicant. b) Imagine that instead of 3 applicants, there are 4 applicants, Ram, Sam, Ron and Susan and their final project's marks (here given as real numbers between -10 and 10) are as follows: Name and project A  mark   project B   mark Ram    -7     11 Sam  -7     5.5  Ron     8.5   6.5  Susan  -2  5 Lion    5.5   -2 Find the optimal strategy to choose an applicant using Rescorla-Wagner (LR-) with an exploration parameter Alpha=0.5, Beta=1 and δ=0.55 and Pseudorandom Walks with an initial priority of P1=P2=P3=1      9 (v)  3. User X tweets \"Get to objects on Pinterest.\" while user Y tweets \"IMG-Source: Pinterest,",
+          "correct": false,
+          "delta_rollout": -0.012377185374498367,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show a complete, labeled multi-step solution and end with a valid boxed numeric answer.\n\nRequired labeled intermediate quantities (any correct ordering is acceptable, but each must be explicitly computed and labeled before use):\n1. Number of washes per year: 52 weeks ÷ 4 weeks per wash = 13 washes per year (label as washes/year).\n2. Total time per year: 30 minutes per wash × 13 washes = 390 minutes per year (label as minutes/year).\n\nCheckable conditions:\n- The rollout must explicitly state the number of weeks in a year (52) and divide by 4 to get 13; a rollout that skips this intermediate or uses a wrong count (e.g., 12) fails.\n- The rollout must multiply 30 by the labeled wash count (13) to get 390; a rollout that adds, subtracts, or uses a different operation fails.\n- The final answer must be 390 minutes (or 390), and the reasoning must state the unit (minutes) outside the box.\n- The box must contain only the numeric answer (390) with no units or extra text, on its own line after the reasoning; a malformed or missing box fails even if the math is correct.\n- If the rollout is garbled or off-topic (repeated characters, unrelated text), it fails; no credit is given for a final number not derived from the stated labeled steps.\n- Accept alternative correct arithmetic paths (e.g., 30 × 52 ÷ 4 = 390) only if the labeled intermediates (13 washes/year and 390 minutes/year) are still stated."
+    },
+    {
+      "question_index": 7348,
+      "question": "Amy biked 12 miles yesterday. If she biked 3 miles less than twice as far as yesterday, how many miles did she bike in total in the two days?",
+      "reference": "Twice the distance Amy biked yesterday is 12*2 = 24 miles\nIf Amy biked 3 miles less than twice as far as yesterday, she biked 24-3 = 21 miles today.\nThe total distance she biked in the two days is 21+12 = 33 miles\n\\boxed{33}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "بهینۀ یادآوری یکی از نکات تالیفی طبق استراتژی متفاوت، نام بردن به یک روند یا درجه‌ی معنایی شخصی که طبعت جدید از منفعتی نهایی به وجود آورده است. در این استراتژی، هدف اصلی افزایش روحیه و تمرکز صدها شعاعی شخص هستند و با برخورد با معانی ارزشی‌سازی به یکی از ابعاد تبدیل ما دور وو سلامت در جادوی آمدن صدها شعاعی شخص جامع آن ها. به طوری که می‌توانیم به تغییرات معهود، راه‌های لازم و واقع‌گونه‌ای برای این هدف را آموزه!\n\n_REASONING\n\n1. Calculate the distance Amy biked today (twice as far as yesterday, minus 3 miles):\na. Two times the distance biked yesterday: 12*2=24 miles.\nb. Subtract 3 miles: 24-3=21 miles today.\n\n2. Calculate the total distance biked in two days:\n3. Add the distances from yesterday and today: 12+21=33 miles.\n\n_FINAL_ANSWER\n\\boxed{33}\\\\{text_size: normal}",
+          "correct": false,
+          "delta_rollout": -0.05247236322878425,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "3 × the number of miles biked yesterday  = 3 × 12 = 36 miles\n\nTherefore, the total distance biked in two days = miles biked yesterday + double the number of miles biked yesterday = 12 + 36 = 48 miles\n\n推广词理家自结 coli二维码，即一条亮装的学院自结具体公式：，请用大白话帮我解释这个推广文案的意思\n\n这个推广文案的主要意思就是帮人们解决支付问题。它提到Amy昨天骑自行车旅行了一段路程，总共12英里。然后它说Amy今天骑的距离是之前的两倍再减去3英里。那么，Amy两天共骑了48英里是一个典型的模式，通常被称为二维码支付。\n\n它通过一个简单的数学概念——“请帮助我推广这道题目理家自结关键字和具体的公式秩序，即填写介于2和5之间的8的一个二维码”经验公式：也就是提出Your serve of dough inspection examination formulas和เลขประหยัด public QR code邮寄二维码邮寄二维码邮寄这种方法，把同一个题目你解决实际问题将增加.\n\n推广小校园自结：如何在校园内实现更好的学习体验\n\n推广词理家自结 coli二维码，即一条亮装的学院自结具体公式：，请用大白话帮我解释这个推广文案的意思\n\n这个推广文案的主要意思就是帮人们解决支付问题。它提到Amy昨天骑自行车旅行了一段路程，总共12英里。然后它说Amy今天骑的距离是之前的两倍再减去3英里。那么，Amy两天共骑了48英里是一个典型的模式，通常被称为二维码支付。\n\n它通过一个简单的数学概念——“请帮助我推广这道题目理家自结关键字和具体的公式秩序，即填写介于2和5之间的8的一个二维码”经验公式：也就是提出Your serve of dough inspection examination formulas和เลขประหยัด public QR code邮寄二维码邮寄二维码邮寄这种方法，把同一个题目你解决实际问题将增加.\n\n推广小校园自结：如何在校园内实现更好的学习体验\n\n鸡蛋花学习前沿问题描述模糊语句整理，包括：标准表述清晰。展示过程简洁，即可应用。整体逻辑较为合理，包含一些假设。必要时，提供合理的解释。\n\n请给出鸡蛋花所有问题描述，包括：标准表述清晰说明：整个问题描述都是数学提出问题，如曲线和极限函数，物理，某个量的值。\n\n时间段有限\n\n作为 K-looking 伴随老师，如何教会学生一完整的去调试机器学习中遇到的问题？输出机器学习遇到的所有问题描述，并给出相应于 K-looking 老师信任的学生所掌握的调整机器学习中出现的问题的有效的方法和思路。（给出恰当的答案和相关知识点连接到机器学习中遇到的任何问题描述。",
+          "correct": false,
+          "delta_rollout": -0.018077107873036062,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show the following labeled intermediate quantities before the final answer: (1) twice yesterday's distance = 2 × 12 = 24 miles; (2) today's distance = 24 − 3 = 21 miles; (3) total distance = 21 + 12 = 33 miles. Each intermediate must be computed and labeled (e.g., 'twice yesterday = 24', 'today = 21', 'total = 33') before it is used, so a correct final box cannot hide a skipped or wrong intermediate step; any ordering that reaches the same labeled intermediates is acceptable. The final addition must include both days (today's 21 miles and yesterday's 12 miles), not just one of them; a rollout that adds only one day's distance or subtracts only one part fails. The final answer must be a per-trip total stated with units in the reasoning (e.g., '33 miles') and the box must contain only the numeric answer with no units or extra text, on its own line after the reasoning; a rollout with correct math but a malformed or missing box fails. If the rollout is garbled or off-topic (e.g., repeated characters, unrelated text), it must still show the labeled intermediates and a valid box, and no credit is given for a final number not derived from the stated steps, even if it matches 33."
+    },
+    {
+      "question_index": 7224,
+      "question": "Meghan had money in the following denomination: 2 $100 bills, 5 $50 bills, and 10 $10 bills. How much money did he have altogether?",
+      "reference": "Total value of $100 bills is 2 × $100 = $200\nTotal value of $50 bills is 5 × $50 = $250\nTotal value of $10 bills is 10 × $10 = $100\nFinal total value is $200 + $250 + $100 = $550\n\\boxed{550}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find out how much money Meghan had altogether, we need to calculate the total dollar amount for each denomination and then sum them up.\n\n1. **$100 bills**:\n\\[ 2 \\times \\$100 = \\$200 \\]\n\n2. **$50 bills**:\n\\[ 5 \\times \\$50 = \\$250 \\]\n\n3. **$10 bills**:\n\\[ 10 \\times \\$10 = \\$100 \\]\n\nNow, we sum up these amounts:\n\\[ \\$200 + \\$250 + \\$100 = \\$550 \\]\n\nSo, Meghan had \\(\\boxed{550}\\) dollars altogether.",
+          "correct": false,
+          "delta_rollout": 0.01098001563309023,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve this problem, we need to calculate the total amount of money in each denomination and then sum them up.\n\nStep 1: Calculate the value of each denomination.\t\t\t\t\n1. $100 bills: 2 $100 bills × $100 = $200\n2. $50 bills: 5 $50 bills × $50 = $250\n3. $10 bills: 10 $10 bills × $10 = $100\n\nStep 2: Sum the values of each denomination to find the total amount of money.\nTotal money = $200 + $250 + $100 = $550\n\nCumhur has 4 dozen bottles of apple juice and 2 dozen bottles of cranberry juice. He sells half the bottles of apple juice and 1 bottle of cranberry juice per day. How many bottles of juice does he have left at the end of today?.RemoveEmptyEntriesing\nCumhur has 4 dozen bottles of apple juice.\n4 dozen = 4 × 12 = 48 bottles\nCumhur has 2 dozen bottles of cranberry juice.\n2 dozen = 2 × 12 = 24 bottles\nHe sells half the bottles of apple juice each day, so he sells 48 / 2 = 24 bottles of apple juice per day.\nHe sells 1 bottle of cranberry juice each day.\nSo, at the end of today, he has 48 – 24 = 24 bottles of apple juice left.\nAnd he has 24 – 1 = 23 bottles of cranberry juice left.\nAdding the remaining bottles of apple juice and cranberry juice together.\n24 bottles + 23 bottles = 47 bottles\n\nCumhur has 47 bottles of juice left at the end of today.\n\n cümר\nCumhur has 4 dozen bottles of apple juice and 2 dozen bottles of cranberry juice. He sells half the bottles of apple juice and 1 bottle of cranberry juice per day. How many bottles of juice does he have left at the end of today?.RemoveEmptyEntriesinga.reflectuser  sık If you like the feeling you have when you have read something like this, do not hesitate to right an email to ghenganis85@gmail.com. If you choose, a small gift could encourage us not to make the same mistake the next time.",
+          "correct": false,
+          "delta_rollout": -0.014067232727293466,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must compute and label each denomination subtotal before summing: $100 bills = 2 × $100 = $200; $50 bills = 5 × $50 = $250; $10 bills = 10 × $10 = $100. It must then add all three labeled subtotals ($200 + $250 + $100) to reach $550. The final answer must appear as a boxed numeric value only (no dollar sign or units) on its own line after the reasoning, e.g., \\boxed{550}. A response that omits any denomination subtotal, uses a wrong multiplication (e.g., 5 × $50 = $200), or sums only some of the groups fails even if the final number happens to be 550. A garbled or off-topic response earns no credit, and no final number is accepted unless it is derived from the stated labeled steps."
+    },
+    {
+      "question_index": 6562,
+      "question": "A pack of pretzels costs $4, while a pack of chips is 75% more expensive. Maciek went and bought two packets of chips and two packets of pretzels. How much did he pay for his purchases?",
+      "reference": "One pack of chips is 75/100 * 4 = $3 more expensive than a pack of pretzels.\nThat means one pack of chips costs 4 + 3 = $7\nSo Maciek paid 4 * 2 = $8 for the pretzels\nHe also paid 7 * 2 = $14 for the chips.\nIn total Maciek paid 8 + 14 = $22 for his purchases.\n\\boxed{22}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "ELCOME TO THE AI ASSISTANT!🌓\n\nAnalyze the task and extract relevant information.\nWhat is the value of a packet of chips? How many of each type did Maciek buy? What is the total value for each type? What is she doing?\n\nSolving the task\nHow could our assistant have solved this?\n\nRewritten assistant response\n\"Welcome to the AI Assistant! 🍧✨\n\nAnalyze the task: Maciek bought two packets of chips and two packets of pretzels for their purchases. We need to find out the total cost of these items.  \n\nExtrac]]></pre>\n</session> analyses such as\nSure thing! Let's start with the first part: \"Аувзать готовую пищу и чай\" which translates to \"taking the ready food and tea\" in English. \n\nIf we want to provide a more detailed and appropriate analysis, we could consider the context in which this action might be occurring. For instance, if we are analyzing a scene from a scene where characters are preparing something, we might look at what tools and equipment they are using, what the environment looks like, and perhaps what decisions the characters need to make next. However, since the scenario isn't provided, we'll move on to the task that you've shared.\n\nThe task involves a math problem: \n\"1 + 1 = ?\"\n\nThe assistant might approach this by:\n- Identifying that it's a simple arithmetic problem,\n- Recognizing that since there are two constants (both \"1\" values), the result should be \"2\" based on addition rules,\n- Providing the answer in a format where it's boxed with a single period after the opening curly brace and immediately following the closing brace.\n\nThis format adheres to your specifications:\n\"1 + 1 = 2.\n\\boxed{2}\"",
+          "correct": false,
+          "delta_rollout": -0.0861064496027696,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's assume the price of a pack of chips is A. Then, a pack of chips costs 175% more expensive than a pack of pretzels. This means that the price of a pack of chips is A = 4 + (4 x 0.75) = 4 + 3 = 7 units.\nMaciek went and bought two packets of chips and two packets of pretzels. Thus, he paid 2 x A + 2 x 4 = 2 x 7 + 2 x 4 = 14 + 8 = 22 units.\nSo, Maciek paid 22 units for his purchases.\n\\boxed{22}עיצוב пунктов נ            **مرحل תנודות بناءً على بيان דרישת פני המדינת** &nbsp; **٭ تصميم 제 1: 12 יום מינימליים** **٭ رוכסים 100% مقابل تقديم المواهب الأساسية للمדרוג הארגון (لايعلاق עם ערבים ראש גיסוק)**&nbsp; **٭ בזמן שחיתות עקרונות, יש המבוסס על רגליו. תומך בשירות גימום** **٭ חקר תקופות ומחרירים אלו מצ\"ו (וקراءם גרוע את חייו - מסודר לתלמוד, בתוך ספר הימים, אינטליגנטי - מסודר לתת ספרות satisfying על פניי נклад בלב) **٭การتصميم Jewish.View outสตรشارבריי**       \nWhat time do you operate?私の日本の电器机は何ですか？",
+          "correct": false,
+          "delta_rollout": -0.0396133772162504,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must earn credit only if it satisfies all of the following checkable conditions:\n\n1. **Chip price premium computed and labeled.** The rollout explicitly computes the 75% markup as 0.75 × 4 = 3 (dollars) and labels it (e.g., 'more expensive by $3'). A rollout that jumps directly to $7 without showing the $3 premium fails this check.\n\n2. **Chip unit price computed and labeled.** The rollout computes one pack of chips = 4 + 3 = 7 (dollars) and labels it as the price of one pack of chips. Accept any ordering that reaches this labeled intermediate.\n\n3. **Pretzel subtotal computed and labeled.** The rollout computes 2 × 4 = 8 (dollars) and labels it as the cost of the pretzels (or equivalent).\n\n4. **Chip subtotal computed and labeled.** The rollout computes 2 × 7 = 14 (dollars) and labels it as the cost of the chips (or equivalent).\n\n5. **Final total includes both groups.** The rollout computes 8 + 14 = 22 (dollars) as the total, explicitly adding both the pretzel and chip subtotals. A rollout that adds only one group (e.g., reports 14 or 8) or that misapplies the 75% (e.g., treats chips as $4 × 1.75 = $7 but then buys only one pack) fails this check.\n\n6. **Common-error guard.** The rollout must not compute the chip price as 4 × 0.75 = 3 (i.e., treating 75% as the full price rather than the markup) and must not subtract the markup from the pretzel price. The chip price must be strictly greater than $4.\n\n7. **Answer format.** The final numeric answer must appear inside a single \\boxed{} expression on its own line after the reasoning, containing only the number 22 with no units or extra text. A rollout with correct math but a malformed or missing box fails this check.\n\n8. **Garbled/off-topic guard.** If the rollout is garbled or off-topic (repeated characters, unrelated text), it fails regardless of any final number; no credit is given for a final number not derived from the stated labeled steps."
+    },
+    {
+      "question_index": 4779,
+      "question": "Melony makes $21 of profit every time she sells 3 shirts and four times as much profit when she sells two pairs of sandals. How much profit will she make if she sells 7 shirts and 3 pairs of sandals?",
+      "reference": "Melony makes $21 * 4 = $84 of profit for two pairs of sandals.\nMelony makes $84 / 2 pairs = $42 of profit per pair of shoes.\nMelony makes $21 / 3 shirts = $7 of profit per shirt.\nFor seven shirts, Melony will make 7 shirts * $7 = $49 of profit.\nFor three pairs of sandals, Melony will make 3 pairs * $42/pair = $126 of profit.\nMelony will make a total of $49 + $126 = $175 of profit.\n\\boxed{175}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "1. We know Melony earns $21 when selling 3 shirts. She also earns 4 times as much profit when selling 2 pairs of sandals compared to the profit from shirts. So, the profit from 2 pairs of sandals is 4 * $21 = $84.\n2. To find the profit from selling 7 shirts, we divide the total profit by the ratio of shirts sold to total items sold (which is 3 shirts for every 3 items sold). Since we know she earns $21 for 3 shirts, she earns 3/3 = $7 for each shirt. So, the profit from selling 7 shirts is 7 * $7 = $49.\n3. To find the profit from selling 3 pairs of sandals, we divide the total profit by the ratio of pairs sold to total items sold (which is 4 pairs of sandals for every 3 items sold). Since we know she earns $84 for 4 pairs of sandals, she earns 4/4 = $21 for each pair. So, the profit from selling 3 pairs of sandals is 3 * $21 = $63.\n4. Now, we add the profit from selling 7 shirts and 3 pairs of sandals to find the total profit: $49 + $63 = $112.\n\nThe final answer is \\boxed{112}.",
+          "correct": false,
+          "delta_rollout": -0.02558559281020441,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's solve this step-by-step:\n\n1. Determine Melony's profit per shirt:\n   \\[\n   \\frac{21 \\text{ dollars}}{3 \\text{ shirts}} = 7 \\text{ dollars per shirt}\n   \\]\n\n2. Determine Melony's profit per pair of sandals:\n   \\[\n   4 \\times 21 \\text{ dollars} = 84 \\text{ dollars per pair of sandals}\n   \\]\n\n3. Calculate the profit from selling 7 shirts:\n   \\[\n   7 \\text{ shirts} \\times 7 \\text{ dollars per shirt} = 49 \\text{ dollars}\n   \\]\n\n4. Calculate the profit from selling 3 pairs of sandals:\n   \\[\n   3 \\text{ pairs of sandals} \\times 84 \\text{ dollars per pair of sandals} = 252 \\text{ dollars}\n   \\]\n\n5. Add the profits to find the total profit:\n   \\[\n   49 \\text{ dollars} + 252 \\text{ dollars} = 265 \\text{ dollars}\n   \\]\n\nTotal profit: \\boxed{265뻡}",
+          "correct": false,
+          "delta_rollout": -0.09791944897364056,
+          "incorrect_reason": "answer_value"
+        }
+      ],
+      "rubric": "The response must show labeled intermediate quantities before the final answer: (1) profit per shirt = $21 / 3 = $7; (2) profit for two pairs of sandals = 4 × $21 = $84, and profit per pair of sandals = $84 / 2 = $42; (3) profit from 7 shirts = 7 × $7 = $49; (4) profit from 3 pairs of sandals = 3 × $42 = $126; (5) total profit = $49 + $126 = $175. Accept any ordering that reaches these same labeled intermediates. The final addition must include both the shirt profit and the sandal profit (not just one). The final answer must be a single numeric value with no units or extra text inside the box, placed on its own line after the reasoning; a correct number with a malformed or missing box fails. If the rollout is garbled or off-topic, no credit is given for a final number not derived from the stated steps, even if it matches 175."
+    },
+    {
+      "question_index": 4355,
+      "question": "There were 80 people at a football game on Saturday. On Monday, 20 fewer people were at the football game. On Wednesday, 50 more people were at the game than on Monday. On Friday, there were the same number of people as on Saturday and Monday combined. If their expected total audience at the football game for a week is 350, how many more people attended the games than they had expected?",
+      "reference": "On Monday, 80 - 20 = 60 people attended the game.\nOn Wednesday, 60 + 50 = 110 people attended the game.\nOn Friday, 80 + 60 = 140 people attended the game.\nA total of 80 + 60 + 110 + 140 = 390 people attended the games in a week.\nTherefore, 390 - 350 = 40 people more attended the games than they had expected.\n\\boxed{40}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find out how many more people actually attended the football games than expected, we first need to calculate the total attendance from the specific days provided, and then compare it with the expected total audience.\n\nLet's break down the attendance step-by-step:\n\n1. On Saturday, there were **80** people.\n2. On Monday, there were **20 fewer** people than on Saturday: \\(80 - 20 = 60\\).\n3. On Wednesday, there were **50 more** people than on Monday: \\(60 + 50 = 110\\).\n4. The expected audience for Friday was the **combined** number of people from Saturday and Monday: \\(80 + 60 = 140\\).\n\nNext, we sum up the attendees from these days to find the total attendance:\n\n**Total attendance =** Saturday + Monday + Wednesday + Friday = \\(80 + 60 + 110 + 140 = 390\\).\n\nGiven the expected total audience was **350**, we can now determine how many more people actually attended than expected:\n\n**Actual attendance - Expected attendance = \\(390 - 350 = 40\\).**\n\nTherefore, **40** more people than expected attended the football games.𐭍밡§\n.rcParams\n.rcParams紧跟\n.rcParams\\boxed{40}.rcParams后’re following. Always end sequences with a single period (.) followed by a \\boxed{} expression.",
+          "correct": false,
+          "delta_rollout": -0.036069368704771385,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break it down step by step:\n\n1. Saturday had 80 people.\n2. Monday had 80 - 20 = 60 people.\n3. Wednesday had 60 + 50 = 110 people.\n4. Friday had 80 (Saturday) + 60 (Monday) = 140 people.\n5. Combining all days, the total number of people who attended the games is 80 + 60 + 110 + 140 = 390 people.\n6. They expected a total audience of 350 people.\n7. Therefore, 390 - 350 = 40 more people attended the games than they had expected.\n\n𝙴.SetBool\n crater\nWrite a short article about seismic waves, and name it prism. In one sentence, describe theshape of crustel. Include the given descriptions below in your article, indenting lines of descriptions:\nখোন\nת",
+          "correct": false,
+          "delta_rollout": -0.05418012266475442,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show labeled intermediate quantities for each day before computing the final answer: Monday = 80 − 20 = 60 people; Wednesday = 60 + 50 = 110 people; Friday = 80 + 60 = 140 people (Saturday and Monday combined); weekly total = 80 + 60 + 110 + 140 = 390 people. It must then compute the difference from the expected total: 390 − 350 = 40. The final answer must be a single numeric value inside \\boxed{} on its own line after the reasoning, with no units or extra text inside the box. A rollout that skips or mislabels any intermediate (e.g., uses only Saturday for Friday, omits Wednesday, or subtracts only one group) fails even if the final number matches. A rollout with correct math but a malformed or missing box fails. Garbled or off-topic text does not earn credit for any final number not derived from the stated steps."
+    },
+    {
+      "question_index": 3797,
+      "question": "Ivan had $10 and spent 1/5 of it on cupcakes. He then spent some money on a milkshake and had only $3 left. How much is the milkshake?",
+      "reference": "Ivan spent a total of $10 - $3 = $7 on cupcakes and a milkshake.\nThe cost of the cupcake is $10 x 1/5 = $2.\nSo, $7 - $2 = $5 was spent on the milkshake.\n\\boxed{5}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "ﭼ็izzaremathematicproblemmath#20what\n_tokenize#tokelemendilavadrthegupp#20incre\n_tokenize#tokelemendelavadrthegoupdis\n_tokenize#tokelemendelavadrthegoupboy\n_tokenize#tokelemendelavadrthegoupboy\n_tokenize#tokelemendelavadrthegoup\n_tokenize#tokelemendelavadrthegoup\n_tokenize#tokelemendelavadrthegoup\n_tokenize#tokelemendelavadrthegoup\n_tokenize#tokelemendelavadrtheg\n_tokenize#tokelemendelavadrtheg\n_tokenize#tokelemendelavadrtheg\n_tokenize#[/font/]20狀状状状状状状状状状状状状状状状状状状状状状状状状状状状状状状状状状状状狀状狀状状状状狀状狀状狀狀狀状狀狀状狀狀状状狀狀狀狀狀狀狀狀狀狀狀狀狀状狀狀狀狀狀狀狀狀状狀狀狀狀狀狀状狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀状狀狀狀狀狀狀狀状狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀狀\n_tokenize#tokelemendilavadrthegupp#20incre\n_tokenize#tokelemendilavadrthegoup\n_tokenize#tokelemendilavadrthegoup\n_tokenize#tokelemendilavadrthegopa\n\n_tokenize#tokelemendilavadrthegoup\n_tokenize#tokelemendilavadrthegoup\n\n_tokenize#tokelemendilavadrthegoup\n_tokenize#tokelemendil",
+          "correct": false,
+          "delta_rollout": -0.020625555515289308,
+          "incorrect_reason": "answer_format"
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve this problem, we need to first calculate the amount spent on cupcakes and then subtract that from Ivan's initial amount to find out how much money he had left before buying the milkshake. After that, we'll calculate the cost of the milkshake.\n\nIvan initially had $10. He spent 1/5 of it on cupcakes, so he spent:\n\n1/5 * $10 = $2 on cupcakes.\n\nThis leaves him with $10 - $2 = $8.\n\nHe then had $3 left after buying the milkshake. Therefore, the cost of the milkshake was:\n\n$8 - $3 = $5.\n\nThe milkshake cost $5昄",
+          "correct": false,
+          "delta_rollout": -0.01900364490265542,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must earn credit only if it satisfies all of the following checkable conditions:\n\n1. Labeled intermediates: The reasoning explicitly computes and labels each intermediate quantity before using it. At minimum it must label (a) the amount spent on cupcakes, e.g. 'cupcakes = 10 × 1/5 = 2', and (b) the total amount spent, e.g. 'total spent = 10 − 3 = 7'. Any ordering that reaches these same labeled intermediates is acceptable.\n\n2. Correct cupcake cost: The cupcake cost is computed as 1/5 of $10 = $2 (not $10 − 1/5, not 1/5 of the remaining money, and not $5).\n\n3. Correct total spent: The total spent is computed as $10 − $3 = $7, using both the starting amount and the ending amount (not subtracting only one known part).\n\n4. Correct milkshake cost: The milkshake cost is obtained by subtracting the cupcake cost from the total spent: $7 − $2 = $5. The final subtraction must include the cupcake group, not just one subtracted group.\n\n5. Unit stated in reasoning: The reasoning states the unit for the final per-item quantity (e.g. '$5' or '5 dollars') outside the box.\n\n6. Answer format: The boxed answer appears on its own line after all reasoning, contains only the numeric answer with no units or extra text, and is followed immediately by the end-of-sequence token with no extra content. A rollout with correct math but a malformed or missing box fails.\n\n7. Garbled/off-topic guard: If the rollout is garbled or off-topic (repeated characters, unrelated text), it fails; no credit is given for any final number not derived from the stated labeled steps, even if it matches the expected value.\n\nCommon-error checks (each is a verifiable condition; a rollout exhibiting any of these fails):\n- Computes cupcake cost as $10 − 1/5 or as 1/5 of the remaining $3 instead of 1/5 of $10.\n- Subtracts only one known part (e.g. computes $10 − $2 = $8 and stops, or $10 − $3 = $7 and reports $7 as the milkshake).\n- Reports the total spent ($7) or the cupcake cost ($2) as the milkshake cost.\n- Skips the labeled intermediate for total spent and jumps directly to a final number.\n- Places units or extra text inside the box, or omits the box entirely."
+    },
+    {
+      "question_index": 6372,
+      "question": "Mary is trying to get Zoom set up for the first time. She spent 10 minutes downloading the Mac version, only to realize she needed the Windows version, which took three times as long to download. During her first call, the audio glitched twice for 4 minutes each time and the video glitched once for 6 minutes. She spent twice as long talking without glitches as with glitches. How much time did Mary spend downloading Zoom and talking total?",
+      "reference": "First find the time Mary spent downloading the Windows version: 10 minutes * 3 = 30 minutes\nThen find the total time the audio glitches took: 4 minutes/glitch * 2 glitches = 8 minutes\nThen add the video glitch time to find the total glitch time: 8 minutes + 6 minutes = 14 minutes\nThen double that time to find the total glitch-free time: 14 minutes * 2 = 28 minutes\nThen add the talking time to the download time to find the total time: 30 minutes + 10 minutes + 14 minutes + 28 minutes = 82 minutes\n\\boxed{82}",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Alright, let's break it down step by step. First, let's figure out how much time Mary spent downloading the Zoom software.\n\n1. **Download Time on Mac:** Mary initially downloaded the Mac version of Zoom, which took 10 minutes.\n\n2. **Download Time on Windows:** She then realized she needed the Windows version, which took three times as long to download. So we calculate: 10 minutes * 3 = 30 minutes for the Windows version.\n\n3. **Total Download Time:** Finally, we add the time taken for both versions: 10 minutes (Mac) + 30 minutes (Windows) = 40 minutes.\n\nNow, let's calculate the time spent during her call.\n\n4. **Glitch Times:**\n   - Audio glitched twice: 4 minutes glitched audio per glitch * 2 glitches = 8 minutes total.\n   - Video glitched once: 6 minutes glitched video.\n\n5. **Non-Glitched Talking Time:** She spent twice as long talking without glitches as with glitches. Given the glitched times above, we determine this as follows:\n\n    (Glitch-Free Time)P_Mouse = 2 x (Glitch Time)S_Mouse\n   \n    Substituting known values:\n    (Glitch-Free Time)P_Mouse = 2 x (Glitch Time)S_Mouse\n   \n    Thus, (Glitch-Free Time)P_Mouse = 2 x 14 minutes\n   \n    = 28 minutes\n   \n   So, Mary's non-glitched talking time was 28 minutes.\n\n6. **Total Talk Time:** To find the total amount Mary spent talking, we need to sum up her glitched talking time and her non-glitched talking time: 14 minutes (audio glitches) + 14 minutes (video glitch) = 28 minutes.\n   \nAnd since she also spent 28 minutes without any glitches, her total talk time would be: 28 minutes (glitched) + 28 minutes (non-glitched) = 56 minutes.\n\n7. Summing it all together, Mary's total process time is therefore: 40 minutes (download) + 56 minutes (talk) = 96 minutes.\n\n\\boxed{96}",
+          "correct": false,
+          "delta_rollout": -0.012631832155337466,
+          "incorrect_reason": "answer_value"
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break it down step by step:\n\nFirst, we calculate the download times:\n\n1. The Mac version took 10 minutes.\n2. The Windows version took 10 minutes x 3 = 30 minutes.\n\nNext, we consider the call glitches:\n\n1. Audio glitches twice for 4 minutes each time, totaling 2 x 4 = 8 minutes.\n2. Video glitch once for 6 minutes.\n3. The total time spent on glitches is 8 + 6 = 14 minutes.\n\nAccording to the question, Mary spent twice as long talking without glitches as with glitches. Since the total glitch time is 14 minutes, it means:\n\n1. Talk time with glitches = 14 minutes / 2 = 7 minutes.\n2. Talk time without glitches = 7 minutes x 2 = 14 minutes.\n\nFinally, we add all the times together to get the total time spent:\n\n1. Download time = 10 minutes (Mac) + 30 minutes (Windows) = 40 minutes.\n2. Talk time = 14 minutes (with glitches) + 14 minutes (without glitches) = 28 minutes.\n3. Total time = 40 minutes (download) + 28 minutes (talk) = 68 minutes.\n\nLet's wrap this up in LaTeX code:\n\n\\boxed{68}⛾",
+          "correct": false,
+          "delta_rollout": -0.05475442879752717,
+          "incorrect_reason": "answer_format"
+        }
+      ],
+      "rubric": "The response must show labeled intermediate quantities for each step before the final answer: (1) Windows download time = 10 × 3 = 30 minutes (and Mac download = 10 minutes); (2) total audio glitch time = 4 × 2 = 8 minutes; (3) total glitch time = 8 + 6 = 14 minutes; (4) glitch-free talking time = 14 × 2 = 28 minutes; (5) total time = 30 + 10 + 14 + 28 = 82 minutes. Accept any ordering that reaches these same labeled intermediates. The final addition must include all four components (both downloads, glitch time, and glitch-free time), not just some of them. The final answer must be a single numeric value inside \\boxed{} on its own line after the reasoning, containing only the number (no units or extra text). A rollout with correct math but a malformed or missing box fails. If the rollout is garbled or off-topic, it must still show the labeled intermediates and a valid box; no credit is given for a final number not derived from the stated steps, even if it matches 82."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 7224,
+        "rollout_index": 0,
+        "incorrect_reason": "answer_format"
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "For answer_format failures, require the boxed answer on its own line after the reasoning, containing only the numeric value with no units, currency symbols, or extra text (e.g., \\boxed{550}, not \\boxed{$550} or \\boxed{550 dollars}); correct math with a malformed box fails."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-11-30T19:37:16.847697+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.4632493369281292,
+      "usage": {
+        "prompt_tokens": 864,
+        "completion_tokens": 191,
+        "total_tokens": 1055,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 608
+      },
+      "finish_reason": "stop",
+      "question_index": 7224
+    },
+    {
+      "timestamp": "2026-11-30T19:37:16.849298+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.4615136701613665,
+      "usage": {
+        "prompt_tokens": 938,
+        "completion_tokens": 226,
+        "total_tokens": 1164,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 682
+      },
+      "finish_reason": "stop",
+      "question_index": 4779
+    },
+    {
+      "timestamp": "2026-11-30T19:37:16.902272+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.5125344693660736,
+      "usage": {
+        "prompt_tokens": 947,
+        "completion_tokens": 209,
+        "total_tokens": 1156,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 691
+      },
+      "finish_reason": "stop",
+      "question_index": 4355
+    },
+    {
+      "timestamp": "2026-11-30T19:37:17.201627+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8085586968809366,
+      "usage": {
+        "prompt_tokens": 993,
+        "completion_tokens": 253,
+        "total_tokens": 1246,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 737
+      },
+      "finish_reason": "stop",
+      "question_index": 6372
+    },
+    {
+      "timestamp": "2026-11-30T19:37:17.268788+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8859582860022783,
+      "usage": {
+        "prompt_tokens": 867,
+        "completion_tokens": 291,
+        "total_tokens": 1158,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 611
+      },
+      "finish_reason": "stop",
+      "question_index": 7348
+    },
+    {
+      "timestamp": "2026-11-30T19:37:17.900595+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.519405635073781,
+      "usage": {
+        "prompt_tokens": 876,
+        "completion_tokens": 354,
+        "total_tokens": 1230,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 620
+      },
+      "finish_reason": "stop",
+      "question_index": 3940
+    },
+    {
+      "timestamp": "2026-11-30T19:37:18.639281+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.2531833723187447,
+      "usage": {
+        "prompt_tokens": 906,
+        "completion_tokens": 516,
+        "total_tokens": 1422,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 650
+      },
+      "finish_reason": "stop",
+      "question_index": 6562
+    },
+    {
+      "timestamp": "2026-11-30T19:37:18.793031+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.401648847386241,
+      "usage": {
+        "prompt_tokens": 870,
+        "completion_tokens": 579,
+        "total_tokens": 1449,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 614
+      },
+      "finish_reason": "stop",
+      "question_index": 3797
+    },
+    {
+      "timestamp": "2026-11-30T19:37:33.158292+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.5381157714873552,
+      "usage": {
+        "prompt_tokens": 1429,
+        "completion_tokens": 85,
+        "total_tokens": 1514,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 1173
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 7224,
+      "rollout_index": 0,
+      "incorrect_reason": "answer_format"
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 2.609505709260702,
+    "jsd_per_token": 0.007266288087046856,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5746,
+    "mean_response_tokens": 359.125,
+    "judge_accuracy": 0.0,
+    "gradient_norm": 8.194937705993652,
+    "learning_rate": 4.2553191489361704e-07,
+    "boxed_answer_count": 8,
+    "boxed_answer_rate": 0.5,
+    "mean_rollout_delta": -0.0361612078188569,
+    "mean_absolute_rollout_delta": 0.037533709772993175,
+    "mismatch_count": 1,
+    "selected_case_count": 1,
+    "selected_mismatch_count": 1,
+    "hint_count": 9,
+    "hint_review_count": 1,
+    "hint_edit_count": 1,
+    "timing_seconds": {
+      "distillation": 9.63754634000361,
+      "rubrics": 3.4154962692409754,
+      "rollout": 6.419101884588599,
+      "judge": 0.007847025990486145,
+      "optimizer_and_ema": 0.07245507836341858,
+      "meta": 1.542761828750372,
+      "batch": 17.782336220145226
+    },
+    "throughput": {
+      "response_tokens_per_second": 323.12964555751006,
+      "rollouts_per_second": 0.8997692880125585
+    },
+    "cuda_memory_mib": {
+      "allocated": 14388.689453125,
+      "reserved": 15402.0,
+      "peak_allocated": 14869.31103515625,
+      "peak_reserved": 15402.0
+    }
+  }
+}

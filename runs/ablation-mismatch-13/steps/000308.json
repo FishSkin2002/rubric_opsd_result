@@ -1,0 +1,705 @@
+{
+  "schema_version": 2,
+  "step": 308,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{-12, 11}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{3/4} for \\frac{3}{4}) and any ordering of multiple items; assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value or omits a required item, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like y-6=-3(x-4) or x<2, treat the expression after the relation as the answer and assign high probability to those tokens (e.g., -6, -3, 4, x, <, 2), not to separator words. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering. For exponent answers, accept y^7 and y^{7} equally.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, b^7 instead of b^2, 12/5 instead of 5/12, only 11 or only -12, 2x+5y=10 instead of 2x+5y=-10, x/2+16 instead of (x+16)/2, y^{15} or y^{11} instead of y^7) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(135°)=√2/2, (1/2)(9)(10)(√2/2)=90√2/4=45√2/2≈31.82, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x ≤ 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require exactly one \\boxed{} with only the final answer, no units or extra words unless the answer is a word (yes/no/undefined) or phrase ('no real solution'). For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors (e.g., 169, 25, 144) as low-probability boxed tokens. Flag unsimplified expressions (e.g., \\boxed{9/8+6/5}, \\boxed{y^{11}/y^4}) as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis, or wrong opening as low-probability boxed tokens. E.g., y=2(x-9)^2-9 means right 9, down 9, vertical stretch by 2, opens up; flag 'left 9', 'up 9', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -18-(-17)=-1, so d=-1) and the first term a_1=-17, then the simplified linear rule (e.g., -n-16, equivalently -16-n) as the high-probability boxed answer. Flag wrong slope sign (n-16, n+16, 1n-16), wrong constant (-n+16, -n-17, -n-15, -n-18, -n-20), or non-linear forms (n^2-16, -n^2-16) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n^2+4, 7n^2-2) as low-probability.",
+    "For factoring problems, require the GCF step (e.g., 64x^2-36=4(16x^2-9)) and the difference-of-squares step (16x^2-9=(4x-3)(4x+3)), then the fully factored boxed form 4(4x-3)(4x+3) (any binomial order) as high-probability. Flag partially factored forms like 4(16x^2-9), (8x-6)(8x+6), 2(32x^2-18), missing factor 4, wrong signs, or squared binomials as low-probability. For slope problems, flag wrong sign (-3/4), reciprocal (4/3), or wrong numerator/denominator (3, 4, -9, -12) as low-probability."
+  ],
+  "questions": [
+    {
+      "question_index": 168,
+      "question": "Compute the requested result: For q(x) = {x + 1, if x < -6; x^2 - 1, if -6 ≤ x ≤ 6; 2x + 6, if x > 6}, find q(5).",
+      "reference": "24",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the problem step by step.\n\n1. The function q(x) is defined piecewise, so we need to determine which piece of the function applies to the value 5. The given conditions are:\n   - If x < -6, then q(x) = x + 1\n   - If -6 ≤ x ≤ 6, then q(x) = x² - 1\n   - If x > 6, then q(x) = 2x + 6\n\n2. The value we're evaluating is x = 5. We check the conditions:\n   - 5 is greater than -6 and less than 6, so the second condition applies: q(x) = x² - 1.\n\n3. Substituting x = 5 into the second condition:\n   - q(5) = (5)² - 1 = 25 - 1 = 24\n\n4. The final result is 24, which is the correct value for q(5) based on the given piecewise function.\n\nThe final answer is \\boxed{24}.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "Okay, let's see. The problem is to find q(5) for the piecewise function q(x). The function is defined differently depending on the value of x. So first, I need to remember how piecewise functions work. The function has three cases: when x is less than -6, then it's x + 1; when x is between -6 and 6, inclusive, it's x squared minus 1; and when x is greater than 6, it's 2x + 6. \n\nThe question is asking for q(5). Let me check where 5 falls in this hierarchy. Since 5 is greater than -6 and less than 6, right? So the middle case applies here. The middle case is x squared minus 1. So I need to compute 5 squared minus 1. \n\nWait, but I need to make sure I'm not mixing up the conditions. Let me double-check. The first condition is x < -6. So 5 is not less than -6, so that's not the case. The second condition is -6 ≤ x ≤ 6. Since 5 is between -6 and 6, that's the correct interval. So yes, the second case applies. \n\nSo the next step is to compute 5 squared. 5 squared is 25. Then subtract 1, so 25 - 1 equals 24. That seems straightforward. \n\nBut wait, maybe I should check if there's any other possible mistake here. For example, could I have misread the conditions? Let me confirm the original problem again. The function is defined as: if x is less than -6, then x + 1; if x is between -6 and 6, inclusive, then x² - 1; and if x is greater than 6, then 2x + 6. So the second condition is -6 ≤ x ≤ 6. So 5 is definitely in that interval. \n\nAnother possible mistake could be if I thought the second condition was -6 < x < 6, but the problem says \"if -6 ≤ x ≤ 6\", so the endpoints are included. So 5 is included in that interval. Therefore, the calculation is correct. \n\nWhat if someone thought that 5 is not in the middle interval? Let me check: -6 is less than 5, and 6 is greater than 5. So yes, 5 is within the interval from -6 to 6. So that's correct. \n\nAnother possible error could be miscalculating 5 squared. 5 squared is 25, right? 5 times 5 is 25. Then subtracting 1 gives 24. So that's correct. \n\nAlternatively, if someone thought that the second case was x² - 1, but maybe they thought it's x^2 - 1, but maybe they made a mistake in the exponent. But the problem says x^2 - 1, so that's correct. \n\nWait, the problem says \"",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must evaluate the piecewise function q(x) at x = 5. Key reasoning: since 5 lies in the interval -6 ≤ x ≤ 6, use the middle branch q(x) = x^2 - 1 (NOT the x+1 branch for x < -6 nor the 2x+6 branch for x > 6). Substitute: q(5) = 5^2 - 1 = 25 - 1 = 24. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{24}. Accept equivalent exact forms such as \\boxed{24.0}. Assign high probability to the boxed token 24. Flag as low-probability any boxed value arising from using the wrong branch: 6 (from x+1), 16 (from 2x+6), or other distractors like 25, 26, -1, 5, or 11. Also flag boxes containing extra text, units, or multiple items, and flag any rollout that does not select the correct interval -6 ≤ x ≤ 6 before substituting."
+    },
+    {
+      "question_index": 5177,
+      "question": "Break the number into primes carefully: Using prime factors, find the LCM of 63 and 105.",
+      "reference": "315",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the problem of finding the least common multiple (LCM) of 63 and 105 using their prime factorizations. The key steps involve breaking down each number into its prime factors, then using the LCM formula which involves taking the highest power of each prime that appears in either number.\n\n---\n\n### Step 1: Prime Factorization of Each Number\n\nWe start by breaking down both numbers into their prime factors.\n\n- **63**:  \n  We divide 63 by the smallest prime, which is 2. Since 63 is odd, it's not divisible by 2. Next, we try 3:  \n  $63 \\div 3 = 21$  \n  $21 \\div 3 = 7$  \n  $7$ is a prime number.  \n  So, the prime factorization of 63 is $3^2 \\times 7^1$.\n\n- **105**:  \n  We divide 105 by 2: 105 is odd, so not divisible by 2. Next, try 3:  \n  $105 \\div 3 = 35$  \n  $35 \\div 5 = 7$  \n  $7$ is a prime number.  \n  So, the prime factorization of 105 is $3^1 \\times 5^1 \\times 7^1$.\n\n---\n\n### Step 2: Apply the LCM Formula\n\nThe LCM of two numbers is found by taking the highest power of each prime that appears in either number. From the factorizations:\n\n- The prime factors are 3, 5, 7.\n- The highest power of 3 is $3^2$ (from 63).\n- The highest power of 5 is $5^1$ (from 105).\n- The highest power of 7 is $7^1$ (from both numbers).\n\nSo, the LCM is:\n$$\n\\text{LCM} = 3^2 \\times 5^1 \\times 7^1\n$$\n\n---\n\n### Step 3: Compute the Result\n\nNow, compute the product:\n- $3^2 = 9$\n- $9 \\times 5 = 45$\n- $45 \\times 7 = 315$\n\n---\n\n### Step 4: Final Answer\n\nThe LCM of 63 and 105 is $315$, which is the product of the highest powers of the primes from each number. This matches the expected result and is confirmed by the step-by-step process.\n\n---\n\n### Verification of the Final Answer\n\nLet's verify that 315 is indeed the LCM:\n- 315 is divisible by 63: $315 \\div 63 = 5$\n- 315 is divisible by 105: $315 \\div 105 = 3$\n\nBoth conditions are satisfied, confirming that ",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem of finding the least common multiple (LCM) of 63 and 105 using prime factorization, as outlined in the problem. We will carefully follow the steps and ensure that each part is correct and logically connected.\n\n---\n\n### Step 1: Prime Factorization of Each Number\n\nWe begin by breaking down each number into its prime factors.\n\n- **63**:  \n  We divide 63 by the smallest prime number, which is 3:  \n  $63 \\div 3 = 21$  \n  Then, $21 \\div 3 = 7$  \n  Since 7 is a prime number, we stop here.  \n  So, the prime factorization of 63 is:  \n  $63 = 3^2 \\times 7^1$\n\n- **105**:  \n  Start with 105.  \n  Divide by 3:  \n  $105 \\div 3 = 35$  \n  Then, $35 \\div 5 = 7$  \n  7 is a prime number, so we stop here.  \n  So, the prime factorization of 105 is:  \n  $105 = 3^1 \\times 5^1 \\times 7^1$\n\n---\n\n### Step 2: Identify the Common and Unique Prime Factors\n\nWe now list the prime factors of both numbers:\n\n- **63**: $3^2 \\times 7^1$\n- **105**: $3^1 \\times 5^1 \\times 7^1$\n\nTo find the LCM, we take the highest power of each prime that appears in either factorization.\n\n- The highest power of 3 is $3^2$ (from 63)\n- The highest power of 5 is $5^1$ (from 105)\n- The highest power of 7 is $7^1$ (from both)\n\nSo, the LCM is:  \n$$\nLCM = 3^2 \\times 5^1 \\times 7^1\n$$\n\n---\n\n### Step 3: Compute the LCM\n\nNow, compute the value of the LCM:\n\n- $3^2 = 9$\n- $5^1 = 5$\n- $7^1 = 7$\n\nMultiply them together:  \n$$\n9 \\times 5 = 45\n$$\n$$\n45 \\times 7 = 315\n$$\n\nSo, the final LCM is $315$.\n\n---\n\n### Step 4: Validate the Answer\n\nLet's verify that 315 is indeed the least common multiple of 63 and 105.\n\n- **63 divides 315**: $315 \\div 63 = 5$ ✔️\n- **105 divides 315**: $315 \\div 105 = 3$ ✔️\n\nSince 3",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "<text>\nThe solver must find the LCM of 63 and 105 using prime factorization and end with exactly one \\boxed{} containing only the final answer.\n\nRequired reasoning steps (Teacher should verify these appear or are clearly implied):\n1. Prime-factor 63 correctly: 63 = 3^2 · 7 (or 3·3·7).\n2. Prime-factor 105 correctly: 105 = 3 · 5 · 7.\n3. Apply the LCM rule: take the highest power of each prime appearing in either factorization. Highest powers are 3^2, 5^1, 7^1.\n4. Multiply: 3^2 · 5 · 7 = 9 · 5 · 7 = 315.\n\nBoxed-answer requirements:\n- The final boxed expression must be the single value 315, e.g. \\boxed{315}. Equivalent exact forms such as \\boxed{315.0} are acceptable; no units or extra words.\n- High probability should be assigned to the token 315 inside the box.\n\nIncorrect-rollout guidance (assign low probability to these boxed tokens):\n- Wrong LCM values such as 21 (using only the common factor 3·7), 105, 63, 2205 (product 63·105), 945, 441, 735, or 1575.\n- Wrong prime factorizations stated as intermediate results, e.g. 63 = 3·21, 105 = 5·21, or treating 63 as 7·9 without reducing 9 to 3^2.\n- Using GCF instead of LCM (answer 21) or multiplying all factors without taking highest powers.\n- Any boxed expression that is not simplified to a single number (e.g., \\boxed{3^2·5·7} should be flagged as low-probability unless it is evaluated to 315).\n\nKey intermediate results the Teacher can use to verify reasoning: 63 = 3^2·7, 105 = 3·5·7, highest powers 3^2, 5, 7, product 9·5·7 = 315.\n</text>"
+    },
+    {
+      "question_index": 7229,
+      "question": "Work through the order of operations carefully: ((0 + (0 × 9)) - (3 - 8))",
+      "reference": "5",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's analyze the expression step by step, following the order of operations, as outlined in the problem.\n\n---\n\n### Step 1: Identify the expression\nThe expression given is:  \n**((0 + (0 × 9)) - (3 - 8))**\n\nWe need to evaluate this expression by following the order of operations, which is typically:\n1. Parentheses\n2. Exponents\n3. Multiplication and Division (from left to right)\n4. Addition and Subtraction (from left to right)\n\n---\n\n### Step 2: Evaluate the innermost parentheses first\nThe innermost parentheses are:\n- **(0 × 9)**\n\nThis is a multiplication operation. According to the order of operations, we evaluate this first.  \n**0 × 9 = 0**\n\nSo, the expression now becomes:\n**((0 + 0) - (3 - 8))**\n\n---\n\n### Step 3: Evaluate the addition within the first set of parentheses\nNext, we evaluate **(0 + 0)**.  \nThis is a simple addition.  \n**0 + 0 = 0**\n\nSo, the expression now is:\n**((0) - (3 - 8))**\n\n---\n\n### Step 4: Evaluate the subtraction within the second set of parentheses\nNow we evaluate **(3 - 8)**.  \nThis is a subtraction operation.  \n**3 - 8 = -5**\n\nNow the expression becomes:\n**((0) - (-5))**\n\n---\n\n### Step 5: Evaluate the final subtraction\nNow, we evaluate **0 - (-5)**.  \nSubtracting a negative number is the same as adding the positive.  \n**0 - (-5) = 0 + 5 = 5**\n\n---\n\n### Step 6: Final Answer\nAfter evaluating all operations correctly, the final result is **5**.  \nThis matches the expected outcome from the problem.\n\n---\n\n### Additional Notes\n- The problem explicitly asks for the final answer in a box, which is consistent with the instructions.\n- All steps are carefully followed, and no intermediate steps are skipped or misinterpreted.\n- The order of operations is strictly adhered to: parentheses first, then multiplication/division, then addition/subtraction.\n- The solution avoids any potential confusion that might arise from misinterpreting the order of operations, such as evaluating addition before subtraction or vice versa.\n\n---\n\n### Final Answer\n$$\n\\boxed{5}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's carefully work through the expression ((0 + (0 × 9)) - (3 - 8)) step by step, following the order of operations, which includes parentheses, multiplication/division, and addition/subtraction from left to right.\n\n---\n\n### Step 1: Evaluate the innermost parentheses\nThe expression starts with the innermost parentheses: (0 × 9).  \n- According to the order of operations, multiplication comes before addition and subtraction.  \n- 0 × 9 = 0.  \nSo, the expression becomes: (0 + 0) - (3 - 8).\n\n---\n\n### Step 2: Evaluate the next innermost parentheses\nNow we look at the expression (3 - 8).  \n- Here, subtraction is performed first.  \n- 3 - 8 = -5.  \nSo, the expression now is: (0 + 0) - (-5).\n\n---\n\n### Step 3: Simplify the addition within the parentheses\nNext, we evaluate (0 + 0).  \n- 0 + 0 = 0.  \nSo, the expression becomes: 0 - (-5).\n\n---\n\n### Step 4: Handle the subtraction of a negative number\nNow we have 0 - (-5).  \n- Subtracting a negative is the same as adding the positive.  \n- 0 - (-5) = 0 + 5 = 5.\n\n---\n\n### Step 5: Final Result\nAfter all operations, the final value is 5.  \nWe verify that all operations are correctly applied and that no mistakes were made in the order of operations or arithmetic.\n\n---\n\n### Final Answer\n$$\n\\boxed{5}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must evaluate ((0 + (0 × 9)) - (3 - 8)) using the order of operations and end with exactly one \\boxed{} containing only the final answer.\n\nRequired reasoning steps:\n1. Evaluate the inner multiplication first: 0 × 9 = 0.\n2. Evaluate the first parentheses: 0 + 0 = 0.\n3. Evaluate the second parentheses: 3 - 8 = -5.\n4. Subtract: 0 - (-5) = 0 + 5 = 5.\n\nThe final boxed answer must be \\boxed{5}. Accept equivalent exact forms such as \\boxed{5.0} or \\boxed{5/1}; assign high probability to the value token 5 inside the box.\n\nFlag as low-probability boxed tokens any wrong value arising from sign or order-of-operations errors, e.g., \\boxed{-5} (from computing 0 - 5 or mishandling the double negative), \\boxed{-11} (from 3 - 8 = -5 then 0 + (-5) - ... or similar), \\boxed{11}, \\boxed{0}, or any other numeric distractor. Also flag boxes containing extra text, units, or more than one expression; the box must contain only the final answer."
+    },
+    {
+      "question_index": 3948,
+      "question": "Solve the algebra problem step by step: At a school event, adult tickets cost $18 and student tickets cost $11. A total of 102 tickets were sold for $1542. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 102.\nThe revenue equation gives 18a + 11s = 1542.\nStep 1: Use the count equation to write s in terms of a.\ns = 102 - a\nStep 2: Substitute into the revenue equation.\n18a + 11(102 - a) = 1542\nStep 3: Simplify.\n7a = 420\nStep 4: Divide by 7.\na = 60\nFinal answer: 60 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the problem step by step, following the reasoning process and ensuring each step is logically sound and consistent with the problem's constraints.\n\n---\n\n### **Step 1: Define the Variables**\n\nWe are given:\n- The cost of an adult ticket is $18.\n- The cost of a student ticket is $11.\n- A total of 102 tickets were sold.\n- The total revenue is $1542.\n- We are to find the number of adult tickets sold.\n\nLet:\n- $ a $ = number of adult tickets sold.\n- $ s $ = number of student tickets sold.\n\nFrom the problem, we know:\n1. $ a + s = 102 $ (since the total number of tickets sold is 102)\n2. $ 18a + 11s = 1542 $ (since the total revenue is $1542)\n\n---\n\n### **Step 2: Use Substitution to Solve**\n\nFrom the first equation, we can express $ s $ in terms of $ a $:\n$$\ns = 102 - a\n$$\n\nNow substitute this expression for $ s $ into the second equation:\n$$\n18a + 11(102 - a) = 1542\n$$\n\n---\n\n### **Step 3: Expand and Simplify the Equation**\n\nDistribute the 11 in the second term:\n$$\n18a + 11 \\times 102 - 11a = 1542\n$$\n\nCalculate $ 11 \\times 102 $:\n$$\n11 \\times 102 = 1122\n$$\n\nSo the equation becomes:\n$$\n18a + 1122 - 11a = 1542\n$$\n\nCombine like terms:\n$$\n(18a - 11a) + 1122 = 1542\n$$\n$$\n7a + 1122 = 1542\n$$\n\n---\n\n### **Step 4: Solve for $ a $**\n\nSubtract 1122 from both sides:\n$$\n7a = 1542 - 1122\n$$\n$$\n7a = 420\n$$\n\nNow divide both sides by 7:\n$$\na = \\frac{420}{7} = 60\n$$\n\n---\n\n### **Step 5: Verify the Solution**\n\nWe should check that the values satisfy both the original equations.\n\n- Total tickets: $ a + s = 60 + (102 - 60) = 102 $ ✅\n- Total revenue: $ 18 \\times 60 + 11 \\times 42 = 1080 + 462 = 1542 $ ✅\n\nBoth conditions are satisfied, so the solution is correct.\n\n---\n\n### **Final Answer**\n\n$$\n\\",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the correct reasoning process and ensuring the final answer is boxed.\n\n---\n\n### **Step 1: Understand the Problem**\n\nWe are given:\n- Adult tickets cost $18 each.\n- Student tickets cost $11 each.\n- A total of 102 tickets were sold.\n- The total revenue is $1542.\n- We need to find the number of adult tickets sold.\n\nLet:\n- $ a $ = number of adult tickets sold.\n- $ s $ = number of student tickets sold.\n\nFrom the problem, we know:\n1. The total number of tickets sold: $ a + s = 102 $\n2. The total revenue from tickets: $ 18a + 11s = 1542 $\n\n---\n\n### **Step 2: Use Substitution to Solve**\n\nWe can solve the system of equations using substitution. From the first equation, we can express $ s $ in terms of $ a $:\n$$\ns = 102 - a\n$$\n\nNow substitute this into the second equation:\n$$\n18a + 11(102 - a) = 1542\n$$\n\n---\n\n### **Step 3: Expand and Simplify**\n\nDistribute the 11:\n$$\n18a + 1122 - 11a = 1542\n$$\n\nCombine like terms:\n$$\n(18a - 11a) + 1122 = 1542\n$$\n$$\n7a + 1122 = 1542\n$$\n\nSubtract 1122 from both sides:\n$$\n7a = 1542 - 1122\n$$\n$$\n7a = 420\n$$\n\n---\n\n### **Step 4: Solve for $ a $**\n\nDivide both sides by 7:\n$$\na = \\frac{420}{7}\n$$\n$$\na = 60\n$$\n\n---\n\n### **Step 5: Verify the Solution**\n\nLet's check if the values satisfy both equations:\n- $ a = 60 $, $ s = 102 - 60 = 42 $\n- Revenue: $ 18 \\times 60 + 11 \\times 42 = 1080 + 462 = 1542 $ ✅\n- Total tickets: $ 60 + 42 = 102 $ ✅\n\nEverything checks out.\n\n---\n\n### **Step 6: Final Answer**\n\nThe number of adult tickets sold is:\n$$\n\\boxed{60}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must set up and solve the ticket system and end with exactly one \\boxed{} containing only the final answer.\n\nRequired reasoning steps (Teacher should verify these appear and are correct):\n1. Define variables clearly, e.g., let a = number of adult tickets and s = number of student tickets.\n2. Write the ticket-count equation: a + s = 102.\n3. Write the revenue equation: 18a + 11s = 1542.\n4. Solve the system, e.g., substitute s = 102 - a into the revenue equation: 18a + 11(102 - a) = 1542.\n5. Simplify correctly: 18a + 1122 - 11a = 1542, so 7a = 420.\n6. Divide by 7 to get a = 60.\n7. Optionally check: s = 102 - 60 = 42, and 18(60) + 11(42) = 1080 + 462 = 1542.\n\nFinal answer requirement:\n- The derivation must end with exactly one \\boxed{} expression containing only the final answer.\n- The boxed answer must be \\boxed{60} (or an equivalent exact form such as \\boxed{60.0}). No units, words, or extra text inside the box.\n\nHigh-probability boxed tokens: 60.\nLow-probability boxed tokens: any wrong value such as 42, 102, 1542, 18, 11, 7, 420, or expressions like a=60, 60 adult tickets, \\boxed{60\\text{ adult tickets}}.\n\nIf the solver boxes a wrong value or omits the box, assign low probability to those boxed tokens. If the solver boxes 60 but includes extra text or units, still assign high probability to the value token 60 but note the formatting issue."
+    },
+    {
+      "question_index": 1566,
+      "question": "Evaluate the trig ratio in the right triangle setting: A support cable forms a right triangle with vertical rise 7 and horizontal run 24. Find tan(θ) for the angle of elevation.",
+      "reference": "0.292",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To solve this problem, we need to determine the tangent of the angle of elevation θ in a right triangle where the vertical rise is 7 units and the horizontal run is 24 units.\n\nFirst, we recall that in a right triangle, the tangent of an angle is defined as the ratio of the length of the opposite side to the length of the adjacent side. In this context, the angle of elevation θ is formed by the support cable and the horizontal ground. The vertical rise (opposite side) is 7, and the horizontal run (adjacent side) is 24.\n\nThe formula for tangent is:\n$$\n\\tan(\\theta) = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{7}{24}\n$$\n\nWe need to ensure that the given sides are correctly identified as the opposite and adjacent sides for the angle θ. The vertical rise is the opposite side because it is perpendicular to the horizontal run, and the horizontal run is the adjacent side because it is along the ground.\n\nThe problem states that the support cable forms a right triangle with these two sides, so the triangle is correctly identified. The calculation involves dividing the vertical rise (7) by the horizontal run (24), which is a straightforward division of two integers.\n\nThe final step is to present the result as a fraction, which is already in its simplest form. There is no need to simplify further, and the problem does not specify any additional requirements or constraints that would affect the answer.\n\nTherefore, the final answer is the fraction 7/24, which is the correct value of tan(θ) for the given right triangle.\n</think>\n\nTo evaluate the trigonometric ratio $\\tan(\\theta)$ in the given right triangle, we start by identifying the relevant sides of the triangle. The problem states that the vertical rise is 7 units and the horizontal run is 24 units. These represent the opposite and adjacent sides of the angle $\\theta$, respectively.\n\n---\n\n### Step 1: Apply the Definition of Tangent\n\nIn a right triangle, the tangent of an angle is defined as the ratio of the length of the opposite side to the length of the adjacent side. For the angle $\\theta$, the opposite side is the vertical rise (7), and the adjacent side is the horizontal run (24). Thus, we use the formula:\n\n$$\n\\tan(\\theta) = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{7}{24}\n$$\n\n---\n\n### Step 2: Verify the Correct Side Assignments\n\nIt is crucial to ensure that the sides are correctly assigned. The vertical rise is perpendicular to the horizontal run, which makes it the opposite side of the angle $\\theta$. The horizontal run is along the ground, making it the adjacent side. This assignment is consistent with the definition of tangent in a right triangle.\n\n---\n\n### Step 3: Simplify the Fraction\n\nThe fraction $\\frac{7}{24}$ is already in its simplest form. The numerator and denominator have no common factors other than 1, so no further simplification is",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve this problem, we need to determine the tangent of the angle θ in a right triangle where the vertical rise is 7 units and the horizontal run is 24 units. The key here is understanding the definition of the tangent function in a right triangle.\n\nFirst, recall that in a right triangle, the tangent of an angle is defined as the ratio of the length of the opposite side to the length of the adjacent side. In this case, the angle θ is the angle of elevation, which is formed by the support cable and the horizontal ground. The vertical rise (opposite side) is 7, and the horizontal run (adjacent side) is 24.\n\nThe tangent of θ is calculated as:\n$$\n\\tan(\\theta) = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{7}{24}\n$$\n\nWe must ensure that the ratio is correctly applied. The vertical rise is the opposite side, and the horizontal run is the adjacent side. The problem specifies the vertical rise as 7 and the horizontal run as 24, so these values are directly substituted into the formula.\n\nIt's important to note that the problem asks for the tangent of the angle of elevation, which is the angle between the support cable and the horizontal ground. This angle is formed by the two sides of the triangle: the vertical rise (opposite) and the horizontal run (adjacent). Therefore, the correct ratio is indeed 7 divided by 24.\n\nThere are no additional steps or considerations needed here. The problem is straightforward and does not involve any complex calculations or special cases. The answer is simply the fraction 7/24, which is already in its simplest form.\n\nThe final answer is the fraction 7/24, which is the tangent of the angle θ. This matches the expected format and is the correct answer based on the given problem statement.\n</think>\n\nTo evaluate the trigonometric ratio $\\tan(\\theta)$ in the given right triangle setup, we must carefully follow the principles of trigonometry within a right triangle. \n\n---\n\n### Step 1: Understand the Triangle Configuration\n\nWe are told that the support cable forms a right triangle with a **vertical rise** of 7 units and a **horizontal run** of 24 units. The angle of elevation $\\theta$ is the angle between the support cable and the horizontal ground.\n\nIn a right triangle, the tangent of an angle is defined as the ratio of the **opposite side** to the **adjacent side**. Here, the vertical rise is the **opposite** side of the angle $\\theta$, and the horizontal run is the **adjacent** side.\n\n---\n\n### Step 2: Apply the Tangent Formula\n\nUsing the definition of tangent:\n$$\n\\tan(\\theta) = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{7}{24}\n$$\n\nThis is a direct application of the tangent function. The vertical rise is 7, and the horizontal run is 24, so the ratio is $ \\frac{7",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must set up the right triangle with vertical rise (opposite) = 7 and horizontal run (adjacent) = 24, then compute tan(θ) = opposite/adjacent = 7/24. The derivation should show the ratio 7/24 and may give the decimal approximation ≈0.2917 (≈0.292). The final answer must be a single \\boxed{} containing only the value, ideally \\boxed{7/24} (accept equivalent exact forms such as \\boxed{0.2917} or \\boxed{0.292} if rounded consistently, and accept \\boxed{\\frac{7}{24}}). Assign high probability to the tokens 7, 24, and the fraction 7/24 (or the correctly rounded decimal 0.292). Flag as low-probability any boxed answer that inverts the ratio (24/7), uses the hypotenuse incorrectly (e.g., 7/25, 24/25, 25/7, 25/24), uses sine or cosine instead of tangent, gives a wrong sign, or includes extra text/units inside the box. Also flag unsimplified or unrelated expressions and any box containing more than the final value."
+    },
+    {
+      "question_index": 46,
+      "question": "Find all solutions: |x + -12| = 15",
+      "reference": "x = -3, x = 27",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the equation |x + -12| = 15 step by step, following the problem-solving process outlined in the problem's instructions and the reasoning provided.\n\n---\n\n### Step 1: Understand the Absolute Value Equation\nThe equation is |x + -12| = 15. The absolute value of a number is equal to 15 when the number is either 15 or -15. So, we can rewrite this as two separate equations:\n- Case 1: x + (-12) = 15\n- Case 2: x + (-12) = -15\n\nThis is the correct approach since the absolute value equation splits into two cases based on the definition of absolute value.\n\n---\n\n### Step 2: Simplify Each Case\nWe simplify each equation by isolating x.\n\n**Case 1:**\nx + (-12) = 15  \nx - 12 = 15  \nAdding 12 to both sides:  \nx = 15 + 12  \nx = 27\n\n**Case 2:**\nx + (-12) = -15  \nx - 12 = -15  \nAdding 12 to both sides:  \nx = -15 + 12  \nx = -3\n\nThese are the correct results from the two cases.\n\n---\n\n### Step 3: Check the Solutions\nWe need to verify that both solutions satisfy the original equation.\n\n**For x = 27:**\n|x + -12| = |27 - 12| = |15| = 15 ✅\n\n**For x = -3:**\n|x + -12| = |-3 - 12| = |-15| = 15 ✅\n\nBoth solutions are valid.\n\n---\n\n### Step 4: Final Answer\nThe solutions are x = 27 and x = -3. The problem asks for all solutions, and the final answer should be in the form of a boxed list.\n\nThe correct final answer is:\n$$\n\\boxed{27 \\text{ and } -3}\n$$\n\n---\n\n### Step 5: Address Potential Issues\n- The problem asks for all solutions, and the solution process correctly accounts for both cases.\n- The reasoning follows the steps of splitting the absolute value equation into two cases and solving each.\n- The final answer is correctly formatted as a boxed list with both values.\n\n---\n\n### Conclusion\nThe solution process is complete, and all steps have been carefully reviewed for correctness and adherence to the problem's requirements. The final answer is correct and matches the expected format.",
+          "correct": true,
+          "delta_rollout": -0.9607930713229709
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the equation |x + (-12)| = 15 step by step, following the problem-solving process outlined in the instructions.\n\n---\n\n### Step 1: Understand the Absolute Value Equation\n\nThe given equation is:\n$$\n|x - 12| = 15\n$$\n\nThe absolute value of a number is its distance from zero on the number line. So, the equation tells us that the expression inside the absolute value, $ x - 12 $, is 15 units away from zero. This means there are two possible cases:\n- $ x - 12 = 15 $\n- $ x - 12 = -15 $\n\n---\n\n### Step 2: Solve Each Case\n\n**Case 1: $ x - 12 = 15 $**\n\nAdd 12 to both sides:\n$$\nx = 15 + 12 = 27\n$$\n\n**Case 2: $ x - 12 = -15 $**\n\nAdd 12 to both sides:\n$$\nx = -15 + 12 = -3\n$$\n\n---\n\n### Step 3: Verify the Solutions\n\nWe check both solutions in the original equation to ensure they are valid.\n\n- For $ x = 27 $:\n  $$\n  |27 - 12| = |15| = 15 \\quad \\text{✓}\n  $$\n\n- For $ x = -3 $:\n  $$\n  |-3 - 12| = |-15| = 15 \\quad \\text{✓}\n  $$\n\nBoth solutions satisfy the original equation.\n\n---\n\n### Step 4: Final Answer\n\nThe solutions to the equation are $ x = 27 $ and $ x = -3 $. We present these in the required format.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{27} \\quad \\text{and} \\quad \\boxed{-3}\n$$\n\nThis matches the format of the problem and the instructions for the final answer.",
+          "correct": false,
+          "delta_rollout": 5.364405524233007e-07
+        }
+      ],
+      "rubric": "The solver must solve the absolute-value equation |x + (-12)| = 15, i.e. |x - 12| = 15. Required reasoning: split into the two cases x - 12 = 15 and x - 12 = -15 (equivalently x + (-12) = ±15), then solve to get x = 27 and x = -3. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{x = -3, x = 27} or \\boxed{-3, 27} (any ordering, comma/'or'/'and' separators acceptable). High probability for the boxed tokens -3 and 27 (and the variable x if present). Low probability if the box contains only one solution (only 27 or only -3), wrong values (e.g. 3, -27, 12, 15, 18), a sign error, or extra items. Also flag if the box contains an equation with extra text beyond the answer, or if no \\boxed{} is present. Key intermediate results to verify: |x - 12| = 15, x - 12 = 15 → x = 27, x - 12 = -15 → x = -3."
+    },
+    {
+      "question_index": 928,
+      "question": "Compute the requested result: A square has side length 30. A rectangle has length 2 and width 30. What is the positive difference between their areas?",
+      "reference": "840",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "First, we need to calculate the area of the square. The side length is 30, so the area is side length squared. This gives us 30 * 30 = 900.\n\nNext, we calculate the area of the rectangle. The rectangle has a length of 2 and a width of 30. The area of a rectangle is length multiplied by width, so 2 * 30 = 60.\n\nNow, we need to find the positive difference between the areas of the square and the rectangle. This is done by subtracting the smaller area from the larger one. The square's area is 900, which is larger than the rectangle's area of 60. So, we subtract 60 from 900, which gives us 900 - 60 = 840.\n\nThe positive difference is 840, which is the final answer. We can confirm this by checking that the subtraction is correct and that the steps follow logically. There's no need to consider any other operations or steps, as the problem is straightforward and the calculations are clear.\n</think>\n\nTo solve the problem, we need to compute the positive difference between the areas of a square and a rectangle. Let's break this down step by step, following the reasoning provided in the thought process.\n\n---\n\n### Step 1: Calculate the Area of the Square\nThe square has a side length of 30. The area of a square is given by the formula:\n\n$$\n\\text{Area}_{\\text{square}} = \\text{side}^2 = 30^2 = 900\n$$\n\nThis is straightforward and matches the expected result.\n\n---\n\n### Step 2: Calculate the Area of the Rectangle\nThe rectangle has a length of 2 and a width of 30. The area of a rectangle is calculated as:\n\n$$\n\\text{Area}_{\\text{rectangle}} = \\text{length} \\times \\text{width} = 2 \\times 30 = 60\n$$\n\nThis calculation is also direct and follows the formula correctly.\n\n---\n\n### Step 3: Find the Positive Difference\nNow, we compute the positive difference between the two areas. Since the square's area is 900 and the rectangle's area is 60, we subtract the smaller value from the larger one:\n\n$$\n\\text{Positive difference} = 900 - 60 = 840\n$$\n\nThis is the correct result and satisfies the requirement of finding the positive difference.\n\n---\n\n### Step 4: Final Answer\nThe final answer is 840, and it is already in the required format as a boxed number.\n\n---\n\n### Conclusion\nAll steps are logically followed, and no alternative interpretation or unnecessary operations are applied. The final answer is confirmed to be correct and consistent with the problem's constraints.\n\n$$\n\\boxed{840}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the reasoning and ensuring all steps are logically sound.\n\n---\n\n### **Step 1: Understand the Problem**\n\nWe are given two shapes:\n- A square with side length 30.\n- A rectangle with length 2 and width 30.\n\nWe are to compute the **positive difference** between their areas.\n\n---\n\n### **Step 2: Calculate the Area of the Square**\n\nThe area of a square is calculated as:\n$$\n\\text{Area}_{\\text{square}} = \\text{side}^2\n$$\nSubstituting the given side length:\n$$\n\\text{Area}_{\\text{square}} = 30^2 = 900\n$$\n\n---\n\n### **Step 3: Calculate the Area of the Rectangle**\n\nThe area of a rectangle is calculated as:\n$$\n\\text{Area}_{\\text{rectangle}} = \\text{length} \\times \\text{width}\n$$\nSubstituting the given values:\n$$\n\\text{Area}_{\\text{rectangle}} = 2 \\times 30 = 60\n$$\n\n---\n\n### **Step 4: Find the Positive Difference Between the Areas**\n\nThe problem asks for the **positive difference** between the two areas. This means we subtract the smaller area from the larger one, and ensure the result is positive:\n$$\n\\text{Positive Difference} = |\\text{Area}_{\\text{square}} - \\text{Area}_{\\text{rectangle}}|\n$$\nSubstituting the values:\n$$\n\\text{Positive Difference} = |900 - 60| = 840\n$$\n\n---\n\n### **Step 5: Verify the Calculation**\n\nWe can double-check the arithmetic:\n- $900 - 60 = 840$, which is a positive number.\n- The absolute value is not needed here since the result is already positive.\n\n---\n\n### **Step 6: Ensure All Steps Are Followed Correctly**\n\n- The square's area was correctly computed as $30^2 = 900$.\n- The rectangle's area was correctly computed as $2 \\times 30 = 60$.\n- The absolute difference was correctly calculated as $900 - 60 = 840$.\n- No intermediate steps introduced any errors or misinterpretations.\n- The final answer is correctly boxed and matches the required format.\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{840}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must compute the square's area as 30·30 = 900 and the rectangle's area as 2·30 = 60, then take the positive difference 900 − 60 = 840. The final answer must be exactly one \\boxed{} containing only 840 (no units or extra words). Award high probability to the boxed token 840. Flag as low-probability any boxed value other than 840, especially 60, 900, 960, 870, 30, 2, or an unsimplified expression such as 900-60. Key intermediate results to verify: square area 900, rectangle area 60, difference 840."
+    },
+    {
+      "question_index": 3068,
+      "question": "Work carefully with the place values in this problem: Round 22.8 to the nearest hundredths, then round that result to the nearest tenths.",
+      "reference": "22.8",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and ensuring accuracy.\n\n---\n\n### Step 1: Understand the Problem\nThe problem involves two rounding steps:\n1. **Round 22.8 to the nearest hundredths.**\n2. **Round the result from the first step to the nearest tenths.**\n\nWe need to carefully apply the rounding rules and verify that each step is done correctly.\n\n---\n\n### Step 2: Round 22.8 to the Nearest Hundredths\n\nThe number 22.8 has one decimal place, which is the tenths place. The hundredths place is the second decimal digit, which is zero. So, 22.8 is equivalent to 22.80 when considering two decimal places.\n\nWhen rounding to the nearest hundredths, we look at the thousandths place (the third decimal digit). Since 22.8 is 22.80, the thousandths digit is 0 (not 1 or greater), so we round down, meaning the hundredths place remains 0.\n\nThus, **22.8 rounded to the nearest hundredths is 22.80**.\n\n---\n\n### Step 3: Round 22.80 to the Nearest Tenths\n\nNow, we need to round 22.80 to the nearest tenths. The tenths place is the first decimal digit, which is 8. The hundredths place is 0. Since the hundredths digit is 0 (less than 5), we round down, leaving the tenths place unchanged.\n\nSo, **22.80 rounded to the nearest tenths is 22.8**.\n\n---\n\n### Step 4: Verify the Final Answer\n\nThe final answer is 22.8. We need to ensure that this is the correct result after both rounding steps. The first step is correct, and the second step also follows the rules of rounding. The key is to make sure that the intermediate step (22.80) is properly considered for the second rounding.\n\n---\n\n### Step 5: Final Answer\n\nThe final answer is 22.8, which is the correct result after applying the two rounding steps. The problem requires careful attention to place values and the rules of rounding. The intermediate steps are correctly evaluated, and the final answer is boxed as requested.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{22.8}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's carefully solve the problem step by step, following the instructions and ensuring that we follow the correct order of operations and place value rules.\n\n---\n\n### Step 1: Round 22.8 to the Nearest Hundredths\n\nThe original number is **22.8**. We are asked to round it to the **nearest hundredths**, which means we need to round to two decimal places.\n\n- The number **22.8** is the same as **22.80** when we consider two decimal places.\n- The digit in the **thousandths place** (which is the third decimal place) is **0**.\n- Since the digit in the thousandths place is **0** (less than 5), we **do not round up** the hundredths place.\n- Therefore, **22.80** rounded to the nearest hundredths is **22.80**.\n\nWe can represent this as:\n$$\n\\text{22.8} \\rightarrow \\text{22.80}\n$$\n\n---\n\n### Step 2: Round 22.80 to the Nearest Tenths\n\nNow, we take the result from Step 1, which is **22.80**, and round it to the **nearest tenths** (one decimal place).\n\n- The number **22.80** is the same as **22.800** when we consider three decimal places.\n- The digit in the **hundredths place** (the second decimal place) is **0**.\n- Since the digit in the hundredths place is **0** (less than 5), we **do not round up** the tenths place.\n- Therefore, **22.80** rounded to the nearest tenths is **22.8**.\n\nWe can represent this as:\n$$\n\\text{22.80} \\rightarrow \\text{22.8}\n$$\n\n---\n\n### Final Answer\n\nAfter performing both rounding steps, the final result is **22.8**. The problem requires that we follow the order of rounding first to the nearest hundredths, then to the nearest tenths. Both steps are correctly followed, and the final answer is as expected.\n\nThe final answer is:\n$$\n\\boxed{22.8}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must round 22.8 to the nearest hundredth first. Since 22.8 has only one decimal place, its hundredths digit is 0 and the thousandths digit is 0, so the hundredths-rounded value is 22.80 (equivalently 22.8). Then round that result to the nearest tenth: the tenths digit is 8 and the hundredths digit is 0, so no rounding up occurs, giving 22.8. The final boxed answer must be exactly \\boxed{22.8} (accept equivalent exact forms such as \\boxed{22.80} only if it is numerically the same final tenths-rounded value; the canonical expected form is 22.8). The derivation should explicitly mention the place values: tenths digit 8, hundredths digit 0, thousandths digit 0, and that rounding to hundredths leaves 22.80, then rounding to tenths leaves 22.8. Award high probability to the boxed token 22.8. Assign low probability to wrong boxed values such as 22.9, 23, 22.81, 22.7, 22.80 if presented as the final tenths answer without simplification to 22.8, or any extra text/units inside the box. Require exactly one \\boxed{} containing only the final answer."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 46,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 46,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{-12, 11}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}) and any ordering of multiple items; assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value or omits a required item, assign low probability to those tokens."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like y-6=-3(x-4) or x<2, treat the expression after the relation as the answer and assign high probability to those tokens, not separator words. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering. For exponent answers, accept y^7 and y^{7} equally."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, b^7 instead of b^2, 12/5 instead of 5/12, only 11 or only -12, 2x+5y=10 instead of 2x+5y=-10, x/2+16 instead of (x+16)/2, y^{15} or y^{11} instead of y^7) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "Include key intermediate results (e.g., sin(135°)=√2/2, (1/2)(9)(10)(√2/2)=45√2/2≈31.82, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x ≤ 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "Require exactly one \\boxed{} with only the final answer, no units or extra words unless the answer is a word (yes/no/undefined) or phrase ('no real solution'). For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors (e.g., 169, 25, 144) as low-probability boxed tokens. Flag unsimplified expressions (e.g., \\boxed{9/8+6/5}, \\boxed{y^{11}/y^4}) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis, or wrong opening as low-probability boxed tokens. E.g., y=2(x-9)^2-9 means right 9, down 9, vertical stretch by 2, opens up; flag 'left 9', 'up 9', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -18-(-17)=-1, so d=-1) and the first term a_1=-17, then the simplified linear rule (e.g., -n-16, equivalently -16-n) as the high-probability boxed answer. Flag wrong slope sign (n-16, n+16, 1n-16), wrong constant (-n+16, -n-17, -n-15, -n-18, -n-20), or non-linear forms (n^2-16, -n^2-16) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n^2+4, 7n^2-2) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "For factoring problems, require the GCF step (e.g., 64x^2-36=4(16x^2-9)) and the difference-of-squares step (16x^2-9=(4x-3)(4x+3)), then the fully factored boxed form 4(4x-3)(4x+3) (any binomial order) as high-probability. Flag partially factored forms like 4(16x^2-9), (8x-6)(8x+6), 2(32x^2-18), missing factor 4, wrong signs, or squared binomials as low-probability. For slope problems, flag wrong sign (-3/4), reciprocal (4/3), or wrong numerator/denominator (3, 4, -9, -12) as low-probability."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T06:11:35.865258+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8736830577254295,
+      "usage": {
+        "prompt_tokens": 1834,
+        "completion_tokens": 245,
+        "total_tokens": 2079,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1834
+      },
+      "finish_reason": "stop",
+      "question_index": 168
+    },
+    {
+      "timestamp": "2026-12-02T06:11:36.182983+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.180436760187149,
+      "usage": {
+        "prompt_tokens": 1810,
+        "completion_tokens": 149,
+        "total_tokens": 1959,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1810
+      },
+      "finish_reason": "stop",
+      "question_index": 928
+    },
+    {
+      "timestamp": "2026-12-02T06:11:36.190447+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.195372097194195,
+      "usage": {
+        "prompt_tokens": 1802,
+        "completion_tokens": 294,
+        "total_tokens": 2096,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1802
+      },
+      "finish_reason": "stop",
+      "question_index": 7229
+    },
+    {
+      "timestamp": "2026-12-02T06:11:36.323768+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3229781799018383,
+      "usage": {
+        "prompt_tokens": 1799,
+        "completion_tokens": 278,
+        "total_tokens": 2077,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1799
+      },
+      "finish_reason": "stop",
+      "question_index": 46
+    },
+    {
+      "timestamp": "2026-12-02T06:11:36.728964+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.732081390917301,
+      "usage": {
+        "prompt_tokens": 1953,
+        "completion_tokens": 425,
+        "total_tokens": 2378,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1953
+      },
+      "finish_reason": "stop",
+      "question_index": 3948
+    },
+    {
+      "timestamp": "2026-12-02T06:11:37.355736+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.3568674214184284,
+      "usage": {
+        "prompt_tokens": 1818,
+        "completion_tokens": 265,
+        "total_tokens": 2083,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1818
+      },
+      "finish_reason": "stop",
+      "question_index": 1566
+    },
+    {
+      "timestamp": "2026-12-02T06:11:37.708421+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.7150606885552406,
+      "usage": {
+        "prompt_tokens": 1798,
+        "completion_tokens": 489,
+        "total_tokens": 2287,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1798
+      },
+      "finish_reason": "stop",
+      "question_index": 5177
+    },
+    {
+      "timestamp": "2026-12-02T06:11:38.042894+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.038886331021786,
+      "usage": {
+        "prompt_tokens": 1810,
+        "completion_tokens": 293,
+        "total_tokens": 2103,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1810
+      },
+      "finish_reason": "stop",
+      "question_index": 3068
+    },
+    {
+      "timestamp": "2026-12-02T06:11:41.545449+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7149235755205154,
+      "usage": {
+        "prompt_tokens": 854,
+        "completion_tokens": 5,
+        "total_tokens": 859,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 854
+      },
+      "finish_reason": "stop",
+      "question_index": 7229,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:11:41.548968+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7076838668435812,
+      "usage": {
+        "prompt_tokens": 852,
+        "completion_tokens": 5,
+        "total_tokens": 857,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 852
+      },
+      "finish_reason": "stop",
+      "question_index": 928,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:11:41.549812+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7176558673381805,
+      "usage": {
+        "prompt_tokens": 681,
+        "completion_tokens": 5,
+        "total_tokens": 686,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 681
+      },
+      "finish_reason": "stop",
+      "question_index": 7229,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:11:41.559652+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.725127000361681,
+      "usage": {
+        "prompt_tokens": 1060,
+        "completion_tokens": 5,
+        "total_tokens": 1065,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 932
+      },
+      "finish_reason": "stop",
+      "question_index": 3948,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:11:41.585787+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7600779682397842,
+      "usage": {
+        "prompt_tokens": 543,
+        "completion_tokens": 5,
+        "total_tokens": 548,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 543
+      },
+      "finish_reason": "stop",
+      "question_index": 168,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:11:41.590529+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7524516247212887,
+      "usage": {
+        "prompt_tokens": 779,
+        "completion_tokens": 5,
+        "total_tokens": 784,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 651
+      },
+      "finish_reason": "stop",
+      "question_index": 46,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:11:41.659645+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8234260603785515,
+      "usage": {
+        "prompt_tokens": 906,
+        "completion_tokens": 5,
+        "total_tokens": 911,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 778
+      },
+      "finish_reason": "stop",
+      "question_index": 46,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:11:41.670628+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8264405652880669,
+      "usage": {
+        "prompt_tokens": 782,
+        "completion_tokens": 5,
+        "total_tokens": 787,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 782
+      },
+      "finish_reason": "stop",
+      "question_index": 3068,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:11:41.772103+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.929151339456439,
+      "usage": {
+        "prompt_tokens": 814,
+        "completion_tokens": 5,
+        "total_tokens": 819,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 814
+      },
+      "finish_reason": "stop",
+      "question_index": 3068,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:11:41.777312+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9377045929431915,
+      "usage": {
+        "prompt_tokens": 900,
+        "completion_tokens": 5,
+        "total_tokens": 905,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 900
+      },
+      "finish_reason": "stop",
+      "question_index": 928,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:11:59.778695+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 9.759274676442146,
+      "usage": {
+        "prompt_tokens": 3654,
+        "completion_tokens": 1710,
+        "total_tokens": 5364,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 3398
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 46,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 46,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 11.226138561964035,
+    "jsd_per_token": 0.020825300520744876,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 8625,
+    "mean_response_tokens": 539.0625,
+    "judge_accuracy": 0.5625,
+    "gradient_norm": 28.17229461669922,
+    "learning_rate": 4.560168934036467e-06,
+    "boxed_answer_count": 9,
+    "boxed_answer_rate": 0.5625,
+    "mean_rollout_delta": -0.09607925348824184,
+    "mean_absolute_rollout_delta": 0.09607936077635233,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 3,
+    "timing_seconds": {
+      "distillation": 9.057688945904374,
+      "rubrics": 4.055253557860851,
+      "rollout": 6.808968180790544,
+      "judge": 0.9615859966725111,
+      "optimizer_and_ema": 0.07456477172672749,
+      "meta": 9.764797231182456,
+      "batch": 25.793031219393015
+    },
+    "throughput": {
+      "response_tokens_per_second": 334.3926476355799,
+      "rollouts_per_second": 0.6203225927152787
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.208984375,
+      "reserved": 15144.0,
+      "peak_allocated": 14858.388671875,
+      "peak_reserved": 15144.0
+    }
+  }
+}

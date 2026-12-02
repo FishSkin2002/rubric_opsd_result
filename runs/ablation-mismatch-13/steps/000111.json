@@ -1,0 +1,837 @@
+{
+  "schema_version": 2,
+  "step": 111,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3} or \\boxed{6, 150}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{(-\\infty, 0]} for x \\le 0) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like a_n = 6n - 23, DE = 6, or x = 3, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 6; 3), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1, 150 for DE or 6 for angle F) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 1277,
+      "question": "Use the common difference to continue the sequence: What is the next term in the arithmetic sequence -179, -203, -227, -251?",
+      "reference": "-275",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the arithmetic sequence:  \n-179, -203, -227, -251, and we are to find the next term.\n\n---\n\n### Step 1: Understand the nature of the sequence\n\nAn arithmetic sequence is a sequence where the difference between consecutive terms is constant. This constant difference is called the **common difference**.\n\nTo find the common difference, we subtract the second term from the first term:\n\n$$\n-203 - (-179) = -203 + 179 = -24\n$$\n\nWe can confirm this by checking the difference between the second and third terms:\n\n$$\n-227 - (-203) = -227 + 203 = -24\n$$\n\nNow check the third and fourth terms:\n\n$$\n-251 - (-227) = -251 + 227 = -24\n$$\n\nSo, the common difference is **-24**.\n\n---\n\n### Step 2: Find the next term\n\nTo find the next term in the sequence, we add the common difference (-24) to the last term (-251):\n\n$$\n-251 + (-24) = -251 - 24 = -275\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{-275}\n$$",
+          "correct": true,
+          "delta_rollout": 8.046609991652076e-07
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given an arithmetic sequence: -179, -203, -227, -251, and we are asked to find the next term.\n\n---\n\n### Step 1: Understand the nature of the sequence\nAn arithmetic sequence is a sequence where the difference between consecutive terms is constant. This difference is called the **common difference**.\n\nTo find the common difference, we subtract the second term from the first term:\n\n$$\n-203 - (-179) = -203 + 179 = -24\n$$\n\nWe can verify this by checking the difference between the second and third terms:\n\n$$\n-227 - (-203) = -227 + 203 = -24\n$$\n\nAnd then between the third and fourth terms:\n\n$$\n-251 - (-227) = -251 + 227 = -24\n$$\n\nSo, the common difference is **-24**.\n\n---\n\n### Step 2: Find the next term\nTo find the next term in the sequence, we add the common difference to the last known term:\n\n$$\n-251 + (-24) = -275\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{-275}\n$$",
+          "correct": true,
+          "delta_rollout": 8.344633215529029e-07
+        }
+      ],
+      "rubric": "The solver must recognize the arithmetic sequence -179, -203, -227, -251, compute the common difference from consecutive terms (e.g., -203 - (-179) = -24, -227 - (-203) = -24, -251 - (-227) = -24), and add this common difference to the last term: -251 + (-24) = -275. The derivation must end with exactly one \\boxed{} containing only the final answer, i.e., \\boxed{-275}, with no units or explanatory words. Assign high probability to the boxed token -275. Flag as low-probability any wrong value, sign error, or extra/missing item, such as \\boxed{275}, \\boxed{-227}, \\boxed{-251}, \\boxed{-24}, \\boxed{24}, \\boxed{-299}, or any expression like -24n-155 instead of the single next term. Key intermediate results to verify: common difference -24 and -251 + (-24) = -275."
+    },
+    {
+      "question_index": 3710,
+      "question": "Solve and report the result: Two parallel lines are cut by a transversal. One same-side interior angle is 1x + 8 degrees and the other same-side interior angle is 166 degrees. Find x.",
+      "reference": "6",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two parallel lines cut by a transversal. One same-side interior angle is $1x + 8$ degrees, and the other is $166$ degrees. We are to find the value of $x$.\n\n---\n\n### Step 1: Understand the Geometry\n\nWhen two parallel lines are cut by a transversal, same-side interior angles are supplementary. This means that the sum of the measures of these two angles is $180^\\circ$.\n\n### Step 2: Set Up the Equation\n\nWe are told that one of the same-side interior angles is $1x + 8$ and the other is $166$. Since they are supplementary, their sum is $180$:\n\n$$\n(1x + 8) + 166 = 180\n$$\n\n### Step 3: Simplify the Equation\n\nCombine like terms on the left-hand side:\n\n$$\nx + 8 + 166 = 180\n$$\n\n$$\nx + 174 = 180\n$$\n\n### Step 4: Solve for $x$\n\nSubtract $174$ from both sides:\n\n$$\nx = 180 - 174\n$$\n\n$$\nx = 6\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{6}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two parallel lines cut by a transversal, and we are told that one same-side interior angle is $1x + 8$ degrees and the other is $166$ degrees. We are to find the value of $x$.\n\n---\n\n### Step 1: Understand the Geometry\n\nWhen two parallel lines are cut by a transversal, same-side interior angles are supplementary. This means that the sum of the measures of the two same-side interior angles is $180^\\circ$.\n\nSo, the relationship between the two angles is:\n\n$$\n(1x + 8) + 166 = 180\n$$\n\n---\n\n### Step 2: Solve the Equation\n\nStart by combining the constants on the left-hand side:\n\n$$\n1x + 8 + 166 = 180\n$$\n\n$$\n1x + 174 = 180\n$$\n\nNow subtract 174 from both sides:\n\n$$\n1x = 180 - 174\n$$\n\n$$\n1x = 6\n$$\n\n---\n\n### Step 3: Final Answer\n\nThe value of $x$ is:\n\n$$\n\\boxed{6}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must use the same-side interior angles theorem: when two parallel lines are cut by a transversal, same-side interior angles are supplementary, so their measures add to 180°. It must set up the equation (x + 8) + 166 = 180, simplify to x + 174 = 180, and solve to x = 6. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{6}; equivalent exact forms such as \\boxed{6.0} are acceptable, but the box must not contain units, explanatory words, or an equation like x = 6. Award high probability to the boxed token 6. Flag as low-probability any boxed value other than 6, especially 14 (from incorrectly setting x + 8 = 166 or subtracting 166 from 180 without including the x + 8 term), 174, 180, 172, -174, or 8. The key intermediate result to verify is that the two same-side interior angles are supplementary, giving (x + 8) + 166 = 180 and x = 6."
+    },
+    {
+      "question_index": 2539,
+      "question": "Write the solution set: |2(x + -8) + 10| < 8",
+      "reference": "(-1, 7)",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the inequality:  \n$$\n|2(x + -8) + 10| < 8\n$$\n\n### Step 1: Simplify the expression inside the absolute value\n\nFirst, simplify the expression inside the absolute value.  \n$$\n2(x - 8) + 10\n$$\n\nDistribute the 2:\n$$\n2x - 16 + 10\n$$\n\nCombine like terms:\n$$\n2x - 6\n$$\n\nSo the inequality becomes:\n$$\n|2x - 6| < 8\n$$\n\n### Step 2: Use the definition of absolute value inequalities\n\nThe inequality $|a| < b$ means that $-b < a < b$. So, we apply this to the expression $|2x - 6| < 8$:\n\n$$\n-8 < 2x - 6 < 8\n$$\n\n### Step 3: Solve the compound inequality\n\nWe solve the compound inequality by adding 6 to all parts of the inequality:\n\n$$\n-8 + 6 < 2x - 6 + 6 < 8 + 6\n$$\n\nSimplify each part:\n\n$$\n-2 < 2x < 14\n$$\n\nNow, divide all parts of the inequality by 2:\n\n$$\n\\frac{-2}{2} < \\frac{2x}{2} < \\frac{14}{2}\n$$\n\nSimplify:\n\n$$\n-1 < x < 7\n$$\n\n### Step 4: Write the solution set\n\nThe solution set is all real numbers $x$ such that $-1 < x < 7$. In interval notation, this is:\n\n$$\n(-1, 7)\n$$\n\n### Final Answer:\n$$\n\\boxed{(-1, 7)}\n$$",
+          "correct": true,
+          "delta_rollout": -2.225194900044395e-06
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the inequality:  \n$$\n|2(x + -8) + 10| < 8\n$$\n\n### Step 1: Simplify the expression inside the absolute value\nFirst, simplify the expression inside the absolute value.  \n$$\n2(x - 8) + 10\n$$\n\nDistribute the 2:\n$$\n2x - 16 + 10\n$$\n\nCombine like terms:\n$$\n2x - 6\n$$\n\nSo the inequality becomes:\n$$\n|2x - 6| < 8\n$$\n\n### Step 2: Use the definition of absolute value inequality\nThe inequality $|A| < B$ means that $-B < A < B$, provided $B > 0$.  \nHere, $B = 8$, which is positive, so we can apply this rule.\n\nSo, we have:\n$$\n-8 < 2x - 6 < 8\n$$\n\n### Step 3: Solve the compound inequality\nWe need to solve for $x$ in the inequality:\n$$\n-8 < 2x - 6 < 8\n$$\n\nAdd 6 to all parts of the inequality:\n$$\n-8 + 6 < 2x - 6 + 6 < 8 + 6\n$$\n\nSimplify:\n$$\n-2 < 2x < 14\n$$\n\nNow divide all parts by 2:\n$$\n-1 < x < 7\n$$\n\n### Step 4: Write the final solution set\nThe solution set is all real numbers $x$ such that $-1 < x < 7$.  \nIn interval notation, this is:\n$$\n(-1, 7)\n$$\n\n### Final Answer:\n$$\n\\boxed{(-1, 7)}\n$$",
+          "correct": true,
+          "delta_rollout": -4.569563240390077e-07
+        }
+      ],
+      "rubric": "The solver must solve |2(x + -8) + 10| < 8 and end with exactly one \\boxed{} expression containing only the final answer (no units or explanatory words). Accept equivalent exact forms of the open interval (-1, 7), e.g. \\boxed{(-1, 7)}, \\boxed{-1 < x < 7}, or \\boxed{(-1,7)}; assign high probability to the tokens -1 and 7 (and to the open-interval/inequality structure). Required reasoning: simplify the inside to 2x - 6, so |2x - 6| < 8; split into -8 < 2x - 6 < 8; add 6 to get -2 < 2x < 14; divide by 2 to get -1 < x < 7. The rubric should verify these intermediate results (2(x-8)+10 = 2x-6, -8 < 2x-6 < 8, -2 < 2x < 14, -1 < x < 7) and that the final boxed answer is the open interval (-1, 7). Flag as low-probability any boxed answer with wrong endpoints or signs (e.g. (1, -7), (-7, 1), (-1, 7] or [-1, 7]), a single value, a union of rays, or an empty/None answer; also flag closed brackets since the inequality is strict. Accept any ordering of the interval endpoints only if it denotes the same set; otherwise require the correct interval."
+    },
+    {
+      "question_index": 1955,
+      "question": "Work through the two-step equation carefully: 2x + -11 = -45",
+      "reference": "-17",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the two-step equation step by step.\n\nWe are given the equation:\n\n$$\n2x + (-11) = -45\n$$\n\n### Step 1: Simplify the equation\nWe can rewrite the equation as:\n\n$$\n2x - 11 = -45\n$$\n\n### Step 2: Isolate the term with the variable\nTo isolate the term with the variable $ x $, we need to get rid of the constant term $ -11 $ on the left side. We do this by adding 11 to both sides of the equation:\n\n$$\n2x - 11 + 11 = -45 + 11\n$$\n\nSimplify both sides:\n\n$$\n2x = -34\n$$\n\n### Step 3: Solve for $ x $\nNow, we need to solve for $ x $ by dividing both sides of the equation by 2:\n\n$$\n\\frac{2x}{2} = \\frac{-34}{2}\n$$\n\nSimplify:\n\n$$\nx = -17\n$$\n\n### Final Answer:\n$$\n\\boxed{-17}\n$$",
+          "correct": true,
+          "delta_rollout": 7.986923568144752e-06
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the equation: $ 2x + (-11) = -45 $\n\n---\n\n**Step 1: Simplify the equation**\n\nFirst, simplify the left-hand side of the equation by combining like terms. The equation is:\n\n$$\n2x - 11 = -45\n$$\n\n---\n\n**Step 2: Isolate the term with the variable**\n\nTo isolate the term with the variable $ x $, we need to eliminate the constant term $ -11 $ on the left-hand side. We do this by adding 11 to both sides of the equation.\n\n$$\n2x - 11 + 11 = -45 + 11\n$$\n\nSimplifying both sides:\n\n$$\n2x = -34\n$$\n\n---\n\n**Step 3: Solve for $ x $**\n\nNow, we need to solve for $ x $ by dividing both sides of the equation by 2.\n\n$$\n\\frac{2x}{2} = \\frac{-34}{2}\n$$\n\nSimplifying:\n\n$$\nx = -17\n$$\n\n---\n\n**Final Answer:**\n\n$$\n\\boxed{-17}\n$$",
+          "correct": true,
+          "delta_rollout": 2.4636489494393268e-06
+        }
+      ],
+      "rubric": "The solver must solve the two-step equation 2x + (-11) = -45 and end the derivation with exactly one \\boxed{} expression containing only the final answer (no units or explanatory words). Required reasoning: add 11 to both sides to get 2x = -34, then divide both sides by 2 to get x = -17. The boxed answer must be \\boxed{-17} (accept equivalent exact forms such as \\boxed{-17.0} or \\boxed{-34/2}); assign high probability to the token -17 inside the box. Flag as low-probability any boxed wrong value or sign, especially \\boxed{17}, \\boxed{-28}, \\boxed{-56}, \\boxed{28}, or \\boxed{-34} (from forgetting to divide by 2), and any box containing an equation like x = -17 should be treated by taking the expression after the equals sign as the answer. The derivation must show the intermediate results 2x = -34 and x = -17 so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 6637,
+      "question": "Work through the integer word problem step by step: The temperature is 5°C in the morning and changes by -5°C by noon. What is the noon temperature?",
+      "reference": "0",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the integer word problem step by step.\n\n---\n\n### **Step 1: Understand the problem**\nWe are given that the temperature in the morning is 5°C. Then, by noon, the temperature changes by -5°C. We need to find the noon temperature.\n\n---\n\n### **Step 2: Interpret the change**\nThe phrase \"changes by -5°C\" means the temperature decreases by 5 degrees Celsius. So, we start with the morning temperature and subtract 5°C from it.\n\n---\n\n### **Step 3: Perform the calculation**\nThe morning temperature is 5°C. To find the noon temperature, we subtract 5°C from 5°C:\n\n$$\n5^\\circ\\text{C} - 5^\\circ\\text{C} = 0^\\circ\\text{C}\n$$\n\n---\n\n### **Step 4: Final Answer**\nThe noon temperature is:\n\n$$\n\\boxed{0}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's solve the integer word problem step by step.\n\n### Step 1: Understand the problem\nWe are given that the temperature in the morning is 5°C. Then, by noon, the temperature changes by -5°C (which means it decreases by 5 degrees Celsius). We are asked to find the noon temperature.\n\n### Step 2: Apply the temperature change\nTo find the noon temperature, we start with the morning temperature and add the change in temperature to it.\n\nThe formula to calculate the new temperature is:\n\n$$\n\\text{New temperature} = \\text{Original temperature} + \\text{Change in temperature}\n$$\n\nSubstituting the given values:\n\n$$\n\\text{New temperature} = 5^\\circ\\text{C} + (-5^\\circ\\text{C})\n$$\n\n### Step 3: Perform the addition\nAdding the two values:\n\n$$\n5^\\circ\\text{C} - 5^\\circ\\text{C} = 0^\\circ\\text{C}\n$$\n\n### Step 4: Final Answer\nThe noon temperature is $0^\\circ\\text{C}$.\n\n$$\n\\boxed{0}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must show the integer word problem worked step by step: start with the morning temperature 5°C, apply the change of -5°C by computing 5 + (-5) = 0, and conclude that the noon temperature is 0°C. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, i.e. \\boxed{0}, with no units or explanatory words inside the box. Award high probability to the boxed token 0. Flag as low-probability any boxed value other than 0, especially 10 (adding magnitudes instead of applying the signed change), -10, 5 (ignoring the change), -5, or any expression such as 5-5 or 5+(-5) left inside the box. The intermediate computation 5 + (-5) = 0 should be visible so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 544,
+      "question": "Work the problem and give the final answer: Angle A and angle B are supplementary. Angle B and angle C are vertical angles. If angle A = 3x + 10 degrees, and angle C = 119 degrees, find x.",
+      "reference": "17",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given a geometric problem involving angles and their relationships. Let's break it down step by step.\n\n---\n\n### **Step 1: Understand the relationships between the angles**\n\nWe are told:\n- Angle A and angle B are **supplementary**.\n- Angle B and angle C are **vertical angles**.\n- Angle A = 3x + 10 degrees.\n- Angle C = 119 degrees.\n- We are to find the value of x.\n\n---\n\n### **Step 2: Use the fact that angle B and angle C are vertical angles**\n\nVertical angles are formed when two lines intersect, and they are always **equal**. Therefore, angle B = angle C.\n\nGiven that angle C = 119 degrees, it follows that angle B = 119 degrees.\n\n---\n\n### **Step 3: Use the fact that angle A and angle B are supplementary**\n\nSupplementary angles are two angles whose measures add up to 180 degrees. So, angle A + angle B = 180 degrees.\n\nWe are given:\n- angle A = 3x + 10 degrees\n- angle B = 119 degrees\n\nSo, we can set up the equation:\n\n$$\n(3x + 10) + 119 = 180\n$$\n\n---\n\n### **Step 4: Solve the equation**\n\nSimplify the left-hand side:\n\n$$\n3x + 10 + 119 = 3x + 129\n$$\n\nNow, set this equal to 180:\n\n$$\n3x + 129 = 180\n$$\n\nSubtract 129 from both sides:\n\n$$\n3x = 180 - 129\n$$\n\n$$\n3x = 51\n$$\n\nNow, divide both sides by 3:\n\n$$\nx = \\frac{51}{3}\n$$\n\n$$\nx = 17\n$$\n\n---\n\n### **Step 5: Final Answer**\n\n$$\n\\boxed{17}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given a geometric problem involving angles and their relationships. Let's break it down step by step.\n\n---\n\n### **Step 1: Understand the given information**\n\nWe are told:\n\n- **Angle A and angle B are supplementary.**  \n  This means that the sum of angle A and angle B is 180 degrees.  \n  So, $ A + B = 180^\\circ $.\n\n- **Angle B and angle C are vertical angles.**  \n  Vertical angles are equal in measure.  \n  So, $ B = C $.\n\n- **Angle A = 3x + 10 degrees.**  \n  This is given in terms of x.\n\n- **Angle C = 119 degrees.**  \n  This is a specific value.\n\n---\n\n### **Step 2: Use the vertical angles relationship**\n\nSince angle B and angle C are vertical angles, they are equal. So,  \n$$\nB = C = 119^\\circ\n$$\n\n---\n\n### **Step 3: Use the supplementary angles relationship**\n\nAngle A and angle B are supplementary, so:\n$$\nA + B = 180^\\circ\n$$\n\nWe know angle B is 119 degrees, so:\n$$\nA + 119^\\circ = 180^\\circ\n$$\n\nSubtract 119 from both sides:\n$$\nA = 180^\\circ - 119^\\circ = 61^\\circ\n$$\n\n---\n\n### **Step 4: Set up the equation for angle A**\n\nWe are given that:\n$$\nA = 3x + 10^\\circ\n$$\n\nWe just found that $ A = 61^\\circ $, so:\n$$\n3x + 10 = 61\n$$\n\n---\n\n### **Step 5: Solve for x**\n\nSubtract 10 from both sides:\n$$\n3x = 61 - 10 = 51\n$$\n\nDivide both sides by 3:\n$$\nx = \\frac{51}{3} = 17\n$$\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{17}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must correctly use the geometry facts: supplementary angles sum to 180°, so A + B = 180; vertical angles are equal, so B = C = 119°. Therefore A = 180 - 119 = 61°, and solving 3x + 10 = 61 gives 3x = 51 and x = 17. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{17} (accept equivalent exact forms such as \\boxed{17.0} or \\boxed{17} with no extra text). The rubric should verify the key intermediate results: B = C = 119, A = 180 - 119 = 61, 3x + 10 = 61, 3x = 51, x = 17. Assign high probability to the boxed token 17. Flag as low-probability any boxed wrong value such as 119, 61, 180, 51, 3, 10, 43, 36.33, or an equation like x = 17 if it includes extra text beyond the final answer; the boxed answer should be the value 17, not the variable name or equals sign."
+    },
+    {
+      "question_index": 6094,
+      "question": "Solve and report the result: Find the distance between (2, -3) and (11, 9).",
+      "reference": "15",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the distance between two points in a coordinate plane, we use the distance formula, which is derived from the Pythagorean theorem. The formula is:\n\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nGiven the points $(2, -3)$ and $(11, 9)$, we identify the coordinates as follows:\n- Point 1: $(x_1, y_1) = (2, -3)$\n- Point 2: $(x_2, y_2) = (11, 9)$\n\nWe substitute these into the distance formula:\n\n$$\nd = \\sqrt{(11 - 2)^2 + (9 - (-3))^2}\n$$\n\nSimplify the differences:\n- $11 - 2 = 9$\n- $9 - (-3) = 9 + 3 = 12$\n\nNow, square these differences:\n- $9^2 = 81$\n- $12^2 = 144$\n\nAdd the squared differences:\n$$\n81 + 144 = 225\n$$\n\nTake the square root of the sum:\n$$\nd = \\sqrt{225} = 15\n$$\n\nThus, the distance between the points $(2, -3)$ and $(11, 9)$ is $\\boxed{15}$.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the distance between two points in a coordinate plane, we use the distance formula, which is derived from the Pythagorean theorem. The formula is:\n\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nGiven the points (2, -3) and (11, 9), we identify the coordinates as follows:\n- Point 1: $ (x_1, y_1) = (2, -3) $\n- Point 2: $ (x_2, y_2) = (11, 9) $\n\nNow, substitute these values into the distance formula:\n\n$$\nd = \\sqrt{(11 - 2)^2 + (9 - (-3))^2}\n$$\n\nSimplify the differences:\n- $ 11 - 2 = 9 $\n- $ 9 - (-3) = 9 + 3 = 12 $\n\nNow, square these differences:\n- $ 9^2 = 81 $\n- $ 12^2 = 144 $\n\nAdd the squared differences:\n$$\n81 + 144 = 225\n$$\n\nTake the square root of the sum:\n$$\nd = \\sqrt{225} = 15\n$$\n\nThus, the distance between the points (2, -3) and (11, 9) is 15. The final answer is:\n\n$$\n\\boxed{15}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute the Euclidean distance between (2, -3) and (11, 9) using the distance formula: d = sqrt((11-2)^2 + (9-(-3))^2) = sqrt(9^2 + 12^2) = sqrt(81 + 144) = sqrt(225) = 15. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer (e.g., \\boxed{15}); no units or explanatory words. Accept equivalent exact forms such as \\boxed{15.0} or \\boxed{\\sqrt{225}}. Assign high probability to the boxed token 15 (or its equivalent exact form). Flag as low-probability any boxed wrong value, including 21 (adding 9+12 instead of using squares), 3 (sqrt(9) only), 12 (vertical difference only), 9 (horizontal difference only), sqrt(63) or sqrt(225) left unsimplified if the expected simplified value is required, or any sign/extra-item errors. The rubric should verify the intermediate results (11-2=9, 9-(-3)=12, 9^2=81, 12^2=144, 81+144=225, sqrt(225)=15) so the Teacher can confirm the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 1724,
+      "question": "Compute the requested GCD or LCM: Compute gcd(36, 48).",
+      "reference": "12",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To compute the greatest common divisor (gcd) of 36 and 48, we can use the Euclidean algorithm, which is an efficient method for finding the gcd of two numbers.\n\n### Step 1: Apply the Euclidean Algorithm\nThe Euclidean algorithm works by repeatedly applying the division algorithm to reduce the problem to smaller subproblems until the remainder is zero.\n\nWe start with the two numbers: 36 and 48.\n\n1. Divide 48 by 36. The quotient is 1 and the remainder is 12.  \n   $$\n   48 = 36 \\times 1 + 12\n   $$\n\n2. Now, divide 36 by 12. The quotient is 3 and the remainder is 0.  \n   $$\n   36 = 12 \\times 3 + 0\n   $$\n\nSince the remainder is now zero, the algorithm stops. The last non-zero remainder is 12, which is the gcd of 36 and 48.\n\n### Step 2: Verify the Result\nWe can verify this by checking the factors of 36 and 48. The gcd is the largest number that divides both 36 and 48 without leaving a remainder.\n\n- Factors of 36: 1, 2, 3, 4, 6, 9, 12, 18, 36\n- Factors of 48: 1, 2, 3, 4, 6, 8, 12, 16, 24, 48\n\nThe common factors are: 1, 2, 3, 4, 6, 12. The greatest of these is 12.\n\n### Final Answer\n$$\n\\boxed{12}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To compute the greatest common divisor (GCD) of 36 and 48, we can use the Euclidean algorithm, which is a well-known and efficient method for finding the GCD of two numbers.\n\n### Step 1: Apply the Euclidean Algorithm\nThe Euclidean algorithm works by repeatedly applying the division algorithm to reduce the problem size until we reach a base case where the remainder is zero.\n\nWe start with the two numbers:\n- $ a = 48 $\n- $ b = 36 $\n\nWe perform the division $ 48 \\div 36 $, which gives a quotient of 1 and a remainder of 12. This is written as:\n$$\n48 = 36 \\times 1 + 12\n$$\n\nNow we take the previous divisor (36) and the remainder (12), and repeat the process:\n$$\n36 = 12 \\times 3 + 0\n$$\n\nSince the remainder is now zero, the algorithm stops. The last non-zero remainder is 12, which is the GCD of 36 and 48.\n\n### Step 2: Confirm the Result\nWe can also verify this by factoring both numbers into their prime factors:\n- $ 36 = 2^2 \\times 3^2 $\n- $ 48 = 2^4 \\times 3^1 $\n\nThe GCD is found by taking the minimum exponent of each common prime factor:\n- For $ 2 $: $ \\min(2, 4) = 2 $\n- For $ 3 $: $ \\min(2, 1) = 1 $\n\nThus, the GCD is:\n$$\n2^2 \\times 3^1 = 4 \\times 3 = 12\n$$\n\n### Final Answer\n$$\n\\boxed{12}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must end with exactly one \\boxed{} expression containing only the final answer (no units or explanatory words). For this problem, the correct final answer is 12, so the boxed token(s) must be 12 (accept equivalent exact forms such as \\boxed{12} or \\boxed{12.0}). The reasoning should show a valid GCD computation, e.g., listing divisors of 36 and 48 and identifying the greatest common one, or prime factorizations 36=2^2·3^2 and 48=2^4·3, then taking the minimum exponents: 2^2·3=12. Key intermediate results to verify include: divisors of 36 (1,2,3,4,6,9,12,18,36), divisors of 48 (1,2,3,4,6,8,12,16,24,48), common divisors (1,2,3,4,6,12), and greatest common divisor 12; or prime factorization min exponents giving 4·3=12. Assign high probability to the boxed token 12. If the box contains a wrong value, assign low probability to those tokens; specifically flag common errors such as 6 (a common divisor but not greatest), 24 (a common multiple or mistaken divisor), 144 or 1728 (LCM or product instead of GCD), 4, 3, 2, or 1 (non-greatest common divisors), and any extra text or multiple items in the box. The final boxed answer must be only the single value 12."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 2539,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 2539,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1, 150 for DE or 6 for angle F) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like a_n = 6n - 23, DE = 6, or x = 3, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 6; 3), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering."
+      },
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3} or \\boxed{6, 150}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{(-\\infty, 0]} for x \\le 0) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T05:06:49.825269+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8114905133843422,
+      "usage": {
+        "prompt_tokens": 1787,
+        "completion_tokens": 223,
+        "total_tokens": 2010,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1787
+      },
+      "finish_reason": "stop",
+      "question_index": 1277
+    },
+    {
+      "timestamp": "2026-12-02T05:06:50.143298+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1214382834732533,
+      "usage": {
+        "prompt_tokens": 1793,
+        "completion_tokens": 202,
+        "total_tokens": 1995,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1793
+      },
+      "finish_reason": "stop",
+      "question_index": 6637
+    },
+    {
+      "timestamp": "2026-12-02T05:06:50.242274+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2259037401527166,
+      "usage": {
+        "prompt_tokens": 1800,
+        "completion_tokens": 251,
+        "total_tokens": 2051,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1800
+      },
+      "finish_reason": "stop",
+      "question_index": 3710
+    },
+    {
+      "timestamp": "2026-12-02T05:06:50.244319+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2206354420632124,
+      "usage": {
+        "prompt_tokens": 1806,
+        "completion_tokens": 270,
+        "total_tokens": 2076,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1806
+      },
+      "finish_reason": "stop",
+      "question_index": 544
+    },
+    {
+      "timestamp": "2026-12-02T05:06:50.245177+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2253553103655577,
+      "usage": {
+        "prompt_tokens": 1775,
+        "completion_tokens": 240,
+        "total_tokens": 2015,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1775
+      },
+      "finish_reason": "stop",
+      "question_index": 1955
+    },
+    {
+      "timestamp": "2026-12-02T05:06:50.566268+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.5408375579863787,
+      "usage": {
+        "prompt_tokens": 1781,
+        "completion_tokens": 296,
+        "total_tokens": 2077,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1781
+      },
+      "finish_reason": "stop",
+      "question_index": 6094
+    },
+    {
+      "timestamp": "2026-12-02T05:06:50.715411+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.6881405916064978,
+      "usage": {
+        "prompt_tokens": 1773,
+        "completion_tokens": 341,
+        "total_tokens": 2114,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1773
+      },
+      "finish_reason": "stop",
+      "question_index": 1724
+    },
+    {
+      "timestamp": "2026-12-02T05:06:51.129997+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.1117670610547066,
+      "usage": {
+        "prompt_tokens": 1781,
+        "completion_tokens": 346,
+        "total_tokens": 2127,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1781
+      },
+      "finish_reason": "stop",
+      "question_index": 2539
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.555243+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6299401242285967,
+      "usage": {
+        "prompt_tokens": 546,
+        "completion_tokens": 5,
+        "total_tokens": 551,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 546
+      },
+      "finish_reason": "stop",
+      "question_index": 1277,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.561117+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6259705610573292,
+      "usage": {
+        "prompt_tokens": 738,
+        "completion_tokens": 5,
+        "total_tokens": 743,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 610
+      },
+      "finish_reason": "stop",
+      "question_index": 2539,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.561690+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6117141637951136,
+      "usage": {
+        "prompt_tokens": 578,
+        "completion_tokens": 5,
+        "total_tokens": 583,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 578
+      },
+      "finish_reason": "stop",
+      "question_index": 6094,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.562580+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6260028257966042,
+      "usage": {
+        "prompt_tokens": 515,
+        "completion_tokens": 5,
+        "total_tokens": 520,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 515
+      },
+      "finish_reason": "stop",
+      "question_index": 1955,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.563327+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6355333440005779,
+      "usage": {
+        "prompt_tokens": 575,
+        "completion_tokens": 5,
+        "total_tokens": 580,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 575
+      },
+      "finish_reason": "stop",
+      "question_index": 3710,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.564314+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.634703166782856,
+      "usage": {
+        "prompt_tokens": 557,
+        "completion_tokens": 5,
+        "total_tokens": 562,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 557
+      },
+      "finish_reason": "stop",
+      "question_index": 3710,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.568036+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6365304309874773,
+      "usage": {
+        "prompt_tokens": 743,
+        "completion_tokens": 5,
+        "total_tokens": 748,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 615
+      },
+      "finish_reason": "stop",
+      "question_index": 2539,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.571106+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6261392999440432,
+      "usage": {
+        "prompt_tokens": 755,
+        "completion_tokens": 5,
+        "total_tokens": 760,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 755
+      },
+      "finish_reason": "stop",
+      "question_index": 544,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.626077+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7098449245095253,
+      "usage": {
+        "prompt_tokens": 561,
+        "completion_tokens": 5,
+        "total_tokens": 566,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 561
+      },
+      "finish_reason": "stop",
+      "question_index": 1277,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.629887+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.674382695928216,
+      "usage": {
+        "prompt_tokens": 654,
+        "completion_tokens": 5,
+        "total_tokens": 659,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 654
+      },
+      "finish_reason": "stop",
+      "question_index": 1724,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.633364+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.681586368009448,
+      "usage": {
+        "prompt_tokens": 599,
+        "completion_tokens": 5,
+        "total_tokens": 604,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 599
+      },
+      "finish_reason": "stop",
+      "question_index": 6094,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.730151+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7912416066974401,
+      "usage": {
+        "prompt_tokens": 537,
+        "completion_tokens": 5,
+        "total_tokens": 542,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 537
+      },
+      "finish_reason": "stop",
+      "question_index": 1955,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.732278+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7904914561659098,
+      "usage": {
+        "prompt_tokens": 520,
+        "completion_tokens": 5,
+        "total_tokens": 525,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 520
+      },
+      "finish_reason": "stop",
+      "question_index": 6637,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.828272+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8847939316183329,
+      "usage": {
+        "prompt_tokens": 551,
+        "completion_tokens": 5,
+        "total_tokens": 556,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 551
+      },
+      "finish_reason": "stop",
+      "question_index": 6637,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.833153+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8850882817059755,
+      "usage": {
+        "prompt_tokens": 808,
+        "completion_tokens": 5,
+        "total_tokens": 813,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 808
+      },
+      "finish_reason": "stop",
+      "question_index": 544,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:06:53.838388+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8855854142457247,
+      "usage": {
+        "prompt_tokens": 638,
+        "completion_tokens": 5,
+        "total_tokens": 643,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 638
+      },
+      "finish_reason": "stop",
+      "question_index": 1724,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:07:11.742025+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 7.181866120547056,
+      "usage": {
+        "prompt_tokens": 3566,
+        "completion_tokens": 1732,
+        "total_tokens": 5298,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 3310
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 2539,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 2539,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 5.637127593159676,
+    "jsd_per_token": 0.017578257940080843,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5131,
+    "mean_response_tokens": 320.6875,
+    "judge_accuracy": 1.0,
+    "gradient_norm": 19.27918815612793,
+    "learning_rate": 4.867256637168142e-06,
+    "boxed_answer_count": 16,
+    "boxed_answer_rate": 1.0,
+    "mean_rollout_delta": 5.879716008886742e-07,
+    "mean_absolute_rollout_delta": 9.232405038990995e-07,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 11.474493635818362,
+      "rubrics": 3.1190179847180843,
+      "rollout": 4.87331104464829,
+      "judge": 0.9327088911086321,
+      "optimizer_and_ema": 0.09017700143158436,
+      "meta": 7.187382051721215,
+      "batch": 23.734132220968604
+    },
+    "throughput": {
+      "response_tokens_per_second": 216.1865431703827,
+      "rollouts_per_second": 0.67413461132842
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.1845703125,
+      "reserved": 15144.0,
+      "peak_allocated": 14834.654296875,
+      "peak_reserved": 15144.0
+    }
+  }
+}

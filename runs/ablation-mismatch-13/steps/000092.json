@@ -1,0 +1,744 @@
+{
+  "schema_version": 2,
+  "step": 92,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{22.5} or \\boxed{45/2} for \\frac{45}{2}, \\boxed{\\frac{22\\sqrt{65}}{65}} for \\frac{22}{\\sqrt{65}}) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value and form with no extra text. If the box contains an equation like a_n = 6n - 23, x = 3, or x \\geq -5, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 3; -5 with the ≥ direction), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots (e.g., -6 ± 3i√3), assign low probability to those complex tokens. When the box says 'None' but divisors exist (e.g., 3, 9), assign low probability to 'None'.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; 2x+4=12 and 2x+4=-12 giving 4 and -8) or the simplified inside (|2x-21|>4) and boundary values (17/2, 25/2). For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, or dropping one ray as low-probability boxed tokens. Accept 8.5/12.5 or 17/2/25/2 and any interval ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 411,
+      "question": "Determine the domain or range: Find the domain of f(x) = ln(x - 5).",
+      "reference": "(5, ∞)",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To determine the **domain** of the function $ f(x) = \\ln(x - 5) $, we need to recall the **domain of the natural logarithm function**.\n\n---\n\n### Step 1: Understand the logarithmic function\n\nThe natural logarithm function $ \\ln(x) $ is **defined only for positive real numbers**. That is:\n\n$$\n\\ln(x) \\text{ is defined when } x > 0\n$$\n\n---\n\n### Step 2: Apply the function to $ x - 5 $\n\nWe are given the function:\n\n$$\nf(x) = \\ln(x - 5)\n$$\n\nThis is a logarithmic function with the argument $ x - 5 $. For the logarithm to be defined, the argument must be **positive**:\n\n$$\nx - 5 > 0\n$$\n\n---\n\n### Step 3: Solve the inequality\n\n$$\nx - 5 > 0 \\Rightarrow x > 5\n$$\n\n---\n\n### Step 4: Conclude the domain\n\nThe domain of $ f(x) = \\ln(x - 5) $ is all real numbers $ x $ such that $ x > 5 $. In interval notation, this is:\n\n$$\n(5, \\infty)\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{(5, \\infty)}\n$$",
+          "correct": true,
+          "delta_rollout": 1.2431755749275908e-06
+        },
+        {
+          "rollout_index": 1,
+          "text": "To determine the **domain** of the function $ f(x) = \\ln(x - 5) $, we need to understand where the function is defined.\n\n---\n\n### Step 1: Understand the logarithmic function\n\nThe natural logarithm function $ \\ln(x) $ is only defined for **positive real numbers**. That is, the expression inside the logarithm must be greater than zero.\n\nSo, for $ \\ln(x - 5) $ to be defined, the argument of the logarithm, which is $ x - 5 $, must be greater than zero.\n\n---\n\n### Step 2: Set up the inequality\n\nWe need:\n\n$$\nx - 5 > 0\n$$\n\nSolving this inequality:\n\n$$\nx > 5\n$$\n\n---\n\n### Step 3: Interpret the result\n\nThe domain of the function $ f(x) = \\ln(x - 5) $ is all real numbers $ x $ such that $ x > 5 $. In interval notation, this is:\n\n$$\n(5, \\infty)\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{(5, \\infty)}\n$$",
+          "correct": true,
+          "delta_rollout": 1.0217894928895736e-06
+        }
+      ],
+      "rubric": "The solver must find the domain of f(x) = ln(x - 5). Required reasoning: the argument of the natural logarithm must be strictly positive, so set x - 5 > 0, giving x > 5. The domain in interval notation is (5, ∞). The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{(5, \\infty)}. Accept equivalent exact forms such as \\boxed{x > 5}, \\boxed{(5,\\infty)}, or \\boxed{x \\geq 5} only if the inequality direction is correct (strict > is expected; a non-strict ≥ is a minor deviation but the key value 5 and the direction toward +∞ must be present). Assign high probability to the tokens 5 and ∞ (or the inequality x > 5). Flag as low-probability any boxed answer that uses the wrong boundary value (e.g., -5, 0, 5 with wrong direction), reverses the interval (e.g., (-∞, 5)), includes 5 with a bracket [5, ∞) as if the log were defined at 0, gives all real numbers, gives an empty set, or gives a finite interval such as (0, 5). Also flag answers that omit the interval/inequality entirely or contain explanatory words beyond the final answer."
+    },
+    {
+      "question_index": 760,
+      "question": "Find the volume of the rectangular prism: Prism A has dimensions 3 by 10 by 4. Prism B has dimensions 4 by 11 by 4. What is the positive difference between their volumes?",
+      "reference": "56",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the volume of a rectangular prism, we use the formula:\n\n$$\n\\text{Volume} = \\text{length} \\times \\text{width} \\times \\text{height}\n$$\n\n---\n\n### Step 1: Find the volume of Prism A\n\nPrism A has dimensions:\n- Length = 3\n- Width = 10\n- Height = 4\n\n$$\n\\text{Volume of A} = 3 \\times 10 \\times 4 = 120\n$$\n\n---\n\n### Step 2: Find the volume of Prism B\n\nPrism B has dimensions:\n- Length = 4\n- Width = 11\n- Height = 4\n\n$$\n\\text{Volume of B} = 4 \\times 11 \\times 4 = 176\n$$\n\n---\n\n### Step 3: Find the positive difference between the volumes\n\n$$\n\\text{Difference} = |120 - 176| = 56\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{56}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the **positive difference** between the volumes of two rectangular prisms, we need to:\n\n1. Calculate the volume of each prism.\n2. Find the **positive difference** between the two volumes.\n\n---\n\n### Step 1: Calculate the volume of Prism A\n\nPrism A has dimensions:  \n- Length = 3  \n- Width = 10  \n- Height = 4  \n\nThe formula for the volume of a rectangular prism is:\n\n$$\n\\text{Volume} = \\text{length} \\times \\text{width} \\times \\text{height}\n$$\n\n$$\n\\text{Volume of A} = 3 \\times 10 \\times 4 = 120\n$$\n\n---\n\n### Step 2: Calculate the volume of Prism B\n\nPrism B has dimensions:  \n- Length = 4  \n- Width = 11  \n- Height = 4  \n\n$$\n\\text{Volume of B} = 4 \\times 11 \\times 4 = 176\n$$\n\n---\n\n### Step 3: Find the positive difference between the volumes\n\n$$\n\\text{Positive Difference} = |120 - 176| = 56\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{56}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute each prism's volume correctly: Prism A = 3·10·4 = 120 and Prism B = 4·11·4 = 176. It must then take the positive difference |176 − 120| = 56 (or equivalently 176 − 120 = 56). The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{56}, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{56.0}. Assign high probability to the boxed token 56. Flag as low-probability any boxed value arising from errors such as using 3·10·4 = 120 only, 4·11·4 = 176 only, adding the volumes (296), subtracting in the wrong order with a negative result (−56), or arithmetic slips like 44·4 = 176 miscomputed (e.g., 164, 186), 3·10·4 miscomputed (e.g., 120 is correct; flag 70, 34, 12), or a difference other than 56 (e.g., 54, 58, 60). The rubric should require the key intermediate results 120 and 176 to be visible so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 7853,
+      "question": "Solve the prime-factor question step by step: Find the difference between the number of prime factors of 30 and 90, counting repeated factors (first minus second).",
+      "reference": "-1",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are asked to find the **difference between the number of prime factors** of two numbers: **30** and **90**, **counting repeated factors** (i.e., **with multiplicity**). The question specifies that we should **first subtract the number of prime factors of 90 from that of 30**, and then give the result.\n\n---\n\n### Step 1: Prime Factorization of 30\n\nWe start by factoring 30 into its prime factors:\n\n$$\n30 = 2 \\times 3 \\times 5\n$$\n\nSo, the prime factors of 30 are:  \n$$\n2, 3, 5\n$$\n\nThere are **3** prime factors (all distinct).\n\n---\n\n### Step 2: Prime Factorization of 90\n\nNow, factor 90:\n\n$$\n90 = 2 \\times 3^2 \\times 5\n$$\n\nSo, the prime factors of 90 are:  \n$$\n2, 3, 3, 5\n$$\n\nHere, the prime factor 3 appears **twice**, and the others appear once.\n\nSo, the total number of prime factors (with multiplicity) is:  \n$$\n1 + 1 + 2 = 4\n$$\n\n---\n\n### Step 3: Compute the Difference\n\nWe are asked to find the **difference** between the number of prime factors of 30 and 90, counting repeated factors (i.e., with multiplicity):\n\n$$\n\\text{Difference} = (\\text{Number of prime factors of 30}) - (\\text{Number of prime factors of 90})\n$$\n\n$$\n\\text{Difference} = 3 - 4 = -1\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{-1}\n$$",
+          "correct": true,
+          "delta_rollout": 1.305322894040728e-05
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are asked to find the **difference between the number of prime factors** of **30** and **90**, **counting repeated factors** (i.e., **with multiplicity**). That is, we need to find:\n\n$$\n\\text{Number of prime factors of 30 (with multiplicity)} - \\text{Number of prime factors of 90 (with multiplicity)}\n$$\n\n---\n\n### Step 1: Prime Factorization of 30\n\nWe start by factoring 30 into its prime components:\n\n$$\n30 = 2 \\times 3 \\times 5\n$$\n\nThis is a **prime factorization** of 30, and since all the factors are distinct primes, we count each prime once.\n\nSo, the number of **prime factors of 30 (with multiplicity)** is:\n\n$$\n3 \\quad \\text{(2, 3, 5)}\n$$\n\n---\n\n### Step 2: Prime Factorization of 90\n\nNow, let's factor 90:\n\n$$\n90 = 2 \\times 3^2 \\times 5\n$$\n\nThis is the prime factorization of 90. Here, the prime number **3** appears **twice**, so we count it **twice**.\n\nSo, the number of **prime factors of 90 (with multiplicity)** is:\n\n$$\n2 \\text{ (for 3)} + 1 \\text{ (for 2)} + 1 \\text{ (for 5)} = 4\n$$\n\n---\n\n### Step 3: Compute the Difference\n\nNow, we subtract the number of prime factors of 90 from that of 30:\n\n$$\n3 - 4 = -1\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{-1}\n$$",
+          "correct": true,
+          "delta_rollout": 1.0311488040315453e-05
+        }
+      ],
+      "rubric": "The derivation must factor each number into primes with repetition and count total prime factors (with multiplicity): 30 = 2·3·5 gives 3 prime factors; 90 = 2·3·3·5 gives 4 prime factors. The required difference is first minus second: 3 − 4 = −1. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{-1}; no units or explanatory words. High probability should be assigned to the boxed token -1 (accept equivalent exact forms such as \\boxed{-1.0}). Low probability should be assigned to wrong values arising from miscounting or reversing the order, such as 1 (from 4−3), 7 (from adding counts), 3 or 4 alone, or any other numeric distractor. Key intermediate results to verify: 30=2·3·5 (3 factors), 90=2·3^2·5 (4 factors), and 3−4=−1."
+    },
+    {
+      "question_index": 3989,
+      "question": "Work carefully with the place values in this problem: Round 97.91 to the nearest hundredths, then round that result to the nearest tenths.",
+      "reference": "97.9",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the number **97.91**, and we need to perform two rounding steps:\n\n1. **Round 97.91 to the nearest hundredths (two decimal places).**\n2. **Round the result to the nearest tenths (one decimal place).**\n\n---\n\n### Step 1: Round 97.91 to the nearest hundredths\n\nThe number **97.91** already has two decimal places: **97.91**.\n\n- The **hundredths place** is the second digit after the decimal point: **1**.\n- The **thousandths place** is the third digit after the decimal point: **0** (since there is no third digit).\n\nSince the **thousandths place is 0**, which is less than 5, we **do not round up** the hundredths place.\n\nSo, **97.91 rounded to the nearest hundredths is still 97.91**.\n\n---\n\n### Step 2: Round 97.91 to the nearest tenths\n\nNow we round **97.91** to the nearest **tenths** (one decimal place).\n\n- The **tenths place** is the first digit after the decimal: **9**.\n- The **hundredths place** is the second digit after the decimal: **1**.\n\nSince the **hundredths place is 1**, which is less than 5, we **do not round up** the tenths place.\n\nSo, **97.91 rounded to the nearest tenths is still 97.9**.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{97.9}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the number **97.91** and are asked to perform two rounding steps:\n\n1. **Round 97.91 to the nearest hundredths**.\n2. **Round the result to the nearest tenths**.\n\n---\n\n### Step 1: Round 97.91 to the nearest hundredths\n\n- The number **97.91** is already to **two decimal places**.\n- The **hundredths place** is the **second digit after the decimal**, which is **1**.\n- The **thousandths place** (third digit after the decimal) is **0** (since there is no third digit).\n\nSince the **thousandths place is 0**, which is less than 5, we **do not round up** the hundredths place.\n\nSo, **97.91 rounded to the nearest hundredths is still 97.91**.\n\n---\n\n### Step 2: Round 97.91 to the nearest tenths\n\n- The number **97.91** is now **97.91**.\n- The **tenths place** is the **first digit after the decimal**, which is **9**.\n- The **hundredths place** is **1**.\n\nSince the **hundredths place is 1**, which is less than 5, we **do not round up** the tenths place.\n\nSo, **97.91 rounded to the nearest tenths is still 97.9**.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{97.9}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must correctly perform two successive rounding steps and end with exactly one \\boxed{} containing only the final answer.\n\nStep 1: Round 97.91 to the nearest hundredth. The hundredths digit is 1 (in 97.91), and the thousandths digit is 0 (or absent), so the value stays 97.91. Accept the intermediate result 97.91; flag 97.9 or 98 as a wrong intermediate if it is used as the hundredths-rounded value.\n\nStep 2: Round that result (97.91) to the nearest tenth. The tenths digit is 9 and the hundredths digit is 1, which is less than 5, so the tenths digit stays 9 and the hundredths place is dropped, giving 97.9.\n\nThe final boxed answer must be \\boxed{97.9}. Assign high probability to the token 97.9 inside the box. Accept equivalent exact forms such as \\boxed{97.90} only if it is clearly the same value; otherwise prefer 97.9. Flag as low-probability boxed tokens: 97.91 (failure to round to tenths), 98 (rounding to whole number), 97.8 or 97.92 (wrong rounding direction), 97 (truncation), and any answer with extra explanatory text or units inside the box. The box must contain only the final numeric answer, with no words or units."
+    },
+    {
+      "question_index": 5064,
+      "question": "Work through the mathematics carefully: At a school event, adult tickets cost $12 and student tickets cost $7. A total of 57 tickets were sold for $539. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 57.\nThe revenue equation gives 12a + 7s = 539.\nStep 1: Use the count equation to write s in terms of a.\ns = 57 - a\nStep 2: Substitute into the revenue equation.\n12a + 7(57 - a) = 539\nStep 3: Simplify.\n5a = 140\nStep 4: Divide by 5.\na = 28\nFinal answer: 28 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the following information:\n\n- **Adult tickets cost $12 each**\n- **Student tickets cost $7 each**\n- **Total number of tickets sold = 57**\n- **Total amount of money received = $539**\n\nWe are asked to find the **number of adult tickets sold**.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n- $ a + s = 57 $  (total number of tickets sold)\n- $ 12a + 7s = 539 $  (total amount of money received)\n\n---\n\n### Step 2: Use the first equation to express one variable in terms of the other\n\nFrom the first equation:\n$$\na + s = 57 \\Rightarrow s = 57 - a\n$$\n\n---\n\n### Step 3: Substitute into the second equation\n\nSubstitute $ s = 57 - a $ into the second equation:\n$$\n12a + 7(57 - a) = 539\n$$\n\n---\n\n### Step 4: Simplify the equation\n\n$$\n12a + 7 \\cdot 57 - 7a = 539\n$$\n\n$$\n12a - 7a + 399 = 539\n$$\n\n$$\n5a + 399 = 539\n$$\n\n---\n\n### Step 5: Solve for $ a $\n\n$$\n5a = 539 - 399\n$$\n\n$$\n5a = 140\n$$\n\n$$\na = \\frac{140}{5} = 28\n$$\n\n---\n\n### Step 6: Verify the solution\n\nIf $ a = 28 $, then $ s = 57 - 28 = 29 $\n\nCheck the total cost:\n$$\n12 \\cdot 28 + 7 \\cdot 29 = 336 + 203 = 539\n$$\n\nThe total cost matches the given amount, so the solution is correct.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{28}\n$$\n\nSo, **28 adult tickets** were sold.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the following information:\n\n- **Adult tickets cost $12 each**\n- **Student tickets cost $7 each**\n- **Total number of tickets sold = 57**\n- **Total amount of money received = $539**\n\nWe are asked to find how many **adult tickets** were sold.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n- $ a + s = 57 $ (total number of tickets sold)\n- $ 12a + 7s = 539 $ (total money received)\n\n---\n\n### Step 2: Use substitution\n\nFrom the first equation:\n$$\na + s = 57 \\Rightarrow s = 57 - a\n$$\n\nSubstitute $ s = 57 - a $ into the second equation:\n$$\n12a + 7(57 - a) = 539\n$$\n\n---\n\n### Step 3: Simplify the equation\n\nDistribute the 7:\n$$\n12a + 399 - 7a = 539\n$$\n\nCombine like terms:\n$$\n5a + 399 = 539\n$$\n\nSubtract 399 from both sides:\n$$\n5a = 539 - 399 = 140\n$$\n\n---\n\n### Step 4: Solve for $ a $\n\n$$\na = \\frac{140}{5} = 28\n$$\n\n---\n\n### Step 5: Verify the solution\n\nWe found that 28 adult tickets were sold. Then the number of student tickets is:\n$$\ns = 57 - 28 = 29\n$$\n\nCheck the total cost:\n$$\n12 \\times 28 + 7 \\times 29 = 336 + 203 = 539\n$$\n\nThe total cost matches the given amount.\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{28}\n$$\n\nSo, **28 adult tickets** were sold.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the system a + s = 57 and 12a + 7s = 539 (or equivalent), substitute s = 57 - a into the revenue equation, simplify to 5a = 140, and divide to get a = 28. The final answer must be the number of adult tickets, 28, and the derivation must end with exactly one \\boxed{} containing only the final answer (e.g., \\boxed{28}), with no units or explanatory words. Accept equivalent exact forms such as \\boxed{28.0}. Assign high probability to the boxed token 28. Flag as low-probability any boxed value other than 28, such as 29, 57, 140, 5, 12, 7, or 539, or a box containing an equation like a = 28 rather than just the value. Key intermediate results to verify: s = 57 - a, 12a + 7(57 - a) = 539, 12a + 399 - 7a = 539, 5a = 140, a = 28."
+    },
+    {
+      "question_index": 4020,
+      "question": "Solve the algebra problem step by step: At a school event, adult tickets cost $15 and student tickets cost $9. A total of 40 tickets were sold for $570. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 40.\nThe revenue equation gives 15a + 9s = 570.\nStep 1: Use the count equation to write s in terms of a.\ns = 40 - a\nStep 2: Substitute into the revenue equation.\n15a + 9(40 - a) = 570\nStep 3: Simplify.\n6a = 210\nStep 4: Divide by 6.\na = 35\nFinal answer: 35 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the following information:\n\n- **Adult tickets cost $15 each**\n- **Student tickets cost $9 each**\n- **Total number of tickets sold = 40**\n- **Total amount of money collected = $570**\n\nWe are asked to find the **number of adult tickets sold**.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n- $ a + s = 40 $  (total number of tickets sold)\n- $ 15a + 9s = 570 $  (total money collected)\n\n---\n\n### Step 2: Use the first equation to express one variable in terms of the other\n\nFrom $ a + s = 40 $, we can solve for $ s $:\n\n$$\ns = 40 - a\n$$\n\n---\n\n### Step 3: Substitute into the second equation\n\nNow substitute $ s = 40 - a $ into $ 15a + 9s = 570 $:\n\n$$\n15a + 9(40 - a) = 570\n$$\n\nSimplify the equation:\n\n$$\n15a + 360 - 9a = 570\n$$\n\nCombine like terms:\n\n$$\n6a + 360 = 570\n$$\n\nSubtract 360 from both sides:\n\n$$\n6a = 210\n$$\n\nDivide both sides by 6:\n\n$$\na = 35\n$$\n\n---\n\n### Step 4: Verify the solution\n\nWe found that $ a = 35 $, so the number of adult tickets sold is 35.\n\nNow check the total number of tickets:\n\n$$\na + s = 35 + (40 - 35) = 35 + 5 = 40 \\quad \\text{(correct)}\n$$\n\nNow check the total money collected:\n\n$$\n15a + 9s = 15(35) + 9(5) = 525 + 45 = 570 \\quad \\text{(correct)}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{35}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the following information:\n\n- **Adult tickets cost $15 each**\n- **Student tickets cost $9 each**\n- **Total number of tickets sold = 40**\n- **Total amount of money collected = $570**\n\nWe are asked to find the **number of adult tickets sold**.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n$$\na + s = 40 \\quad \\text{(total number of tickets sold)}\n$$\n$$\n15a + 9s = 570 \\quad \\text{(total money collected)}\n$$\n\n---\n\n### Step 2: Solve the system of equations\n\nWe have the system:\n1. $ a + s = 40 $\n2. $ 15a + 9s = 570 $\n\nWe can solve this using substitution or elimination. Let's use **elimination**.\n\nFrom equation (1), solve for $ s $:\n$$\ns = 40 - a\n$$\n\nSubstitute this into equation (2):\n$$\n15a + 9(40 - a) = 570\n$$\n\nSimplify:\n$$\n15a + 360 - 9a = 570\n$$\n$$\n6a + 360 = 570\n$$\n\nSubtract 360 from both sides:\n$$\n6a = 210\n$$\n\nDivide by 6:\n$$\na = 35\n$$\n\n---\n\n### Step 3: Verify the solution\n\nIf $ a = 35 $, then from equation (1):\n$$\ns = 40 - 35 = 5\n$$\n\nNow check the total cost:\n$$\n15a + 9s = 15(35) + 9(5) = 525 + 45 = 570\n$$\n\nThis matches the total amount collected.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{35}\n$$\n\nSo, **35 adult tickets** were sold.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must set up a system of equations from the ticket problem: let a = number of adult tickets and s = number of student tickets. The count equation is a + s = 40 and the revenue equation is 15a + 9s = 570. The solver should substitute s = 40 - a into the revenue equation, obtaining 15a + 9(40 - a) = 570, simplify to 6a = 210 (or equivalently 15a + 360 - 9a = 570), and divide by 6 to get a = 35. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g., \\boxed{35}; no units or explanatory words inside the box. Accept equivalent exact forms such as \\boxed{35.0} or \\boxed{35/1}, but the high-probability token is 35. Flag as low-probability any boxed value other than 35, including 5 (student tickets), 40, 570, 15, 9, 6, 210, or 25, and flag boxes containing extra text such as \\boxed{35 adult tickets} or equations like \\boxed{a=35} as format issues while still crediting the value token 35. Key intermediate results to verify: s = 40 - a, 15a + 9(40 - a) = 570, 6a = 210, a = 35."
+    },
+    {
+      "question_index": 4108,
+      "question": "Work through the mathematics carefully: Two numbers differ by 2 and add to 32. Find the larger number, then verify whether it is 4/3 times the smaller after adding 2 to the smaller.",
+      "reference": "Let s be the smaller number and l be the larger number.\nThen l - s = 2 and l + s = 32.\nStep 1: Add the two equations to eliminate s.\n2l = 34\nStep 2: Divide by 2.\nl = 17\nStep 3: Find the smaller number.\ns = 15\nStep 4: Check the extra relation.\nl/(s + 2) = 1\nFinal answer: The larger number is 17.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the following problem:\n\n> Two numbers differ by 2 and add to 32. Find the larger number, then verify whether it is $ \\frac{4}{3} $ times the smaller after adding 2 to the smaller.\n\n---\n\n### Step 1: Define the variables\n\nLet the two numbers be:\n- $ x $ (the smaller number)\n- $ y $ (the larger number)\n\nWe are told:\n1. $ x + y = 32 $ (they add to 32)\n2. $ y - x = 2 $ (they differ by 2)\n\n---\n\n### Step 2: Solve the system of equations\n\nWe have the system:\n$$\n\\begin{cases}\nx + y = 32 \\\\\ny - x = 2\n\\end{cases}\n$$\n\nAdd the two equations:\n$$\n(x + y) + (y - x) = 32 + 2\n$$\n$$\n2y = 34\n$$\n$$\ny = 17\n$$\n\nNow substitute $ y = 17 $ into the first equation:\n$$\nx + 17 = 32\n$$\n$$\nx = 15\n$$\n\nSo, the two numbers are:\n- Smaller number: $ x = 15 $\n- Larger number: $ y = 17 $\n\n---\n\n### Step 3: Verify whether the larger number is $ \\frac{4}{3} $ times the smaller after adding 2 to the smaller\n\nWe are to check if:\n$$\ny = \\frac{4}{3}(x + 2)\n$$\n\nSubstitute $ x = 15 $, $ y = 17 $:\n$$\nx + 2 = 15 + 2 = 17\n$$\n$$\n\\frac{4}{3}(x + 2) = \\frac{4}{3}(17) = \\frac{68}{3}\n$$\n\nBut:\n$$\ny = 17 = \\frac{68}{3} \\quad \\text{?}\n$$\n\nThis is not true. So the statement is **not** verified.\n\n---\n\n### Final Answer:\n\nThe larger number is $ \\boxed{17} $.\n\nThe statement that \"it is $ \\frac{4}{3} $ times the smaller after adding 2 to the smaller\" is **not** true.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given a problem involving two numbers:\n\n> Two numbers differ by 2 and add to 32. Find the larger number, then verify whether it is $\\frac{4}{3}$ times the smaller after adding 2 to the smaller.\n\n---\n\n### Step 1: Define the variables\n\nLet the two numbers be:\n- $ x $ (the smaller number)\n- $ y $ (the larger number)\n\nWe are told:\n1. The numbers differ by 2:  \n   $$\n   y - x = 2 \\quad \\text{(Equation 1)}\n   $$\n\n2. The numbers add to 32:  \n   $$\n   x + y = 32 \\quad \\text{(Equation 2)}\n   $$\n\n---\n\n### Step 2: Solve the system of equations\n\nWe have the system:\n$$\n\\begin{cases}\ny - x = 2 \\\\\nx + y = 32\n\\end{cases}\n$$\n\nWe can solve this using substitution or elimination. Let's use elimination.\n\nFrom Equation 1:\n$$\ny = x + 2\n$$\n\nSubstitute into Equation 2:\n$$\nx + (x + 2) = 32\n$$\n$$\n2x + 2 = 32\n$$\n$$\n2x = 30\n$$\n$$\nx = 15\n$$\n\nNow substitute back to find $ y $:\n$$\ny = x + 2 = 15 + 2 = 17\n$$\n\n---\n\n### Step 3: Verify the larger number is $ \\frac{4}{3} $ times the smaller after adding 2 to the smaller\n\nWe are asked to verify whether:\n$$\ny = \\frac{4}{3}(x + 2)\n$$\n\nSubstitute the known values:\n$$\ny = 17, \\quad x = 15, \\quad x + 2 = 17\n$$\n\nNow check:\n$$\n\\frac{4}{3}(x + 2) = \\frac{4}{3}(17) = \\frac{68}{3} \\approx 22.67\n$$\n\nBut we found $ y = 17 $, which is **not** equal to $ \\frac{68}{3} $. So the condition is **not** satisfied.\n\n---\n\n### Final Answer:\n\nThe larger number is $ \\boxed{17} $.\n\nHowever, the condition that the larger number is $ \\frac{4}{3} $ times the smaller after adding 2 to the smaller is **not** satisfied.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must solve the system l - s = 2 and l + s = 32, yielding l = 17 and s = 15, and must end with exactly one \\boxed{} containing only the final answer. The expected boxed answer is \\boxed{17} (the larger number). Accept equivalent exact forms such as \\boxed{17.0} but assign high probability to the token 17. The verification step should note that s + 2 = 17, so l/(s+2) = 17/17 = 1, not 4/3; the problem's extra condition is false, but the requested final answer remains the larger number 17. Key intermediate results to check: adding equations gives 2l = 34, dividing gives l = 17, and s = 32 - 17 = 15. Flag as low-probability boxed tokens any wrong value such as 15 (the smaller number), 16, 18, 34, 4/3, or a yes/no verdict instead of the larger number. Do not accept extra explanatory text inside the box; the box must contain only the final answer."
+    },
+    {
+      "question_index": 3298,
+      "question": "Solve and report the result: Angle A and angle B are supplementary. Angle B and angle C are vertical angles. If angle A = 1x + 13 degrees, and angle C = 162 degrees, find x.",
+      "reference": "5",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the following geometric relationships:\n\n1. **Angle A and angle B are supplementary.**\n2. **Angle B and angle C are vertical angles.**\n3. **Angle A = 1x + 13 degrees**\n4. **Angle C = 162 degrees**\n\n---\n\n### Step 1: Understand the relationships\n\n- **Supplementary angles** are two angles whose measures add up to 180 degrees.\n- **Vertical angles** are two angles that are opposite each other when two lines intersect, and they are equal in measure.\n\nFrom the given:\n- Since **angle B and angle C are vertical angles**, they are **equal**.\n  $$\n  \\text{Angle B} = \\text{Angle C} = 162^\\circ\n  $$\n\n- Since **angle A and angle B are supplementary**, their measures add up to 180 degrees.\n  $$\n  \\text{Angle A} + \\text{Angle B} = 180^\\circ\n  $$\n\n---\n\n### Step 2: Substitute known values\n\nWe are given:\n- Angle A = $1x + 13^\\circ$\n- Angle B = $162^\\circ$\n\nSo:\n$$\n(1x + 13) + 162 = 180\n$$\n\n---\n\n### Step 3: Solve the equation\n\n$$\n1x + 13 + 162 = 180\n$$\n$$\n1x + 175 = 180\n$$\n$$\n1x = 180 - 175\n$$\n$$\n1x = 5\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{5}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the following information:\n\n1. **Angle A and angle B are supplementary**.  \n   That means:\n   $$\n   \\text{Angle A} + \\text{Angle B} = 180^\\circ\n   $$\n\n2. **Angle B and angle C are vertical angles**.  \n   Vertical angles are equal, so:\n   $$\n   \\text{Angle B} = \\text{Angle C}\n   $$\n\n3. **Angle A = 1x + 13 degrees**  \n   So:\n   $$\n   \\text{Angle A} = 1x + 13\n   $$\n\n4. **Angle C = 162 degrees**  \n   So:\n   $$\n   \\text{Angle C} = 162^\\circ\n   $$\n\n---\n\n### Step 1: Use the vertical angles to find angle B\n\nSince angle B and angle C are vertical angles, and angle C is given as 162°, then:\n$$\n\\text{Angle B} = 162^\\circ\n$$\n\n---\n\n### Step 2: Use the supplementary relationship between angle A and angle B\n\nFrom the first condition:\n$$\n\\text{Angle A} + \\text{Angle B} = 180^\\circ\n$$\n\nSubstitute the known values:\n$$\n(1x + 13) + 162 = 180\n$$\n\n---\n\n### Step 3: Solve for x\n\nCombine like terms:\n$$\n1x + 13 + 162 = 180\n$$\n$$\n1x + 175 = 180\n$$\n\nSubtract 175 from both sides:\n$$\n1x = 180 - 175\n$$\n$$\n1x = 5\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{5}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must end with exactly one \\boxed{} expression containing only the final answer (no units or explanatory words). The correct final answer is \\boxed{5}.\n\nRequired reasoning steps to verify:\n1. Vertical angles are equal, so angle B = angle C = 162 degrees.\n2. Supplementary angles sum to 180 degrees, so angle A + angle B = 180, i.e., (x + 13) + 162 = 180.\n3. Simplify: x + 175 = 180, so x = 5.\n\nAccept equivalent exact forms such as \\boxed{5.0} or \\boxed{5} (assign high probability to the value token 5). The boxed answer must be the value of x, not an equation like x = 5; if an equation appears, treat the expression after the equals sign as the answer and assign high probability to 5.\n\nFlag as low-probability boxed tokens any wrong value, including: 18 (from 180 - 162), 13, 162, 175, 180, -5, 167, 149, 31, or any other value not equal to 5. Also flag answers that include extra items or explanatory text inside the box (e.g., \\boxed{x=5} should be treated as 5, but \\boxed{5 \\text{ degrees}} or \\boxed{5, 162} should be penalized).\n\nKey intermediate results the Teacher should look for: angle B = 162 (vertical angles equal), angle A + angle B = 180 (supplementary), x + 13 + 162 = 180, x + 175 = 180, x = 5."
+    }
+  ],
+  "meta": null,
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T05:00:27.302446+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8269786071032286,
+      "usage": {
+        "prompt_tokens": 1933,
+        "completion_tokens": 246,
+        "total_tokens": 2179,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1805
+      },
+      "finish_reason": "stop",
+      "question_index": 5064
+    },
+    {
+      "timestamp": "2026-12-02T05:00:27.404078+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9255008194595575,
+      "usage": {
+        "prompt_tokens": 1910,
+        "completion_tokens": 249,
+        "total_tokens": 2159,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1782
+      },
+      "finish_reason": "stop",
+      "question_index": 4108
+    },
+    {
+      "timestamp": "2026-12-02T05:00:27.408775+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9369826912879944,
+      "usage": {
+        "prompt_tokens": 1796,
+        "completion_tokens": 222,
+        "total_tokens": 2018,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1796
+      },
+      "finish_reason": "stop",
+      "question_index": 7853
+    },
+    {
+      "timestamp": "2026-12-02T05:00:27.581834+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1135096549987793,
+      "usage": {
+        "prompt_tokens": 1785,
+        "completion_tokens": 292,
+        "total_tokens": 2077,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1785
+      },
+      "finish_reason": "stop",
+      "question_index": 411
+    },
+    {
+      "timestamp": "2026-12-02T05:00:27.629563+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.155748199671507,
+      "usage": {
+        "prompt_tokens": 1795,
+        "completion_tokens": 318,
+        "total_tokens": 2113,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1795
+      },
+      "finish_reason": "stop",
+      "question_index": 3989
+    },
+    {
+      "timestamp": "2026-12-02T05:00:27.636115+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1663142424076796,
+      "usage": {
+        "prompt_tokens": 1807,
+        "completion_tokens": 291,
+        "total_tokens": 2098,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1807
+      },
+      "finish_reason": "stop",
+      "question_index": 760
+    },
+    {
+      "timestamp": "2026-12-02T05:00:27.928416+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.451450001448393,
+      "usage": {
+        "prompt_tokens": 1935,
+        "completion_tokens": 321,
+        "total_tokens": 2256,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1807
+      },
+      "finish_reason": "stop",
+      "question_index": 4020
+    },
+    {
+      "timestamp": "2026-12-02T05:00:28.166488+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.686198066920042,
+      "usage": {
+        "prompt_tokens": 1808,
+        "completion_tokens": 377,
+        "total_tokens": 2185,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1808
+      },
+      "finish_reason": "stop",
+      "question_index": 3298
+    },
+    {
+      "timestamp": "2026-12-02T05:00:31.743936+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.4473485667258501,
+      "usage": {
+        "prompt_tokens": 543,
+        "completion_tokens": 5,
+        "total_tokens": 548,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 415
+      },
+      "finish_reason": "stop",
+      "question_index": 760,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:00:31.824775+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5255296919494867,
+      "usage": {
+        "prompt_tokens": 694,
+        "completion_tokens": 5,
+        "total_tokens": 699,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 566
+      },
+      "finish_reason": "stop",
+      "question_index": 7853,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:00:31.828706+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5371491722762585,
+      "usage": {
+        "prompt_tokens": 636,
+        "completion_tokens": 5,
+        "total_tokens": 641,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 508
+      },
+      "finish_reason": "stop",
+      "question_index": 411,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:00:31.829811+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5348717663437128,
+      "usage": {
+        "prompt_tokens": 589,
+        "completion_tokens": 5,
+        "total_tokens": 594,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 461
+      },
+      "finish_reason": "stop",
+      "question_index": 411,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:00:31.866974+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5644847955554724,
+      "usage": {
+        "prompt_tokens": 661,
+        "completion_tokens": 5,
+        "total_tokens": 666,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 533
+      },
+      "finish_reason": "stop",
+      "question_index": 3989,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.071501+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7533916812390089,
+      "usage": {
+        "prompt_tokens": 677,
+        "completion_tokens": 5,
+        "total_tokens": 682,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 549
+      },
+      "finish_reason": "stop",
+      "question_index": 3298,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.082915+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7786176446825266,
+      "usage": {
+        "prompt_tokens": 639,
+        "completion_tokens": 5,
+        "total_tokens": 644,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 511
+      },
+      "finish_reason": "stop",
+      "question_index": 3989,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.087586+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7896543573588133,
+      "usage": {
+        "prompt_tokens": 603,
+        "completion_tokens": 5,
+        "total_tokens": 608,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 475
+      },
+      "finish_reason": "stop",
+      "question_index": 760,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.092206+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7782706916332245,
+      "usage": {
+        "prompt_tokens": 984,
+        "completion_tokens": 5,
+        "total_tokens": 989,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 728
+      },
+      "finish_reason": "stop",
+      "question_index": 4108,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.092882+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7830221839249134,
+      "usage": {
+        "prompt_tokens": 984,
+        "completion_tokens": 5,
+        "total_tokens": 989,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 728
+      },
+      "finish_reason": "stop",
+      "question_index": 4020,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.093724+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7748300395905972,
+      "usage": {
+        "prompt_tokens": 718,
+        "completion_tokens": 5,
+        "total_tokens": 723,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 590
+      },
+      "finish_reason": "stop",
+      "question_index": 3298,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.098963+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.798375815153122,
+      "usage": {
+        "prompt_tokens": 685,
+        "completion_tokens": 5,
+        "total_tokens": 690,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 557
+      },
+      "finish_reason": "stop",
+      "question_index": 7853,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.195625+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8888224828988314,
+      "usage": {
+        "prompt_tokens": 977,
+        "completion_tokens": 5,
+        "total_tokens": 982,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 721
+      },
+      "finish_reason": "stop",
+      "question_index": 5064,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.318718+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.0105322506278753,
+      "usage": {
+        "prompt_tokens": 944,
+        "completion_tokens": 5,
+        "total_tokens": 949,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 688
+      },
+      "finish_reason": "stop",
+      "question_index": 5064,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.332576+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.0172463078051805,
+      "usage": {
+        "prompt_tokens": 1033,
+        "completion_tokens": 5,
+        "total_tokens": 1038,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 777
+      },
+      "finish_reason": "stop",
+      "question_index": 4108,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:00:32.386855+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.0745833925902843,
+      "usage": {
+        "prompt_tokens": 955,
+        "completion_tokens": 5,
+        "total_tokens": 960,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 699
+      },
+      "finish_reason": "stop",
+      "question_index": 4020,
+      "rollout_index": 1
+    }
+  ],
+  "mismatches": [],
+  "metrics": {
+    "mean_rollout_jsd": 8.496204644441605,
+    "jsd_per_token": 0.021827115335752358,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 6228,
+    "mean_response_tokens": 389.25,
+    "judge_accuracy": 1.0,
+    "gradient_norm": 34.03784942626953,
+    "learning_rate": 4.026548672566372e-06,
+    "boxed_answer_count": 16,
+    "boxed_answer_rate": 1.0,
+    "mean_rollout_delta": 1.6018551280337436e-06,
+    "mean_absolute_rollout_delta": 1.6018551280337436e-06,
+    "mismatch_count": 0,
+    "selected_case_count": 0,
+    "selected_mismatch_count": 0,
+    "hint_count": 10,
+    "hint_review_count": 0,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 9.488793792203069,
+      "rubrics": 2.70138568803668,
+      "rollout": 5.797926900908351,
+      "judge": 1.1049227770417929,
+      "optimizer_and_ema": 0.074629882350564,
+      "meta": 7.655471563339233e-07,
+      "batch": 15.456359930336475
+    },
+    "throughput": {
+      "response_tokens_per_second": 402.9409271051066,
+      "rollouts_per_second": 1.0351725808737484
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.19384765625,
+      "reserved": 15144.0,
+      "peak_allocated": 14844.9921875,
+      "peak_reserved": 15144.0
+    }
+  }
+}

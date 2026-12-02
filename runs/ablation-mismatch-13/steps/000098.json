@@ -1,0 +1,722 @@
+{
+  "schema_version": 2,
+  "step": 98,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{22.5} or \\boxed{45/2} for \\frac{45}{2}, \\boxed{3(x+12)(x+1)} for 3(x+1)(x+12)) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value and form with no extra text. If the box contains an equation like a_n = 6n - 23, x = 3, or x \\geq -5, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 3; -5 with the ≥ direction), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots (e.g., -6 ± 3i√3), assign low probability to those complex tokens. When the box says 'None' but divisors exist (e.g., 3, 9), assign low probability to 'None'.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; 2x+4=12 and 2x+4=-12 giving 4 and -8) or the simplified inside (|2x-21|>4) and boundary values (17/2, 25/2). For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, or dropping one ray as low-probability boxed tokens. Accept 8.5/12.5 or 17/2/25/2 and any interval ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 1360,
+      "question": "Compute the requested result: Circle A has radius 9. Circle B has radius 37. Using π = 3.14, what is the positive difference between their areas?",
+      "reference": "4044.32",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two circles:\n\n- Circle A has a radius of 9.\n- Circle B has a radius of 37.\n- We are told to use $ \\pi = 3.14 $.\n- We are to find the **positive difference** between their areas.\n\n---\n\n### Step 1: Recall the formula for the area of a circle\n\nThe area $ A $ of a circle is given by:\n\n$$\nA = \\pi r^2\n$$\n\nwhere $ r $ is the radius of the circle.\n\n---\n\n### Step 2: Calculate the area of Circle A\n\n- Radius of Circle A: $ r_A = 9 $\n- Area of Circle A:\n\n$$\nA_A = \\pi r_A^2 = 3.14 \\times 9^2 = 3.14 \\times 81\n$$\n\nNow compute:\n\n$$\n3.14 \\times 81 = 254.34\n$$\n\nSo, the area of Circle A is **254.34**.\n\n---\n\n### Step 3: Calculate the area of Circle B\n\n- Radius of Circle B: $ r_B = 37 $\n- Area of Circle B:\n\n$$\nA_B = \\pi r_B^2 = 3.14 \\times 37^2\n$$\n\nFirst, compute $ 37^2 $:\n\n$$\n37^2 = 1369\n$$\n\nNow compute:\n\n$$\n3.14 \\times 1369\n$$\n\nLet's do this step-by-step:\n\n$$\n3.14 \\times 1369 = 3.14 \\times (1300 + 69) = 3.14 \\times 1300 + 3.14 \\times 69\n$$\n\n- $ 3.14 \\times 1300 = 4082 $\n- $ 3.14 \\times 69 = 216.66 $\n\nAdd them together:\n\n$$\n4082 + 216.66 = 4298.66\n$$\n\nSo, the area of Circle B is **4298.66**.\n\n---\n\n### Step 4: Find the positive difference between the areas\n\n$$\n\\text{Difference} = |A_B - A_A| = |4298.66 - 254.34| = 4044.32\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{4044.32}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two circles:\n\n- Circle A has a radius of 9.\n- Circle B has a radius of 37.\n- We are to compute the **positive difference** between their areas, using $ \\pi = 3.14 $.\n\n---\n\n### Step 1: Recall the formula for the area of a circle\nThe area $ A $ of a circle is given by:\n\n$$\nA = \\pi r^2\n$$\n\nWhere $ r $ is the radius of the circle.\n\n---\n\n### Step 2: Compute the area of Circle A\n- Radius of Circle A, $ r_A = 9 $\n- Area of Circle A:\n\n$$\nA_A = \\pi \\cdot r_A^2 = 3.14 \\cdot 9^2 = 3.14 \\cdot 81 = 254.34\n$$\n\n---\n\n### Step 3: Compute the area of Circle B\n- Radius of Circle B, $ r_B = 37 $\n- Area of Circle B:\n\n$$\nA_B = \\pi \\cdot r_B^2 = 3.14 \\cdot 37^2 = 3.14 \\cdot 1369 = 4298.66\n$$\n\n---\n\n### Step 4: Find the positive difference between the areas\n$$\n\\text{Difference} = |A_B - A_A| = |4298.66 - 254.34| = 4044.32\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{4044.32}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute each circle's area using A = πr² with π = 3.14, then take the positive difference, and end with exactly one \\boxed{} containing only the final numeric answer (no units or explanatory words). Required intermediate results: Circle A area = 3.14·9² = 3.14·81 = 254.34; Circle B area = 3.14·37² = 3.14·1369 = 4298.66; positive difference = 4298.66 − 254.34 = 4044.32. The boxed answer must be \\boxed{4044.32} (accept equivalent exact forms such as \\boxed{4044.320} or \\boxed{4044.32} with no extra text). Assign high probability to the tokens 4044.32. Flag as low-probability any boxed wrong value arising from errors such as using diameter instead of radius (e.g., 3.14·(18²−74²) or 3.14·(37−9)²), subtracting in the wrong order (negative difference), omitting the π factor (1369−81=1288), using π≈3.14159 (4046.37), or arithmetic slips like 4298.66−254.34 computed incorrectly (e.g., 4044.36, 4044.3, 4044)."
+    },
+    {
+      "question_index": 3603,
+      "question": "Use the scale factor: Two similar figures have corresponding sides 2 and 72. If another side on the smaller figure is 14, what is the matching side on the larger figure?",
+      "reference": "504",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given that two similar figures have corresponding sides of 2 and 72. Additionally, we are told that a side on the smaller figure is 14, and we are to find the corresponding side on the larger figure.\n\n---\n\n### Step 1: Understand the relationship between the sides\n\nSince the figures are similar, the ratio of their corresponding sides is constant. This is called the **scale factor**.\n\nLet’s denote the scale factor as $ k $, which is the ratio of the corresponding sides of the larger figure to the smaller figure.\n\nSo, we have:\n$$\n\\frac{\\text{side on larger figure}}{\\text{side on smaller figure}} = k\n$$\n\nWe are given:\n- A side on the smaller figure is 2, and the corresponding side on the larger figure is 72.\n- A side on the smaller figure is 14, and we need to find the corresponding side on the larger figure.\n\n---\n\n### Step 2: Find the scale factor\n\nWe can find the scale factor using the given corresponding sides:\n$$\nk = \\frac{72}{2} = 36\n$$\n\nSo, the scale factor is 36.\n\n---\n\n### Step 3: Use the scale factor to find the corresponding side on the larger figure\n\nWe are told that a side on the smaller figure is 14. Using the scale factor, we can find the corresponding side on the larger figure:\n$$\n\\text{Corresponding side on larger figure} = 14 \\times k = 14 \\times 36\n$$\n\nNow compute:\n$$\n14 \\times 36 = 504\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{504}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given that two similar figures have corresponding sides of 2 and 72. Another side on the smaller figure is 14, and we are asked to find the matching side on the larger figure.\n\n---\n\n### Step 1: Understand the relationship between the sides of similar figures\n\nWhen two figures are **similar**, the ratio of their corresponding sides is constant. This ratio is called the **scale factor**.\n\nSo, if the scale factor is $ k $, then:\n\n$$\n\\text{Side on larger figure} = \\text{Side on smaller figure} \\times k\n$$\n\n---\n\n### Step 2: Find the scale factor from the given corresponding sides\n\nWe are told that the corresponding sides are 2 and 72. So the scale factor is:\n\n$$\nk = \\frac{72}{2} = 36\n$$\n\nThis means that each side of the larger figure is 36 times the corresponding side of the smaller figure.\n\n---\n\n### Step 3: Use the scale factor to find the matching side on the larger figure\n\nWe are told that a side on the smaller figure is 14. Using the scale factor:\n\n$$\n\\text{Matching side on the larger figure} = 14 \\times 36\n$$\n\nNow compute:\n\n$$\n14 \\times 36 = 504\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{504}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must set up the proportion using the scale factor from the corresponding sides: 72/2 = 36 (or equivalently 2/72 = 1/36), then multiply the smaller side by this factor: 14 × 36 = 504. The derivation must end with exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{504}. Accept equivalent exact forms such as \\boxed{504.0} or \\boxed{504/1}; assign high probability to the value token 504 inside the box. Key intermediate results to verify: scale factor 72/2 = 36 (or 2/72 = 1/36), and 14 × 36 = 504. Flag as low-probability boxed tokens any wrong value arising from inverting the ratio (e.g., 14 × (2/72) = 7/18 ≈ 0.389), from adding/subtracting the sides (e.g., 72 − 2 + 14 = 84, 72 + 14 = 86, 72 − 14 = 58), from using the wrong side (e.g., 72 × 14 = 1008, 72/14 ≈ 5.14), or any other numeric distractor such as 36, 28, 252, or 1008. The box must contain only the final numeric answer with no units or explanatory words."
+    },
+    {
+      "question_index": 809,
+      "question": "Find all values of the variable that satisfy the inequality: x/2 > 8",
+      "reference": "x > 16",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the inequality:\n\n$$\n\\frac{x}{2} > 8\n$$\n\n---\n\n### Step 1: Eliminate the denominator\nTo isolate $ x $, we can multiply both sides of the inequality by 2. Since 2 is positive, the direction of the inequality remains the same.\n\n$$\n2 \\cdot \\frac{x}{2} > 2 \\cdot 8\n$$\n\n$$\nx > 16\n$$\n\n---\n\n### Step 2: Interpret the solution\nThe inequality $ x > 16 $ means that $ x $ must be greater than 16. So, all real numbers greater than 16 satisfy the inequality.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{x > 16}\n$$",
+          "correct": true,
+          "delta_rollout": 0.00018406951567158104
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the inequality:\n\n$$\n\\frac{x}{2} > 8\n$$\n\n---\n\n### Step 1: Eliminate the denominator\n\nTo isolate $ x $, we can multiply both sides of the inequality by 2. Since 2 is positive, the direction of the inequality remains the same:\n\n$$\nx > 16\n$$\n\n---\n\n### Step 2: Interpret the solution\n\nThe inequality $ x > 16 $ means that $ x $ must be greater than 16. Therefore, all real numbers $ x $ that are greater than 16 satisfy the original inequality.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{x > 16}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0001839264645241201
+        }
+      ],
+      "rubric": "The solver must solve the linear inequality x/2 > 8. The derivation should multiply both sides by 2 (the positive denominator, so the inequality direction is preserved) to obtain x > 16, and may optionally state the solution in interval notation as (16, ∞). The derivation must end with exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{x > 16} or \\boxed{(16, \\infty)}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{x>16}, \\boxed{16 < x}, or \\boxed{(16,\\infty)}. Assign high probability to the value token 16 and the strict '>' direction (or the open interval with 16 as the lower endpoint). Flag as low-probability any boxed answer with the wrong value (e.g. 4, 8, 10, 32), the wrong inequality direction (x < 16), a non-strict inequality (x ≥ 16 or x ≤ 16), a closed interval [16, ∞), or an equation (x = 16)."
+    },
+    {
+      "question_index": 5338,
+      "question": "Use triangle angle facts: An isosceles triangle has two equal angles each measuring 2x + 0 degrees. The third angle measures 132 degrees. Find x.",
+      "reference": "12",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given that the triangle is **isosceles**, and we are told that:\n\n- Two angles are each measuring $ 2x + 0 $ degrees.\n- The third angle measures $ 132 $ degrees.\n\n### Step 1: Use the triangle angle sum property\nIn any triangle, the sum of the interior angles is always $ 180^\\circ $.\n\nSo, we can write:\n\n$$\n(2x + 0) + (2x + 0) + 132 = 180\n$$\n\n### Step 2: Simplify the equation\nCombine like terms:\n\n$$\n4x + 132 = 180\n$$\n\n### Step 3: Solve for $ x $\nSubtract 132 from both sides:\n\n$$\n4x = 180 - 132\n$$\n$$\n4x = 48\n$$\n\nNow divide both sides by 4:\n\n$$\nx = \\frac{48}{4}\n$$\n$$\nx = 12\n$$\n\n### Final Answer:\n$$\n\\boxed{12}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given an isosceles triangle where two angles are each equal and measure $ 2x + 0 $ degrees, and the third angle measures $ 132 $ degrees. We are to find the value of $ x $.\n\n---\n\n### Step 1: Understand the properties of an isosceles triangle\n\nIn an isosceles triangle:\n- Two angles are equal.\n- The sum of the angles in any triangle is $ 180^\\circ $.\n\nWe are told that two angles are equal and each is $ 2x $ degrees. The third angle is given as $ 132^\\circ $.\n\n---\n\n### Step 2: Set up the equation\n\nLet’s denote the two equal angles as $ 2x $ each, and the third angle as $ 132^\\circ $. Then, the sum of the angles in the triangle is:\n\n$$\n2x + 2x + 132 = 180\n$$\n\nSimplify:\n\n$$\n4x + 132 = 180\n$$\n\n---\n\n### Step 3: Solve for $ x $\n\nSubtract $ 132 $ from both sides:\n\n$$\n4x = 180 - 132\n$$\n\n$$\n4x = 48\n$$\n\nNow divide both sides by 4:\n\n$$\nx = \\frac{48}{4} = 12\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{12}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must use the triangle angle sum fact: the two equal angles are each 2x + 0 = 2x degrees, and the third angle is 132 degrees, so 2x + 2x + 132 = 180. Simplify to 4x + 132 = 180, then 4x = 48, then x = 12. The derivation must end with exactly one \\boxed{} expression containing only the final answer, i.e. \\boxed{12}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{12.0} or \\boxed{24/2}, but the high-probability boxed token is 12. Key intermediate results to verify include 2x + 2x + 132 = 180, 4x + 132 = 180, 4x = 48, and 48/4 = 12. Flag as low-probability any boxed wrong value such as 24 (forgetting to divide by 4 or using only one equal angle), 6 (dividing 48 by 8), 48 (stopping at 4x = 48), 16 (using 180 - 132 = 48 and dividing by 3), 96, or 132; also flag boxed equations like x = 12 as containing extra text, though the value token 12 should still receive high probability."
+    },
+    {
+      "question_index": 6626,
+      "question": "Work the problem and give the final answer: Circle A has radius 8. Circle B has radius 22. Using π = 3.14, what is the positive difference between their areas?",
+      "reference": "1318.8",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two circles:\n\n- Circle A has a radius of 8.\n- Circle B has a radius of 22.\n- We are told to use $ \\pi = 3.14 $.\n\nWe are asked to find the **positive difference** between their areas.\n\n---\n\n### Step 1: Recall the formula for the area of a circle\nThe area $ A $ of a circle is given by:\n$$\nA = \\pi r^2\n$$\nwhere $ r $ is the radius of the circle.\n\n---\n\n### Step 2: Calculate the area of Circle A\n- Radius of Circle A: $ r = 8 $\n- Area of Circle A:\n$$\nA_A = \\pi \\times 8^2 = 3.14 \\times 64 = 200.96\n$$\n\n---\n\n### Step 3: Calculate the area of Circle B\n- Radius of Circle B: $ r = 22 $\n- Area of Circle B:\n$$\nA_B = \\pi \\times 22^2 = 3.14 \\times 484 = 1520.96\n$$\n\n---\n\n### Step 4: Find the positive difference between the areas\n$$\n\\text{Difference} = |A_B - A_A| = |1520.96 - 200.96| = 1320\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{1320}\n$$",
+          "correct": false,
+          "delta_rollout": -3.501527680782601e-05
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two circles:\n\n- Circle A has a radius of 8.\n- Circle B has a radius of 22.\n- We are told to use $ \\pi = 3.14 $.\n\nWe are asked to find the **positive difference** between their areas.\n\n---\n\n### Step 1: Recall the formula for the area of a circle\n\nThe area $ A $ of a circle is given by:\n\n$$\nA = \\pi r^2\n$$\n\nWhere $ r $ is the radius of the circle.\n\n---\n\n### Step 2: Calculate the area of Circle A\n\n$$\nA_A = \\pi r_A^2 = 3.14 \\times 8^2\n$$\n\n$$\n8^2 = 64\n$$\n\n$$\nA_A = 3.14 \\times 64 = 200.96\n$$\n\n---\n\n### Step 3: Calculate the area of Circle B\n\n$$\nA_B = \\pi r_B^2 = 3.14 \\times 22^2\n$$\n\n$$\n22^2 = 484\n$$\n\n$$\nA_B = 3.14 \\times 484\n$$\n\nLet's compute this:\n\n$$\n3.14 \\times 484 = 1520.96\n$$\n\n---\n\n### Step 4: Find the positive difference between the areas\n\n$$\n\\text{Difference} = |A_B - A_A| = |1520.96 - 200.96| = 1320\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{1320}\n$$",
+          "correct": false,
+          "delta_rollout": -2.7237838367000222e-05
+        }
+      ],
+      "rubric": "The derivation must compute each circle's area using A = πr² with π = 3.14: Circle A area = 3.14·8² = 3.14·64 = 200.96; Circle B area = 3.14·22² = 3.14·484 = 1519.76. It must then take the positive difference: 1519.76 − 200.96 = 1318.8. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{1318.8} (accept equivalent exact forms such as \\boxed{1318.80} or \\boxed{1318.8} with no units or explanatory words). Assign high probability to the boxed token 1318.8. Flag as low-probability any boxed value arising from using diameter instead of radius (e.g., 3.14·16² and 3.14·44² giving 4553.6), omitting π (484 − 64 = 420), subtracting in the wrong order and reporting a negative difference (−1318.8), using radius 8 and 22 without squaring (3.14·(22−8)=43.96), or arithmetic slips such as 1519.76 − 200.96 = 1318.86 or 1318.9. The key intermediate results 8²=64, 22²=484, 3.14·64=200.96, 3.14·484=1519.76, and 1519.76−200.96=1318.8 should appear so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 588,
+      "question": "Find the area of the triangle: A triangle has sides 17 and 14 with included angle 135°. Find its area.",
+      "reference": "84.15",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given a triangle with two sides, 17 and 14, and the included angle of 135°. We are to find the area of the triangle.\n\n---\n\n### Step 1: Understand the Formula for the Area of a Triangle with Two Sides and Included Angle\n\nThe formula for the area of a triangle when two sides and the included angle are known is:\n\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin(C)\n$$\n\nWhere:\n- $ a $ and $ b $ are the lengths of the two sides,\n- $ C $ is the included angle.\n\n---\n\n### Step 2: Plug in the Known Values\n\nWe are given:\n- $ a = 17 $\n- $ b = 14 $\n- $ C = 135^\\circ $\n\nSo, the area becomes:\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 17 \\times 14 \\times \\sin(135^\\circ)\n$$\n\n---\n\n### Step 3: Calculate the Sine of 135°\n\nWe know that:\n\n$$\n\\sin(135^\\circ) = \\sin(180^\\circ - 45^\\circ) = \\sin(45^\\circ) = \\frac{\\sqrt{2}}{2}\n$$\n\nSo:\n\n$$\n\\sin(135^\\circ) = \\frac{\\sqrt{2}}{2}\n$$\n\n---\n\n### Step 4: Plug the Value of $ \\sin(135^\\circ) $ into the Formula\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 17 \\times 14 \\times \\frac{\\sqrt{2}}{2}\n$$\n\nSimplify the expression:\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 17 \\times 14 \\times \\frac{\\sqrt{2}}{2} = \\frac{17 \\times 14 \\times \\sqrt{2}}{4}\n$$\n\n---\n\n### Step 5: Perform the Multiplication\n\nFirst, calculate $ 17 \\times 14 $:\n\n$$\n17 \\times 14 = 238\n$$\n\nSo:\n\n$$\n\\text{Area} = \\frac{238 \\times \\sqrt{2}}{4}\n$$\n\nSimplify the fraction:\n\n$$\n\\frac{238}{4} = 59.5\n$$\n\nSo:\n\n$$\n\\text{Area} = 59.5 \\times \\sqrt{2}\n$$\n\n---\n\n### Step 6: Approximate the Final Answer\n\nWe can approximate $ \\sqrt{2} \\approx 1.4142 $, so:\n\n$$\n\\text{Area} \\approx 59.5 \\times 1.4142 \\approx 84.12\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{84",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given a triangle with two sides, 17 and 14, and the included angle of 135°. We are to find the area of the triangle.\n\n---\n\n### Step 1: Use the formula for the area of a triangle with two sides and the included angle\n\nThe formula for the area of a triangle when two sides and the included angle are known is:\n\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin(C)\n$$\n\nWhere:\n- $ a $ and $ b $ are the lengths of the two sides,\n- $ C $ is the included angle.\n\n---\n\n### Step 2: Plug in the known values\n\nWe are given:\n- $ a = 17 $\n- $ b = 14 $\n- $ C = 135^\\circ $\n\nSo, the area becomes:\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot 17 \\cdot 14 \\cdot \\sin(135^\\circ)\n$$\n\n---\n\n### Step 3: Calculate the sine of 135°\n\nWe know that:\n\n$$\n\\sin(135^\\circ) = \\sin(180^\\circ - 45^\\circ) = \\sin(45^\\circ) = \\frac{\\sqrt{2}}{2}\n$$\n\nSo:\n\n$$\n\\sin(135^\\circ) = \\frac{\\sqrt{2}}{2}\n$$\n\n---\n\n### Step 4: Plug in the sine value into the area formula\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot 17 \\cdot 14 \\cdot \\frac{\\sqrt{2}}{2}\n$$\n\nSimplify the constants:\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot 17 \\cdot 14 \\cdot \\frac{\\sqrt{2}}{2} = \\frac{17 \\cdot 14 \\cdot \\sqrt{2}}{4}\n$$\n\nNow calculate the product $ 17 \\cdot 14 $:\n\n$$\n17 \\cdot 14 = 238\n$$\n\nSo:\n\n$$\n\\text{Area} = \\frac{238 \\cdot \\sqrt{2}}{4}\n$$\n\nSimplify the fraction:\n\n$$\n\\text{Area} = \\frac{119 \\cdot \\sqrt{2}}{2}\n$$\n\n---\n\n### Step 5: Final Answer\n\n$$\n\\boxed{\\frac{119\\sqrt{2}}{2}}\n$$\n\nThis is the exact area of the triangle. If a decimal approximation is needed, we can compute it:\n\n$$\n\\sqrt{2} \\approx 1.4142\n$$\n$$\n\\frac{119 \\cdot 1.4142}{2} \\approx \\frac{168.6178}{2} \\approx 84.3089\n$$\n\n",
+          "correct": true,
+          "delta_rollout": 0.0007703439997775215
+        }
+      ],
+      "rubric": "The derivation must end with exactly one \\boxed{} expression containing only the final answer (no units or explanatory words). The correct area is obtained from Area = (1/2)ab sin C with a=17, b=14, C=135°. Key intermediate results: sin(135°)=√2/2; Area = (1/2)(17)(14)(√2/2) = 119√2/2 ≈ 84.15. Accept equivalent exact forms such as \\boxed{119\\sqrt{2}/2}, \\boxed{\\frac{119\\sqrt{2}}{2}}, or the decimal \\boxed{84.15} (and reasonable decimal equivalents like 84.1 or 84.2 if rounding is consistent). Assign high probability to the value tokens 119, √2, /2 (or 84.15). Flag as low-probability any boxed answer using sin(135°)=1/2 or √3/2, giving 119/2=59.5, 119√3/2, 238, 119, 84, or other wrong values; also flag answers that omit the 1/2 factor (e.g., 238√2/2=119√2) or use the wrong angle measure. The box must contain only the final numeric/expression answer, not the formula or intermediate steps."
+    },
+    {
+      "question_index": 2812,
+      "question": "Find the area of the composite figure described textually: An L-shaped figure can be viewed as a 5 by 13 rectangle with a 2 by 7 corner removed. What is the area of the L-shaped figure?",
+      "reference": "51",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given an L-shaped figure that can be viewed as a 5 by 13 rectangle with a 2 by 7 corner removed.\n\n---\n\n### Step 1: Calculate the area of the 5 by 13 rectangle\n\nThe area of a rectangle is given by the formula:\n\n$$\n\\text{Area} = \\text{length} \\times \\text{width}\n$$\n\nSo, the area of the 5 by 13 rectangle is:\n\n$$\n5 \\times 13 = 65\n$$\n\n---\n\n### Step 2: Calculate the area of the removed 2 by 7 corner\n\nSimilarly, the area of the 2 by 7 rectangle is:\n\n$$\n2 \\times 7 = 14\n$$\n\n---\n\n### Step 3: Subtract the area of the removed corner from the rectangle\n\nSince the corner is removed, we subtract its area from the total area of the rectangle:\n\n$$\n65 - 14 = 51\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{51}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the area of the composite figure, we are given that it is an **L-shaped figure** formed by a **5 by 13 rectangle** with a **2 by 7 corner removed**.\n\n---\n\n### Step 1: Calculate the area of the full rectangle\n\nThe rectangle has dimensions 5 by 13. The area of a rectangle is given by:\n\n$$\n\\text{Area} = \\text{length} \\times \\text{width}\n$$\n\nSo, the area of the rectangle is:\n\n$$\n5 \\times 13 = 65\n$$\n\n---\n\n### Step 2: Calculate the area of the removed corner\n\nThe removed corner is a **2 by 7 rectangle**, so its area is:\n\n$$\n2 \\times 7 = 14\n$$\n\n---\n\n### Step 3: Subtract the area of the removed corner from the full rectangle\n\nTo find the area of the L-shaped figure, we subtract the area of the removed corner from the area of the rectangle:\n\n$$\n65 - 14 = 51\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{51}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute the area of the L-shaped figure as the area of the full 5×13 rectangle minus the area of the removed 2×7 corner rectangle, i.e. 5·13 = 65 and 2·7 = 14, so 65 − 14 = 51. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer (e.g., \\boxed{51}); equivalent exact forms such as \\boxed{51.0} are acceptable, but units or explanatory words should not appear inside the box. The Teacher should assign high probability to the boxed token 51. Key intermediate results to verify: 5·13 = 65, 2·7 = 14, and 65 − 14 = 51. If the box contains a wrong value such as 79 (adding instead of subtracting), 65 (forgetting to remove the corner), 14 (giving only the removed area), 63 (using 5·13 − 2), or 44 (using 5·13 − 3·7 or similar), assign low probability to those tokens. The derivation must end with the single boxed final answer and no extra text after it."
+    },
+    {
+      "question_index": 6765,
+      "question": "Work through the divisibility reasoning carefully: Find the least common multiple of 8 and 20.",
+      "reference": "40",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are asked to find the **least common multiple (LCM)** of the numbers 8 and 20.\n\n---\n\n### Step 1: Understand the Problem\n\nThe **least common multiple (LCM)** of two numbers is the smallest positive integer that is divisible by both numbers.\n\nSo, we are looking for the smallest number that is divisible by both 8 and 20.\n\n---\n\n### Step 2: Prime Factorization\n\nTo find the LCM, we can use the **prime factorization** method.\n\n- Prime factorization of 8:\n  $$\n  8 = 2^3\n  $$\n\n- Prime factorization of 20:\n  $$\n  20 = 2^2 \\times 5\n  $$\n\n---\n\n### Step 3: Take the Highest Powers of All Prime Factors\n\nThe LCM is found by taking the **highest power** of each prime factor that appears in either number.\n\n- The prime factors are 2 and 5.\n- The highest power of 2 is $2^3$ (from 8).\n- The highest power of 5 is $5^1$ (from 20).\n\nSo, the LCM is:\n$$\nLCM = 2^3 \\times 5 = 8 \\times 5 = 40\n$$\n\n---\n\n### Step 4: Verify the Result\n\nWe can verify that 40 is divisible by both 8 and 20:\n\n- $40 \\div 8 = 5$ → divisible\n- $40 \\div 20 = 2$ → divisible\n\nNo smaller number than 40 is divisible by both 8 and 20, so 40 is indeed the **least common multiple**.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{40}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are asked to find the **least common multiple (LCM)** of 8 and 20.\n\n---\n\n### Step 1: Understand the Problem\n\nThe **least common multiple (LCM)** of two numbers is the smallest positive integer that is divisible by both numbers.\n\n---\n\n### Step 2: Prime Factorization\n\nWe start by finding the prime factorizations of the two numbers.\n\n- $ 8 = 2^3 $\n- $ 20 = 2^2 \\times 5 $\n\n---\n\n### Step 3: Use the Formula for LCM\n\nThe **LCM** of two numbers can be found using their prime factorizations:\n\n$$\n\\text{LCM}(a, b) = \\prod_{p} p^{\\max(\\text{exponent in } a, \\text{exponent in } b)}\n$$\n\nWhere $ p $ is a prime factor.\n\nSo, for 8 and 20:\n\n- The prime factor $ 2 $ appears with exponents 3 and 2 in the factorizations.\n- The prime factor $ 5 $ appears with exponent 0 in 8 and exponent 1 in 20.\n\nSo, the LCM is:\n\n$$\n\\text{LCM}(8, 20) = 2^3 \\times 5^1 = 8 \\times 5 = 40\n$$\n\n---\n\n### Step 4: Verify the Result\n\nWe can verify by checking if 40 is divisible by both 8 and 20:\n\n- $ 40 \\div 8 = 5 $ → divisible\n- $ 40 \\div 20 = 2 $ → divisible\n\nAnd 40 is the smallest such number.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{40}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must correctly find the least common multiple of 8 and 20 and end with exactly one \\boxed{} expression containing only the final answer (no units or explanatory words). Accept equivalent exact forms such as \\boxed{40} or \\boxed{40.0}; the high-probability boxed token is 40. Key intermediate results to verify: prime factorizations 8 = 2^3 and 20 = 2^2·5; LCM takes the highest power of each prime, 2^3·5 = 8·5 = 40; alternatively, multiples of 20 (20, 40, …) with 40 the first also divisible by 8, or GCF(8,20)=4 and 8·20/4=40. Flag as low-probability boxed tokens any wrong value such as 4 (the GCF), 160 (the product 8·20), 2, 5, 10, 80, or 120, and flag any box containing extra text, an equation, or multiple items instead of the single value 40."
+    }
+  ],
+  "meta": null,
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T05:02:26.201045+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.953196931630373,
+      "usage": {
+        "prompt_tokens": 1850,
+        "completion_tokens": 262,
+        "total_tokens": 2112,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1850
+      },
+      "finish_reason": "stop",
+      "question_index": 2812
+    },
+    {
+      "timestamp": "2026-12-02T05:02:26.304170+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0602639093995094,
+      "usage": {
+        "prompt_tokens": 1832,
+        "completion_tokens": 295,
+        "total_tokens": 2127,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1832
+      },
+      "finish_reason": "stop",
+      "question_index": 588
+    },
+    {
+      "timestamp": "2026-12-02T05:02:26.459366+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.209520498290658,
+      "usage": {
+        "prompt_tokens": 1824,
+        "completion_tokens": 237,
+        "total_tokens": 2061,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1824
+      },
+      "finish_reason": "stop",
+      "question_index": 6765
+    },
+    {
+      "timestamp": "2026-12-02T05:02:26.461527+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2288807593286037,
+      "usage": {
+        "prompt_tokens": 1843,
+        "completion_tokens": 308,
+        "total_tokens": 2151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1843
+      },
+      "finish_reason": "stop",
+      "question_index": 1360
+    },
+    {
+      "timestamp": "2026-12-02T05:02:26.677812+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.443139798939228,
+      "usage": {
+        "prompt_tokens": 1842,
+        "completion_tokens": 309,
+        "total_tokens": 2151,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1842
+      },
+      "finish_reason": "stop",
+      "question_index": 3603
+    },
+    {
+      "timestamp": "2026-12-02T05:02:26.680852+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.4388166554272175,
+      "usage": {
+        "prompt_tokens": 1847,
+        "completion_tokens": 370,
+        "total_tokens": 2217,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1847
+      },
+      "finish_reason": "stop",
+      "question_index": 6626
+    },
+    {
+      "timestamp": "2026-12-02T05:02:27.264200+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.0274368599057198,
+      "usage": {
+        "prompt_tokens": 1825,
+        "completion_tokens": 241,
+        "total_tokens": 2066,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1825
+      },
+      "finish_reason": "stop",
+      "question_index": 809
+    },
+    {
+      "timestamp": "2026-12-02T05:02:27.673024+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.4340083114802837,
+      "usage": {
+        "prompt_tokens": 1838,
+        "completion_tokens": 304,
+        "total_tokens": 2142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1838
+      },
+      "finish_reason": "stop",
+      "question_index": 5338
+    },
+    {
+      "timestamp": "2026-12-02T05:02:31.699950+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.4676840081810951,
+      "usage": {
+        "prompt_tokens": 648,
+        "completion_tokens": 5,
+        "total_tokens": 653,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 520
+      },
+      "finish_reason": "stop",
+      "question_index": 1360,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:02:31.803936+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5743207726627588,
+      "usage": {
+        "prompt_tokens": 851,
+        "completion_tokens": 5,
+        "total_tokens": 856,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 723
+      },
+      "finish_reason": "stop",
+      "question_index": 1360,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:02:31.823958+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.588290510699153,
+      "usage": {
+        "prompt_tokens": 675,
+        "completion_tokens": 5,
+        "total_tokens": 680,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 547
+      },
+      "finish_reason": "stop",
+      "question_index": 3603,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:02:31.849503+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5763892438262701,
+      "usage": {
+        "prompt_tokens": 559,
+        "completion_tokens": 5,
+        "total_tokens": 564,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 431
+      },
+      "finish_reason": "stop",
+      "question_index": 2812,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:02:31.853992+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6047708690166473,
+      "usage": {
+        "prompt_tokens": 499,
+        "completion_tokens": 5,
+        "total_tokens": 504,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 371
+      },
+      "finish_reason": "stop",
+      "question_index": 809,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:02:31.865874+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6079443730413914,
+      "usage": {
+        "prompt_tokens": 674,
+        "completion_tokens": 5,
+        "total_tokens": 679,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 546
+      },
+      "finish_reason": "stop",
+      "question_index": 6626,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:02:32.039806+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7857284937053919,
+      "usage": {
+        "prompt_tokens": 613,
+        "completion_tokens": 5,
+        "total_tokens": 618,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 485
+      },
+      "finish_reason": "stop",
+      "question_index": 5338,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:02:32.044946+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7683452665805817,
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 5,
+        "total_tokens": 677,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 672
+      },
+      "finish_reason": "stop",
+      "question_index": 6765,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:02:32.050596+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7978971116244793,
+      "usage": {
+        "prompt_tokens": 523,
+        "completion_tokens": 5,
+        "total_tokens": 528,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 395
+      },
+      "finish_reason": "stop",
+      "question_index": 5338,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:02:32.058979+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7930435556918383,
+      "usage": {
+        "prompt_tokens": 997,
+        "completion_tokens": 5,
+        "total_tokens": 1002,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 869
+      },
+      "finish_reason": "stop",
+      "question_index": 588,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:02:32.065779+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7873053308576345,
+      "usage": {
+        "prompt_tokens": 672,
+        "completion_tokens": 5,
+        "total_tokens": 677,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 672
+      },
+      "finish_reason": "stop",
+      "question_index": 6765,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:02:32.070836+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8071113433688879,
+      "usage": {
+        "prompt_tokens": 719,
+        "completion_tokens": 5,
+        "total_tokens": 724,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 591
+      },
+      "finish_reason": "stop",
+      "question_index": 6626,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:02:32.073492+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8231528382748365,
+      "usage": {
+        "prompt_tokens": 485,
+        "completion_tokens": 5,
+        "total_tokens": 490,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 357
+      },
+      "finish_reason": "stop",
+      "question_index": 809,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:02:32.079693+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8120951000601053,
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 5,
+        "total_tokens": 547,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 414
+      },
+      "finish_reason": "stop",
+      "question_index": 2812,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:02:32.084639+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8421969730407,
+      "usage": {
+        "prompt_tokens": 609,
+        "completion_tokens": 5,
+        "total_tokens": 614,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 481
+      },
+      "finish_reason": "stop",
+      "question_index": 3603,
+      "rollout_index": 1
+    }
+  ],
+  "mismatches": [],
+  "metrics": {
+    "mean_rollout_jsd": 6.822833389043808,
+    "jsd_per_token": 0.019434811149136717,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5617,
+    "mean_response_tokens": 351.0625,
+    "judge_accuracy": 0.8125,
+    "gradient_norm": 32.15933609008789,
+    "learning_rate": 4.2920353982300885e-06,
+    "boxed_answer_count": 15,
+    "boxed_answer_rate": 0.9375,
+    "mean_rollout_delta": 7.173912431989308e-05,
+    "mean_absolute_rollout_delta": 8.003953967653658e-05,
+    "mismatch_count": 0,
+    "selected_case_count": 0,
+    "selected_mismatch_count": 0,
+    "hint_count": 10,
+    "hint_review_count": 0,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 11.616727884858847,
+      "rubrics": 3.443181063979864,
+      "rollout": 6.96572919934988,
+      "judge": 0.86612712405622,
+      "optimizer_and_ema": 0.07755020260810852,
+      "meta": 5.457550287246704e-07,
+      "batch": 18.782170057296753
+    },
+    "throughput": {
+      "response_tokens_per_second": 299.060224823054,
+      "rollouts_per_second": 0.8518717459798583
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.185546875,
+      "reserved": 15144.0,
+      "peak_allocated": 14855.29052734375,
+      "peak_reserved": 15144.0
+    }
+  }
+}

@@ -1,0 +1,641 @@
+{
+  "schema_version": 2,
+  "step": 331,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{4, 7} or \\boxed{4 \\text{ and } 7}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}) and any ordering of multiple items; assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value or omits a required item, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like y-6=-3(x-4) or x<2, treat the expression after the relation as the answer and assign high probability to those tokens, not separator words. For multi-solution answers accept comma, 'or', 'and', or '\\text{ and }' separators and any ordering. For exponent answers, accept y^7 and y^{7} equally.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, b^7 instead of b^2, 12/5 instead of 5/12, only 11 or only -12, 2x+5y=10 instead of 2x+5y=-10, x/2+16 instead of (x+16)/2, y^{15} or y^{11} instead of y^7) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(135°)=√2/2, (1/2)(9)(10)(√2/2)=45√2/2≈31.82, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x ≤ 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require exactly one \\boxed{} with only the final answer, no units or extra words unless the answer is a word (yes/no/undefined) or phrase ('no real solution'). For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors (e.g., 169, 25, 144) as low-probability boxed tokens. Flag unsimplified expressions (e.g., \\boxed{9/8+6/5}, \\boxed{y^{11}/y^4}) as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis, or wrong opening as low-probability boxed tokens. E.g., y=2(x-9)^2-9 means right 9, down 9, vertical stretch by 2, opens up; flag 'left 9', 'up 9', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -18-(-17)=-1, so d=-1) and the first term a_1=-17, then the simplified linear rule (e.g., -n-16, equivalently -16-n) as the high-probability boxed answer. Flag wrong slope sign (n-16, n+16, 1n-16), wrong constant (-n+16, -n-17, -n-15, -n-18, -n-20), or non-linear forms (n^2-16, -n^2-16) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n^2+4, 7n^2-2) as low-probability.",
+    "For factoring problems, require the GCF step (e.g., 64x^2-36=4(16x^2-9)) and the difference-of-squares step (16x^2-9=(4x-3)(4x+3)), then the fully factored boxed form 4(4x-3)(4x+3) (any binomial order) as high-probability. Flag partially factored forms like 4(16x^2-9), (8x-6)(8x+6), 2(32x^2-18), missing factor 4, wrong signs, or squared binomials as low-probability. For slope problems, flag wrong sign (-3/4), reciprocal (4/3), or wrong numerator/denominator (3, 4, -9, -12) as low-probability."
+  ],
+  "questions": [
+    {
+      "question_index": 2,
+      "question": "Compute the derivative step by step: Find d/dx of x^6 - 3x^4 + 1/x.",
+      "reference": "6x^5 - 12x^3 - 1/x^2",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nOkay, let's tackle this problem step by step. The task is to find the derivative of the function f(x) = x^6 - 3x^4 + 1/x. The user wants the derivative computed in a structured way, following the steps outlined in the thought process, and the final answer should be in a box.\n\nFirst, I need to recall the basic rules of differentiation. The derivative of a polynomial term like x^n is n*x^(n-1). For the term 1/x, which is the same as x^(-1), the derivative should be -1*x^(-2), right? So that's the first part. Let me check that again. Yes, the power rule applies here, so the derivative of x^(-1) is -1*x^(-2). That's correct.\n\nNext, the problem has three terms: x^6, -3x^4, and 1/x. I need to differentiate each term separately. Let's start with the first term, x^6. Applying the power rule, the exponent 6 becomes 6-1=5, so the derivative is 6x^5. That seems straightforward. I should note that the coefficient 1 is multiplied by the exponent, so 6x^5 is correct.\n\nMoving on to the second term, -3x^4. The derivative of x^4 is 4x^3, so multiplying by the coefficient -3 gives -3*4x^3 = -12x^3. That's right. I need to make sure I handle the negative sign correctly here. If the original term is -3x^4, the derivative is -3*(4x^3) = -12x^3. Yep, that's correct.\n\nNow the third term is 1/x, which is x^(-1). As mentioned earlier, the derivative is -1*x^(-2). So that's -x^(-2), which can be written as -1/x². That's the third term's derivative. I should check if there's any alternative form, but the question doesn't specify, so leaving it as -1/x² is acceptable.\n\nPutting all these together, the derivative of the entire function is the sum of the derivatives of each term. So, adding them up: 6x^5 - 12x^3 - 1/x². Let me verify each step again to make sure I didn't make a mistake. \n\nFor the first term, x^6: 6x^5. Correct. Second term, -3x^4: -12x^3. Correct. Third term, 1/x: -1/x². Correct. So combining them gives 6x^5 -12x^3 -1/x². \n\nI need to check if there's any possible mistake in the signs. For example, when differentiating -3x^4, the coefficient is -3, and the derivative of x^4 is 4x^3, so multiplying gives -12",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem of finding the derivative of $ x^6 - 3x^4 + \\frac{1}{x} $ step by step, following the reasoning and rules of differentiation.\n\n---\n\n### Step 1: Understand the Function\nWe are given the function:\n$$\nf(x) = x^6 - 3x^4 + \\frac{1}{x}\n$$\nThis is a polynomial plus a rational function. We need to compute the derivative $ f'(x) $.\n\n---\n\n### Step 2: Apply the Power Rule\nThe power rule states that for any function $ x^n $, the derivative is $ n x^{n-1} $, provided $ n \\neq 0 $. Let's apply this to each term.\n\n#### First Term: $ x^6 $\n- The exponent is 6.\n- Apply the power rule: $ 6x^{6-1} = 6x^5 $.\n- So, the derivative of $ x^6 $ is $ 6x^5 $.\n\n#### Second Term: $ -3x^4 $\n- The exponent is 4.\n- Apply the power rule: $ 4(-3)x^{4-1} = -12x^3 $.\n- The negative sign is already included in the coefficient, so the derivative is $ -12x^3 $.\n\n#### Third Term: $ \\frac{1}{x} $\n- This can be rewritten as $ x^{-1} $.\n- The power rule applies: $ -1x^{-2} = -x^{-2} $.\n- So, the derivative of $ \\frac{1}{x} $ is $ -x^{-2} $, which is equivalent to $ -\\frac{1}{x^2} $.\n\n---\n\n### Step 3: Combine the Derivatives\nNow, we combine the derivatives of each term:\n$$\nf'(x) = 6x^5 - 12x^3 - \\frac{1}{x^2}\n$$\n\n---\n\n### Step 4: Simplify the Expression\nThe final expression is already simplified, and we can write it in the standard form. The terms are all in the correct form, and there are no like terms to combine.\n\n---\n\n### Step 5: Final Answer\nThe final answer is:\n$$\n\\boxed{6x^5 - 12x^3 - \\frac{1}{x^2}}\n$$\n\n---\n\n### Verification of Steps\n- Each term was handled correctly using the power rule.\n- The negative sign was properly applied to the $ -3x^4 $ term.\n- The term $ \\frac{1}{x} $ was converted to $ x^{-1} $ and then differentiated.\n- The final expression was checked for correctness and was not simplified further.\n\n---\n\n### Final Check for Errors\n- The power rule was applied correctly to each term.\n- No sign errors were introduced.\n- The negative exponent was handled correctly, and the final answer is in the form of a polynomial with a negative exponent.\n-",
+          "correct": true,
+          "delta_rollout": -0.00012177409648540474
+        }
+      ],
+      "rubric": "The solver must differentiate f(x) = x^6 - 3x^4 + 1/x term by term and present the final derivative in a single \\boxed{} expression.\n\nRequired reasoning steps (Teacher should verify these appear):\n1. Rewrite 1/x as x^{-1} (or apply the power rule directly), so f(x) = x^6 - 3x^4 + x^{-1}.\n2. Apply the power rule: d/dx(x^6) = 6x^5; d/dx(-3x^4) = -12x^3; d/dx(x^{-1}) = -1·x^{-2} = -1/x^2.\n3. Combine: f'(x) = 6x^5 - 12x^3 - 1/x^2.\n\nBoxed answer: The final \\boxed{} must contain exactly 6x^5 - 12x^3 - 1/x^2 (equivalently 6x^5 - 12x^3 - x^{-2}, or any reordering of the three terms). Assign high probability to the tokens 6x^5, -12x^3, and -1/x^2 (or -x^{-2}).\n\nCommon errors to flag as low-probability boxed tokens:\n- Sign error on the 1/x term: +1/x^2 instead of -1/x^2.\n- Forgetting to differentiate 1/x (omitting the -1/x^2 term entirely).\n- Wrong coefficient on x^4 term: -3x^3 or -12x^4 instead of -12x^3.\n- Wrong exponent on first term: 6x^6 or x^5 instead of 6x^5.\n- Differentiating the constant incorrectly (there is no constant term here; 1/x is not a constant).\n- Leaving an unsimplified form such as 6x^5 - 12x^3 + (-1)x^{-2} is acceptable if equivalent, but expressions like 6x^5 - 12x^3 - 1/x (missing the square) are wrong.\n\nFormat: Exactly one \\boxed{} containing only the derivative expression, no equals sign, no 'f\\'(x) =' prefix, and no extra words. Accept equivalent exact forms (e.g., -x^{-2} for -1/x^2, or term reordering)."
+    },
+    {
+      "question_index": 1859,
+      "question": "Solve the inequality: 5x <= 15",
+      "reference": "x <= 3",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the inequality $5x \\leq 15$ step by step, following the reasoning process and ensuring the final answer is correct.\n\n---\n\n### Step 1: Understand the Inequality\nWe are given the inequality:\n$$\n5x \\leq 15\n$$\nThis is a linear inequality in one variable, $x$. Our goal is to find all values of $x$ that satisfy this inequality.\n\n---\n\n### Step 2: Isolate $x$\nTo isolate $x$, we need to perform the inverse operation of multiplying by 5. The inverse of multiplication by 5 is division by 5. So, we divide both sides of the inequality by 5.\n\n$$\n\\frac{5x}{5} \\leq \\frac{15}{5}\n$$\n\nSimplifying both sides:\n$$\nx \\leq 3\n$$\n\n---\n\n### Step 3: Check the Direction of the Inequality\nWhen we divide both sides of an inequality by a positive number, the direction of the inequality remains the same. Since 5 is positive, dividing both sides by 5 does not change the direction of the inequality. This is a key point to ensure we don't reverse the inequality.\n\n$$\nx \\leq 3\n$$\n\n---\n\n### Step 4: Consider the Domain\nThe inequality $x \\leq 3$ is valid for all real numbers $x$ that are less than or equal to 3. This includes all values from negative infinity up to and including 3. So, the solution set is all real numbers less than or equal to 3.\n\n---\n\n### Step 5: Express the Final Answer\nThe final answer must be in the form of a box, as required. The correct and final answer is:\n\n$$\n\\boxed{x \\leq 3}\n$$\n\n---\n\n### Step 6: Verify the Answer\nTo ensure correctness, we can test values:\n- If $x = 3$, then $5(3) = 15$, which satisfies $15 \\leq 15$.\n- If $x = 2$, then $5(2) = 10$, which satisfies $10 \\leq 15$.\n- If $x = 4$, then $5(4) = 20$, which does **not** satisfy $20 \\leq 15$.\n\nThese test cases confirm that the inequality holds for $x \\leq 3$ and not for $x > 3$.\n\n---\n\n### Step 7: Address the Final Answer Format\nThe final answer must be in a box and follow the exact format provided in the problem. The answer is correctly formatted as $\\boxed{x \\leq 3}$, and no additional explanations or corrections are needed.\n\n---\n\n### Final Answer\n$$\n\\boxed{x \\leq 3}\n$$",
+          "correct": true,
+          "delta_rollout": -1.56958049046807e-06
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nOkay, let's tackle this problem step by step. The inequality given is 5x ≤ 15. The goal is to solve for x and present the final answer in a box. \n\nFirst, I need to recall the basic principles of solving linear inequalities. The key here is to isolate x on one side of the inequality. Since 5 is multiplied by x, the first step should be to divide both sides by 5 to undo the multiplication. That makes sense because division is the inverse operation of multiplication. \n\nSo, dividing both sides by 5 would look like this: 5x/5 ≤ 15/5. Simplifying that, the left side becomes x because 5 divided by 5 is 1, and the right side is 3. So, x ≤ 3. That seems straightforward. \n\nWait, but I need to make sure I'm not making a mistake here. Let me check the arithmetic again. 15 divided by 5 is indeed 3. So, the right side is 3. The left side is 5x divided by 5, which is x. So, x ≤ 3. That's correct. \n\nNow, I need to consider the direction of the inequality. When multiplying or dividing both sides of an inequality by a positive number, the direction of the inequality remains the same. Since 5 is positive, dividing by 5 doesn't change the inequality sign. If we had divided by a negative number, the inequality sign would flip, but here it's positive, so we don't have to worry about that. \n\nAnother thing to check is if there are any restrictions or special cases. For example, if the inequality was 5x ≤ 15, and we had to consider if x could be a fraction or an integer. But the problem doesn't specify any constraints, so we just need to find all real numbers x that satisfy the inequality. The solution set is all real numbers less than or equal to 3, which is represented as x ≤ 3. \n\nI should also think about the possible answer formats. The problem mentions that the final answer should be in a box, and the user provided examples like \\boxed{3} or \\boxed{x \\leq 3}. But in this case, the correct answer is x ≤ 3, so the box should contain that. However, I need to make sure that the answer is in the correct format. \n\nWait, the user's example shows that the answer can be written as x ≤ 3, which is correct. But sometimes, depending on the problem's requirements, the answer might need to be in a different form. However, in this case, the original inequality is linear and the solution is a simple inequality. \n\nI also need to check if there are any common mistakes that might be made here. For instance, someone might incorrectly divide 15 by 5 and get 5 instead of 3, but that's a common error. Another mistake could be forgetting to divide both sides by 5, but that's not the case here. \n\nAnother point to consider",
+          "correct": true,
+          "delta_rollout": -0.3782283067703247
+        }
+      ],
+      "rubric": "The solver must solve 5x ≤ 15 by dividing both sides by the positive coefficient 5, yielding x ≤ 3. The derivation should show the division step (5x/5 ≤ 15/5) and conclude with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{x \\le 3} (accept equivalent forms such as \\boxed{x\\leq 3}, \\boxed{x \\le 3}, or \\boxed{x≤3}; the inequality direction must be ≤, not <, ≥, or >). Assign high probability to the boxed tokens 'x', '≤' (or \\le/\\leq), and '3'. Flag as low-probability any boxed answer with the wrong inequality direction (x ≥ 3, x < 3, x > 3), a wrong value (x ≤ 5, x ≤ 15, x ≤ 10, x ≤ 75, x ≤ 1/3), a flipped division error (x ≥ 1/3), or extra text/units inside the box. The final boxed expression must contain only the answer, with no surrounding words."
+    },
+    {
+      "question_index": 1503,
+      "question": "Compute the derivative step by step: Find d/dx of 2x^4 - 2x^3 + 2/x.",
+      "reference": "8x^3 - 6x^2 - 2/x^2",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nOkay, let's see. I need to find the derivative of the function 2x⁴ - 2x³ + 2/x. The problem says to do it step by step, so I should break it down into parts. \n\nFirst, I remember that the derivative of a sum is the sum of the derivatives. So I can differentiate each term separately. Let's start with the first term, 2x⁴. The power rule says that the derivative of x^n is n*x^(n-1). So for 2x⁴, the exponent is 4, so multiplying by 4 gives 4x³, and then the coefficient 2 stays, so it's 2*4x³ = 8x³. That seems straightforward. \n\nNext term is -2x³. Applying the same power rule here. The exponent is 3, so 3x², and the coefficient is -2. So the derivative would be -2*3x² = -6x². That checks out. \n\nNow the third term is 2/x. Hmm, I need to handle this. 2/x is the same as 2x⁻¹. So using the power rule again, the derivative of x⁻¹ is -1x⁻², so multiplying by the coefficient 2 gives 2*(-1)x⁻² = -2x⁻². Alternatively, I could rewrite 2/x as 2x⁻¹ and use the power rule directly. That's another way to think about it. So that term's derivative is -2/x². \n\nNow, combining all three derivatives: 8x³ - 6x² - 2/x². Wait, but the original problem had a +2/x term. So the derivative of 2/x is -2/x², so the final expression is 8x³ -6x² -2/x². \n\nI need to check if I did all the steps correctly. Let me verify each term again. \n\nFirst term: 2x⁴. Derivative is 8x³. Correct. Second term: -2x³. Derivative is -6x². Correct. Third term: 2/x. The derivative is -2/x². Correct. \n\nNow, the problem mentions that the answer should be in the form with the final boxed expression. The user also mentioned that the answer must be in the box and not include any extra text. So I need to make sure that the final answer is written as 8x³ - 6x² - 2/x². \n\nWait, but the original problem had a +2/x. So the derivative of that term is -2/x². So the final expression is 8x³ -6x² -2/x². That's correct. \n\nI should also check if there's any possible mistake in the sign. For example, if someone thought the derivative of 2/x is 2/x², that would be wrong. But since the user is following the power rule, and the exponent is -",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning process outlined in the thought process.\n\n---\n\n### **Step 1: Understand the Expression**\nWe are given the function:\n$$\nf(x) = 2x^4 - 2x^3 + \\frac{2}{x}\n$$\nWe need to compute its derivative, $ f'(x) $, using the rules of differentiation.\n\n---\n\n### **Step 2: Differentiate Each Term Separately**\n\n#### **Term 1: $ 2x^4 $**\n- Apply the power rule: $ \\frac{d}{dx} x^n = nx^{n-1} $\n- Here, $ n = 4 $, so:\n  $$\n  \\frac{d}{dx} (2x^4) = 2 \\cdot 4x^{4-1} = 8x^3\n  $$\n\n#### **Term 2: $ -2x^3 $**\n- Again, apply the power rule:\n  $$\n  \\frac{d}{dx} (-2x^3) = -2 \\cdot 3x^{3-1} = -6x^2\n  $$\n\n#### **Term 3: $ \\frac{2}{x} $**\n- Rewrite $ \\frac{2}{x} $ as $ 2x^{-1} $, then apply the power rule:\n  $$\n  \\frac{d}{dx} (2x^{-1}) = 2 \\cdot (-1)x^{-2} = -2x^{-2}\n  $$\n- Alternatively, we can write this as $ -\\frac{2}{x^2} $, which is the same as $ -2x^{-2} $.\n\n---\n\n### **Step 3: Combine the Derivatives**\nNow, we add the derivatives of each term:\n$$\nf'(x) = 8x^3 - 6x^2 - 2x^{-2}\n$$\nThis is the final form of the derivative.\n\n---\n\n### **Step 4: Final Simplification (Optional)**\nIf we want to write the answer in a more standard form, we can convert $ -2x^{-2} $ to $ -\\frac{2}{x^2} $, which is the same as the original expression. So the final derivative can also be written as:\n$$\nf'(x) = 8x^3 - 6x^2 - \\frac{2}{x^2}\n$$\n\n---\n\n### **Step 5: Verify the Final Answer**\nWe need to ensure that the derivative is correct and matches the required format. The key steps involve:\n- Correct application of the power rule to each term.\n- Proper handling of negative exponents.\n- Combining like terms correctly.\n- Ensuring the final expression is in the simplest and most standard form.\n\n---\n\n### **Final Answer**\nThe derivative of $ 2x^4 - 2x^3 + \\frac{2}{x} $ is:\n$$\n\\boxed{",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must differentiate f(x) = 2x^4 - 2x^3 + 2/x term by term and end with exactly one \\boxed{} containing only the final derivative.\n\nRequired reasoning steps (Teacher should verify these appear or are clearly implied):\n1. Rewrite 2/x as 2x^{-1} (or apply quotient rule to 2/x) so the power rule applies.\n2. Differentiate 2x^4: d/dx(2x^4) = 8x^3.\n3. Differentiate -2x^3: d/dx(-2x^3) = -6x^2.\n4. Differentiate 2x^{-1}: d/dx(2x^{-1}) = -2x^{-2} = -2/x^2.\n5. Combine: 8x^3 - 6x^2 - 2/x^2.\n\nBoxed answer: The final \\boxed{} must contain 8x^3 - 6x^2 - 2/x^2 (equivalently 8x^3 - 6x^2 - 2x^{-2}). Accept any ordering of the three terms and accept -2x^{-2} for -2/x^2. Assign high probability to the tokens 8x^3, -6x^2, and -2/x^2 (or -2x^{-2}).\n\nFlag as low-probability boxed tokens:\n- Wrong coefficient on x^3 (e.g., 2x^3, 4x^3, 8x^4).\n- Wrong sign or coefficient on x^2 (e.g., +6x^2, -2x^2, -6x^3).\n- Wrong derivative of 2/x: +2/x^2, -2/x, -2x, 2x^{-2}, or omitting the term entirely.\n- Dropping the constant/term or giving only part of the sum (e.g., only 8x^3 - 6x^2).\n- Unsimplified or non-derivative expressions (e.g., the original function, 8x^3 - 6x^2 + 2/x).\n- Extra text, units, or an equation inside the box (e.g., f'(x)=...); the box should contain only the expression.\n\nIf the box contains a wrong value or omits a required term, assign low probability to those tokens. If the box matches 8x^3 - 6x^2 - 2/x^2 (any term order, with -2x^{-2} accepted), assign high probability."
+    },
+    {
+      "question_index": 2218,
+      "question": "Work the problem and give the final answer: For the points (0, 1) and (6, 9), find the slope, distance, and midpoint.",
+      "reference": "(4/3, 10, (3, 5))",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning process.\n\n---\n\n### Step 1: Understand the Problem\nWe are given two points: (0, 1) and (6, 9). We need to find:\n1. The **slope** of the line connecting these two points.\n2. The **distance** between these two points.\n3. The **midpoint** of the line segment connecting these two points.\n\n---\n\n### Step 2: Find the Slope\nThe formula for the slope $ m $ between two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is:\n$$\nm = \\frac{y_2 - y_1}{x_2 - x_1}\n$$\nSubstitute the given points:\n- $ x_1 = 0 $, $ y_1 = 1 $\n- $ x_2 = 6 $, $ y_2 = 9 $\n\n$$\nm = \\frac{9 - 1}{6 - 0} = \\frac{8}{6} = \\frac{4}{3}\n$$\n\nSo, the slope is $ \\frac{4}{3} $. This is the first part of the solution.\n\n---\n\n### Step 3: Find the Distance\nThe formula for the distance $ d $ between two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is:\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\nSubstitute the given points:\n- $ x_1 = 0 $, $ y_1 = 1 $\n- $ x_2 = 6 $, $ y_2 = 9 $\n\n$$\nd = \\sqrt{(6 - 0)^2 + (9 - 1)^2} = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10\n$$\n\nSo, the distance is 10. This is the second part of the solution.\n\n---\n\n### Step 4: Find the Midpoint\nThe formula for the midpoint $ M $ between two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is:\n$$\nM = \\left( \\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2} \\right)\n$$\nSubstitute the given points:\n- $ x_1 = 0 $, $ y_1 = 1 $\n- $ x_2 = 6 $, $ y_2 = 9 $\n\n$$\nM = \\left( \\frac{0 + 6}{2}, \\frac{1 + 9}{2} \\right) = \\left( \\frac{6}{2}, \\frac{10}{2} \\right",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions carefully.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given two points: (0, 1) and (6, 9). We need to compute:\n1. **Slope** of the line passing through these points.\n2. **Distance** between the two points.\n3. **Midpoint** of the line segment connecting the two points.\n\n---\n\n### Step 2: Compute the Slope\n\nThe formula for the slope $ m $ of a line through two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is:\n$$\nm = \\frac{y_2 - y_1}{x_2 - x_1}\n$$\n\nSubstitute the given points:\n- $ x_1 = 0 $, $ y_1 = 1 $\n- $ x_2 = 6 $, $ y_2 = 9 $\n\n$$\nm = \\frac{9 - 1}{6 - 0} = \\frac{8}{6} = \\frac{4}{3}\n$$\n\nThis is the slope. The problem asks for the slope, and the final answer is $ \\boxed{\\frac{4}{3}} $.\n\n---\n\n### Step 3: Compute the Distance\n\nThe distance $ d $ between two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is given by:\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nSubstitute the values:\n- $ x_1 = 0 $, $ y_1 = 1 $\n- $ x_2 = 6 $, $ y_2 = 9 $\n\n$$\nd = \\sqrt{(6 - 0)^2 + (9 - 1)^2} = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10\n$$\n\nThe distance is $ \\boxed{10} $.\n\n---\n\n### Step 4: Compute the Midpoint\n\nThe midpoint $ M $ of the segment between $ (x_1, y_1) $ and $ (x_2, y_2) $ is given by:\n$$\nM = \\left( \\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2} \\right)\n$$\n\nSubstitute the values:\n- $ x_1 = 0 $, $ y_1 = 1 $\n- $ x_2 = 6 $, $ y_2 = 9 $\n\n$$\nM = \\left( \\frac{0 + 6}{2}, \\frac{1 + 9}{2} \\right) = \\left( \\frac{6}{2}, \\frac{10}{2} \\right) = (3,",
+          "correct": false,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must compute three quantities for the points (0,1) and (6,9) and present them in a single \\boxed{} expression. Required intermediate results: slope m=(9-1)/(6-0)=8/6=4/3; distance d=√((6-0)^2+(9-1)^2)=√(36+64)=√100=10; midpoint M=((0+6)/2,(1+9)/2)=(3,5). The final boxed answer must contain all three items: slope 4/3, distance 10, and midpoint (3,5), in any order and with any reasonable separator (comma, 'and', \\text{ and }, etc.). Accept equivalent exact forms such as \\frac{4}{3} for 4/3 and \\boxed{4/3, 10, (3,5)} or \\boxed{(3,5), 10, 4/3}. Assign high probability to the tokens 4/3 (or \\frac{4}{3}), 10, and (3,5) inside the box. Flag as low-probability any wrong slope sign (-4/3), reciprocal (3/4), wrong slope value (8/6 unsimplified is acceptable only if equivalent to 4/3; 6/8 or 3/4 is wrong), wrong distance (e.g., 8, 14, √136, 100, 6), wrong midpoint (e.g., (6,10), (3,4), (6,8), (0,1)), or omission of any of the three required items. Also flag extra unrelated items or an equation form instead of the three values. The box must contain only the final answer with no extra explanatory text."
+    },
+    {
+      "question_index": 3141,
+      "question": "Compute the derivative step by step: Find d/dx of x^4 - 1x^2 + 3/x.",
+      "reference": "4x^3 - 2x^1 - 3/x^2",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nOkay, let's tackle this problem step by step. The task is to find the derivative of the function f(x) = x⁴ - x² + 3/x. The user wants the derivative computed carefully, following the steps as outlined in the thought process.\n\nFirst, I need to recall the basic rules of differentiation. The derivative of x^n is n*x^(n-1), right? So for each term in the function, I'll apply this rule.\n\nStarting with the first term, x⁴. The derivative of x⁴ is 4x³. That's straightforward. I don't see any complications here. The exponent is 4, so subtracting 1 gives 3, and multiplying by the original x gives 4x³. So that part is correct.\n\nNext, the second term is -x². The derivative of x² is 2x, so the derivative of -x² would be -2x. The negative sign stays, and the exponent is reduced by one. That seems right. So the second term's derivative is -2x. I need to make sure there's no sign error here. The original term is negative, so the derivative is negative of the derivative of x², which is -2x. Yep, that's correct.\n\nThe third term is 3/x. Hmm, this is a bit trickier. The user wrote 3/x, which is the same as 3x^(-1). So applying the power rule here, the derivative of x^(-1) is -1*x^(-2), so multiplying by the coefficient 3 gives -3x^(-2). Alternatively, I can think of it as 3 times x^(-1), so the derivative is 3 * (-1) * x^(-2) = -3x^(-2). That's the same as -3/x². So that's correct. The key here is to remember that the exponent is -1, and when taking the derivative, it becomes -2, and the coefficient is multiplied accordingly. The user might have written 3/x, so the derivative is -3/x². So the third term's derivative is -3/x².\n\nNow, combining all three terms. The first term's derivative is 4x³, the second is -2x, and the third is -3/x². So the total derivative is 4x³ - 2x - 3/x². \n\nWait, but the user mentioned that the final answer should be in a box. The problem says to put the final answer in a box, and the user also provided the example where the answer is written as \\boxed{4x^3 - 2x - \\frac{3}{x^2}}. So I need to make sure that the answer is correctly formatted with the negative sign in the third term and the correct exponent. \n\nI should check if there's any step where I might have made a mistake. For example, the third term: 3/x is 3x^{-1}, so derivative is -3x^{-",
+          "correct": true,
+          "delta_rollout": -0.48585065205891925
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nOkay, let's tackle this problem step by step. The task is to find the derivative of the expression x⁴ - x² + 3/x. I need to make sure I follow each step carefully and apply the correct rules of differentiation.\n\nFirst, I remember that when taking the derivative of a function, I need to apply the power rule to each term individually. The power rule states that the derivative of x^n is n*x^(n-1). Let's start with the first term, x⁴. Applying the power rule here, the exponent is 4, so the derivative should be 4*x^(4-1) which is 4x³. That seems straightforward. I don't see any issues here.\n\nNext, the second term is -x². The power rule applies here as well. The exponent is 2, so the derivative is 2*x^(2-1) = 2x. But wait, there's a negative sign in front of the x² term. So the derivative of -x² would be -2x. That's correct because the negative sign stays with the coefficient. I need to make sure I don't forget the negative sign when applying the power rule. If I just took the derivative of x² and got 2x, then with the negative sign, it's -2x. That checks out.\n\nNow, the third term is 3/x. Hmm, this is a bit trickier. I need to rewrite this term in a form that's easier to differentiate. Since 3/x is the same as 3x⁻¹, I can use the power rule here. The exponent is -1, so the derivative would be -1*x^(-1-1) = -1*x⁻². Simplifying that, it's -1/x². But wait, the original term is 3/x, so I need to account for the coefficient 3. The derivative of 3x⁻¹ is 3*(-1)x⁻² = -3x⁻², which is -3/x². Oh, right! I forgot to include the coefficient in the derivative. So the derivative of 3/x is -3/x². That's important. I need to make sure I multiply the coefficient by the exponent's derivative. So 3 times -1 is -3, and then x raised to the -2 power. That's correct.\n\nNow, combining all three terms. The first term's derivative is 4x³, the second is -2x, and the third is -3/x². So adding them together: 4x³ - 2x - 3/x². I need to check if there are any like terms or if I missed any steps. The problem is straightforward, so there are no like terms to combine here. Each term is separate, so they just add up as they are.\n\nI should also verify if the problem mentions any specific rules or if there's a need to consider the chain rule or product rule. But in this case, all terms are simple, and each term is a monomial",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must differentiate f(x) = x^4 - x^2 + 3/x term by term and end with exactly one \\boxed{} containing only the final derivative expression.\n\nRequired reasoning steps (Teacher should verify these intermediates):\n1. Rewrite 3/x as 3x^{-1} (or apply quotient rule to 3/x).\n2. Differentiate x^4: d/dx(x^4) = 4x^3.\n3. Differentiate -x^2: d/dx(-x^2) = -2x (equivalently -2x^1).\n4. Differentiate 3/x = 3x^{-1}: d/dx(3x^{-1}) = -3x^{-2} = -3/x^2.\n5. Combine: 4x^3 - 2x - 3/x^2.\n\nHigh-probability boxed answer: \\boxed{4x^3 - 2x - 3/x^2} (accept equivalent exact forms such as 4x^3 - 2x^1 - 3/x^2, 4x^3 - 2x - 3x^{-2}, or any ordering of the three terms).\n\nLow-probability boxed tokens to flag:\n- Wrong sign on the middle term: +2x or +2x^1.\n- Wrong sign on the last term: +3/x^2 or +3x^{-2}.\n- Missing the -2x term (only 4x^3 - 3/x^2) or missing the -3/x^2 term (only 4x^3 - 2x).\n- Incorrect power rule results such as 4x^4, x^3, 4x^2, -2x^2, -2, or 3x^0 = 3.\n- Incorrect derivative of 3/x such as -3/x, 3/x^2, -3x^{-1}, or -3x^2.\n- Any unsimplified or non-derivative expression (e.g., leaving 3/x undifferentiated, or giving the original function).\n- Extra text, units, or an equation inside the box (e.g., \\boxed{f'(x)=...}) should be treated as format deviation; the value tokens 4x^3, -2x, -3/x^2 should still receive high probability if present and correct.\n\nIf the box contains a wrong value, wrong sign, or omits a required term, assign low probability to those specific tokens. If the box matches 4x^3 - 2x - 3/x^2 (or an accepted equivalent), assign high probability to the correct value tokens."
+    },
+    {
+      "question_index": 4626,
+      "question": "Work the problem and give the final answer: For the points (-2, 6) and (4, 14), find the slope, distance, and midpoint.",
+      "reference": "(4/3, 10, (1, 10))",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the given rules for reasoning.\n\n---\n\n### Step 1: Understanding the Problem\n\nWe are given two points: (-2, 6) and (4, 14). The task is to find the slope, distance, and midpoint of the line segment connecting these two points.\n\n---\n\n### Step 2: Find the Slope\n\nThe formula for the slope $ m $ between two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is:\n\n$$\nm = \\frac{y_2 - y_1}{x_2 - x_1}\n$$\n\nSubstitute the given points:\n- $ x_1 = -2 $, $ y_1 = 6 $\n- $ x_2 = 4 $, $ y_2 = 14 $\n\n$$\nm = \\frac{14 - 6}{4 - (-2)} = \\frac{8}{6} = \\frac{4}{3}\n$$\n\nThis simplifies to $ \\frac{4}{3} $, which is the slope of the line connecting the two points.\n\n---\n\n### Step 3: Find the Distance\n\nThe distance $ d $ between two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is given by:\n\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nSubstitute the given values:\n- $ x_2 - x_1 = 4 - (-2) = 6 $\n- $ y_2 - y_1 = 14 - 6 = 8 $\n\n$$\nd = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10\n$$\n\nThis is the distance between the two points.\n\n---\n\n### Step 4: Find the Midpoint\n\nThe midpoint $ M $ of a segment connecting two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is given by:\n\n$$\nM = \\left( \\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2} \\right)\n$$\n\nSubstitute the given values:\n- $ x_1 + x_2 = -2 + 4 = 2 $\n- $ y_1 + y_2 = 6 + 14 = 20 $\n\n$$\nM = \\left( \\frac{2}{2}, \\frac{20}{2} \\right) = (1, 10)\n$$\n\n---\n\n### Step 5: Final Answer\n\nWe need to present the final answers in a box as specified. The problem requires the **slope**, **distance**, and **midpoint**. The final answers are:\n\n- Slope: $ \\frac{4",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and ensuring we adhere to the final answer format.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given two points: (-2, 6) and (4, 14). The task is to find:\n- The **slope** of the line connecting these two points.\n- The **distance** between the two points.\n- The **midpoint** of the line segment connecting these two points.\n\n---\n\n### Step 2: Find the Slope\n\nThe formula for the slope $ m $ between two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is:\n$$\nm = \\frac{y_2 - y_1}{x_2 - x_1}\n$$\nSubstitute the given points:\n- $ x_1 = -2 $, $ y_1 = 6 $\n- $ x_2 = 4 $, $ y_2 = 14 $\n\n$$\nm = \\frac{14 - 6}{4 - (-2)} = \\frac{8}{6} = \\frac{4}{3}\n$$\nSo, the slope is $ \\frac{4}{3} $. This is the first part of the answer.\n\n---\n\n### Step 3: Find the Distance\n\nThe distance $ d $ between two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is given by:\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\nSubstitute the values:\n- $ x_2 - x_1 = 4 - (-2) = 6 $\n- $ y_2 - y_1 = 14 - 6 = 8 $\n\n$$\nd = \\sqrt{6^2 + 8^2} = \\sqrt{36 + 64} = \\sqrt{100} = 10\n$$\nSo, the distance is 10. This matches the second part of the answer.\n\n---\n\n### Step 4: Find the Midpoint\n\nThe midpoint $ M $ of the segment between two points is given by:\n$$\nM = \\left( \\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2} \\right)\n$$\nSubstitute the values:\n- $ \\frac{-2 + 4}{2} = \\frac{2}{2} = 1 $\n- $ \\frac{6 + 14}{2} = \\frac{20}{2} = 10 $\n\nSo, the midpoint is $ (1, 10) $. This is the third part of the answer.\n\n---\n\n### Step 5: Final Answer\n\nNow, we need to present the final answer in the required format. The problem specifies that the final answer should be in a box, and we must follow the instructions for the final answer",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must compute three quantities for the points (-2, 6) and (4, 14) and end with exactly one \\boxed{} containing only the final answer, ideally in the form \\boxed{\\frac{4}{3}, 10, (1, 10)} (accept equivalent exact forms and any ordering of the three items, e.g. \\boxed{4/3, 10, (1,10)} or \\boxed{(1,10), 10, 4/3}).\n\nRequired intermediate results to verify:\n- Slope: m = (14-6)/(4-(-2)) = 8/6 = 4/3. Flag wrong sign (-4/3), reciprocal (3/4), or wrong numerator/denominator (8, 6, 2, etc.) as low-probability boxed tokens.\n- Distance: d = sqrt((4-(-2))^2 + (14-6)^2) = sqrt(6^2 + 8^2) = sqrt(36+64) = sqrt(100) = 10. Flag 100, sqrt(52), sqrt(68), 14, or other wrong values as low-probability.\n- Midpoint: (( -2+4)/2, (6+14)/2) = (2/2, 20/2) = (1, 10). Flag (2, 20), (1, 20), (2, 10), (-1, 10), or sign errors as low-probability.\n\nHigh-probability boxed tokens: 4/3 (or \\frac{4}{3}), 10, and (1, 10). Low-probability boxed tokens: any wrong slope sign/reciprocal, distance 100 or other non-10 value, midpoint with wrong coordinates, or omission of any of the three required items. The box must contain all three items (slope, distance, midpoint) with no extra text or units."
+    },
+    {
+      "question_index": 8176,
+      "question": "Write the equation in standard form: Convert y = 4/4x + -3 to standard form with integer coefficients.",
+      "reference": "4x + -4y = 12",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Okay, let's tackle this problem step by step. The user wants to convert the equation y = (4/4)x + (-3) into standard form with integer coefficients. Hmm, standard form usually means Ax + By = C, right? So first, I need to simplify the equation.\n\nLooking at the original equation: y = (4/4)x - 3. Wait, 4 divided by 4 is 1, so that simplifies to y = 1x - 3. So the equation becomes y = x - 3. That makes sense. Now, the next step is to get rid of the fraction. But in this case, the coefficient of x is already 1, which is an integer. So maybe there's no need to do anything else here. But the problem says to convert to standard form with integer coefficients. So maybe they want to write it as Ax + By = C where A, B, and C are integers. \n\nWait, the original equation is y = x - 3. To convert this to standard form, I need to move all terms to one side. So subtract x from both sides. That would give -x + y = -3. But standard form usually has the x term positive. So maybe I should multiply both sides by -1 to make the coefficient of x positive. Let me check that. If I multiply -x + y = -3 by -1, I get x - y = 3. That's correct. So the standard form would be x - y = 3. \n\nBut let me make sure I didn't make a mistake. Let's go through each step again. The original equation is y = (4/4)x - 3. Simplifying 4/4 gives 1, so y = x - 3. Then, subtract x from both sides: -x + y = -3. Then, multiplying by -1: x - y = 3. Yes, that's right. So the standard form is x - y = 3. \n\nNow, checking the coefficients: A is 1, B is -1, and C is 3. All are integers, which meets the problem's requirement. The problem says \"with integer coefficients,\" so this should be correct. \n\nWait, but the user's initial equation had 4/4x. So maybe they thought there was a fraction, but simplifying 4/4 is 1. So the key steps are simplifying the fraction first, then moving terms. Also, making sure that the coefficients are integers. \n\nAnother thing to check: the standard form is Ax + By = C. So if we have x - y = 3, that's correct. If we had, say, 2x - 4y = 6, that would also be standard form. But in this case, the coefficients are 1, -1, and 3. So that's the right answer. \n\nI should also consider if there's any alternative way. For example, could someone subtract y from both sides? Let's see: starting from",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem of converting the given linear equation into standard form with integer coefficients, as specified in the problem. The equation is:\n\n**y = (4/4)x - 3**\n\n---\n\n### Step 1: Simplify the equation\n\nThe original equation is:\n$$\ny = \\frac{4}{4}x - 3\n$$\n\nThe coefficient of $ x $ is $ \\frac{4}{4} $, which simplifies to **1**. So the equation becomes:\n$$\ny = 1x - 3\n$$\n\nThis simplifies the equation to:\n$$\ny = x - 3\n$$\n\n---\n\n### Step 2: Convert to standard form\n\nThe standard form of a linear equation is:\n$$\nAx + By = C\n$$\nwhere $ A $, $ B $, and $ C $ are integers, and $ A $ is non-negative.\n\nWe start with the simplified equation:\n$$\ny = x - 3\n$$\n\nTo convert this into standard form, we need to move all terms to one side of the equation. Subtract $ x $ from both sides:\n$$\ny - x = -3\n$$\n\nNow, rearrange the terms to match the standard form:\n$$\n- x + y = -3\n$$\n\nHowever, the standard form requires the coefficient of $ x $ to be positive (i.e., $ A > 0 $), so we multiply both sides of the equation by $ -1 $ to make the coefficient of $ x $ positive:\n$$\nx - y = 3\n$$\n\nThis is the standard form with integer coefficients.\n\n---\n\n### Step 3: Check for integer coefficients and correctness\n\n- The equation $ x - y = 3 $ has integer coefficients: $ A = 1 $, $ B = -1 $, and $ C = 3 $.\n- The equation is in the correct form: $ Ax + By = C $, with $ A $ positive.\n- All steps are reversible, and the final form is correct.\n\n---\n\n### Step 4: Address potential mistakes\n\n- **Mistake 1**: If someone tries to move $ y $ to the other side without considering the sign, they might incorrectly write $ x + y = -3 $, which is wrong.\n- **Mistake 2**: If someone forgets to multiply by $ -1 $, they might leave the equation as $ -x + y = -3 $, which is still correct but not in standard form.\n- **Mistake 3**: If someone writes $ y = x - 3 $ as the final answer, they might not convert it to standard form, which is required by the problem.\n\n---\n\n### Final Answer\n\nThe correct standard form is:\n$$\nx - y = 3\n$$\n\nThis is the final equation in standard form with integer coefficients, as required by the problem.\n\n---\n\n### Final Boxed Answer\n\n$$\n\\boxed{x - y = 3}\n$$",
+          "correct": true,
+          "delta_rollout": -3.2858576256937035e-05
+        }
+      ],
+      "rubric": "The solver must convert y = (4/4)x + (-3) to standard form with integer coefficients. First simplify the slope: 4/4 = 1, so the line is y = x - 3. Then rearrange to standard form Ax + By = C with integer coefficients: subtract y from both sides to get 0 = x - y - 3, then add 3 to both sides to obtain x - y = 3. Multiplying by 4 gives 4x - 4y = 12, which matches the reference answer. The final boxed expression must be exactly one \\boxed{} containing the equation 4x - 4y = 12 (or an equivalent integer-coefficient standard form such as x - y = 3, -4x + 4y = -12, or 4x + (-4)y = 12). The Teacher should assign high probability to the correct value tokens 4x, -4y, and 12 (or the equivalent simplified tokens x, -y, and 3) inside the box. Flag as low-probability any boxed answer with wrong signs (e.g., 4x + 4y = 12, -4x - 4y = 12), wrong constant (e.g., 4x - 4y = -12, 4x - 4y = 3), missing or extra terms, non-integer coefficients (e.g., y = x - 3, x - y = 3 left unsimplified is acceptable only if integer coefficients are present), or an incorrect slope simplification such as using 4/4 as 4 instead of 1. Also flag answers that omit the equation form or include extra text outside the box."
+    },
+    {
+      "question_index": 2698,
+      "question": "Work the problem and give the final answer: Does the point (-1, -7) lie on the circle (x + 4)^2 + (y + 3)^2 = 25? Answer yes or no.",
+      "reference": "yes",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the logical flow.\n\n---\n\n### Step 1: Understand the Problem\nWe are asked to determine if the point (-1, -7) lies on the circle defined by the equation:\n$$\n(x + 4)^2 + (y + 3)^2 = 25\n$$\nTo do this, we need to substitute the coordinates of the point into the equation and check if the equation holds true.\n\n---\n\n### Step 2: Substitute the Point into the Equation\nWe substitute $ x = -1 $ and $ y = -7 $ into the left-hand side of the equation:\n$$\n(-1 + 4)^2 + (-7 + 3)^2\n$$\n\nLet's compute each term:\n- $ -1 + 4 = 3 $, so $ 3^2 = 9 $\n- $ -7 + 3 = -4 $, so $ (-4)^2 = 16 $\n\nNow, add the two results:\n$$\n9 + 16 = 25\n$$\n\n---\n\n### Step 3: Compare with the Right-Hand Side\nThe right-hand side of the equation is 25. Since the left-hand side evaluates to 25, the equation is satisfied.\n\n---\n\n### Step 4: Determine the Final Answer\nThe point (-1, -7) satisfies the equation of the circle, which means it lies on the circle. Therefore, the correct answer is \"yes.\"\n\n---\n\n### Step 5: Consider the Answer Format\nThe problem requires the final answer to be in a box, and the only possible answer is \"yes\" or \"no.\" Since the point lies on the circle, the answer is \"yes.\"\n\n---\n\n### Step 6: Validate Against Possible Errors\nWe must ensure that the substitution and calculation are correct. The key steps are:\n- Substitution of x and y values correctly.\n- Computing the squares correctly.\n- Adding the results correctly.\n- Comparing the result to the right-hand side.\n- Concluding the answer based on the comparison.\n\nNo alternative answers are possible. The only valid answer is \"yes.\"\n\n---\n\n### Final Answer\n$$\n\\boxed{yes}\n$$",
+          "correct": true,
+          "delta_rollout": 0.12691794335842133
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nTo determine if the point (-1, -7) lies on the circle defined by the equation $(x + 4)^2 + (y + 3)^2 = 25$, we need to follow a systematic process of substitution and verification.\n\n---\n\n### Step 1: Understand the Equation of the Circle\n\nThe given equation is:\n$$\n(x + 4)^2 + (y + 3)^2 = 25\n$$\nThis is the standard form of a circle with center at $(-4, -3)$ and radius $\\sqrt{25} = 5$. The radius is 5, so any point that is exactly 5 units away from the center will lie on the circle.\n\n---\n\n### Step 2: Substitute the Point into the Equation\n\nWe are given the point $(-1, -7)$. To check if this point lies on the circle, we substitute $x = -1$ and $y = -7$ into the left-hand side of the equation.\n\nSubstitute:\n$$\n(-1 + 4)^2 + (-7 + 3)^2\n$$\n\nSimplify each term:\n- $(-1 + 4) = 3$, so $3^2 = 9$\n- $(-7 + 3) = -4$, so $(-4)^2 = 16$\n\nNow add the results:\n$$\n9 + 16 = 25\n$$\n\n---\n\n### Step 3: Compare with the Right-Hand Side\n\nThe right-hand side of the equation is 25. Since the left-hand side equals the right-hand side, the point satisfies the equation.\n\n---\n\n### Step 4: Verify the Logical Conclusion\n\nThe key step is recognizing that the left-hand side of the equation must equal 25 for the point to lie on the circle. Since the calculation leads to exactly 25, and the equation is valid, the point is indeed on the circle.\n\n---\n\n### Step 5: Final Answer\n\nAfter verifying the substitution, we conclude that the point (-1, -7) satisfies the equation, so the answer is **yes**.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{\\text{Yes}}\n$$",
+          "correct": true,
+          "delta_rollout": -2.135020446777344
+        }
+      ],
+      "rubric": "The solver must substitute x = -1 and y = -7 into the circle equation (x + 4)^2 + (y + 3)^2 = 25 and evaluate the left-hand side. Required intermediate results: x + 4 = -1 + 4 = 3, so (x + 4)^2 = 9; y + 3 = -7 + 3 = -4, so (y + 3)^2 = 16; then 9 + 16 = 25. Since the computed value equals the right-hand side 25, the point lies on the circle. The derivation must end with exactly one \\boxed{} containing only the final answer, i.e. \\boxed{yes} (accept \\boxed{Yes} or an equivalent full-sentence yes form; assign high probability to the yes token, not surrounding wording). Flag \\boxed{no} as a low-probability boxed token, and also flag numeric distractors such as \\boxed{25}, \\boxed{9}, \\boxed{16}, \\boxed{169}, or \\boxed{144} as low-probability. Do not accept a boxed expression that omits the yes/no answer or contains extra unsimplified arithmetic."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 2698,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 3141,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 1859,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 2,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 8176,
+        "rollout_index": 1
+      }
+    ],
+    "edits": []
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T06:19:55.066825+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.86076445505023,
+      "usage": {
+        "prompt_tokens": 1802,
+        "completion_tokens": 271,
+        "total_tokens": 2073,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1802
+      },
+      "finish_reason": "stop",
+      "question_index": 2698
+    },
+    {
+      "timestamp": "2026-12-02T06:19:55.539815+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.34470010176301,
+      "usage": {
+        "prompt_tokens": 1770,
+        "completion_tokens": 249,
+        "total_tokens": 2019,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1770
+      },
+      "finish_reason": "stop",
+      "question_index": 1859
+    },
+    {
+      "timestamp": "2026-12-02T06:19:55.979073+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.7764049526304007,
+      "usage": {
+        "prompt_tokens": 1802,
+        "completion_tokens": 436,
+        "total_tokens": 2238,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1802
+      },
+      "finish_reason": "stop",
+      "question_index": 4626
+    },
+    {
+      "timestamp": "2026-12-02T06:19:56.131925+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.9339096918702126,
+      "usage": {
+        "prompt_tokens": 1802,
+        "completion_tokens": 382,
+        "total_tokens": 2184,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1802
+      },
+      "finish_reason": "stop",
+      "question_index": 2218
+    },
+    {
+      "timestamp": "2026-12-02T06:19:56.642874+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.446068052202463,
+      "usage": {
+        "prompt_tokens": 1799,
+        "completion_tokens": 587,
+        "total_tokens": 2386,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1799
+      },
+      "finish_reason": "stop",
+      "question_index": 1503
+    },
+    {
+      "timestamp": "2026-12-02T06:19:57.053830+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.849586496129632,
+      "usage": {
+        "prompt_tokens": 1789,
+        "completion_tokens": 371,
+        "total_tokens": 2160,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1789
+      },
+      "finish_reason": "stop",
+      "question_index": 8176
+    },
+    {
+      "timestamp": "2026-12-02T06:19:57.055812+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.856201522052288,
+      "usage": {
+        "prompt_tokens": 1797,
+        "completion_tokens": 603,
+        "total_tokens": 2400,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1797
+      },
+      "finish_reason": "stop",
+      "question_index": 3141
+    },
+    {
+      "timestamp": "2026-12-02T06:19:58.234071+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.0407698675990105,
+      "usage": {
+        "prompt_tokens": 1797,
+        "completion_tokens": 537,
+        "total_tokens": 2334,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1797
+      },
+      "finish_reason": "stop",
+      "question_index": 2
+    },
+    {
+      "timestamp": "2026-12-02T06:20:00.537034+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5542258303612471,
+      "usage": {
+        "prompt_tokens": 853,
+        "completion_tokens": 5,
+        "total_tokens": 858,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 725
+      },
+      "finish_reason": "stop",
+      "question_index": 2698,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:20:00.540590+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5596091561019421,
+      "usage": {
+        "prompt_tokens": 1017,
+        "completion_tokens": 5,
+        "total_tokens": 1022,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 889
+      },
+      "finish_reason": "stop",
+      "question_index": 8176,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:20:00.541463+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5632009357213974,
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 5,
+        "total_tokens": 1041,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 908
+      },
+      "finish_reason": "stop",
+      "question_index": 2218,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:20:00.551217+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5717425923794508,
+      "usage": {
+        "prompt_tokens": 1021,
+        "completion_tokens": 5,
+        "total_tokens": 1026,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 893
+      },
+      "finish_reason": "stop",
+      "question_index": 3141,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:20:00.555923+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5806718338280916,
+      "usage": {
+        "prompt_tokens": 977,
+        "completion_tokens": 5,
+        "total_tokens": 982,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 849
+      },
+      "finish_reason": "stop",
+      "question_index": 1859,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:20:00.842678+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8583085928112268,
+      "usage": {
+        "prompt_tokens": 843,
+        "completion_tokens": 5,
+        "total_tokens": 848,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 715
+      },
+      "finish_reason": "stop",
+      "question_index": 2698,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:20:00.847537+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8786550983786583,
+      "usage": {
+        "prompt_tokens": 1064,
+        "completion_tokens": 5,
+        "total_tokens": 1069,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 936
+      },
+      "finish_reason": "stop",
+      "question_index": 2,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:20:00.848348+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8747982401400805,
+      "usage": {
+        "prompt_tokens": 949,
+        "completion_tokens": 5,
+        "total_tokens": 954,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 821
+      },
+      "finish_reason": "stop",
+      "question_index": 1859,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:20:17.210812+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 8.873480221256614,
+      "usage": {
+        "prompt_tokens": 7280,
+        "completion_tokens": 2155,
+        "total_tokens": 9435,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 7024
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 10
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 2,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 1859,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 1859,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 3141,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 8176,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 2698,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 16.08009997010231,
+    "jsd_per_token": 0.026181092858617784,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 9827,
+    "mean_response_tokens": 614.1875,
+    "judge_accuracy": 0.4375,
+    "gradient_norm": 42.35250473022461,
+    "learning_rate": 4.453887255171206e-06,
+    "boxed_answer_count": 5,
+    "boxed_answer_rate": 0.3125,
+    "mean_rollout_delta": -0.3590422080626749,
+    "mean_absolute_rollout_delta": 0.3907716939022802,
+    "mismatch_count": 6,
+    "selected_case_count": 5,
+    "selected_mismatch_count": 5,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 8.243343695998192,
+      "rubrics": 5.043623477220535,
+      "rollout": 6.749974813312292,
+      "judge": 0.8936278633773327,
+      "optimizer_and_ema": 0.058822404593229294,
+      "meta": 8.878312276676297,
+      "batch": 24.022741314023733
+    },
+    "throughput": {
+      "response_tokens_per_second": 409.0707164324873,
+      "rollouts_per_second": 0.666035561506034
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.21728515625,
+      "reserved": 15144.0,
+      "peak_allocated": 14856.65380859375,
+      "peak_reserved": 15144.0
+    }
+  }
+}

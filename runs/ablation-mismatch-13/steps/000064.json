@@ -1,0 +1,797 @@
+{
+  "schema_version": 2,
+  "step": 64,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{-\\frac{39}{20}} for -1\\frac{19}{20}, \\boxed{a^{9}} for a^9, \\boxed{8x^3 - 4x - \\frac{2}{x^2}} for 8x^3 - 4x - 2x^{-2}, \\boxed{19.5} or \\boxed{39/2} for 39/2) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value and form with no extra text. If the box contains an equation like a_n = 6n - 23, x = 3, or x \\geq -5, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 3; -5 with the ≥ direction), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots (e.g., -6 ± 3i√3), assign low probability to those complex tokens. When the box says 'None' but divisors exist (e.g., 3, 9), assign low probability to 'None'.",
+    "Include key intermediate results (e.g., digit sum 10, 78/3=26, 477/3=159, denominator 0, -12x \\leq 108, 25/20 - 64/20 = -39/20, a^9·a^5 = a^14, x-1=2 and x-1=-2, 3·6=18, 3√5+6√5=9√5, √5·√5=5, 18+5=23, -3x÷(-3)=x, 12÷(-3)=-4, discriminant 484-588=-96, (-8)+(-6)=-14, (-5)×2=-10, -14-(-10)=-4, d/dx(x^5)=5x^4, d/dx(-2x^3)=-6x^2, d/dx(3x^{-1})=-3x^{-2}, (0+3)^2=9, (7-3)^2=16, 9+16=25, 0.90x=213, 213×10/9=710/3≈236.67) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state that the derivation ends with exactly one \\boxed{} containing only the final answer, with no units or explanatory words unless the answer itself is a word like undefined or a phrase like 'no real solution'. For multi-solution answers, accept 'or'/'and'/comma separators and any ordering. For decimal answers, accept trailing zeros (\\boxed{7.50} for 7.5) and assign high probability to the numeric tokens.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, 7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, opening direction, stretch factor) and flag wrong directions (left vs right, up vs down) as low-probability boxed tokens. Note y=2(x-(-3))^2+0 means shift RIGHT 3, no vertical shift, opens up, vertical stretch by 2; flag 'left 3' as low-probability. For rotations, verify the rule (180°: (x,y)→(-x,-y)) and flag wrong signs or swapped coordinates as low-probability.",
+    "When the boxed answer is an equation (e.g., a_n = -7n - 24 or y = -2x^2 - 40x - 200), state that the variable name and equals sign are acceptable but the Teacher's probability should concentrate on the expression tokens after the equals sign; equivalent reorderings like -24 - 7n or -200 - 40x - 2x^2 are also correct. For derivative answers, concentrate probability on each term's coefficient and exponent (10x^4, -6x^2, -1/x^2) and flag wrong signs or coefficients as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10), wrong constant (-7n+24, -7n-31, -13n-10), or non-linear forms as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-9=4 and 2x-9=-4 giving 13/2 and 5/2) or the simplified inside (|2x-21|>4) and boundary values (17/2, 25/2). For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, or dropping one ray as low-probability boxed tokens. Accept 8.5/12.5 or 17/2/25/2 and any interval ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 6730,
+      "question": "Work the problem and give the final answer: In a circle of radius 6, one sector has central angle 120° and another has central angle 180°. Using π = 3.14, what is the positive difference between the areas of the two sectors?",
+      "reference": "18.84",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given:\n\n- A circle with radius $ r = 6 $\n- Two sectors:\n  - One with central angle $ \\theta_1 = 120^\\circ $\n  - One with central angle $ \\theta_2 = 180^\\circ $\n\nWe are to find the **positive difference** between the areas of the two sectors.\n\n---\n\n### Step 1: Formula for the area of a sector\n\nThe area $ A $ of a sector of a circle with radius $ r $ and central angle $ \\theta $ (in degrees) is:\n\n$$\nA = \\frac{\\theta}{360^\\circ} \\times \\pi r^2\n$$\n\n---\n\n### Step 2: Compute the area of the first sector (120°)\n\n$$\nA_1 = \\frac{120}{360} \\times \\pi \\times 6^2 = \\frac{1}{3} \\times \\pi \\times 36 = 12\\pi\n$$\n\n---\n\n### Step 3: Compute the area of the second sector (180°)\n\n$$\nA_2 = \\frac{180}{360} \\times \\pi \\times 6^2 = \\frac{1}{2} \\times \\pi \\times 36 = 18\\pi\n$$\n\n---\n\n### Step 4: Find the positive difference between the areas\n\n$$\n\\text{Difference} = |A_2 - A_1| = |18\\pi - 12\\pi| = 6\\pi\n$$\n\n---\n\n### Step 5: Use $ \\pi = 3.14 $\n\n$$\n6\\pi = 6 \\times 3.14 = 18.84\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{18.84}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given a circle of **radius 6**, with two sectors:\n\n- One sector has a **central angle of 120°**\n- The other has a **central angle of 180°**\n\nWe are to find the **positive difference** between the **areas** of these two sectors.\n\n---\n\n### Step 1: Use the formula for the area of a sector\n\nThe formula for the area of a sector of a circle with radius $ r $ and central angle $ \\theta $ (in degrees) is:\n\n$$\nA = \\frac{\\theta}{360^\\circ} \\cdot \\pi r^2\n$$\n\n---\n\n### Step 2: Compute the area of the 120° sector\n\n$$\nA_1 = \\frac{120^\\circ}{360^\\circ} \\cdot \\pi \\cdot 6^2 = \\frac{1}{3} \\cdot \\pi \\cdot 36 = 12\\pi\n$$\n\n---\n\n### Step 3: Compute the area of the 180° sector\n\n$$\nA_2 = \\frac{180^\\circ}{360^\\circ} \\cdot \\pi \\cdot 6^2 = \\frac{1}{2} \\cdot \\pi \\cdot 36 = 18\\pi\n$$\n\n---\n\n### Step 4: Find the positive difference between the areas\n\n$$\n\\text{Difference} = |A_2 - A_1| = |18\\pi - 12\\pi| = 6\\pi\n$$\n\n---\n\n### Step 5: Use $ \\pi = 3.14 $\n\n$$\n6\\pi = 6 \\cdot 3.14 = 18.84\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{18.84}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute each sector area using A = (θ/360)·πr² with r = 6 and π = 3.14. Key intermediate results: 120° sector area = (120/360)·3.14·36 = (1/3)·113.04 = 37.68; 180° sector area = (180/360)·3.14·36 = (1/2)·113.04 = 56.52. The positive difference is 56.52 − 37.68 = 18.84. The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words; \\boxed{18.84} is the canonical form. Accept equivalent exact forms such as \\boxed{18.840} (trailing zeros) or a fraction form equal to 18.84, assigning high probability to the numeric value tokens 18.84. Flag as low-probability any boxed wrong value such as 37.68, 56.52, 113.04, 94.2, 9.42, or a negative difference like -18.84, and flag boxes containing extra text or units."
+    },
+    {
+      "question_index": 2499,
+      "question": "Find the general solution: dy/dx=2x^3y",
+      "reference": "y=Ce^(0.5x^4)",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the differential equation:\n\n$$\n\\frac{dy}{dx} = 2x^3 y\n$$\n\n---\n\n### Step 1: Identify the type of equation\n\nThis is a **separable differential equation**, because we can write it in the form:\n\n$$\n\\frac{dy}{y} = 2x^3 dx\n$$\n\n---\n\n### Step 2: Integrate both sides\n\nIntegrate both sides of the equation:\n\n$$\n\\int \\frac{1}{y} \\, dy = \\int 2x^3 \\, dx\n$$\n\nCompute the integrals:\n\n- Left-hand side: $\\int \\frac{1}{y} \\, dy = \\ln|y| + C_1$\n- Right-hand side: $\\int 2x^3 \\, dx = 2 \\int x^3 \\, dx = 2 \\cdot \\frac{x^4}{4} = \\frac{x^4}{2} + C_2$\n\n---\n\n### Step 3: Combine the results\n\n$$\n\\ln|y| = \\frac{x^4}{2} + C\n$$\n\nWhere $C = C_2 - C_1$ is a constant.\n\n---\n\n### Step 4: Solve for $y$\n\nExponentiate both sides to eliminate the natural logarithm:\n\n$$\n|y| = e^{\\frac{x^4}{2} + C} = e^C \\cdot e^{\\frac{x^4}{2}}\n$$\n\nSince $e^C$ is just another positive constant, we can write:\n\n$$\ny = C e^{\\frac{x^4}{2}}\n$$\n\nWhere $C$ is an arbitrary constant (can be positive or negative).\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{y = C e^{\\frac{x^4}{2}}}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0016750224794332797
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the differential equation:\n\n$$\n\\frac{dy}{dx} = 2x^3 y\n$$\n\n---\n\n### Step 1: Identify the type of equation\n\nThis is a **first-order ordinary differential equation** of the form:\n\n$$\n\\frac{dy}{dx} = P(x) Q(y)\n$$\n\nIn this case:\n\n$$\n\\frac{dy}{dx} = 2x^3 y\n$$\n\nSo, $ P(x) = 2x^3 $ and $ Q(y) = y $.\n\nThis is a **separable equation**, meaning we can separate the variables $ y $ and $ x $ and integrate both sides.\n\n---\n\n### Step 2: Separate the variables\n\nWe rewrite the equation as:\n\n$$\n\\frac{1}{y} \\, dy = 2x^3 \\, dx\n$$\n\n---\n\n### Step 3: Integrate both sides\n\n$$\n\\int \\frac{1}{y} \\, dy = \\int 2x^3 \\, dx\n$$\n\nCompute the integrals:\n\n- $ \\int \\frac{1}{y} \\, dy = \\ln |y| + C_1 $\n- $ \\int 2x^3 \\, dx = 2 \\cdot \\frac{x^4}{4} + C_2 = \\frac{x^4}{2} + C_2 $\n\nCombine the constants of integration into a single constant $ C $:\n\n$$\n\\ln |y| = \\frac{x^4}{2} + C\n$$\n\n---\n\n### Step 4: Solve for $ y $\n\nExponentiate both sides to eliminate the natural logarithm:\n\n$$\n|y| = e^{\\frac{x^4}{2} + C} = e^C \\cdot e^{\\frac{x^4}{2}}\n$$\n\nLet $ C = e^C $, a positive constant (since $ e^C > 0 $), so:\n\n$$\ny = C e^{\\frac{x^4}{2}}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{y = C e^{\\frac{x^4}{2}}}\n$$\n\nwhere $ C $ is an arbitrary constant.",
+          "correct": true,
+          "delta_rollout": 0.002737207481494317
+        }
+      ],
+      "rubric": "The derivation must solve the separable ODE dy/dx = 2x^3 y. Required intermediate results: separate variables as (1/y) dy = 2x^3 dx (or dy/y = 2x^3 dx); integrate both sides to get ln|y| = (2/4)x^4 + C = (1/2)x^4 + C (equivalently 0.5x^4 + C); exponentiate to obtain |y| = e^C e^{(1/2)x^4}, and absorb the constant as y = C e^{(1/2)x^4} (or y = C e^{0.5x^4}). The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words. The boxed answer must be the general solution y = C e^{(1/2)x^4} (equivalently y = C e^{0.5x^4}, y = C e^{x^4/2}, or y = C e^{\\frac{x^4}{2}}). The variable name y and the equals sign are acceptable, but the Teacher's probability should concentrate on the expression tokens C e^{(1/2)x^4} / C e^{0.5x^4}; equivalent reorderings such as C e^{x^4/2} are also correct. Assign high probability to the constant C, the exponential form, and the exponent (1/2)x^4 or 0.5x^4. Flag as low-probability any boxed answer that omits the arbitrary constant (e.g., y = e^{(1/2)x^4}), uses a wrong exponent (e.g., 2x^4, x^3, 0.5x^3, 8x^4), has a wrong sign in the exponent (e.g., e^{-(1/2)x^4}), or gives a non-exponential form such as y = x^4 + C or y = (1/2)x^4 + C."
+    },
+    {
+      "question_index": 4826,
+      "question": "Compute the requested result: Prism A has dimensions 9 by 7 by 5. Prism B has dimensions 10 by 8 by 5. What is the positive difference between their volumes?",
+      "reference": "85",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two rectangular prisms:\n\n- **Prism A** has dimensions **9 by 7 by 5**\n- **Prism B** has dimensions **10 by 8 by 5**\n\nWe are asked to find the **positive difference** between their **volumes**.\n\n---\n\n### Step 1: Calculate the volume of each prism\n\nThe volume $ V $ of a rectangular prism is given by:\n\n$$\nV = \\text{length} \\times \\text{width} \\times \\text{height}\n$$\n\n#### Volume of Prism A:\n$$\nV_A = 9 \\times 7 \\times 5 = 315\n$$\n\n#### Volume of Prism B:\n$$\nV_B = 10 \\times 8 \\times 5 = 400\n$$\n\n---\n\n### Step 2: Find the positive difference between the volumes\n\n$$\n\\text{Difference} = |V_A - V_B| = |315 - 400| = 85\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{85}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two prisms:\n\n- **Prism A** has dimensions **9 by 7 by 5**\n- **Prism B** has dimensions **10 by 8 by 5**\n\nWe are asked to find the **positive difference** between their **volumes**.\n\n---\n\n### Step 1: Compute the volume of Prism A\n\nThe volume of a rectangular prism is given by:\n\n$$\n\\text{Volume} = \\text{length} \\times \\text{width} \\times \\text{height}\n$$\n\nFor **Prism A**:\n\n$$\n\\text{Volume}_A = 9 \\times 7 \\times 5 = 315\n$$\n\n---\n\n### Step 2: Compute the volume of Prism B\n\n$$\n\\text{Volume}_B = 10 \\times 8 \\times 5 = 400\n$$\n\n---\n\n### Step 3: Find the positive difference between the volumes\n\n$$\n\\text{Difference} = |\\text{Volume}_A - \\text{Volume}_B| = |315 - 400| = 85\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{85}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute the two volumes and their positive difference, then end with exactly one \\boxed{} containing only the final answer (no units or explanatory words). Key intermediate results to verify: Prism A volume = 9·7·5 = 315; Prism B volume = 10·8·5 = 400; positive difference = 400 − 315 = 85. The boxed answer must be \\boxed{85} (accept equivalent exact forms such as \\boxed{85.0}). Assign high probability to the token 85 inside the box. Flag as low-probability any wrong value such as 315, 400, −85, 715, 95, or 45, and flag any box containing extra text, units, or an equation rather than just the final value."
+    },
+    {
+      "question_index": 341,
+      "question": "Describe the transformation: Describe the transformation from y = f(x) to y = -2f(x-3)+1.",
+      "reference": "right 3, reflect across x-axis, vertical stretch by factor 2, up 1",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the function:\n\n$$\ny = f(x)\n$$\n\nand we are asked to describe the transformation from this function to:\n\n$$\ny = -2f(x - 3) + 1\n$$\n\n---\n\n### Step 1: Understand the components of the transformation\n\nWe need to analyze the transformation from $ y = f(x) $ to $ y = -2f(x - 3) + 1 $.\n\nLet’s break it down into parts:\n\n#### 1. **Horizontal shift**:\n- The expression $ f(x - 3) $ indicates a **horizontal shift**.\n- The shift is **to the right** by 3 units.\n- So, $ f(x - 3) $ is the graph of $ f(x) $ shifted **right by 3**.\n\n#### 2. **Vertical scaling and reflection**:\n- The expression $ -2f(x - 3) $ indicates a **vertical scaling** and a **reflection**.\n- The **vertical scaling factor** is **-2**, which means the graph is **vertically stretched by a factor of 2** and **reflected over the x-axis** (since the coefficient is negative).\n- So, $ -2f(x - 3) $ is the graph of $ f(x - 3) $ **stretched by 2** and **reflected over the x-axis**.\n\n#### 3. **Vertical shift**:\n- The expression $ +1 $ indicates a **vertical shift**.\n- The graph is shifted **up by 1 unit**.\n\n---\n\n### Step 2: Combine all transformations\n\nPutting it all together:\n\n1. Start with the graph of $ y = f(x) $.\n2. Shift it **right by 3 units** to get $ y = f(x - 3) $.\n3. **Stretch it vertically by a factor of 2** and **reflect it over the x-axis** to get $ y = -2f(x - 3) $.\n4. Shift it **up by 1 unit** to get $ y = -2f(x - 3) + 1 $.\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{The graph of } y = -2f(x - 3) + 1 \\text{ is obtained by shifting } f(x) \\text{ right by 3 units, stretching it vertically by a factor of 2 and reflecting it over the x-axis, then shifting it up by 1 unit.}}\n$$",
+          "correct": true,
+          "delta_rollout": -0.22862619428492303
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the function:\n\n$$\ny = f(x)\n$$\n\nand we are asked to describe the transformation from this function to:\n\n$$\ny = -2f(x - 3) + 1\n$$\n\n---\n\n### Step 1: Understand the components of the transformed function\n\nThe function:\n\n$$\ny = -2f(x - 3) + 1\n$$\n\nis a **transformed version** of $ y = f(x) $, and we need to describe the **sequence of transformations** that take $ y = f(x) $ to this function.\n\nLet's break it down:\n\n---\n\n### Step 2: Identify the transformations\n\n#### 1. **Horizontal shift**\n\n- The term $ (x - 3) $ inside the function $ f(x - 3) $ indicates a **horizontal shift**.\n- To get $ f(x - 3) $, we shift the graph of $ f(x) $ **3 units to the right**.\n\n#### 2. **Vertical scaling**\n\n- The coefficient **-2** outside the function $ f(x - 3) $ indicates a **vertical scaling**.\n- This means we **stretch** the graph by a factor of 2 **vertically**, and then **reflect** it over the x-axis (because of the negative sign).\n\n#### 3. **Vertical shift**\n\n- The **+1** at the end of the function indicates a **vertical shift**.\n- This means we shift the graph **up by 1 unit**.\n\n---\n\n### Step 3: Combine the transformations\n\nLet’s summarize the transformations in order:\n\n1. **Shift the graph of $ y = f(x) $ 3 units to the right** to get $ y = f(x - 3) $.\n2. **Scale the graph vertically by a factor of 2**, and **reflect it over the x-axis** (i.e., multiply by -2) to get $ y = -2f(x - 3) $.\n3. **Shift the graph up by 1 unit** to get $ y = -2f(x - 3) + 1 $.\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\text{The graph of } y = -2f(x - 3) + 1 \\text{ is obtained by shifting } f(x) \\text{ 3 units to the right, scaling it vertically by a factor of 2 and reflecting it over the x-axis, then shifting it up by 1 unit.}}\n$$",
+          "correct": true,
+          "delta_rollout": -0.3537767354179831
+        }
+      ],
+      "rubric": "The derivation must end with exactly one \\boxed{} expression containing only the final answer (no units or explanatory words). The answer is a description of the transformation from y=f(x) to y=-2f(x-3)+1, and must include all four components: (1) horizontal shift RIGHT 3 (from x-3); (2) reflection across the x-axis (from the negative sign); (3) vertical stretch by a factor of 2 (from the coefficient 2); (4) vertical shift UP 1 (from +1). Accept any ordering and equivalent wording (e.g., 'right 3, reflect over x-axis, vertical stretch by 2, up 1' or 'shift right 3, reflect across x-axis, stretch vertically by factor 2, shift up 1'). Assign high probability to the tokens right/3, reflect/x-axis, stretch/2, up/1. Flag as low-probability any wrong direction (left 3, down 1), wrong axis (reflect across y-axis), wrong factor (stretch by 1/2 or 3), or missing/extra components. Key intermediate checks: x-3 means shift right 3 (not left); the leading -2 means reflect across x-axis and stretch by 2 (not compress); +1 means up 1 (not down)."
+    },
+    {
+      "question_index": 4634,
+      "question": "Apply the Pythagorean theorem: Find the distance between (-5, 0) and (-2, 4).",
+      "reference": "5",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the distance between two points in the coordinate plane, we use the **Pythagorean theorem**.\n\n---\n\n### **Step 1: Identify the coordinates**\n\nWe are given two points:\n\n- Point A: $ (-5, 0) $\n- Point B: $ (-2, 4) $\n\n---\n\n### **Step 2: Use the distance formula**\n\nThe distance $ d $ between two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is given by:\n\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nSubstitute the coordinates:\n\n$$\nd = \\sqrt{((-2) - (-5))^2 + (4 - 0)^2}\n$$\n\n---\n\n### **Step 3: Simplify the expressions inside the square root**\n\n$$\nd = \\sqrt{(3)^2 + (4)^2}\n$$\n\n$$\nd = \\sqrt{9 + 16}\n$$\n\n$$\nd = \\sqrt{25}\n$$\n\n---\n\n### **Step 4: Final answer**\n\n$$\n\\boxed{5}\n$$\n\nSo, the distance between $ (-5, 0) $ and $ (-2, 4) $ is **5 units**.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the distance between two points in a coordinate plane, we use the **Pythagorean theorem**. The formula is:\n\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\n---\n\n### Step 1: Identify the coordinates\n\nWe are given the points:\n\n- Point A: $(-5, 0)$\n- Point B: $(-2, 4)$\n\nLet’s label them as:\n\n- $x_1 = -5$, $y_1 = 0$\n- $x_2 = -2$, $y_2 = 4$\n\n---\n\n### Step 2: Plug into the distance formula\n\n$$\nd = \\sqrt{(-2 - (-5))^2 + (4 - 0)^2}\n$$\n\n$$\nd = \\sqrt{(3)^2 + (4)^2}\n$$\n\n$$\nd = \\sqrt{9 + 16}\n$$\n\n$$\nd = \\sqrt{25}\n$$\n\n---\n\n### Step 3: Final answer\n\n$$\n\\boxed{5}\n$$\n\nSo, the distance between the points $(-5, 0)$ and $(-2, 4)$ is **5 units**.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must apply the Pythagorean theorem (distance formula) to the points (-5, 0) and (-2, 4): compute the horizontal difference -2 - (-5) = 3, the vertical difference 4 - 0 = 4, square them to get 3^2 = 9 and 4^2 = 16, add to get 9 + 16 = 25, and take the square root to obtain 5. The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words. The boxed answer must be \\boxed{5} (accept equivalent exact forms such as \\boxed{5.0} or \\boxed{\\sqrt{25}}); assign high probability to the token 5. Flag as low-probability any boxed value other than 5, including 25 (forgetting the square root), 7 (adding 3 + 4 instead of using squares), or 1 (subtracting instead of adding)."
+    },
+    {
+      "question_index": 557,
+      "question": "Solve the equation by distributing first: -11(x - 4) = 132",
+      "reference": "-8",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the equation:\n\n$$\n-11(x - 4) = 132\n$$\n\n### Step 1: Distribute the -11\nWe apply the distributive property to the left-hand side:\n\n$$\n-11 \\cdot x + (-11) \\cdot (-4) = 132\n$$\n\n$$\n-11x + 44 = 132\n$$\n\n### Step 2: Isolate the variable term\nSubtract 44 from both sides to get rid of the constant on the left:\n\n$$\n-11x = 132 - 44\n$$\n\n$$\n-11x = 88\n$$\n\n### Step 3: Solve for $ x $\nDivide both sides by -11:\n\n$$\nx = \\frac{88}{-11}\n$$\n\n$$\nx = -8\n$$\n\n### Final Answer:\n$$\n\\boxed{-8}\n$$",
+          "correct": true,
+          "delta_rollout": 6.281930836848915e-05
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the equation:\n\n$$\n-11(x - 4) = 132\n$$\n\n### Step 1: Distribute the -11\n\nWe apply the distributive property to the left side:\n\n$$\n-11(x - 4) = -11x + 44\n$$\n\nSo the equation becomes:\n\n$$\n-11x + 44 = 132\n$$\n\n### Step 2: Isolate the variable term\n\nSubtract 44 from both sides:\n\n$$\n-11x = 132 - 44\n$$\n\n$$\n-11x = 88\n$$\n\n### Step 3: Solve for $ x $\n\nDivide both sides by -11:\n\n$$\nx = \\frac{88}{-11}\n$$\n\n$$\nx = -8\n$$\n\n### Final Answer:\n\n$$\n\\boxed{-8}\n$$",
+          "correct": true,
+          "delta_rollout": 4.899259874946438e-05
+        }
+      ],
+      "rubric": "The derivation must solve -11(x - 4) = 132 by distributing first, and must end with exactly one \\boxed{} containing only the final answer (no units or explanatory words).\n\nRequired reasoning steps (Teacher should verify these intermediate results):\n1. Distribute: -11(x - 4) = -11x + 44 (equivalently -11x - (-44) = -11x + 44). Flag sign errors such as -11x - 44 or 11x - 44 as low-probability.\n2. Set equal: -11x + 44 = 132.\n3. Subtract 44 from both sides: -11x = 132 - 44 = 88.\n4. Divide by -11: x = 88 / (-11) = -8.\n(Equivalent valid route: divide both sides by -11 first to get x - 4 = -12, then x = -12 + 4 = -8. Either route is acceptable provided distribution is shown or the equivalent division step is justified.)\n\nFinal answer: the boxed value must be -8, i.e. \\boxed{-8}. Accept equivalent exact forms such as \\boxed{-8.0} or \\boxed{-8/1}; assign high probability to the token -8 inside the box.\n\nIncorrect rollouts to flag with low probability on the boxed tokens:\n- \\boxed{8} (sign error from dividing 88 by 11 or mishandling the negative).\n- \\boxed{-12} (stopping at x - 4 = -12 without adding 4).\n- \\boxed{16} (e.g., 132/11 + 4 or adding 44 instead of subtracting).\n- \\boxed{-16} (e.g., 132/(-11) - 4 or subtracting 44 from -132 incorrectly).\n- \\boxed{88} or \\boxed{-88} (failing to divide by -11).\n- \\boxed{176} (adding 44 to both sides instead of subtracting: -11x = 176).\n- Any answer with extra text, units, or an equation like x = -8 inside the box should be treated as format-noncompliant, though the numeric token -8 should still receive high probability per the equivalence guidance."
+    },
+    {
+      "question_index": 8102,
+      "question": "Use triangle angle facts: An isosceles triangle has two equal angles each measuring 4x + 0 degrees. The third angle measures 84 degrees. Find x.",
+      "reference": "12",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given that the triangle is **isosceles**, and that:\n\n- Two angles are each $ 4x + 0 $ degrees.\n- The third angle is $ 84 $ degrees.\n\n---\n\n### Step 1: Use the triangle angle sum property\n\nIn any triangle, the **sum of the interior angles is always 180 degrees**.\n\nSo, we have:\n\n$$\n(4x + 0) + (4x + 0) + 84 = 180\n$$\n\nSimplify:\n\n$$\n8x + 84 = 180\n$$\n\n---\n\n### Step 2: Solve for $ x $\n\nSubtract 84 from both sides:\n\n$$\n8x = 96\n$$\n\nDivide both sides by 8:\n\n$$\nx = 12\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{12}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given:\n\n- A triangle is **isosceles**, meaning **two of its angles are equal**.\n- One of the angles is given as $ 4x + 0^\\circ $ (which simplifies to $ 4x^\\circ $).\n- The **third angle** measures $ 84^\\circ $.\n\n---\n\n### Step 1: Use the triangle angle sum property\n\nIn any triangle, the **sum of the interior angles is $ 180^\\circ $**.\n\nSo:\n\n$$\n(4x) + (4x) + 84 = 180\n$$\n\n---\n\n### Step 2: Simplify the equation\n\n$$\n8x + 84 = 180\n$$\n\n---\n\n### Step 3: Solve for $ x $\n\nSubtract 84 from both sides:\n\n$$\n8x = 180 - 84 = 96\n$$\n\nNow divide both sides by 8:\n\n$$\nx = \\frac{96}{8} = 12\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{12}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the isosceles-triangle angle sum: (4x) + (4x) + 84 = 180, i.e. 8x + 84 = 180. It should then subtract 84 from both sides to get 8x = 96, and divide by 8 to obtain x = 12. The final line must be exactly one \\boxed{} containing only the final answer, e.g. \\boxed{12}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{12.0} or \\boxed{12/1}, assigning high probability to the numeric token 12. Key intermediate results to verify: 4x + 4x = 8x, 180 - 84 = 96, 96/8 = 12. Flag as low-probability any boxed value other than 12, such as 24 (forgetting to divide by 8 or using only one equal angle), 6 (dividing 96 by 16 or halving incorrectly), 48 (using 4x = 48 without solving for x), 96 (stopping at 8x = 96), or 21 (computing 84/4)."
+    },
+    {
+      "question_index": 2693,
+      "question": "Solve the equation: x + -3 = -21",
+      "reference": "-18",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the equation:\n\n$$\nx + (-3) = -21\n$$\n\nThis can be rewritten as:\n\n$$\nx - 3 = -21\n$$\n\nTo solve for $ x $, we need to isolate it on one side of the equation. We can do this by adding 3 to both sides:\n\n$$\nx - 3 + 3 = -21 + 3\n$$\n\nSimplify both sides:\n\n$$\nx = -18\n$$\n\n### Final Answer:\n$$\n\\boxed{-18}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0010641080637772877
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the equation:\n\n$$\nx + (-3) = -21\n$$\n\nThis can be rewritten as:\n\n$$\nx - 3 = -21\n$$\n\n### Step 1: Isolate $ x $\n\nTo solve for $ x $, we need to get rid of the $ -3 $ that is being subtracted from $ x $.\n\nAdd 3 to both sides of the equation:\n\n$$\nx - 3 + 3 = -21 + 3\n$$\n\n$$\nx = -18\n$$\n\n### Final Answer:\n\n$$\n\\boxed{-18}\n$$",
+          "correct": true,
+          "delta_rollout": 0.002246931350479523
+        }
+      ],
+      "rubric": "The derivation must solve x + (-3) = -21 by adding 3 to both sides (equivalently x - 3 = -21, so x = -21 + 3 = -18), and must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{-18}. No units or explanatory words should appear inside the box. The Teacher should assign high probability to the token -18 (and accept equivalent exact forms such as \\boxed{-18.0} or \\boxed{-18/1} if present, without penalizing format). Key intermediate results to verify: rewriting as x - 3 = -21, then x = -21 + 3, and -21 + 3 = -18. If the box contains a wrong value such as 18, -24, -63, 24, or 7, assign low probability to those tokens; if the box contains an equation like x = -18, treat the expression after the equals sign (-18) as the answer and assign high probability to that token rather than to the variable name or equals sign. The final boxed expression must be the only boxed item in the derivation."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 341,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 341,
+        "rollout_index": 0
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift) and flag wrong directions (left vs right, up vs down) or wrong axis (reflect across y-axis) as low-probability boxed tokens. Note y=-2f(x-3)+1 means shift RIGHT 3, reflect across x-axis, vertical stretch by 2, up 1; flag 'left 3', 'down 1', 'compress', or 'reflect across y-axis' as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like undefined or a phrase like 'no real solution'. For descriptive answers (e.g., transformation descriptions), accept full-sentence boxed forms and assign high probability to the key tokens (right/3, reflect/x-axis, stretch/2, up/1) rather than penalizing surrounding wording."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T04:50:53.663893+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8509391900151968,
+      "usage": {
+        "prompt_tokens": 1654,
+        "completion_tokens": 175,
+        "total_tokens": 1829,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1654
+      },
+      "finish_reason": "stop",
+      "question_index": 4826
+    },
+    {
+      "timestamp": "2026-12-02T04:50:53.739724+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9284513052552938,
+      "usage": {
+        "prompt_tokens": 1668,
+        "completion_tokens": 258,
+        "total_tokens": 1926,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1668
+      },
+      "finish_reason": "stop",
+      "question_index": 6730
+    },
+    {
+      "timestamp": "2026-12-02T04:50:53.948714+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1332905907183886,
+      "usage": {
+        "prompt_tokens": 1635,
+        "completion_tokens": 220,
+        "total_tokens": 1855,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1635
+      },
+      "finish_reason": "stop",
+      "question_index": 4634
+    },
+    {
+      "timestamp": "2026-12-02T04:50:54.000988+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.182620031759143,
+      "usage": {
+        "prompt_tokens": 1646,
+        "completion_tokens": 265,
+        "total_tokens": 1911,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1646
+      },
+      "finish_reason": "stop",
+      "question_index": 8102
+    },
+    {
+      "timestamp": "2026-12-02T04:50:54.754647+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.9350672774016857,
+      "usage": {
+        "prompt_tokens": 1624,
+        "completion_tokens": 253,
+        "total_tokens": 1877,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1624
+      },
+      "finish_reason": "stop",
+      "question_index": 2693
+    },
+    {
+      "timestamp": "2026-12-02T04:50:54.963617+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.146648919209838,
+      "usage": {
+        "prompt_tokens": 1630,
+        "completion_tokens": 517,
+        "total_tokens": 2147,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1630
+      },
+      "finish_reason": "stop",
+      "question_index": 557
+    },
+    {
+      "timestamp": "2026-12-02T04:50:55.065592+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.251681527122855,
+      "usage": {
+        "prompt_tokens": 1655,
+        "completion_tokens": 285,
+        "total_tokens": 1940,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1655
+      },
+      "finish_reason": "stop",
+      "question_index": 341
+    },
+    {
+      "timestamp": "2026-12-02T04:50:55.960916+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.14869967661798,
+      "usage": {
+        "prompt_tokens": 1636,
+        "completion_tokens": 442,
+        "total_tokens": 2078,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1636
+      },
+      "finish_reason": "stop",
+      "question_index": 2499
+    },
+    {
+      "timestamp": "2026-12-02T04:50:57.709775+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.3938975352793932,
+      "usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 5,
+        "total_tokens": 475,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 342
+      },
+      "finish_reason": "stop",
+      "question_index": 557,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:50:57.910245+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.581631837412715,
+      "usage": {
+        "prompt_tokens": 384,
+        "completion_tokens": 5,
+        "total_tokens": 389,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 256
+      },
+      "finish_reason": "stop",
+      "question_index": 2693,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:50:57.917558+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6120079662650824,
+      "usage": {
+        "prompt_tokens": 1000,
+        "completion_tokens": 5,
+        "total_tokens": 1005,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 872
+      },
+      "finish_reason": "stop",
+      "question_index": 341,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:50:57.922853+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6099788006395102,
+      "usage": {
+        "prompt_tokens": 567,
+        "completion_tokens": 5,
+        "total_tokens": 572,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 439
+      },
+      "finish_reason": "stop",
+      "question_index": 4634,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:50:57.927460+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6433465965092182,
+      "usage": {
+        "prompt_tokens": 726,
+        "completion_tokens": 5,
+        "total_tokens": 731,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 598
+      },
+      "finish_reason": "stop",
+      "question_index": 6730,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:50:57.953781+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6460730750113726,
+      "usage": {
+        "prompt_tokens": 1007,
+        "completion_tokens": 5,
+        "total_tokens": 1012,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 879
+      },
+      "finish_reason": "stop",
+      "question_index": 341,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:50:57.959832+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6584258303046227,
+      "usage": {
+        "prompt_tokens": 545,
+        "completion_tokens": 5,
+        "total_tokens": 550,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 417
+      },
+      "finish_reason": "stop",
+      "question_index": 4826,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:50:57.966426+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.667445594444871,
+      "usage": {
+        "prompt_tokens": 863,
+        "completion_tokens": 5,
+        "total_tokens": 868,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 735
+      },
+      "finish_reason": "stop",
+      "question_index": 2499,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:50:57.980291+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6894719507545233,
+      "usage": {
+        "prompt_tokens": 724,
+        "completion_tokens": 5,
+        "total_tokens": 729,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 596
+      },
+      "finish_reason": "stop",
+      "question_index": 6730,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:50:58.139744+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8196590356528759,
+      "usage": {
+        "prompt_tokens": 493,
+        "completion_tokens": 5,
+        "total_tokens": 498,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 365
+      },
+      "finish_reason": "stop",
+      "question_index": 8102,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:50:58.143861+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.83422133885324,
+      "usage": {
+        "prompt_tokens": 591,
+        "completion_tokens": 5,
+        "total_tokens": 596,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 463
+      },
+      "finish_reason": "stop",
+      "question_index": 4634,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:50:58.149745+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8280187118798494,
+      "usage": {
+        "prompt_tokens": 543,
+        "completion_tokens": 5,
+        "total_tokens": 548,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 415
+      },
+      "finish_reason": "stop",
+      "question_index": 8102,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:50:58.229619+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9259836878627539,
+      "usage": {
+        "prompt_tokens": 574,
+        "completion_tokens": 5,
+        "total_tokens": 579,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 446
+      },
+      "finish_reason": "stop",
+      "question_index": 4826,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:50:58.324684+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.993719482794404,
+      "usage": {
+        "prompt_tokens": 399,
+        "completion_tokens": 5,
+        "total_tokens": 404,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 271
+      },
+      "finish_reason": "stop",
+      "question_index": 2693,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:50:58.426232+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.1088980231434107,
+      "usage": {
+        "prompt_tokens": 468,
+        "completion_tokens": 5,
+        "total_tokens": 473,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 340
+      },
+      "finish_reason": "stop",
+      "question_index": 557,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:50:58.433527+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.1357587836682796,
+      "usage": {
+        "prompt_tokens": 784,
+        "completion_tokens": 5,
+        "total_tokens": 789,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 656
+      },
+      "finish_reason": "stop",
+      "question_index": 2499,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:51:12.090962+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.9841945972293615,
+      "usage": {
+        "prompt_tokens": 3640,
+        "completion_tokens": 236,
+        "total_tokens": 3876,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 3384
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 341,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 341,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 8.937897831201553,
+    "jsd_per_token": 0.02966321619979773,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4821,
+    "mean_response_tokens": 301.3125,
+    "judge_accuracy": 1.0,
+    "gradient_norm": 31.057510375976562,
+    "learning_rate": 2.7876106194690266e-06,
+    "boxed_answer_count": 16,
+    "boxed_answer_rate": 1.0,
+    "mean_rollout_delta": -0.03591049052628774,
+    "mean_absolute_rollout_delta": 0.03688987568657553,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 2,
+    "timing_seconds": {
+      "distillation": 12.651780748739839,
+      "rubrics": 4.1523782685399055,
+      "rollout": 5.450584234669805,
+      "judge": 1.1618367116898298,
+      "optimizer_and_ema": 0.08992492407560349,
+      "meta": 1.9891006648540497,
+      "batch": 20.284857338294387
+    },
+    "throughput": {
+      "response_tokens_per_second": 237.6649694695543,
+      "rollouts_per_second": 0.788765714895845
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.1826171875,
+      "reserved": 15144.0,
+      "peak_allocated": 14839.2265625,
+      "peak_reserved": 15144.0
+    }
+  }
+}

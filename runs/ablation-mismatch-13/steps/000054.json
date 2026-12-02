@@ -1,0 +1,839 @@
+{
+  "schema_version": 2,
+  "step": 54,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{-\\frac{39}{20}} for -1\\frac{19}{20}, \\boxed{a^{9}} for a^9, \\boxed{8x^3 - 4x - \\frac{2}{x^2}} for 8x^3 - 4x - 2x^{-2}, \\boxed{19.5} or \\boxed{39/2} for 39/2) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value and form with no extra text. If the box contains an equation like a_n = 6n - 23, x = 3, or x \\geq -5, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 3; -5 with the ≥ direction), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots (e.g., -6 ± 3i√3), assign low probability to those complex tokens. When the box says 'None' but divisors exist (e.g., 3, 9), assign low probability to 'None'.",
+    "Include key intermediate results (e.g., digit sum 10, 78/3=26, 477/3=159, denominator 0, -12x \\leq 108, 25/20 - 64/20 = -39/20, a^9·a^5 = a^14, x-1=2 and x-1=-2, 3·6=18, 3√5+6√5=9√5, √5·√5=5, 18+5=23, -3x÷(-3)=x, 12÷(-3)=-4, discriminant 484-588=-96, (-8)+(-6)=-14, (-5)×2=-10, -14-(-10)=-4, d/dx(x^5)=5x^4, d/dx(-2x^3)=-6x^2, d/dx(3x^{-1})=-3x^{-2}, (0+3)^2=9, (7-3)^2=16, 9+16=25, 0.90x=213, 213×10/9=710/3≈236.67) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state that the derivation ends with exactly one \\boxed{} containing only the final answer, with no units or explanatory words unless the answer itself is a word like undefined or a phrase like 'no real solution'. For multi-solution answers, accept 'or'/'and'/comma separators and any ordering. For decimal answers, accept trailing zeros (\\boxed{7.50} for 7.5) and assign high probability to the numeric tokens.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, 7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, opening direction, stretch factor) and flag wrong directions (left vs right, up vs down) as low-probability boxed tokens. Note y=2(x-(-3))^2+0 means shift RIGHT 3, no vertical shift, opens up, vertical stretch by 2; flag 'left 3' as low-probability. For rotations, verify the rule (180°: (x,y)→(-x,-y)) and flag wrong signs or swapped coordinates as low-probability.",
+    "When the boxed answer is an equation (e.g., a_n = -7n - 24 or y = -2x^2 - 40x - 200), state that the variable name and equals sign are acceptable but the Teacher's probability should concentrate on the expression tokens after the equals sign; equivalent reorderings like -24 - 7n or -200 - 40x - 2x^2 are also correct. For derivative answers, concentrate probability on each term's coefficient and exponent (10x^4, -6x^2, -1/x^2) and flag wrong signs or coefficients as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10), wrong constant (-7n+24, -7n-31, -13n-10), or non-linear forms as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., 2x-9=4 and 2x-9=-4 giving 13/2 and 5/2; 2x+12=8 and 2x+12=-8 giving -2 and -10) or the simplified inside (|2x-21|>4) and boundary values (17/2, 25/2). For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, or dropping one ray as low-probability boxed tokens. Accept 8.5/12.5 or 17/2/25/2 and any interval ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 184,
+      "question": "Evaluate the area between these functions: y=2x^2+2x and y=2x on [0,2]",
+      "reference": "5.33333",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two functions:\n\n- $ y = 2x^2 + 2x $\n- $ y = 2x $\n\nWe are asked to find the **area between these two functions** on the interval $[0, 2]$.\n\n---\n\n### Step 1: Understand the problem\n\nWe need to find the **area between the curves** $ y = 2x^2 + 2x $ and $ y = 2x $ from $ x = 0 $ to $ x = 2 $.\n\nTo do this, we will:\n\n1. **Find the points of intersection** of the two curves.\n2. **Set up the integral** for the area between the curves.\n3. **Evaluate the integral** to find the area.\n\n---\n\n### Step 2: Find the points of intersection\n\nSet the two functions equal to each other:\n\n$$\n2x^2 + 2x = 2x\n$$\n\nSubtract $ 2x $ from both sides:\n\n$$\n2x^2 = 0\n$$\n\n$$\nx^2 = 0 \\Rightarrow x = 0\n$$\n\nSo, the only point of intersection is at $ x = 0 $.\n\nNow, check the values at $ x = 0 $ and $ x = 2 $:\n\n- At $ x = 0 $:  \n  $ y = 2(0)^2 + 2(0) = 0 $  \n  $ y = 2(0) = 0 $\n\n- At $ x = 2 $:  \n  $ y = 2(2)^2 + 2(2) = 8 + 4 = 12 $  \n  $ y = 2(2) = 4 $\n\nSo, at $ x = 2 $, the function $ y = 2x^2 + 2x $ is **above** $ y = 2x $.\n\n---\n\n### Step 3: Set up the integral\n\nWe want the **area between the curves** from $ x = 0 $ to $ x = 2 $, where the top function is $ y = 2x^2 + 2x $ and the bottom function is $ y = 2x $.\n\nSo, the area is:\n\n$$\n\\text{Area} = \\int_{0}^{2} \\left[ (2x^2 + 2x) - 2x \\right] \\, dx\n$$\n\nSimplify the integrand:\n\n$$\n(2x^2 + 2x) - 2x = 2x^2\n$$\n\nSo the integral becomes:\n\n$$\n\\text{Area} = \\int_{0}^{2} 2x^2 \\, dx\n$$\n\n---\n\n### Step 4: Evaluate the integral\n\n$$\n\\int_{0}^{2} 2x^2 \\, dx = 2 \\int_{0}^{2} x^2 \\, dx = 2 \\left[ \\frac{x^3}{3} \\",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are asked to find the **area between the curves**:\n\n$$\ny = 2x^2 + 2x \\quad \\text{and} \\quad y = 2x\n$$\n\non the interval $[0, 2]$.\n\n---\n\n### **Step 1: Understand the Problem**\n\nWe need to find the **area between the two curves** over the interval $[0, 2]$. This is done by:\n\n$$\n\\text{Area} = \\int_{a}^{b} \\left| f(x) - g(x) \\right| \\, dx\n$$\n\nWhere:\n- $ f(x) = 2x^2 + 2x $\n- $ g(x) = 2x $\n- $ a = 0 $, $ b = 2 $\n\nSo, we need to determine which function is **above** the other on the interval $[0, 2]$, and then compute the integral of the **difference** between them.\n\n---\n\n### **Step 2: Determine Which Function is Above the Other**\n\nLet’s compute the difference:\n\n$$\nf(x) - g(x) = (2x^2 + 2x) - 2x = 2x^2\n$$\n\nSo:\n\n$$\nf(x) - g(x) = 2x^2\n$$\n\nNow, check the sign of $ 2x^2 $ on the interval $[0, 2]$:\n\n- Since $ x^2 \\geq 0 $ for all $ x $, then $ 2x^2 \\geq 0 $ on $[0, 2]$\n\nThus, **$ f(x) \\geq g(x) $** on $[0, 2]$, and the **area** is:\n\n$$\n\\text{Area} = \\int_{0}^{2} \\left( f(x) - g(x) \\right) dx = \\int_{0}^{2} 2x^2 \\, dx\n$$\n\n---\n\n### **Step 3: Compute the Integral**\n\n$$\n\\int_{0}^{2} 2x^2 \\, dx = 2 \\int_{0}^{2} x^2 \\, dx\n$$\n\n$$\n= 2 \\left[ \\frac{x^3}{3} \\right]_{0}^{2} = 2 \\left( \\frac{2^3}{3} - \\frac{0^3}{3} \\right) = 2 \\left( \\frac{8}{3} \\right) = \\frac{16}{3}\n$$\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{\\frac{16}{3}}\n$$",
+          "correct": true,
+          "delta_rollout": -0.00040469164378009737
+        }
+      ],
+      "rubric": "The derivation must compute the area between y=2x^2+2x and y=2x on [0,2]. Key intermediate results: set up the difference (2x^2+2x) - (2x) = 2x^2 (the linear terms cancel); integrate ∫_0^2 2x^2 dx = [2x^3/3]_0^2 = 16/3; evaluate 16/3 ≈ 5.33333. The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{16/3}, \\boxed{\\frac{16}{3}}, \\boxed{5.33333}, or \\boxed{5.33} (and trailing-zero variants like \\boxed{5.333330}); assign high probability to the value tokens 16/3 or 5.33333. Flag as low-probability any boxed wrong value such as 8/3, 32/3, 4, 16, 2, or a negative area, and flag boxes containing extra text or an equation rather than just the value."
+    },
+    {
+      "question_index": 7085,
+      "question": "Compute the percentage value carefully: What is 5% of 176?",
+      "reference": "8.8",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are asked to compute **5% of 176**.\n\n---\n\n### Step 1: Convert the percentage to a decimal\n\n$$\n5\\% = \\frac{5}{100} = 0.05\n$$\n\n---\n\n### Step 2: Multiply the decimal by the number\n\n$$\n0.05 \\times 176\n$$\n\nLet's compute this:\n\n$$\n0.05 \\times 176 = 8.8\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{8.8}\n$$\n\nSo, **5% of 176 is 8.8**.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find **5% of 176**, we can follow these steps:\n\n---\n\n### Step 1: Convert the percentage to a decimal\n$$\n5\\% = \\frac{5}{100} = 0.05\n$$\n\n---\n\n### Step 2: Multiply the decimal by the number\n$$\n0.05 \\times 176\n$$\n\nLet's compute this:\n\n$$\n0.05 \\times 176 = 8.8\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{8.8}\n$$\n\nSo, **5% of 176 is 8.8**.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute 5% of 176 by converting the percent to a decimal or fraction (5% = 0.05 = 1/20) and multiplying: 0.05 × 176 = 8.8 (equivalently 176/20 = 8.8). The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{8.8}, \\boxed{8.80}, \\boxed{44/5}, or \\boxed{8\\frac{4}{5}}; assign high probability to the numeric value 8.8 (or its exact fraction equivalents). Flag as low-probability any boxed wrong value such as 88, 0.88, 17.6, 8.08, or 5/176, and flag any box containing extra text or more than one expression."
+    },
+    {
+      "question_index": 3455,
+      "question": "Compute the derivative step by step: Find d/dx of 2x^4 - 3x^2 + 1/x.",
+      "reference": "8x^3 - 6x^1 - 1/x^2",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the function:\n\n$$\nf(x) = 2x^4 - 3x^2 + \\frac{1}{x}\n$$\n\nWe are asked to find the derivative $ \\frac{d}{dx} f(x) $.\n\n---\n\n### **Step 1: Differentiate each term separately**\n\n#### **Term 1: $ 2x^4 $**\n\nUse the power rule:\n\n$$\n\\frac{d}{dx}(2x^4) = 2 \\cdot 4x^3 = 8x^3\n$$\n\n#### **Term 2: $ -3x^2 $**\n\nAgain, use the power rule:\n\n$$\n\\frac{d}{dx}(-3x^2) = -3 \\cdot 2x = -6x\n$$\n\n#### **Term 3: $ \\frac{1}{x} $**\n\nThis is the same as $ x^{-1} $, so use the power rule:\n\n$$\n\\frac{d}{dx}(x^{-1}) = -1 \\cdot x^{-2} = -\\frac{1}{x^2}\n$$\n\n---\n\n### **Step 2: Combine the derivatives**\n\nNow, add up the derivatives of each term:\n\n$$\n\\frac{d}{dx} f(x) = 8x^3 - 6x - \\frac{1}{x^2}\n$$\n\n---\n\n### **Final Answer:**\n\n$$\n\\boxed{8x^3 - 6x - \\frac{1}{x^2}}\n$$",
+          "correct": true,
+          "delta_rollout": 2.3179389548507365e-07
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the function:\n\n$$\nf(x) = 2x^4 - 3x^2 + \\frac{1}{x}\n$$\n\nWe are asked to compute the derivative $ \\frac{d}{dx} f(x) $.\n\n---\n\n### Step 1: Differentiate each term separately\n\nWe will use the **power rule** for differentiation:\n\n$$\n\\frac{d}{dx} x^n = n x^{n-1}\n$$\n\nWe also note that:\n\n$$\n\\frac{d}{dx} \\left( \\frac{1}{x} \\right) = \\frac{d}{dx} x^{-1} = -x^{-2} = -\\frac{1}{x^2}\n$$\n\nNow differentiate each term:\n\n---\n\n### Term 1: $ 2x^4 $\n\n$$\n\\frac{d}{dx} (2x^4) = 2 \\cdot 4x^3 = 8x^3\n$$\n\n---\n\n### Term 2: $ -3x^2 $\n\n$$\n\\frac{d}{dx} (-3x^2) = -3 \\cdot 2x = -6x\n$$\n\n---\n\n### Term 3: $ \\frac{1}{x} = x^{-1} $\n\n$$\n\\frac{d}{dx} \\left( x^{-1} \\right) = -x^{-2} = -\\frac{1}{x^2}\n$$\n\n---\n\n### Combine all derivatives:\n\n$$\n\\frac{d}{dx} f(x) = 8x^3 - 6x - \\frac{1}{x^2}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{8x^3 - 6x - \\frac{1}{x^2}}\n$$",
+          "correct": true,
+          "delta_rollout": 5.2979961158901766e-08
+        }
+      ],
+      "rubric": "The derivation must apply the power rule term by term and end with exactly one \\boxed{} containing only the final derivative expression, with no units or explanatory words. Expected boxed answer: \\boxed{8x^3 - 6x - \\frac{1}{x^2}} (equivalently 8x^3 - 6x - x^{-2} or 8x^3 - 6x - 1/x^2). Accept equivalent exact forms and concentrate probability on the term tokens 8x^3, -6x, and -1/x^2 (or -x^{-2}). Key intermediate results to verify: d/dx(2x^4)=8x^3; d/dx(-3x^2)=-6x; rewrite 1/x as x^{-1} and d/dx(x^{-1})=-x^{-2}=-1/x^2; the constant 1 has derivative 0. Flag as low-probability any wrong coefficient or sign (e.g., 8x^3 - 6x + 1/x^2, 8x^3 - 6x^2 - 1/x^2, 6x^3 - 6x - 1/x^2, missing -1/x^2 term, or retaining +1). The reference's '- 6x^1' is acceptable as -6x, but the boxed answer should be simplified."
+    },
+    {
+      "question_index": 1363,
+      "question": "Compute the requested result: Graph y >= 3x + 4 and identify whether (0,0) is in the solution region.",
+      "reference": "boundary: solid; shade: above; line: y = 3x + 4; origin not in shaded region",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the inequality:\n\n$$\ny \\geq 3x + 4\n$$\n\nand asked to:\n\n1. Graph the inequality.\n2. Determine whether the point $(0, 0)$ is in the solution region.\n\n---\n\n### Step 1: Understand the inequality\n\nThe inequality $ y \\geq 3x + 4 $ is a **linear inequality**. It represents all points $(x, y)$ that lie **above or on** the line $ y = 3x + 4 $.\n\n---\n\n### Step 2: Graph the inequality\n\nTo graph the inequality $ y \\geq 3x + 4 $:\n\n1. **Graph the line** $ y = 3x + 4 $:\n   - This is a straight line with slope 3 and y-intercept at (0, 4).\n   - Plot a few points:\n     - When $ x = 0 $, $ y = 4 $ → (0, 4)\n     - When $ x = 1 $, $ y = 7 $ → (1, 7)\n     - When $ x = -1 $, $ y = 1 $ → (-1, 1)\n\n2. **Draw the line** through these points.\n\n3. **Shade the region** above the line (since the inequality is $ y \\geq $).\n\n---\n\n### Step 3: Check if the point (0, 0) is in the solution region\n\nWe substitute the point $(0, 0)$ into the inequality:\n\n$$\ny \\geq 3x + 4\n$$\n\nSubstitute $ x = 0 $, $ y = 0 $:\n\n$$\n0 \\geq 3(0) + 4 \\Rightarrow 0 \\geq 4\n$$\n\nThis is **false**.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{No, the point } (0, 0) \\text{ is not in the solution region.}}\n$$",
+          "correct": true,
+          "delta_rollout": -1.5778221130371093
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the inequality:\n\n$$\ny \\geq 3x + 4\n$$\n\nWe are also asked to determine whether the point $(0, 0)$ is in the solution region of this inequality.\n\n---\n\n### Step 1: Graph the inequality\n\nThe inequality is:\n\n$$\ny \\geq 3x + 4\n$$\n\nThis is a **linear inequality**. To graph it, we first graph the line:\n\n$$\ny = 3x + 4\n$$\n\nThis is a **straight line** with:\n\n- **Slope**: 3\n- **Y-intercept**: 4\n\nWe draw the line and then **shade the region above** it (since the inequality is $y \\geq$).\n\n---\n\n### Step 2: Check if the point $(0, 0)$ is in the solution region\n\nWe substitute the point $(0, 0)$ into the inequality:\n\n$$\ny \\geq 3x + 4\n$$\n\nSubstitute $x = 0$, $y = 0$:\n\n$$\n0 \\geq 3(0) + 4 \\Rightarrow 0 \\geq 4\n$$\n\nThis is **false**.\n\n---\n\n### Step 3: Conclusion\n\nThe point $(0, 0)$ is **not** in the solution region of the inequality $y \\geq 3x + 4$.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{\\text{No}}\n$$",
+          "correct": true,
+          "delta_rollout": -8.494404602050782
+        }
+      ],
+      "rubric": "The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words unless the answer itself is a word/phrase. For this problem, the final answer should convey the three required facts: the boundary line is y = 3x + 4 drawn as a solid line (because the inequality is ≥), the shading is above the line, and the origin (0,0) is NOT in the solution region. Accept equivalent exact forms and orderings, e.g. \\boxed{y = 3x + 4 \\text{ solid; shade above; (0,0) not in region}} or \\boxed{\\text{solid } y=3x+4,\\ \\text{shade above},\\ (0,0)\\notin\\text{ solution}}. The Teacher should assign high probability to the tokens 'solid', 'above' (or 'shade above'), 'y = 3x + 4', and 'not in' / 'not' / 'no' for the origin. Key intermediate check: substitute (0,0) into y ≥ 3x + 4 gives 0 ≥ 4, which is false, so (0,0) is not in the shaded region; also the boundary is solid because the inequality is non-strict (≥). Flag as low-probability any boxed answer that says dashed/dotted boundary, shades below, or claims (0,0) is in the solution region (e.g., \\boxed{\\text{dashed, below, yes}} or \\boxed{(0,0)\\text{ is in region}}). If the box gives a wrong value or wrong inclusion claim, assign low probability to those tokens."
+    },
+    {
+      "question_index": 7818,
+      "question": "Compute the requested result: Two parallel lines are cut by a transversal. One same-side interior angle is 2x + 18 degrees and the other same-side interior angle is 146 degrees. Find x.",
+      "reference": "8",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two **same-side interior angles** formed by a **transversal** cutting through two **parallel lines**.\n\n### Step 1: Understand the property\nWhen two **parallel lines** are cut by a **transversal**, **same-side interior angles** are **supplementary**. That is:\n\n$$\n\\text{Same-side interior angles} = 180^\\circ\n$$\n\n### Step 2: Set up the equation\nWe are given:\n- One angle: $ 2x + 18^\\circ $\n- The other angle: $ 146^\\circ $\n\nSince they are same-side interior angles, they must add up to $ 180^\\circ $:\n\n$$\n(2x + 18) + 146 = 180\n$$\n\n### Step 3: Solve the equation\n$$\n2x + 18 + 146 = 180\n$$\n$$\n2x + 164 = 180\n$$\n$$\n2x = 180 - 164\n$$\n$$\n2x = 16\n$$\n$$\nx = \\frac{16}{2} = 8\n$$\n\n### Final Answer:\n$$\n\\boxed{8}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two **same-side interior angles** formed by a **transversal** cutting through two **parallel lines**.\n\n---\n\n### Step 1: Understand the property of parallel lines and a transversal\n\nWhen a **transversal** intersects **two parallel lines**, **same-side interior angles** are **supplementary**, meaning:\n\n$$\n\\text{Same-side interior angles} = 180^\\circ\n$$\n\nSo, if one angle is $2x + 18^\\circ$ and the other is $146^\\circ$, we can set up the equation:\n\n$$\n(2x + 18) + 146 = 180\n$$\n\n---\n\n### Step 2: Solve the equation\n\n$$\n2x + 18 + 146 = 180\n$$\n$$\n2x + 164 = 180\n$$\n$$\n2x = 180 - 164\n$$\n$$\n2x = 16\n$$\n$$\nx = \\frac{16}{2} = 8\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{8}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must correctly use the same-side interior angles theorem: when two parallel lines are cut by a transversal, same-side interior angles are supplementary, so (2x + 18) + 146 = 180. The rubric should require the key intermediate steps: 2x + 18 + 146 = 180, then 2x + 164 = 180, then 2x = 16, then x = 8. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{8}, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{8.0} or \\boxed{16/2}, assigning high probability to the numeric token 8. Flag as low-probability any boxed wrong value such as 16 (forgetting to divide by 2), 164, 180, 146, 18, or 98 (incorrectly treating the angles as equal or complementary), and flag any box that includes extra text or an equation like x = 8 rather than just the value. The Teacher should verify the reasoning chain 2x + 164 = 180 → 2x = 16 → x = 8 before assigning high probability to the boxed token 8."
+    },
+    {
+      "question_index": 1788,
+      "question": "Use the trig area formula to solve: A triangle has sides 14 and 6 with included angle 135°. Find its area.",
+      "reference": "29.7",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given a triangle with two sides and the included angle:\n\n- Side $ a = 14 $\n- Side $ b = 6 $\n- Included angle $ \\theta = 135^\\circ $\n\nWe are to find the **area** of the triangle.\n\n---\n\n### Step 1: Use the trigonometric area formula\n\nThe formula for the area of a triangle when two sides and the included angle are known is:\n\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin\\theta\n$$\n\nWhere:\n- $ a $ and $ b $ are the two sides\n- $ \\theta $ is the included angle\n\n---\n\n### Step 2: Plug in the values\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot 14 \\cdot 6 \\cdot \\sin(135^\\circ)\n$$\n\nWe know:\n- $ \\sin(135^\\circ) = \\sin(180^\\circ - 45^\\circ) = \\sin(45^\\circ) = \\frac{\\sqrt{2}}{2} $\n\nSo:\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot 14 \\cdot 6 \\cdot \\frac{\\sqrt{2}}{2}\n$$\n\n---\n\n### Step 3: Simplify the expression\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot 14 \\cdot 6 \\cdot \\frac{\\sqrt{2}}{2}\n= \\frac{14 \\cdot 6 \\cdot \\sqrt{2}}{4}\n= \\frac{84 \\cdot \\sqrt{2}}{4}\n= 21\\sqrt{2}\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{21\\sqrt{2}}\n$$",
+          "correct": true,
+          "delta_rollout": 6.823438785171934e-05
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given a triangle with two sides and the included angle:\n\n- Side $ a = 14 $\n- Side $ b = 6 $\n- Included angle $ \\theta = 135^\\circ $\n\nWe are to find the **area** of the triangle.\n\n---\n\n### Step 1: Use the trigonometric area formula\n\nThe formula for the area of a triangle when two sides and the included angle are known is:\n\n$$\n\\text{Area} = \\frac{1}{2} ab \\sin \\theta\n$$\n\nWhere:\n- $ a $ and $ b $ are the lengths of the two sides,\n- $ \\theta $ is the included angle.\n\n---\n\n### Step 2: Plug in the values\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot 14 \\cdot 6 \\cdot \\sin(135^\\circ)\n$$\n\nWe know that:\n\n$$\n\\sin(135^\\circ) = \\sin(180^\\circ - 45^\\circ) = \\sin(45^\\circ) = \\frac{\\sqrt{2}}{2}\n$$\n\nSo:\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot 14 \\cdot 6 \\cdot \\frac{\\sqrt{2}}{2}\n$$\n\n---\n\n### Step 3: Simplify the expression\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot 14 \\cdot 6 \\cdot \\frac{\\sqrt{2}}{2} = \\frac{14 \\cdot 6 \\cdot \\sqrt{2}}{4}\n$$\n\n$$\n\\text{Area} = \\frac{84 \\sqrt{2}}{4} = 21 \\sqrt{2}\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{21\\sqrt{2}}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0008311554390404906
+        }
+      ],
+      "rubric": "The derivation must use the trig area formula Area = (1/2)ab·sin(C) with a=14, b=6, C=135°. Key intermediate results to verify: sin(135°)=√2/2; (1/2)(14)(6)=42; 42·(√2/2)=21√2; numeric value 21√2≈29.698≈29.7. The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words. Accept equivalent exact or decimal forms such as \\boxed{21\\sqrt{2}}, \\boxed{29.7}, or \\boxed{29.70}; assign high probability to the value tokens 21, √2, and 29.7. Flag as low-probability any boxed wrong value such as 42, 84, 21, 14.85, 59.4, or a negative area, and flag any box containing extra text or units."
+    },
+    {
+      "question_index": 2078,
+      "question": "Solve the fraction problem step by step: (1/2 + 1/2) ÷ (9/4 - 9/5)",
+      "reference": "20/9",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the expression:\n\n$$\n\\left( \\frac{1}{2} + \\frac{1}{2} \\right) \\div \\left( \\frac{9}{4} - \\frac{9}{5} \\right)\n$$\n\n---\n\n### **Step 1: Simplify the numerator**\n\n$$\n\\frac{1}{2} + \\frac{1}{2} = \\frac{1 + 1}{2} = \\frac{2}{2} = 1\n$$\n\n---\n\n### **Step 2: Simplify the denominator**\n\n$$\n\\frac{9}{4} - \\frac{9}{5}\n$$\n\nTo subtract these fractions, we need a common denominator. The least common denominator of 4 and 5 is 20.\n\n$$\n\\frac{9}{4} = \\frac{9 \\times 5}{4 \\times 5} = \\frac{45}{20}\n$$\n$$\n\\frac{9}{5} = \\frac{9 \\times 4}{5 \\times 4} = \\frac{36}{20}\n$$\n\nNow subtract:\n\n$$\n\\frac{45}{20} - \\frac{36}{20} = \\frac{9}{20}\n$$\n\n---\n\n### **Step 3: Divide the simplified numerator by the simplified denominator**\n\n$$\n1 \\div \\frac{9}{20} = 1 \\times \\frac{20}{9} = \\frac{20}{9}\n$$\n\n---\n\n### **Final Answer:**\n\n$$\n\\boxed{\\frac{20}{9}}\n$$",
+          "correct": true,
+          "delta_rollout": -0.0003995834558736533
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the expression:\n\n$$\n\\left( \\frac{1}{2} + \\frac{1}{2} \\right) \\div \\left( \\frac{9}{4} - \\frac{9}{5} \\right)\n$$\n\n---\n\n### **Step 1: Simplify the numerator**\n\n$$\n\\frac{1}{2} + \\frac{1}{2} = \\frac{1 + 1}{2} = \\frac{2}{2} = 1\n$$\n\n---\n\n### **Step 2: Simplify the denominator**\n\n$$\n\\frac{9}{4} - \\frac{9}{5}\n$$\n\nTo subtract these fractions, we need a common denominator. The least common denominator of 4 and 5 is 20.\n\n$$\n\\frac{9}{4} = \\frac{9 \\times 5}{4 \\times 5} = \\frac{45}{20}\n$$\n$$\n\\frac{9}{5} = \\frac{9 \\times 4}{5 \\times 4} = \\frac{36}{20}\n$$\n\nNow subtract:\n\n$$\n\\frac{45}{20} - \\frac{36}{20} = \\frac{9}{20}\n$$\n\n---\n\n### **Step 3: Divide the simplified numerator by the simplified denominator**\n\n$$\n1 \\div \\frac{9}{20} = 1 \\times \\frac{20}{9} = \\frac{20}{9}\n$$\n\n---\n\n### **Final Answer:**\n\n$$\n\\boxed{\\frac{20}{9}}\n$$",
+          "correct": true,
+          "delta_rollout": -0.0003995834558736533
+        }
+      ],
+      "rubric": "The derivation must evaluate the numerator and denominator separately and then divide, ending with exactly one \\boxed{} containing only the final answer (no units or explanatory words).\n\nRequired intermediate results to verify:\n- Numerator: 1/2 + 1/2 = 1.\n- Denominator: 9/4 - 9/5 = 45/20 - 36/20 = 9/20 (equivalently 2.25 - 1.8 = 0.45).\n- Division: 1 ÷ (9/20) = 1 × 20/9 = 20/9.\n\nThe final boxed answer must be \\boxed{20/9} (or an equivalent exact form such as \\boxed{\\frac{20}{9}} or \\boxed{2\\frac{2}{9}}). Assign high probability to the value tokens 20 and 9 in the correct fraction; do not penalize equivalent exact formatting.\n\nFlag as low-probability any wrong boxed value, including but not limited to: 9/20 (inverted fraction), 1, 9/4, 9/5, 45/20, 36/20, 0.45, 2.25, 1.8, 20, 9, or any sign/arithmetic error such as 81/20 or 1/20. Also flag extra text, multiple boxes, or an equation inside the box as low-probability formatting."
+    },
+    {
+      "question_index": 3575,
+      "question": "Isolate the variable and keep track of the inequality direction: 2x + -11 > 1x + -13",
+      "reference": "x > -2",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the inequality:\n\n$$\n2x - 11 > 1x - 13\n$$\n\n---\n\n### Step 1: Subtract $1x$ from both sides to get all $x$ terms on one side.\n\n$$\n2x - 11 - 1x > -13\n$$\n\n$$\nx - 11 > -13\n$$\n\n---\n\n### Step 2: Add 11 to both sides to isolate $x$.\n\n$$\nx - 11 + 11 > -13 + 11\n$$\n\n$$\nx > -2\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{x > -2}\n$$",
+          "correct": true,
+          "delta_rollout": 1.1920921849650767e-07
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the inequality:\n\n$$\n2x - 11 > 1x - 13\n$$\n\n---\n\n### **Step 1: Subtract $1x$ from both sides**\n\n$$\n2x - 11 - 1x > 1x - 13 - 1x\n$$\n\n$$\nx - 11 > -13\n$$\n\n---\n\n### **Step 2: Add 11 to both sides**\n\n$$\nx - 11 + 11 > -13 + 11\n$$\n\n$$\nx > -2\n$$\n\n---\n\n### **Final Answer:**\n\n$$\n\\boxed{x > -2}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must solve the inequality 2x + (-11) > 1x + (-13) and end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{x > -2}, \\boxed{x>-2}, or \\boxed{-2 < x}; the Teacher should assign high probability to the tokens 'x', '>', and '-2' (or the equivalent reversed form) and treat the expression after the inequality sign as the answer. Key intermediate results to verify: subtract 1x from both sides to get x - 11 > -13 (or 2x - x = x), then add 11 to both sides to get x > -2 (since -13 + 11 = -2). The inequality direction must remain '>' throughout because no multiplication or division by a negative number occurs; flag any flipped direction (e.g., x < -2) as low-probability. Flag wrong values such as x > 2, x > -24, x > 24, x = -2, or x ≥ -2 as low-probability boxed tokens. The final box must contain only the answer, not extra text like 'x is greater than -2'."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 1363,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 1363,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 184,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 2078,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 2078,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{-\\frac{39}{20}} for -1\\frac{19}{20}, \\boxed{a^{9}} for a^9, \\boxed{8x^3 - 4x - \\frac{2}{x^2}} for 8x^3 - 4x - 2x^{-2}, \\boxed{19.5} or \\boxed{39/2} for 39/2) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For correct rollouts, confirm the boxed answer matches the required value and form with no extra text. If the box contains an equation like a_n = 6n - 23, x = 3, or x \\geq -5, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 3; -5 with the ≥ direction), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots (e.g., -6 ± 3i√3), assign low probability to those complex tokens. When the box says 'None' but divisors exist (e.g., 3, 9), assign low probability to 'None'."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "Include key intermediate results (e.g., digit sum 10, 78/3=26, 477/3=159, denominator 0, -12x \\leq 108, 25/20 - 64/20 = -39/20, a^9·a^5 = a^14, x-1=2 and x-1=-2, 3·6=18, 3√5+6√5=9√5, √5·√5=5, 18+5=23, -3x÷(-3)=x, 12÷(-3)=-4, discriminant 484-588=-96, (-8)+(-6)=-14, (-5)×2=-10, -14-(-10)=-4, d/dx(x^5)=5x^4, d/dx(-2x^3)=-6x^2, d/dx(3x^{-1})=-3x^{-2}, (0+3)^2=9, (7-3)^2=16, 9+16=25, 0.90x=213, 213×10/9=710/3≈236.67) so the Teacher can verify the reasoning leading to the boxed answer."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "Require the rubric to state that the derivation ends with exactly one \\boxed{} containing only the final answer, with no units or explanatory words unless the answer itself is a word like undefined or a phrase like 'no real solution'. For multi-solution answers, accept 'or'/'and'/comma separators and any ordering. For decimal answers, accept trailing zeros (\\boxed{7.50} for 7.5) and assign high probability to the numeric tokens."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, 7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For transformation problems, enumerate each required fact (shift direction/magnitude, opening direction, stretch factor) and flag wrong directions (left vs right, up vs down) as low-probability boxed tokens. Note y=2(x-(-3))^2+0 means shift RIGHT 3, no vertical shift, opens up, vertical stretch by 2; flag 'left 3' as low-probability. For rotations, verify the rule (180°: (x,y)→(-x,-y)) and flag wrong signs or swapped coordinates as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "When the boxed answer is an equation (e.g., a_n = -7n - 24 or y = -2x^2 - 40x - 200), state that the variable name and equals sign are acceptable but the Teacher's probability should concentrate on the expression tokens after the equals sign; equivalent reorderings like -24 - 7n or -200 - 40x - 2x^2 are also correct. For derivative answers, concentrate probability on each term's coefficient and exponent (10x^4, -6x^2, -1/x^2) and flag wrong signs or coefficients as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10), wrong constant (-7n+24, -7n-31, -13n-10), or non-linear forms as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "For absolute-value equations/inequalities, verify the split into two cases (e.g., 2x-9=4 and 2x-9=-4 giving 13/2 and 5/2; 2x+12=8 and 2x+12=-8 giving -2 and -10) or the simplified inside (|2x-21|>4) and boundary values (17/2, 25/2). For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, or dropping one ray as low-probability boxed tokens. Accept 8.5/12.5 or 17/2/25/2 and any interval ordering."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T04:47:26.564233+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.5247090831398964,
+      "usage": {
+        "prompt_tokens": 1633,
+        "completion_tokens": 203,
+        "total_tokens": 1836,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1633
+      },
+      "finish_reason": "stop",
+      "question_index": 7085
+    },
+    {
+      "timestamp": "2026-12-02T04:47:26.764666+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7275886554270983,
+      "usage": {
+        "prompt_tokens": 1646,
+        "completion_tokens": 260,
+        "total_tokens": 1906,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1646
+      },
+      "finish_reason": "stop",
+      "question_index": 184
+    },
+    {
+      "timestamp": "2026-12-02T04:47:26.962934+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9164637327194214,
+      "usage": {
+        "prompt_tokens": 1658,
+        "completion_tokens": 278,
+        "total_tokens": 1936,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1658
+      },
+      "finish_reason": "stop",
+      "question_index": 7818
+    },
+    {
+      "timestamp": "2026-12-02T04:47:27.065124+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.013663724064827,
+      "usage": {
+        "prompt_tokens": 1645,
+        "completion_tokens": 218,
+        "total_tokens": 1863,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1645
+      },
+      "finish_reason": "stop",
+      "question_index": 1788
+    },
+    {
+      "timestamp": "2026-12-02T04:47:27.210798+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1695350725203753,
+      "usage": {
+        "prompt_tokens": 1659,
+        "completion_tokens": 306,
+        "total_tokens": 1965,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1659
+      },
+      "finish_reason": "stop",
+      "question_index": 3455
+    },
+    {
+      "timestamp": "2026-12-02T04:47:27.881811+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8378190640360117,
+      "usage": {
+        "prompt_tokens": 1668,
+        "completion_tokens": 366,
+        "total_tokens": 2034,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1668
+      },
+      "finish_reason": "stop",
+      "question_index": 1363
+    },
+    {
+      "timestamp": "2026-12-02T04:47:27.956831+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.898791581392288,
+      "usage": {
+        "prompt_tokens": 1645,
+        "completion_tokens": 271,
+        "total_tokens": 1916,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1645
+      },
+      "finish_reason": "stop",
+      "question_index": 3575
+    },
+    {
+      "timestamp": "2026-12-02T04:47:28.510980+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.4569069035351276,
+      "usage": {
+        "prompt_tokens": 1647,
+        "completion_tokens": 325,
+        "total_tokens": 1972,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1647
+      },
+      "finish_reason": "stop",
+      "question_index": 2078
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.318921+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.46450880728662014,
+      "usage": {
+        "prompt_tokens": 417,
+        "completion_tokens": 5,
+        "total_tokens": 422,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 417
+      },
+      "finish_reason": "stop",
+      "question_index": 7085,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.474313+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.601057143881917,
+      "usage": {
+        "prompt_tokens": 544,
+        "completion_tokens": 5,
+        "total_tokens": 549,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 416
+      },
+      "finish_reason": "stop",
+      "question_index": 7818,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.478171+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6130440011620522,
+      "usage": {
+        "prompt_tokens": 860,
+        "completion_tokens": 5,
+        "total_tokens": 865,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 604
+      },
+      "finish_reason": "stop",
+      "question_index": 1363,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.480707+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5991949290037155,
+      "usage": {
+        "prompt_tokens": 766,
+        "completion_tokens": 5,
+        "total_tokens": 771,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 638
+      },
+      "finish_reason": "stop",
+      "question_index": 1788,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.482606+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5773958470672369,
+      "usage": {
+        "prompt_tokens": 663,
+        "completion_tokens": 5,
+        "total_tokens": 668,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 535
+      },
+      "finish_reason": "stop",
+      "question_index": 2078,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.496649+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6249015051871538,
+      "usage": {
+        "prompt_tokens": 558,
+        "completion_tokens": 5,
+        "total_tokens": 563,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 430
+      },
+      "finish_reason": "stop",
+      "question_index": 7818,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.502372+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5899570845067501,
+      "usage": {
+        "prompt_tokens": 492,
+        "completion_tokens": 5,
+        "total_tokens": 497,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 236
+      },
+      "finish_reason": "stop",
+      "question_index": 3575,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.507673+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5991841591894627,
+      "usage": {
+        "prompt_tokens": 493,
+        "completion_tokens": 5,
+        "total_tokens": 498,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 237
+      },
+      "finish_reason": "stop",
+      "question_index": 3575,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.531077+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6684751845896244,
+      "usage": {
+        "prompt_tokens": 795,
+        "completion_tokens": 5,
+        "total_tokens": 800,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 539
+      },
+      "finish_reason": "stop",
+      "question_index": 3455,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.563028+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6555528230965137,
+      "usage": {
+        "prompt_tokens": 663,
+        "completion_tokens": 5,
+        "total_tokens": 668,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 535
+      },
+      "finish_reason": "stop",
+      "question_index": 2078,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.628585+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7590710651129484,
+      "usage": {
+        "prompt_tokens": 722,
+        "completion_tokens": 5,
+        "total_tokens": 727,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 466
+      },
+      "finish_reason": "stop",
+      "question_index": 1363,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.635181+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7942171394824982,
+      "usage": {
+        "prompt_tokens": 418,
+        "completion_tokens": 5,
+        "total_tokens": 423,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 290
+      },
+      "finish_reason": "stop",
+      "question_index": 7085,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.662238+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7846754044294357,
+      "usage": {
+        "prompt_tokens": 752,
+        "completion_tokens": 5,
+        "total_tokens": 757,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 624
+      },
+      "finish_reason": "stop",
+      "question_index": 1788,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.682177+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.83096519485116,
+      "usage": {
+        "prompt_tokens": 958,
+        "completion_tokens": 5,
+        "total_tokens": 963,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 702
+      },
+      "finish_reason": "stop",
+      "question_index": 184,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:47:32.697949+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8416113648563623,
+      "usage": {
+        "prompt_tokens": 740,
+        "completion_tokens": 5,
+        "total_tokens": 745,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 484
+      },
+      "finish_reason": "stop",
+      "question_index": 3455,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:47:53.151768+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 8.712119644507766,
+      "usage": {
+        "prompt_tokens": 5764,
+        "completion_tokens": 1591,
+        "total_tokens": 7355,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 5508
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 184,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 1363,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 1363,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 2078,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 2078,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 8.688609287142754,
+    "jsd_per_token": 0.02647957116081601,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5250,
+    "mean_response_tokens": 328.125,
+    "judge_accuracy": 0.9375,
+    "gradient_norm": 23.239242553710938,
+    "learning_rate": 2.345132743362832e-06,
+    "boxed_answer_count": 15,
+    "boxed_answer_rate": 0.9375,
+    "mean_rollout_delta": -0.6715020519888968,
+    "mean_absolute_rollout_delta": 0.6716220244968925,
+    "mismatch_count": 5,
+    "selected_case_count": 5,
+    "selected_mismatch_count": 5,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 12.433748321607709,
+      "rubrics": 3.479010159149766,
+      "rollout": 6.761975524947047,
+      "judge": 0.8721786718815565,
+      "optimizer_and_ema": 0.07570169866085052,
+      "meta": 8.717283239588141,
+      "batch": 28.120726507157087
+    },
+    "throughput": {
+      "response_tokens_per_second": 186.6950343073038,
+      "rollouts_per_second": 0.5689753426508306
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.18505859375,
+      "reserved": 15144.0,
+      "peak_allocated": 14845.89306640625,
+      "peak_reserved": 15144.0
+    }
+  }
+}

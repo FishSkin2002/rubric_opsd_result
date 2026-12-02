@@ -1,0 +1,568 @@
+{
+  "schema_version": 2,
+  "step": 132,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{\\frac{19\\sqrt{85}}{85}} for \\frac{19}{\\sqrt{85}}) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like (x+2)^2+(y-3)^2=25, a_n = 6n - 23, or x = 3, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens ((x+2)^2, (y-3)^2, 25; 6n - 23; 3), not to the variable name, equals sign, or separator words. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1, 150 for DE or 6 for angle F) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2+4 means shift LEFT 6, vertical stretch by 2, up 4, opens up; flag 'right 6', 'down 4', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -2-(-4)=2, 0-(-2)=2, 2-0=2; or 9-17=-8, -38-(-31)=-7, 12-5=7) and the first term, then the simplified linear rule (e.g., 2n-6, -8n+25, -7n-24, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, -2n-6, 13n+10, 5n, 12n, 6n, 8n), wrong constant (2n+6, 2n-4, 2n-2, 2n-8, -8n+24, -7n+24, 7n+2), or non-linear forms (n²-6, 2n²-6, 7n²-2) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x-10=1 and x-10=-1 giving 11 and 9; 2x+8=16 and 2x+8=-16 giving 4 and -12; x+19>11 and x+19<-11 giving x>-8 and x<-30). For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms (-30<x<-8), brackets, dropping one ray, or reversed directions (x>-30 or x<-8) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 8424,
+      "question": "Solve the algebra problem step by step: At a school event, adult tickets cost $15 and student tickets cost $9. A total of 124 tickets were sold for $1416. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 124.\nThe revenue equation gives 15a + 9s = 1416.\nStep 1: Use the count equation to write s in terms of a.\ns = 124 - a\nStep 2: Substitute into the revenue equation.\n15a + 9(124 - a) = 1416\nStep 3: Simplify.\n6a = 300\nStep 4: Divide by 6.\na = 50\nFinal answer: 50 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the problem step by step.\n\nWe are given:\n- Adult tickets cost $15 each.\n- Student tickets cost $9 each.\n- A total of 124 tickets were sold.\n- The total revenue from ticket sales is $1416.\n- We need to find how many adult tickets were sold.\n\nLet's define the variables:\n- Let $ a $ be the number of adult tickets sold.\n- Let $ s $ be the number of student tickets sold.\n\nFrom the problem, we know:\n1. The total number of tickets sold is 124:\n   $$\n   a + s = 124\n   $$\n\n2. The total revenue from tickets is $1416:\n   $$\n   15a + 9s = 1416\n   $$\n\nNow, we can solve this system of equations.\n\nFirst, from the first equation, solve for $ s $:\n$$\ns = 124 - a\n$$\n\nSubstitute this expression for $ s $ into the second equation:\n$$\n15a + 9(124 - a) = 1416\n$$\n\nNow, simplify the equation:\n$$\n15a + 1116 - 9a = 1416\n$$\n\nCombine like terms:\n$$\n6a + 1116 = 1416\n$$\n\nSubtract 1116 from both sides:\n$$\n6a = 1416 - 1116\n$$\n\n$$\n6a = 300\n$$\n\nDivide both sides by 6:\n$$\na = \\frac{300}{6} = 50\n$$\n\nSo, the number of adult tickets sold is $ \\boxed{50} $.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's solve the problem step by step.\n\nWe are given that adult tickets cost $15 and student tickets cost $9. A total of 124 tickets were sold for $1416. We need to find how many adult tickets were sold.\n\nLet's denote the number of adult tickets sold as $ x $ and the number of student tickets sold as $ y $.\n\nFrom the problem, we know two things:\n\n1. The total number of tickets sold is 124. So, we can write the equation:\n   $$\n   x + y = 124\n   $$\n\n2. The total amount of money collected from ticket sales is $1416. So, we can write the equation:\n   $$\n   15x + 9y = 1416\n   $$\n\nNow, we have a system of two equations:\n$$\n\\begin{cases}\nx + y = 124 \\\\\n15x + 9y = 1416\n\\end{cases}\n$$\n\nTo solve this system, we can use substitution or elimination. Let's use substitution.\n\nFrom the first equation, we can solve for $ y $:\n$$\ny = 124 - x\n$$\n\nNow substitute this expression for $ y $ into the second equation:\n$$\n15x + 9(124 - x) = 1416\n$$\n\nLet's simplify the equation:\n$$\n15x + 1116 - 9x = 1416\n$$\n\nCombine like terms:\n$$\n6x + 1116 = 1416\n$$\n\nSubtract 1116 from both sides:\n$$\n6x = 300\n$$\n\nDivide both sides by 6:\n$$\nx = 50\n$$\n\nSo, the number of adult tickets sold is 50.\n\nLet's verify the solution to ensure it's correct.\n\nIf $ x = 50 $, then $ y = 124 - 50 = 74 $.\n\nNow check the total amount of money collected:\n$$\n15x + 9y = 15(50) + 9(74) = 750 + 666 = 1416\n$$\n\nThe total is correct.\n\nTherefore, the number of adult tickets sold is $\\boxed{50}$.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the system a + s = 124 and 15a + 9s = 1416, substitute s = 124 - a, simplify to 6a = 300, and divide to get a = 50. The final line must be exactly one \\boxed{} containing only the final answer, e.g. \\boxed{50}; no units or explanatory words inside the box. Accept equivalent exact forms such as \\boxed{50.0} or \\boxed{50/1}. Assign high probability to the boxed token 50. Flag as low-probability any boxed wrong value (e.g., 74, 124, 1416, 24, 100, 60) or a box containing an equation like a=50 or extra text. Key intermediate results to verify: s = 124 - a; 15a + 9(124 - a) = 1416; 15a + 1116 - 9a = 1416; 6a = 300; a = 50."
+    },
+    {
+      "question_index": 7429,
+      "question": "Solve the word problem and give the final value: Cara has 70 stickers and gives 22 away. How many stickers remain?",
+      "reference": "48",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the problem step by step. \n\nFirst, we need to determine the initial number of stickers Cara has. According to the problem, Cara has 70 stickers. \n\nNext, we are told that Cara gives away 22 stickers. To find out how many stickers remain, we need to subtract the number of stickers given away from the initial number of stickers. \n\nSo, we perform the subtraction: 70 minus 22. \n\nBreaking this down, 70 minus 20 is 50, and then subtracting the remaining 2 more gives us 48. \n\nTherefore, the number of stickers that remain is 48. \n\nThe final answer is 48.",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down the problem step by step. First, we need to determine how many stickers Cara has initially. The problem states that Cara has 70 stickers. Next, we are told that Cara gives away 22 stickers. To find out how many stickers remain, we need to subtract the number of stickers given away from the initial number of stickers. This can be represented as 70 minus 22. Performing the subtraction, 70 minus 22 equals 48. Therefore, the number of stickers that remain is 48. The final answer is 48.",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The derivation must correctly model the subtraction 70 − 22 and compute the result as 48. It should show the intermediate step 70 − 22 = 48 (or equivalent reasoning such as 70 − 20 = 50, 50 − 2 = 48). The final answer must be presented as exactly one \\boxed{} expression containing only the final value, e.g., \\boxed{48}, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{48.0} or \\boxed{48/1}, but the boxed value must equal 48. Flag as low-probability any boxed token other than 48, especially common errors like 92 (adding instead of subtracting), 52 (subtracting 18), 58 (subtracting 12), or 42 (subtracting 28). The rubric should verify that the boxed answer matches the required value and form with no extra text."
+    },
+    {
+      "question_index": 8033,
+      "question": "Work through the mixed fractions and give the simplified answer: 1 3/4 - 3 1/4",
+      "reference": "-1 1/2",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the problem step by step. The problem is to subtract two mixed numbers: 1 3/4 minus 3 1/4.\n\nFirst, we need to convert the mixed numbers into improper fractions. To do this, we multiply the whole number part by the denominator and add the numerator. For 1 3/4, this would be 1 * 4 + 3 = 4 + 3 = 7. So, 1 3/4 is equal to 7/4.\n\nSimilarly, for 3 1/4, we multiply the whole number part by the denominator and add the numerator: 3 * 4 + 1 = 12 + 1 = 13. So, 3 1/4 is equal to 13/4.\n\nNow, the problem becomes 7/4 - 13/4. Since the denominators are the same, we can subtract the numerators directly: 7 - 13 = -6. So, the result is -6/4.\n\nNext, we simplify the fraction -6/4. Both the numerator and the denominator are divisible by 2, so we divide both by 2: -6 ÷ 2 = -3 and 4 ÷ 2 = 2. Therefore, -6/4 simplifies to -3/2.\n\nFinally, we can convert -3/2 back to a mixed number if needed. -3/2 is equal to -1 1/2.\n\nSo, the final answer is -1 1/2.",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "Okay, let's see. I need to subtract two mixed numbers: 1 3/4 minus 3 1/4. Hmm, mixed numbers can sometimes be tricky. Let me think about how to approach this.\n\nFirst, I remember that when subtracting mixed numbers, it's often easier to convert them to improper fractions first. But wait, maybe I can do it directly with the whole numbers and the fractions? Let me try both ways and see which is simpler.\n\nSo, the problem is 1 3/4 - 3 1/4. Let me write that down: 1 3/4 - 3 1/4. Let me look at the whole numbers and the fractions separately. The whole number part of the first number is 1, and the second number is 3. The fraction part is 3/4 and 1/4.\n\nBut if I subtract the whole numbers first, 1 - 3, that would give me a negative number, which might complicate things. Maybe I should convert the mixed numbers to improper fractions first. Let me try that.\n\nTo convert 1 3/4 to an improper fraction, I multiply the whole number (1) by the denominator (4), which gives 4, then add the numerator (3), so 4 + 3 = 7. Therefore, 1 3/4 is 7/4. Similarly, 3 1/4 is 3 times 4 plus 1, which is 12 + 1 = 13, so 13/4.\n\nNow the problem becomes 7/4 - 13/4. Since the denominators are the same, I can subtract the numerators directly: 7 - 13 = -6. So the result is -6/4. But this is an improper fraction. I need to simplify it.\n\n-6/4 can be simplified by dividing both numerator and denominator by 2. That gives -3/2. Now, -3/2 is an improper fraction, but it can be converted back to a mixed number. Dividing -3 by 2 gives -1 with a remainder of -1, so it's -1 1/2. But wait, the original problem had both numbers as positive, so maybe the answer should be negative? Let me check my steps again.\n\nWait, 1 3/4 is 7/4 and 3 1/4 is 13/4. So 7/4 - 13/4 is indeed -6/4, which simplifies to -3/2 or -1 1/2. That seems correct. But let me check if there's another way to approach this without converting to improper fractions.\n\nAnother method: subtract the whole numbers and the fractions separately. So, 1 - 3 is -2, and 3/4 - 1/4 is 2/4. Then, combining those results: -2 + 2/4. But 2/4 is 1/2, so",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must convert the mixed numbers to improper fractions, compute the difference, and simplify. Expected work: 1 3/4 = 7/4 and 3 1/4 = 13/4; then 7/4 - 13/4 = -6/4 = -3/2, equivalently -1 1/2. The derivation must end with exactly one \\boxed{} expression containing only the final answer, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{-\\frac{3}{2}}, \\boxed{-1\\frac{1}{2}}, \\boxed{-1.5}, or \\boxed{-3/2}; assign high probability to the correct value tokens (-3/2, -1 1/2, -1.5) inside the box rather than penalizing format. Flag as low-probability any boxed wrong value, especially positive answers such as \\boxed{\\frac{3}{2}}, \\boxed{1\\frac{1}{2}}, or \\boxed{1.5} (sign error), \\boxed{-\\frac{5}{2}} or \\boxed{-2\\frac{1}{2}} (subtracting numerators incorrectly as 7-13=-5 or adding instead of subtracting), \\boxed{\\frac{5}{2}} (adding the fractions), or \\boxed{-\\frac{1}{2}} (arithmetic slip). Also flag boxes containing extra text or multiple items rather than the single simplified answer."
+    },
+    {
+      "question_index": 6654,
+      "question": "Work the problem and give the final answer: An isosceles triangle has two equal angles each measuring 2x + 10 degrees. The third angle measures 96 degrees. Find x.",
+      "reference": "16",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the problem step by step.\n\nWe are given that the triangle is isosceles, meaning it has two equal angles. The problem states that two equal angles each measure $2x + 10$ degrees, and the third angle measures 96 degrees. We need to find the value of $x$.\n\n### Step 1: Understand the properties of an isosceles triangle\nIn an isosceles triangle, the sum of the angles is always 180 degrees. Also, the two equal angles are called the base angles, and the third angle is the vertex angle.\n\n### Step 2: Set up the equation\nSince the triangle is isosceles and two angles are equal, we can write the equation for the sum of the angles:\n\n$$\n(2x + 10) + (2x + 10) + 96 = 180\n$$\n\n### Step 3: Simplify the equation\nCombine like terms:\n\n$$\n4x + 20 + 96 = 180\n$$\n\n$$\n4x + 116 = 180\n$$\n\n### Step 4: Solve for $x$\nSubtract 116 from both sides:\n\n$$\n4x = 180 - 116\n$$\n\n$$\n4x = 64\n$$\n\nDivide both sides by 4:\n\n$$\nx = \\frac{64}{4}\n$$\n\n$$\nx = 16\n$$\n\n### Step 5: Verify the solution\nPlug $x = 16$ back into the expressions for the angles:\n\n- First angle: $2x + 10 = 2(16) + 10 = 32 + 10 = 42$\n- Second angle: $2x + 10 = 42$\n- Third angle: 96\n\nSum of angles: $42 + 42 + 96 = 180$, which is correct.\n\n### Final Answer:\n$$\n\\boxed{16}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's solve this problem step by step.\n\nWe are given that an isosceles triangle has two equal angles each measuring $2x + 10$ degrees, and the third angle measures 96 degrees. We need to find the value of $x$.\n\nFirst, let's recall the properties of an isosceles triangle. In an isosceles triangle, two angles are equal, and the third angle is different. The sum of the angles in any triangle is always 180 degrees.\n\nSo, the sum of the angles in this triangle is:\n$$\n(2x + 10) + (2x + 10) + 96 = 180\n$$\n\nNow, let's simplify the equation step by step.\n\nCombine the like terms:\n$$\n4x + 20 + 96 = 180\n$$\n\nAdd 20 and 96:\n$$\n4x + 116 = 180\n$$\n\nSubtract 116 from both sides:\n$$\n4x = 180 - 116\n$$\n\nCalculate the right side:\n$$\n4x = 64\n$$\n\nNow, divide both sides by 4:\n$$\nx = \\frac{64}{4}\n$$\n\nSimplify:\n$$\nx = 16\n$$\n\nSo, the value of $x$ is 16.\n\nLet's verify the solution to make sure it's correct. If $x = 16$, then each of the two equal angles is:\n$$\n2x + 10 = 2(16) + 10 = 32 + 10 = 42\n$$\n\nThe third angle is 96 degrees. Adding them up:\n$$\n42 + 42 + 96 = 180\n$$\n\nThis confirms that the sum of the angles is 180 degrees, which is correct for a triangle. Therefore, the solution is correct.\n\nThe final answer is $\\boxed{16}$.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the isosceles-triangle angle sum: (2x+10)+(2x+10)+96=180, simplify to 4x+116=180, then 4x=64, then x=16. The final line must be exactly one \\boxed{} containing only the final answer, e.g. \\boxed{16}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{16.0} or \\boxed{32/2}. Assign high probability to the token 16 inside the box. Flag as low-probability any boxed wrong value, including 8 (halving 16 or solving 2x=16), 32 (forgetting to divide by 4 or using 2x=64), 42 (from 2x+10=96), 37 (from 4x+116=180 mis-solved), 21 (from 2x+10=52), or 26 (from 2x+10=62). Also flag boxes containing an equation like x=16 as low-probability for the variable/equals tokens, while treating the expression after the equals sign (16) as the answer. Key intermediate results to verify: 2(2x+10)+96=180, 4x+20+96=180, 4x+116=180, 4x=64, x=16."
+    },
+    {
+      "question_index": 5690,
+      "question": "Compute the requested result: A cylinder and a cone have the same radius 5 and height 12. Using π = 3.14, what is the positive difference between their volumes?",
+      "reference": "628",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Okay, so I need to find the positive difference between the volumes of a cylinder and a cone that both have the same radius of 5 and height of 12. Let me start by recalling the formulas for the volumes of these shapes.\n\nFirst, the volume of a cylinder is given by the formula V_cylinder = πr²h. Since the radius is 5 and the height is 12, I can plug those values into the formula. Let me write that out:\n\nV_cylinder = π * (5)² * 12.\n\nCalculating the radius squared first: 5 squared is 25. Then multiply that by the height, which is 12. So 25 * 12 equals... let me do that multiplication. 25 times 12 is 300. So then the volume of the cylinder is π * 300. Wait, but π is given as 3.14 here. So I need to compute 3.14 * 300.\n\nLet me calculate that. 300 times 3 is 900, and 300 times 0.14 is 42. So adding those together, 900 + 42 equals 942. So the volume of the cylinder is 942.\n\nNow, moving on to the cone. The formula for the volume of a cone is V_cone = (1/3)πr²h. The radius is still 5 and the height is 12. So plugging those in:\n\nV_cone = (1/3) * π * (5)² * 12.\n\nAgain, the radius squared is 25, and multiplying by the height 12 gives 25 * 12 = 300. Then, since it's (1/3) of that, I need to take 300 divided by 3. 300 divided by 3 is 100. So the volume of the cone is π * 100.\n\nAgain, using π = 3.14, so 3.14 * 100 is straightforward. That's 314. So the volume of the cone is 314.\n\nNow, the problem asks for the positive difference between the two volumes. That means I need to subtract the smaller volume from the larger one. Let me check which one is larger. The cylinder's volume is 942, and the cone's is 314. So 942 minus 314 is the difference.\n\nCalculating that: 942 - 314. Let me do this step by step. 942 minus 300 is 642, and then subtract 14 more, so 642 - 14 is 628. So the positive difference is 628.\n\nWait, let me double-check my calculations to make sure I didn't make any mistakes",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's start by understanding the problem. We are given that a cylinder and a cone both have the same radius of 5 units and the same height of 12 units. We are to find the positive difference between their volumes, using π = 3.14.\n\nFirst, we need to recall the formulas for the volumes of a cylinder and a cone. The volume of a cylinder is given by the formula:\n\n$$\nV_{\\text{cylinder}} = \\pi r^2 h\n$$\n\nAnd the volume of a cone is given by:\n\n$$\nV_{\\text{cone}} = \\frac{1}{3} \\pi r^2 h\n$$\n\nSince both shapes have the same radius and height, we can substitute these values into the formulas.\n\nFor the cylinder:\n$$\nV_{\\text{cylinder}} = \\pi (5)^2 (12)\n$$\n\nFor the cone:\n$$\nV_{\\text{cone}} = \\frac{1}{3} \\pi (5)^2 (12)\n$$\n\nNow, let's compute these volumes step by step.\n\nFirst, calculate the square of the radius for both shapes:\n$$\n5^2 = 25\n$$\n\nThen, multiply this by the height for both shapes:\n$$\n25 \\times 12 = 300\n$$\n\nNow, substitute this into the volume formulas.\n\nFor the cylinder:\n$$\nV_{\\text{cylinder}} = 3.14 \\times 300\n$$\n\nFor the cone:\n$$\nV_{\\text{cone}} = \\frac{1}{3} \\times 3.14 \\times 300\n$$\n\nLet's compute these values.\n\nFor the cylinder:\n$$\n3.14 \\times 300 = 942\n$$\n\nFor the cone:\n$$\n\\frac{1}{3} \\times 942 = 314\n$$\n\nNow, we need to find the positive difference between the volumes of the cylinder and the cone.\n\n$$\n\\text{Difference} = |942 - 314| = 628\n$$\n\nTherefore, the positive difference between their volumes is 628.\n\nFinal answer: $\\boxed{628}$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute the cylinder volume as V_cyl = πr²h = 3.14·5²·12 = 3.14·25·12 = 3.14·300 = 942, and the cone volume as V_cone = (1/3)πr²h = (1/3)·3.14·25·12 = (1/3)·942 = 314 (equivalently 3.14·100 = 314). It must then take the positive difference 942 − 314 = 628. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{628}; accept equivalent exact forms such as \\boxed{628.0}. Assign high probability to the boxed token 628. Flag as low-probability any boxed value arising from omitting the 1/3 factor (e.g. 0 or 942), using the cone formula for the cylinder or vice versa, using diameter instead of radius (e.g. 23550 or 7850), forgetting to square the radius, or arithmetic slips such as 3.14·25 = 78.5 leading to 942/3 = 314 being miscomputed, or reporting 314 or 942 as the difference. The box must contain no units or explanatory words."
+    },
+    {
+      "question_index": 1835,
+      "question": "Find the missing value: If 8 notebooks cost $24, how much do 17 notebooks cost at the same rate?",
+      "reference": "51",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the problem step by step.\n\nFirst, we are given that 8 notebooks cost $24. To find the cost of 17 notebooks at the same rate, we need to determine the cost of one notebook and then multiply it by 17.\n\nWe start by finding the cost of one notebook. Since 8 notebooks cost $24, we divide the total cost by the number of notebooks:\n\n$$\n\\text{Cost per notebook} = \\frac{24}{8} = 3\n$$\n\nSo, each notebook costs $3.\n\nNext, we need to find the cost of 17 notebooks. We multiply the cost per notebook by the number of notebooks:\n\n$$\n\\text{Total cost} = 17 \\times 3 = 51\n$$\n\nTherefore, 17 notebooks cost $51 at the same rate.\n\nThe final answer is $\\boxed{51}$.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down the problem step by step. We are given that 8 notebooks cost $24, and we need to find the cost of 17 notebooks at the same rate. \n\nFirst, we need to determine the cost of one notebook. To do this, we divide the total cost by the number of notebooks. So, the cost per notebook is $24 divided by 8. \n\nCalculating that, $24 ÷ 8 = 3. This means each notebook costs $3.\n\nNow, we need to find the cost of 17 notebooks. To do this, we multiply the cost of one notebook by the number of notebooks. So, $3 multiplied by 17. \n\nCalculating that, $3 × 17 = 51. \n\nTherefore, the cost of 17 notebooks at the same rate is $51. \n\nThe final answer is $51.",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The derivation must compute the unit rate and then scale it: 24/8 = 3 dollars per notebook, then 17 × 3 = 51. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{51}; no units or explanatory words inside the box. Accept equivalent exact forms such as \\boxed{51.0} or \\boxed{51/1}, but the high-probability token is 51. The Teacher should verify the intermediate results 24/8=3 and 17·3=51 appear in the reasoning. Flag as low-probability any boxed wrong value arising from incorrect scaling or setup, such as \\boxed{24}, \\boxed{8}, \\boxed{17}, \\boxed{3}, \\boxed{41} (from 24+17), \\boxed{408} (from 24·17), \\boxed{72} (from 24·3), or \\boxed{1.41} (from 24/17). If the box contains an equation or extra text, treat only the value after any equals sign as the answer and assign high probability to the correct value token 51."
+    },
+    {
+      "question_index": 2079,
+      "question": "Evaluate dy/dx at the specified point: For dy/dx=3x+y, what is the slope at (1,1)?",
+      "reference": "4",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's evaluate the slope at the point (1,1) for the given differential equation dy/dx = 3x + y. \n\nFirst, we need to understand the problem. The equation dy/dx = 3x + y represents a differential equation, and we are asked to find the slope at the point (1,1). This means we need to substitute the x and y values of the point into the equation to find the corresponding derivative.\n\nNext, we substitute x = 1 and y = 1 into the equation dy/dx = 3x + y. \n\nSubstituting, we get dy/dx = 3(1) + 1. \n\nCalculating this, we find 3(1) = 3, so 3 + 1 = 4. \n\nTherefore, the slope at the point (1,1) is 4. \n\nFinal answer: \\boxed{4}",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's evaluate the slope of the function given by the differential equation dy/dx = 3x + y at the point (1, 1).\n\nFirst, we need to substitute x = 1 and y = 1 into the equation dy/dx = 3x + y.\n\nSubstituting the values, we get:\ndy/dx = 3(1) + 1 = 3 + 1 = 4.\n\nTherefore, the slope at the point (1, 1) is 4.\n\nThe final answer is 4.",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must evaluate the slope dy/dx = 3x + y at the point (1,1). Required reasoning: substitute x = 1 and y = 1 into the right-hand side, giving 3(1) + 1 = 3 + 1 = 4. The derivation must end with exactly one \\boxed{} expression containing only the final answer, i.e. \\boxed{4} (no units or explanatory words). Accept equivalent exact forms such as \\boxed{4.0} or \\boxed{4/1}; assign high probability to the value token 4 inside the box. Flag as low-probability any boxed wrong value arising from errors such as adding before multiplying (e.g., 3(1+1)=6), using 3x + y = 3 + 1 incorrectly, omitting the y term (3), omitting the 3x term (1), or sign/arithmetic slips (e.g., 2, -4, 5). The key intermediate result 3(1)+1=4 should be present so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 2893,
+      "question": "Simplify or operate on the radical expression: Simplify ( 6 + √6 ) ( 4 + √6 ) when r = 24.",
+      "reference": "340",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's simplify the expression (6 + √6)(4 + √6) step by step.\n\nFirst, we use the distributive property (also known as the FOIL method for binomials) to multiply the two binomials:\n\n(6 + √6)(4 + √6) = 6*4 + 6*√6 + √6*4 + √6*√6\n\nNow, we compute each term individually:\n\n- 6*4 = 24\n- 6*√6 = 6√6\n- √6*4 = 4√6\n- √6*√6 = (√6)^2 = 6\n\nNow, we add all these terms together:\n\n24 + 6√6 + 4√6 + 6\n\nCombine like terms (the constants and the terms with √6):\n\n24 + 6 = 30\n6√6 + 4√6 = 10√6\n\nSo, the simplified expression is 30 + 10√6.\n\nNow, the problem states that r = 24. However, the expression we've simplified does not involve r. It seems like there might be a misunderstanding or a typo in the problem statement. If the question is asking to operate on the radical expression with r = 24, we need to check if there's a specific operation intended, such as substituting r into the expression or performing some other operation. But based on the given expression (6 + √6)(4 + √6), there's no direct substitution of r = 24 to simplify further. \n\nTherefore, the simplified expression is 30 + 10√6.",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's start by simplifying the expression (6 + √6)(4 + √6). To do this, we'll use the distributive property, also known as the FOIL method for multiplying two binomials.\n\nFirst, we multiply the first terms: 6 * 4 = 24.\n\nNext, we multiply the outer terms: 6 * √6 = 6√6.\n\nThen, we multiply the inner terms: √6 * 4 = 4√6.\n\nFinally, we multiply the last terms: √6 * √6 = 6.\n\nNow, we add all these results together: 24 + 6√6 + 4√6 + 6.\n\nCombining like terms, we add the constants and the terms with √6:\n\n24 + 6 = 30\n\n6√6 + 4√6 = 10√6\n\nSo, the simplified expression is 30 + 10√6.\n\nNow, the problem states that r = 24. However, the expression we've simplified does not involve r. The question might be asking to evaluate the expression with r = 24, but the expression (6 + √6)(4 + √6) is already simplified and does not depend on r. Therefore, the value of the expression is 30 + 10√6.\n\nThe final answer is 30 + 10√6, which can be written as \\boxed{30 + 10\\sqrt{6}}.",
+          "correct": false,
+          "delta_rollout": -6.664478860329837e-06
+        }
+      ],
+      "rubric": "The solver must simplify the radical expression (6 + √6)(4 + √6). The correct derivation expands the product: 6·4 = 24, 6·√6 = 6√6, √6·4 = 4√6, and √6·√6 = 6, so the sum is 24 + 6 + 6√6 + 4√6 = 30 + 10√6. The final boxed answer must be exactly one \\boxed{} containing only the simplified expression, e.g. \\boxed{30 + 10\\sqrt{6}} (accept equivalent exact forms such as \\boxed{10\\sqrt{6}+30} or \\boxed{10(3+\\sqrt{6})}). The rubric should require the intermediate results 24, 6, 6√6, 4√6, and √6·√6=6, and the combination 30 + 10√6. Assign high probability to the tokens 30, 10, and \\sqrt{6} inside the box. Flag as low-probability any boxed answer that omits the radical term (e.g. \\boxed{30} or \\boxed{340}), uses a wrong coefficient (e.g. \\boxed{30+6\\sqrt{6}}, \\boxed{30+4\\sqrt{6}}, \\boxed{24+10\\sqrt{6}}), gives a wrong constant (e.g. \\boxed{24+10\\sqrt{6}}), or otherwise does not match 30 + 10√6. The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words."
+    }
+  ],
+  "meta": null,
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T05:14:12.219479+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7065590359270573,
+      "usage": {
+        "prompt_tokens": 1957,
+        "completion_tokens": 231,
+        "total_tokens": 2188,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1957
+      },
+      "finish_reason": "stop",
+      "question_index": 8424
+    },
+    {
+      "timestamp": "2026-12-02T05:14:12.266192+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7513746637851,
+      "usage": {
+        "prompt_tokens": 1807,
+        "completion_tokens": 204,
+        "total_tokens": 2011,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1807
+      },
+      "finish_reason": "stop",
+      "question_index": 7429
+    },
+    {
+      "timestamp": "2026-12-02T05:14:12.537420+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0137852374464273,
+      "usage": {
+        "prompt_tokens": 1806,
+        "completion_tokens": 267,
+        "total_tokens": 2073,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1806
+      },
+      "finish_reason": "stop",
+      "question_index": 1835
+    },
+    {
+      "timestamp": "2026-12-02T05:14:12.539113+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0128877479583025,
+      "usage": {
+        "prompt_tokens": 1810,
+        "completion_tokens": 248,
+        "total_tokens": 2058,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1810
+      },
+      "finish_reason": "stop",
+      "question_index": 2079
+    },
+    {
+      "timestamp": "2026-12-02T05:14:12.713500+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1922353263944387,
+      "usage": {
+        "prompt_tokens": 1819,
+        "completion_tokens": 288,
+        "total_tokens": 2107,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1819
+      },
+      "finish_reason": "stop",
+      "question_index": 5690
+    },
+    {
+      "timestamp": "2026-12-02T05:14:12.912182+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.392502337694168,
+      "usage": {
+        "prompt_tokens": 1819,
+        "completion_tokens": 303,
+        "total_tokens": 2122,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1819
+      },
+      "finish_reason": "stop",
+      "question_index": 6654
+    },
+    {
+      "timestamp": "2026-12-02T05:14:12.978828+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.4610292557626963,
+      "usage": {
+        "prompt_tokens": 1810,
+        "completion_tokens": 329,
+        "total_tokens": 2139,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1810
+      },
+      "finish_reason": "stop",
+      "question_index": 8033
+    },
+    {
+      "timestamp": "2026-12-02T05:14:13.174596+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.6466265078634024,
+      "usage": {
+        "prompt_tokens": 1810,
+        "completion_tokens": 367,
+        "total_tokens": 2177,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1810
+      },
+      "finish_reason": "stop",
+      "question_index": 2893
+    },
+    {
+      "timestamp": "2026-12-02T05:14:17.334617+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.41109006293118,
+      "usage": {
+        "prompt_tokens": 713,
+        "completion_tokens": 5,
+        "total_tokens": 718,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 713
+      },
+      "finish_reason": "stop",
+      "question_index": 6654,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:14:17.340574+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.41499744914472103,
+      "usage": {
+        "prompt_tokens": 704,
+        "completion_tokens": 5,
+        "total_tokens": 709,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 704
+      },
+      "finish_reason": "stop",
+      "question_index": 6654,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:14:17.436232+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5035211369395256,
+      "usage": {
+        "prompt_tokens": 481,
+        "completion_tokens": 5,
+        "total_tokens": 486,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 481
+      },
+      "finish_reason": "stop",
+      "question_index": 2079,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:14:17.439239+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5177486930042505,
+      "usage": {
+        "prompt_tokens": 979,
+        "completion_tokens": 5,
+        "total_tokens": 984,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 851
+      },
+      "finish_reason": "stop",
+      "question_index": 8424,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:14:17.746571+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8164323344826698,
+      "usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 5,
+        "total_tokens": 475,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 470
+      },
+      "finish_reason": "stop",
+      "question_index": 1835,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:14:17.748909+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8148197177797556,
+      "usage": {
+        "prompt_tokens": 654,
+        "completion_tokens": 5,
+        "total_tokens": 659,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 526
+      },
+      "finish_reason": "stop",
+      "question_index": 2893,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:14:17.749743+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8214436527341604,
+      "usage": {
+        "prompt_tokens": 776,
+        "completion_tokens": 5,
+        "total_tokens": 781,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 776
+      },
+      "finish_reason": "stop",
+      "question_index": 5690,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:14:17.754023+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8368101865053177,
+      "usage": {
+        "prompt_tokens": 855,
+        "completion_tokens": 5,
+        "total_tokens": 860,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 727
+      },
+      "finish_reason": "stop",
+      "question_index": 8424,
+      "rollout_index": 0
+    }
+  ],
+  "mismatches": [],
+  "metrics": {
+    "mean_rollout_jsd": 7.5740871876478195,
+    "jsd_per_token": 0.021850954742582963,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5546,
+    "mean_response_tokens": 346.625,
+    "judge_accuracy": 0.4375,
+    "gradient_norm": 22.70992088317871,
+    "learning_rate": 4.99609805863881e-06,
+    "boxed_answer_count": 8,
+    "boxed_answer_rate": 0.5,
+    "mean_rollout_delta": -8.330598575412296e-07,
+    "mean_absolute_rollout_delta": 8.330598575412296e-07,
+    "mismatch_count": 0,
+    "selected_case_count": 0,
+    "selected_mismatch_count": 0,
+    "hint_count": 10,
+    "hint_review_count": 0,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 10.212071465328336,
+      "rubrics": 2.6647742558270693,
+      "rollout": 6.376716332510114,
+      "judge": 0.8502173405140638,
+      "optimizer_and_ema": 0.08738700486719608,
+      "meta": 1.043081283569336e-06,
+      "batch": 16.769623320549726
+    },
+    "throughput": {
+      "response_tokens_per_second": 330.7170288794654,
+      "rollouts_per_second": 0.9541061056746206
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.18701171875,
+      "reserved": 15144.0,
+      "peak_allocated": 14857.025390625,
+      "peak_reserved": 15144.0
+    }
+  }
+}

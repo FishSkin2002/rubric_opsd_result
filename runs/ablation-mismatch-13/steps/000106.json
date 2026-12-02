@@ -1,0 +1,795 @@
+{
+  "schema_version": 2,
+  "step": 106,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3} or \\boxed{6, 150}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like a_n = 6n - 23, DE = 6, or x = 3, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 6; 3), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1, 150 for DE or 6 for angle F) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 4239,
+      "question": "Solve: Two similar figures have corresponding sides 2 and 18. If another side on the smaller figure is 13, what is the matching side on the larger figure?",
+      "reference": "117",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two similar figures, meaning their corresponding sides are in proportion. The problem states that the corresponding sides of the two similar figures are 2 and 18, and we are told that another side on the smaller figure is 13. We are to find the matching side on the larger figure.\n\n---\n\n### Step 1: Understand the proportion\n\nSince the figures are similar, the ratio of their corresponding sides is constant. That is, the ratio of the sides of the smaller figure to the larger figure is the same for all corresponding sides.\n\nLet’s denote the ratio of the smaller to the larger figure as $ \\frac{2}{18} $. We can simplify this ratio:\n\n$$\n\\frac{2}{18} = \\frac{1}{9}\n$$\n\nSo, the scale factor from the smaller figure to the larger figure is $ \\frac{1}{9} $.\n\n---\n\n### Step 2: Use the scale factor to find the corresponding side on the larger figure\n\nWe are told that a side on the smaller figure is 13. Since the scale factor is $ \\frac{1}{9} $, the corresponding side on the larger figure will be:\n\n$$\n13 \\times 9 = 117\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{117}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two similar figures, meaning their corresponding sides are in proportion. The problem states that the corresponding sides of the two similar figures are 2 and 18, and another side on the smaller figure is 13. We are to find the corresponding side on the larger figure.\n\n---\n\n### Step 1: Determine the scale factor\n\nSince the figures are similar, the ratio of corresponding sides is constant. This ratio is called the **scale factor**.\n\nWe are given two corresponding sides: 2 (from the smaller figure) and 18 (from the larger figure). So the scale factor is:\n\n$$\n\\text{Scale factor} = \\frac{18}{2} = 9\n$$\n\nThis means that the larger figure is 9 times the size of the smaller figure.\n\n---\n\n### Step 2: Use the scale factor to find the corresponding side on the larger figure\n\nWe are told that a side on the smaller figure is 13. Since the scale factor is 9, we multiply 13 by 9 to find the corresponding side on the larger figure:\n\n$$\n\\text{Corresponding side on the larger figure} = 13 \\times 9 = 117\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{117}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must set up the proportion from the similarity ratio: corresponding sides 2 and 18 give scale factor 18/2 = 9 (equivalently 2/18 = 1/9). Then the matching side is 13 × 9 = 117 (or 13 ÷ (2/18) = 117). The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{117}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{117.0}. Assign high probability to the value token 117 inside the box. Flag as low-probability any boxed wrong value arising from an inverted ratio (e.g. 13 × 2/18 = 13/9 ≈ 1.44), from adding/subtracting the scale factor (e.g. 13+16=29 or 13+9=22), from using the difference 18−2=16, or from any other incorrect numeric result; also flag boxes containing extra text or multiple items. Key intermediate results to verify: scale factor 18/2 = 9 (or ratio 2/18 = 1/9), and 13 × 9 = 117."
+    },
+    {
+      "question_index": 6410,
+      "question": "Work the problem and give the final answer: Triangles ABC and DEF are similar. In triangle ABC, the sides are 2, 7, and 17. In triangle DEF, the sides corresponding to 2 and 7 are 12 and 42. Find the side corresponding to 17.",
+      "reference": "102",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given that triangles $ ABC $ and $ DEF $ are similar. This means their corresponding sides are proportional. We are also given the sides of triangle $ ABC $ as 2, 7, and 17, and the corresponding sides in triangle $ DEF $ as 12 and 42. We are to find the side corresponding to 17 in triangle $ DEF $.\n\n---\n\n### Step 1: Understand the Corresponding Sides\n\nSince the triangles are similar, the sides of triangle $ ABC $ correspond to the sides of triangle $ DEF $ in the same order. That is:\n\n- Side $ AB $ in triangle $ ABC $ corresponds to side $ DE $ in triangle $ DEF $\n- Side $ BC $ in triangle $ ABC $ corresponds to side $ EF $ in triangle $ DEF $\n- Side $ AC $ in triangle $ ABC $ corresponds to side $ DF $ in triangle $ DEF $\n\nWe are told:\n\n- In triangle $ ABC $, the sides are 2, 7, and 17.\n- In triangle $ DEF $, the corresponding sides are 12 and 42.\n\nSo, the sides of triangle $ DEF $ are:\n- $ DE = 12 $\n- $ EF = 42 $\n\nWe are to find the side corresponding to 17 in triangle $ DEF $, which we'll call $ DF $.\n\n---\n\n### Step 2: Determine the Ratio of Corresponding Sides\n\nSince the triangles are similar, the ratio of corresponding sides is constant. Let's find the ratio of the sides in triangle $ ABC $ to triangle $ DEF $.\n\nWe are given:\n\n- Side $ AB = 2 $ in triangle $ ABC $ corresponds to side $ DE = 12 $ in triangle $ DEF $\n- Side $ BC = 7 $ in triangle $ ABC $ corresponds to side $ EF = 42 $ in triangle $ DEF $\n\nSo, the ratio of corresponding sides is:\n\n$$\n\\frac{AB}{DE} = \\frac{2}{12} = \\frac{1}{6}\n$$\n$$\n\\frac{BC}{EF} = \\frac{7}{42} = \\frac{1}{6}\n$$\n\nSo, the ratio of the sides is consistent: $ \\frac{1}{6} $.\n\n---\n\n### Step 3: Apply the Ratio to Find the Missing Side\n\nWe are to find the side corresponding to 17 in triangle $ ABC $, which is $ AC $, and we are to find the corresponding side in triangle $ DEF $, which is $ DF $.\n\nUsing the ratio $ \\frac{1}{6} $, we can find the length of $ DF $:\n\n$$\nDF = AC \\times \\frac{1}{6}\n$$\n\nBut we are given that $ AC = 17 $ in triangle $ ABC $. So:\n\n$$\nDF = 17 \\times \\frac{1}{6} = \\frac{17}{6}\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{\\frac{17}{6}}\n$$",
+          "correct": false,
+          "delta_rollout": -0.0013626263244077563
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given that triangles $ ABC $ and $ DEF $ are similar. This means that their corresponding angles are equal, and their corresponding sides are in proportion.\n\n---\n\n### Step 1: Understand the given information\n\nWe are told:\n\n- In triangle $ ABC $, the sides are $ 2 $, $ 7 $, and $ 17 $.\n- In triangle $ DEF $, the sides corresponding to $ 2 $ and $ 7 $ are $ 12 $ and $ 42 $, respectively.\n- We are to find the side corresponding to $ 17 $ in triangle $ DEF $.\n\n---\n\n### Step 2: Determine the similarity ratio\n\nSince the triangles are similar, the ratios of corresponding sides must be equal.\n\nLet’s denote the similarity ratio as $ k $, which is the ratio of the corresponding sides in triangle $ DEF $ to triangle $ ABC $.\n\nFrom the given:\n\n- The side corresponding to $ 2 $ in triangle $ ABC $ is $ 12 $ in triangle $ DEF $.\n- The side corresponding to $ 7 $ in triangle $ ABC $ is $ 42 $ in triangle $ DEF $.\n\nSo the ratio of the sides in triangle $ DEF $ to triangle $ ABC $ is:\n\n$$\nk = \\frac{12}{2} = 6 \\quad \\text{and} \\quad k = \\frac{42}{7} = 6\n$$\n\nSo the similarity ratio is $ k = 6 $.\n\n---\n\n### Step 3: Apply the ratio to find the corresponding side in triangle DEF\n\nWe are asked to find the side corresponding to $ 17 $ in triangle $ ABC $. Since the similarity ratio is $ 6 $, we multiply $ 17 $ by $ 6 $ to find the corresponding side in triangle $ DEF $:\n\n$$\n\\text{Side in DEF} = 17 \\times 6 = 102\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{102}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must set up the similarity proportion using corresponding sides: 2/12 = 7/42 = 17/x (or equivalently 12/2 = 42/7 = x/17). Verify the scale factor is 12/2 = 6 (equivalently 42/7 = 6), then compute x = 17·6 = 102. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{102}; no units or explanatory words. Award high probability to the boxed token 102. Flag as low-probability any wrong value such as 102/6, 17/6, 17·(2/12)=17/6, 17·(7/42)=17/6, 12+42-17, 17+30, 119, 204, 51, or any other numeric distractor, and flag boxes containing equations like x=102 or extra text. Key intermediate results to check: scale factor 6 (from 12/2 or 42/7), and 17·6=102."
+    },
+    {
+      "question_index": 2101,
+      "question": "Work through the mathematics carefully: At a school event, adult tickets cost $12 and student tickets cost $7. A total of 54 tickets were sold for $573. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 54.\nThe revenue equation gives 12a + 7s = 573.\nStep 1: Use the count equation to write s in terms of a.\ns = 54 - a\nStep 2: Substitute into the revenue equation.\n12a + 7(54 - a) = 573\nStep 3: Simplify.\n5a = 195\nStep 4: Divide by 5.\na = 39\nFinal answer: 39 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the following information:\n\n- The cost of an adult ticket is $12.\n- The cost of a student ticket is $7.\n- A total of 54 tickets were sold.\n- The total amount collected is $573.\n- We are to find the number of adult tickets sold.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are told:\n- $ a + s = 54 $ (since a total of 54 tickets were sold)\n- $ 12a + 7s = 573 $ (since the total amount collected is $573)\n\n---\n\n### Step 2: Use the first equation to express one variable in terms of the other\n\nFrom $ a + s = 54 $, we can solve for $ s $:\n\n$$\ns = 54 - a\n$$\n\n---\n\n### Step 3: Substitute into the second equation\n\nSubstitute $ s = 54 - a $ into the equation $ 12a + 7s = 573 $:\n\n$$\n12a + 7(54 - a) = 573\n$$\n\nNow expand and simplify:\n\n$$\n12a + 378 - 7a = 573\n$$\n\nCombine like terms:\n\n$$\n5a + 378 = 573\n$$\n\n---\n\n### Step 4: Solve for $ a $\n\nSubtract 378 from both sides:\n\n$$\n5a = 573 - 378\n$$\n\n$$\n5a = 195\n$$\n\nDivide both sides by 5:\n\n$$\na = 39\n$$\n\n---\n\n### Step 5: Verify the solution\n\nWe found $ a = 39 $, so $ s = 54 - 39 = 15 $.\n\nNow check the total cost:\n\n$$\n12a + 7s = 12(39) + 7(15) = 468 + 105 = 573\n$$\n\nThe total matches the given amount, so the solution is correct.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{39}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given a problem involving the sale of adult and student tickets at a school event. The goal is to determine how many adult tickets were sold, given the following information:\n\n- Adult tickets cost $12 each.\n- Student tickets cost $7 each.\n- A total of 54 tickets were sold.\n- The total revenue from ticket sales was $573.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are told that:\n- The total number of tickets sold is 54:\n  $$\n  a + s = 54\n  $$\n- The total revenue from ticket sales is $573:\n  $$\n  12a + 7s = 573\n  $$\n\n---\n\n### Step 2: Solve the system of equations\n\nWe have two equations:\n1. $ a + s = 54 $\n2. $ 12a + 7s = 573 $\n\nFrom the first equation, we can express $ s $ in terms of $ a $:\n$$\ns = 54 - a\n$$\n\nSubstitute this into the second equation:\n$$\n12a + 7(54 - a) = 573\n$$\n\nNow simplify:\n$$\n12a + 378 - 7a = 573\n$$\n$$\n5a + 378 = 573\n$$\n\nSubtract 378 from both sides:\n$$\n5a = 573 - 378\n$$\n$$\n5a = 195\n$$\n\nNow divide both sides by 5:\n$$\na = \\frac{195}{5} = 39\n$$\n\n---\n\n### Step 3: Verify the solution\n\nIf $ a = 39 $, then:\n$$\ns = 54 - 39 = 15\n$$\n\nCheck the revenue:\n$$\n12a + 7s = 12 \\times 39 + 7 \\times 15 = 468 + 105 = 573\n$$\n\nThe total revenue matches the given amount, so the solution is correct.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{39}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the system from the word problem: let a = adult tickets and s = student tickets, with a + s = 54 and 12a + 7s = 573. It should solve by substitution (s = 54 - a, then 12a + 7(54 - a) = 573), simplify to 5a = 195, and divide to get a = 39. Equivalent valid methods (elimination, etc.) are acceptable if they reach the same value. The derivation must end with exactly one \\boxed{} containing only the final answer, i.e. \\boxed{39} (no units or explanatory words). The high-probability boxed token is 39. Flag as low-probability any boxed value other than 39, such as 15 (student tickets), 54, 573, 195, 5, or 12/7, and flag boxes containing extra text or units. Key intermediate results to verify: a + s = 54, 12a + 7s = 573, s = 54 - a, 12a + 7(54 - a) = 573, 5a = 195, a = 39."
+    },
+    {
+      "question_index": 1877,
+      "question": "Substitute the given value and evaluate: If a = -11, evaluate a - -5.",
+      "reference": "-6",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the expression $ a - (-5) $ and the value $ a = -11 $. Let's evaluate this step by step.\n\nFirst, substitute the given value of $ a $ into the expression:\n\n$$\na - (-5) = -11 - (-5)\n$$\n\nNext, recall the rule for subtracting a negative number, which is equivalent to adding the positive version of that number:\n\n$$\n-11 - (-5) = -11 + 5\n$$\n\nNow, perform the addition:\n\n$$\n-11 + 5 = -6\n$$\n\nThus, the final result is:\n\n$$\n\\boxed{-6}\n$$",
+          "correct": true,
+          "delta_rollout": 9.536730658510351e-07
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the expression $ a - -5 $ and the value $ a = -11 $. Let's evaluate this step by step.\n\n1. Start with the given value of $ a $:  \n   $$\n   a = -11\n   $$\n\n2. Substitute $ a = -11 $ into the expression $ a - -5 $:  \n   $$\n   -11 - (-5)\n   $$\n\n3. Simplify the expression by applying the rule for subtracting a negative number, which is equivalent to adding the positive version of that number:  \n   $$\n   -11 + 5\n   $$\n\n4. Perform the addition:  \n   $$\n   -11 + 5 = -6\n   $$\n\nThus, the final result is:  \n$$\n\\boxed{-6}\n$$",
+          "correct": true,
+          "delta_rollout": 4.7683653292551753e-07
+        }
+      ],
+      "rubric": "The derivation must substitute a = -11 into a - -5, simplify the double negative to -11 + 5, and compute the result as -6. The final line must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{-6}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{-6.0} or \\boxed{-12/2}. Assign high probability to the boxed token -6. Flag as low-probability any boxed wrong value or sign, especially \\boxed{6}, \\boxed{-16}, \\boxed{16}, \\boxed{-5}, or \\boxed{5}, which indicate failure to handle the double negative or incorrect substitution. Key intermediate result to verify: -11 - (-5) = -11 + 5 = -6."
+    },
+    {
+      "question_index": 5106,
+      "question": "Compute the requested result: A cylinder and a cone have the same radius 10 and height 18. Using π = 3.14, what is the positive difference between their volumes?",
+      "reference": "3768",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given that a cylinder and a cone have the same radius $ r = 10 $ and the same height $ h = 18 $. We are to compute the positive difference between their volumes using $ \\pi = 3.14 $.\n\n---\n\n### Step 1: Recall the formulas for the volumes of a cylinder and a cone\n\n- **Volume of a cylinder** is given by:\n  $$\n  V_{\\text{cylinder}} = \\pi r^2 h\n  $$\n- **Volume of a cone** is given by:\n  $$\n  V_{\\text{cone}} = \\frac{1}{3} \\pi r^2 h\n  $$\n\n---\n\n### Step 2: Plug in the given values\n\nWe are given:\n- Radius $ r = 10 $\n- Height $ h = 18 $\n- $ \\pi = 3.14 $\n\n#### Compute the volume of the cylinder:\n$$\nV_{\\text{cylinder}} = \\pi r^2 h = 3.14 \\times 10^2 \\times 18\n$$\n$$\n= 3.14 \\times 100 \\times 18\n$$\n$$\n= 314 \\times 18\n$$\n$$\n= 5652\n$$\n\n#### Compute the volume of the cone:\n$$\nV_{\\text{cone}} = \\frac{1}{3} \\pi r^2 h = \\frac{1}{3} \\times 3.14 \\times 10^2 \\times 18\n$$\n$$\n= \\frac{1}{3} \\times 3.14 \\times 100 \\times 18\n$$\n$$\n= \\frac{1}{3} \\times 314 \\times 18\n$$\n$$\n= 104.666... \\times 18\n$$\n$$\n= 1883.999...\n$$\n\n---\n\n### Step 3: Find the positive difference between the volumes\n\n$$\n\\text{Difference} = |V_{\\text{cylinder}} - V_{\\text{cone}}| = |5652 - 1883.999...|\n$$\n$$\n= 5652 - 1883.999...\n$$\n$$\n= 3768.000...\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{3768}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given that a cylinder and a cone have the same radius of 10 and the same height of 18. We are to compute the positive difference between their volumes using $ \\pi = 3.14 $.\n\n---\n\n### Step 1: Recall the formulas for the volumes of a cylinder and a cone\n\n- **Volume of a cylinder** is given by:\n  $$\n  V_{\\text{cylinder}} = \\pi r^2 h\n  $$\n- **Volume of a cone** is given by:\n  $$\n  V_{\\text{cone}} = \\frac{1}{3} \\pi r^2 h\n  $$\n\n---\n\n### Step 2: Plug in the known values\n\nBoth the cylinder and the cone have:\n- Radius $ r = 10 $\n- Height $ h = 18 $\n\nSo, let's compute each volume.\n\n#### Volume of the cylinder:\n$$\nV_{\\text{cylinder}} = \\pi r^2 h = 3.14 \\times 10^2 \\times 18\n$$\n$$\n= 3.14 \\times 100 \\times 18 = 314 \\times 18\n$$\n\nNow compute $ 314 \\times 18 $:\n$$\n314 \\times 18 = 5652\n$$\n\nSo, the volume of the cylinder is:\n$$\nV_{\\text{cylinder}} = 5652\n$$\n\n#### Volume of the cone:\n$$\nV_{\\text{cone}} = \\frac{1}{3} \\pi r^2 h = \\frac{1}{3} \\times 3.14 \\times 10^2 \\times 18\n$$\n$$\n= \\frac{1}{3} \\times 3.14 \\times 100 \\times 18 = \\frac{1}{3} \\times 314 \\times 18\n$$\n\nNow compute $ 314 \\times 18 $, which we already found to be 5652:\n$$\nV_{\\text{cone}} = \\frac{1}{3} \\times 5652 = 1884\n$$\n\n---\n\n### Step 3: Compute the positive difference between the two volumes\n\n$$\n\\text{Difference} = |V_{\\text{cylinder}} - V_{\\text{cone}}| = |5652 - 1884| = 3768\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{3768}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute the cylinder volume as V_cyl = πr²h = 3.14·10²·18 = 3.14·1800 = 5652, and the cone volume as V_cone = (1/3)πr²h = (1/3)·3.14·100·18 = 3.14·600 = 1884 (equivalently 5652/3). The positive difference is 5652 − 1884 = 3768. The final answer must be presented as exactly one \\boxed{} containing only the final answer, e.g. \\boxed{3768}; equivalent exact forms such as \\boxed{3,768} are acceptable. Assign high probability to the boxed token 3768 (or 3,768). Flag as low-probability any boxed value arising from errors: using the cone formula without the 1/3 factor (giving 5652 or a difference of 0), swapping the volumes (giving −3768 or 1884), using diameter instead of radius, omitting π or using π≈3.14159 inconsistently, or arithmetic slips such as 5652−1884=3766/3770, 3.14·1800=5650, or 3.14·600=1880. The rubric should also require the key intermediate results (r²=100, πr²h=5652, (1/3)πr²h=1884) to be visible so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 6350,
+      "question": "Work the problem and give the final answer: Find the distance between (-6, -3) and (2, 12).",
+      "reference": "17",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the distance between two points in a coordinate plane, we use the distance formula:\n\n$$\n\\text{Distance} = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nGiven points are $(-6, -3)$ and $(2, 12)$. Let's identify the coordinates:\n\n- Point 1: $(-6, -3)$\n- Point 2: $(2, 12)$\n\nWe will use the formula with $x_1 = -6$, $y_1 = -3$, $x_2 = 2$, and $y_2 = 12$.\n\n### Step 1: Calculate the differences in the x and y coordinates\n\n$$\nx_2 - x_1 = 2 - (-6) = 2 + 6 = 8\n$$\n$$\ny_2 - y_1 = 12 - (-3) = 12 + 3 = 15\n$$\n\n### Step 2: Square the differences\n\n$$\n(8)^2 = 64\n$$\n$$\n(15)^2 = 225\n$$\n\n### Step 3: Add the squared differences\n\n$$\n64 + 225 = 289\n$$\n\n### Step 4: Take the square root of the sum\n\n$$\n\\sqrt{289} = 17\n$$\n\n### Final Answer:\n\n$$\n\\boxed{17}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the distance between two points in a coordinate plane, we use the distance formula:\n\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nGiven the points $(-6, -3)$ and $(2, 12)$, we identify the coordinates as:\n\n- Point 1: $(-6, -3)$, so $x_1 = -6$ and $y_1 = -3$\n- Point 2: $(2, 12)$, so $x_2 = 2$ and $y_2 = 12$\n\nNow, substitute these values into the distance formula:\n\n$$\nd = \\sqrt{(2 - (-6))^2 + (12 - (-3))^2}\n$$\n\nSimplify the differences:\n\n- $2 - (-6) = 2 + 6 = 8$\n- $12 - (-3) = 12 + 3 = 15$\n\nNow, square these results:\n\n- $8^2 = 64$\n- $15^2 = 225$\n\nAdd the squared differences:\n\n$$\n64 + 225 = 289\n$$\n\nTake the square root of the sum:\n\n$$\nd = \\sqrt{289} = 17\n$$\n\nThus, the distance between the points $(-6, -3)$ and $(2, 12)$ is:\n\n$$\n\\boxed{17}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute the distance using the distance formula: d = sqrt((x2 - x1)^2 + (y2 - y1)^2). With points (-6, -3) and (2, 12), the horizontal difference is 2 - (-6) = 8, so 8^2 = 64; the vertical difference is 12 - (-3) = 15, so 15^2 = 225. The sum is 64 + 225 = 289, and sqrt(289) = 17. The final answer must be exactly one \\boxed{} containing only the final answer, e.g. \\boxed{17}; equivalent exact forms such as \\boxed{17.0} may be accepted, but no units or explanatory words should appear in the box. High probability should be assigned to the boxed token 17. Low probability should be assigned to wrong values such as 13, 15, 8, 289, sqrt(161), sqrt(241), or any other incorrect distance, and to boxes containing extra text or multiple items. The rubric should also require the key intermediate results 8^2 = 64, 15^2 = 225, 64 + 225 = 289, and sqrt(289) = 17 so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 6019,
+      "question": "Translate the words into an expression: Use the variable exactly as written. Write an algebraic expression for one-half of the quantity y plus -13.",
+      "reference": "(y + -13)/2",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's break down the problem step by step.\n\nThe problem asks us to translate the words into an algebraic expression: \"Use the variable exactly as written. Write an algebraic expression for one-half of the quantity y plus -13.\"\n\n1. **Identify the variable**: The problem specifies to use the variable exactly as written. The variable mentioned is \"y.\"\n\n2. **Understand the phrase \"one-half of the quantity y plus -13\"**:\n   - \"One-half\" means we need to take half of something.\n   - \"The quantity y plus -13\" means we first add -13 to y, which is the same as $ y + (-13) $ or $ y - 13 $.\n   - Then, we take half of that result.\n\n3. **Translate the phrase into an algebraic expression**:\n   - Half of a quantity is represented by $ \\frac{1}{2} $.\n   - The quantity is $ y + (-13) $, which simplifies to $ y - 13 $.\n   - So, one-half of that quantity is $ \\frac{1}{2}(y - 13) $.\n\n4. **Final expression**:\n   - The algebraic expression is $ \\frac{1}{2}(y - 13) $.\n\nTherefore, the final answer is $ \\boxed{\\frac{1}{2}(y - 13)} $.",
+          "correct": true,
+          "delta_rollout": -0.9617767333984375
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's break down the problem step by step.\n\n1. **Identify the key components of the expression:**\n   - \"One-half\" means we are taking half of something.\n   - \"The quantity y plus -13\" means we are adding -13 to the variable y.\n   - The entire expression is then being taken as half of that result.\n\n2. **Translate \"one-half\" into algebraic terms:**\n   - \"One-half\" is represented as $\\frac{1}{2}$ in algebra.\n\n3. **Translate \"the quantity y plus -13\":**\n   - \"The quantity y plus -13\" is written as $y + (-13)$, which simplifies to $y - 13$.\n\n4. **Now, take half of that quantity:**\n   - This means we multiply the quantity $y - 13$ by $\\frac{1}{2}$.\n   - So, the expression becomes $\\frac{1}{2}(y - 13)$.\n\n5. **Final expression:**\n   - The algebraic expression for one-half of the quantity $y$ plus $-13$ is $\\frac{1}{2}(y - 13)$.\n\nThus, the final answer is $\\boxed{\\frac{1}{2}(y - 13)}$.",
+          "correct": true,
+          "delta_rollout": -0.8462421710674579
+        }
+      ],
+      "rubric": "The derivation must end with exactly one \\boxed{} expression containing only the final algebraic expression, with no units or explanatory words. The correct boxed answer is \\boxed{\\frac{y+-13}{2}} (equivalently \\boxed{(y+-13)/2}, \\boxed{\\frac{y-13}{2}}, or \\boxed{(y-13)/2}). Verify the reasoning: the phrase 'the quantity y plus -13' means the entire sum y + (-13) is grouped together, and 'one-half of' that quantity means multiplying the whole sum by 1/2, i.e., (1/2)(y + -13) = (y + -13)/2. The variable must be written exactly as y. Assign high probability to the boxed tokens y, -13, and the division by 2 (or the 1/2 factor). Flag as low-probability any boxed answer that applies the one-half only to y (e.g., \\frac{y}{2}+-13 or y/2 - 13), drops the grouping (e.g., y + -13/2), changes the sign (e.g., y+13 over 2), uses a different variable, or otherwise misplaces the halving."
+    },
+    {
+      "question_index": 7974,
+      "question": "Use parallel-line angle relationships: Two parallel lines are cut by a transversal. One same-side interior angle is 3x + 9 degrees and the other same-side interior angle is 147 degrees. Find x.",
+      "reference": "8",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two parallel lines cut by a transversal, and we are told that one same-side interior angle is $3x + 9$ degrees, and the other is $147$ degrees. We are to find the value of $x$.\n\n---\n\n### Step 1: Understand the relationship\n\nWhen two parallel lines are cut by a transversal, **same-side interior angles** are supplementary. That means the sum of the measures of these two angles is $180^\\circ$.\n\nSo, we can set up the equation:\n\n$$\n(3x + 9) + 147 = 180\n$$\n\n---\n\n### Step 2: Simplify the equation\n\nCombine like terms on the left-hand side:\n\n$$\n3x + 9 + 147 = 180\n$$\n\n$$\n3x + 156 = 180\n$$\n\n---\n\n### Step 3: Solve for $x$\n\nSubtract 156 from both sides:\n\n$$\n3x = 180 - 156\n$$\n\n$$\n3x = 24\n$$\n\nNow divide both sides by 3:\n\n$$\nx = \\frac{24}{3}\n$$\n\n$$\nx = 8\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{8}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two parallel lines cut by a transversal, and we are told that one same-side interior angle is $3x + 9$ degrees and the other is $147$ degrees. Our goal is to find the value of $x$.\n\n---\n\n### Step 1: Understand the relationship between the angles\n\nWhen two parallel lines are cut by a transversal, the **same-side interior angles** are **supplementary**. That means their measures add up to $180^\\circ$.\n\nSo, we can set up the equation:\n\n$$\n(3x + 9) + 147 = 180\n$$\n\n---\n\n### Step 2: Simplify the equation\n\nCombine like terms on the left side:\n\n$$\n3x + 9 + 147 = 180\n$$\n\n$$\n3x + 156 = 180\n$$\n\n---\n\n### Step 3: Solve for $x$\n\nSubtract 156 from both sides:\n\n$$\n3x = 180 - 156\n$$\n\n$$\n3x = 24\n$$\n\nNow divide both sides by 3:\n\n$$\nx = \\frac{24}{3}\n$$\n\n$$\nx = 8\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{8}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must correctly apply the same-side interior angles theorem: when two parallel lines are cut by a transversal, same-side interior angles are supplementary, so their measures add to 180°. The solver should set up the equation (3x + 9) + 147 = 180, simplify to 3x + 156 = 180, subtract 156 to get 3x = 24, and divide by 3 to obtain x = 8. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g., \\boxed{8}; equivalent exact forms such as \\boxed{8.0} or \\boxed{24/3} are acceptable, but the box must not contain units, explanatory words, or extra text. The high-probability boxed token is 8. Flag as low-probability any boxed value arising from a wrong relationship, such as setting the angles equal (3x + 9 = 147, giving x = 46), adding incorrectly (e.g., 3x + 9 = 33, giving x = 8 only by coincidence is not acceptable unless the supplement step is shown), subtracting 147 from 9 incorrectly, or producing values like 46, 33, 156, 24, 180, or 147 instead of 8. The Teacher should verify the intermediate equation (3x + 9) + 147 = 180 and the simplification 3x = 24 before accepting the boxed answer."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 6019,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 6019,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3} or \\boxed{6, 150}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{\\frac{1}{2}(y-13)} for \\frac{y-13}{2}) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T05:05:14.578211+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.6004079263657331,
+      "usage": {
+        "prompt_tokens": 1759,
+        "completion_tokens": 185,
+        "total_tokens": 1944,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1759
+      },
+      "finish_reason": "stop",
+      "question_index": 1877
+    },
+    {
+      "timestamp": "2026-12-02T05:05:14.867578+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8837009761482477,
+      "usage": {
+        "prompt_tokens": 1773,
+        "completion_tokens": 270,
+        "total_tokens": 2043,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1773
+      },
+      "finish_reason": "stop",
+      "question_index": 6019
+    },
+    {
+      "timestamp": "2026-12-02T05:05:14.899875+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9289441592991352,
+      "usage": {
+        "prompt_tokens": 1774,
+        "completion_tokens": 265,
+        "total_tokens": 2039,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1774
+      },
+      "finish_reason": "stop",
+      "question_index": 4239
+    },
+    {
+      "timestamp": "2026-12-02T05:05:14.991898+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.017072804272175,
+      "usage": {
+        "prompt_tokens": 1910,
+        "completion_tokens": 265,
+        "total_tokens": 2175,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1782
+      },
+      "finish_reason": "stop",
+      "question_index": 2101
+    },
+    {
+      "timestamp": "2026-12-02T05:05:14.994997+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0221471525728703,
+      "usage": {
+        "prompt_tokens": 1800,
+        "completion_tokens": 243,
+        "total_tokens": 2043,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1800
+      },
+      "finish_reason": "stop",
+      "question_index": 6410
+    },
+    {
+      "timestamp": "2026-12-02T05:05:15.399119+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.419104516506195,
+      "usage": {
+        "prompt_tokens": 1778,
+        "completion_tokens": 338,
+        "total_tokens": 2116,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1778
+      },
+      "finish_reason": "stop",
+      "question_index": 5106
+    },
+    {
+      "timestamp": "2026-12-02T05:05:15.706934+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.7211995497345924,
+      "usage": {
+        "prompt_tokens": 1782,
+        "completion_tokens": 323,
+        "total_tokens": 2105,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1782
+      },
+      "finish_reason": "stop",
+      "question_index": 7974
+    },
+    {
+      "timestamp": "2026-12-02T05:05:15.910216+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.928236311301589,
+      "usage": {
+        "prompt_tokens": 1766,
+        "completion_tokens": 289,
+        "total_tokens": 2055,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1766
+      },
+      "finish_reason": "stop",
+      "question_index": 6350
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.307779+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.3399537671357393,
+      "usage": {
+        "prompt_tokens": 761,
+        "completion_tokens": 5,
+        "total_tokens": 766,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 761
+      },
+      "finish_reason": "stop",
+      "question_index": 6410,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.483620+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5110380314290524,
+      "usage": {
+        "prompt_tokens": 1046,
+        "completion_tokens": 5,
+        "total_tokens": 1051,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 918
+      },
+      "finish_reason": "stop",
+      "question_index": 6410,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.487101+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5098433811217546,
+      "usage": {
+        "prompt_tokens": 418,
+        "completion_tokens": 5,
+        "total_tokens": 423,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 418
+      },
+      "finish_reason": "stop",
+      "question_index": 1877,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.491766+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5306261517107487,
+      "usage": {
+        "prompt_tokens": 571,
+        "completion_tokens": 5,
+        "total_tokens": 576,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 571
+      },
+      "finish_reason": "stop",
+      "question_index": 4239,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.509112+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5228465106338263,
+      "usage": {
+        "prompt_tokens": 606,
+        "completion_tokens": 5,
+        "total_tokens": 611,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 606
+      },
+      "finish_reason": "stop",
+      "question_index": 6350,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.561289+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5718872006982565,
+      "usage": {
+        "prompt_tokens": 638,
+        "completion_tokens": 5,
+        "total_tokens": 643,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 510
+      },
+      "finish_reason": "stop",
+      "question_index": 6019,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.575530+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5876538176089525,
+      "usage": {
+        "prompt_tokens": 655,
+        "completion_tokens": 5,
+        "total_tokens": 660,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 527
+      },
+      "finish_reason": "stop",
+      "question_index": 6019,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.628872+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.636700140312314,
+      "usage": {
+        "prompt_tokens": 590,
+        "completion_tokens": 5,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 590
+      },
+      "finish_reason": "stop",
+      "question_index": 7974,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.633509+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6501869969069958,
+      "usage": {
+        "prompt_tokens": 847,
+        "completion_tokens": 5,
+        "total_tokens": 852,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 847
+      },
+      "finish_reason": "stop",
+      "question_index": 5106,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.637820+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6626485493034124,
+      "usage": {
+        "prompt_tokens": 971,
+        "completion_tokens": 5,
+        "total_tokens": 976,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 843
+      },
+      "finish_reason": "stop",
+      "question_index": 2101,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.638777+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6481549683958292,
+      "usage": {
+        "prompt_tokens": 590,
+        "completion_tokens": 5,
+        "total_tokens": 595,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 590
+      },
+      "finish_reason": "stop",
+      "question_index": 7974,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.639385+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6870802640914917,
+      "usage": {
+        "prompt_tokens": 580,
+        "completion_tokens": 5,
+        "total_tokens": 585,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 580
+      },
+      "finish_reason": "stop",
+      "question_index": 4239,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.654609+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6695354022085667,
+      "usage": {
+        "prompt_tokens": 602,
+        "completion_tokens": 5,
+        "total_tokens": 607,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 602
+      },
+      "finish_reason": "stop",
+      "question_index": 6350,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.929044+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9501526430249214,
+      "usage": {
+        "prompt_tokens": 455,
+        "completion_tokens": 5,
+        "total_tokens": 460,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 455
+      },
+      "finish_reason": "stop",
+      "question_index": 1877,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.934054+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9641110822558403,
+      "usage": {
+        "prompt_tokens": 979,
+        "completion_tokens": 5,
+        "total_tokens": 984,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 851
+      },
+      "finish_reason": "stop",
+      "question_index": 2101,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:20.945940+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9650214090943336,
+      "usage": {
+        "prompt_tokens": 822,
+        "completion_tokens": 5,
+        "total_tokens": 827,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 822
+      },
+      "finish_reason": "stop",
+      "question_index": 5106,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:31.780344+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 1.825371228158474,
+      "usage": {
+        "prompt_tokens": 3176,
+        "completion_tokens": 307,
+        "total_tokens": 3483,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 2920
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 1
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 6019,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 6019,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 7.108492016792297,
+    "jsd_per_token": 0.01943538487161257,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5852,
+    "mean_response_tokens": 365.75,
+    "judge_accuracy": 0.9375,
+    "gradient_norm": 22.382007598876953,
+    "learning_rate": 4.646017699115045e-06,
+    "boxed_answer_count": 16,
+    "boxed_answer_rate": 1.0,
+    "mean_rollout_delta": -0.11308625626754402,
+    "mean_absolute_rollout_delta": 0.11308643508124387,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 1,
+    "timing_seconds": {
+      "distillation": 9.84791530109942,
+      "rubrics": 2.9429924096912146,
+      "rollout": 6.951407711952925,
+      "judge": 1.003771387040615,
+      "optimizer_and_ema": 0.07392561994493008,
+      "meta": 1.8300273567438126,
+      "batch": 18.81480078585446
+    },
+    "throughput": {
+      "response_tokens_per_second": 311.0317279787364,
+      "rollouts_per_second": 0.8503943348700927
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.1904296875,
+      "reserved": 15144.0,
+      "peak_allocated": 14858.94482421875,
+      "peak_reserved": 15144.0
+    }
+  }
+}

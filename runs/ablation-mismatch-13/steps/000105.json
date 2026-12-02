@@ -1,0 +1,805 @@
+{
+  "schema_version": 2,
+  "step": 105,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{22.5} or \\boxed{45/2} for \\frac{45}{2}, \\boxed{60} or \\boxed{6 \\times 10^1} for 6×10^1) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value and form with no extra text. If the box contains an equation like a_n = 6n - 23, x = 3, or x \\geq -5, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 3; -5 with the ≥ direction), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots (e.g., -6 ± 3i√3), assign low probability to those complex tokens. When the box says 'None' but divisors exist (e.g., 3, 9), assign low probability to 'None'.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 2992,
+      "question": "Use triangle congruence to find the missing measure: Triangles ABC and DEF are congruent. A side corresponding to AB measures 6, and an angle corresponding to angle C measures 150 degrees. Find the values of DE and angle F.",
+      "reference": "6, 150",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given that triangles $ ABC $ and $ DEF $ are congruent. This means that all corresponding parts of the triangles are equal. That is, side $ AB $ corresponds to side $ DE $, and angle $ C $ corresponds to angle $ F $.\n\n---\n\n### Step 1: Understand the given information\n\n- Triangle $ ABC \\cong $ Triangle $ DEF $\n- Side $ AB $ corresponds to side $ DE $\n- Angle $ C $ corresponds to angle $ F $\n- Side $ AB $ has a length of 6\n- Angle $ C $ has a measure of 150 degrees\n\nWe are to find:\n- The length of side $ DE $\n- The measure of angle $ F $\n\n---\n\n### Step 2: Use the correspondence of corresponding parts\n\nSince triangles $ ABC $ and $ DEF $ are congruent, their corresponding parts are equal. This means:\n\n- $ AB = DE $\n- $ BC = EF $\n- $ AC = DF $\n- $ \\angle A = \\angle D $\n- $ \\angle B = \\angle E $\n- $ \\angle C = \\angle F $\n\nWe are told that $ AB = 6 $, so:\n\n$$\nDE = AB = 6\n$$\n\n---\n\n### Step 3: Use the given angle to find angle $ F $\n\nWe are told that $ \\angle C = 150^\\circ $, and since $ \\angle C \\cong \\angle F $, it follows that:\n\n$$\n\\angle F = \\angle C = 150^\\circ\n$$\n\n---\n\n### Final Answer\n\n- The length of $ DE $ is $ \\boxed{6} $\n- The measure of $ \\angle F $ is $ \\boxed{150^\\circ} $",
+          "correct": true,
+          "delta_rollout": -0.7046082496643067
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given that triangles $ ABC $ and $ DEF $ are congruent. This means that the corresponding sides and angles of the triangles are equal. The problem gives us:\n\n- A side corresponding to $ AB $ measures 6.\n- An angle corresponding to $ \\angle C $ measures 150 degrees.\n\nWe are to find the values of $ DE $ and $ \\angle F $.\n\n---\n\n### Step 1: Understand the congruence\n\nSince triangles $ ABC $ and $ DEF $ are congruent, their corresponding parts must be equal. That is:\n\n- $ AB \\leftrightarrow DE $\n- $ BC \\leftrightarrow EF $\n- $ AC \\leftrightarrow DF $\n- $ \\angle A \\leftrightarrow \\angle D $\n- $ \\angle B \\leftrightarrow \\angle E $\n- $ \\angle C \\leftrightarrow \\angle F $\n\n---\n\n### Step 2: Use the given information\n\nWe are told:\n\n- $ AB = 6 $, and since $ AB \\leftrightarrow DE $, this means $ DE = 6 $.\n- $ \\angle C = 150^\\circ $, and since $ \\angle C \\leftrightarrow \\angle F $, this means $ \\angle F = 150^\\circ $.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{DE = 6} \\quad \\text{and} \\quad \\boxed{\\angle F = 150^\\circ}\n$$",
+          "correct": true,
+          "delta_rollout": -0.0013434606604278087
+        }
+      ],
+      "rubric": "The solver must use the congruence correspondence between triangles ABC and DEF: corresponding sides are equal in measure and corresponding angles are equal in measure. Since DE corresponds to AB, DE = AB = 6. Since angle F corresponds to angle C, angle F = angle C = 150°. The derivation should explicitly state these correspondences (e.g., AB ↔ DE, ∠C ↔ ∠F) and conclude with exactly one \\boxed{} expression containing only the final answer, formatted as \\boxed{6, 150} (comma-separated, no units or explanatory words). Accept equivalent exact forms such as \\boxed{6,150} or \\boxed{150, 6} with any ordering, and assign high probability to the value tokens 6 and 150 inside the box. Flag as low-probability any boxed answer that gives a wrong side length (e.g., 150 for DE, 6 for angle F, or other numeric distractors), omits one of the two required values, includes extra items, or adds units/explanatory text. Key intermediate results to verify: DE = AB = 6 and ∠F = ∠C = 150°."
+    },
+    {
+      "question_index": 4588,
+      "question": "Work through the mathematics carefully: At a school event, adult tickets cost $20 and student tickets cost $13. A total of 27 tickets were sold for $428. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 27.\nThe revenue equation gives 20a + 13s = 428.\nStep 1: Use the count equation to write s in terms of a.\ns = 27 - a\nStep 2: Substitute into the revenue equation.\n20a + 13(27 - a) = 428\nStep 3: Simplify.\n7a = 77\nStep 4: Divide by 7.\na = 11\nFinal answer: 11 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the following information:\n\n- Adult tickets cost $20 each.\n- Student tickets cost $13 each.\n- A total of 27 tickets were sold.\n- A total of $428 was collected.\n\nWe are to find the number of adult tickets sold.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are told that the total number of tickets sold is 27:\n$$\na + s = 27 \\tag{1}\n$$\n\nWe are also told that the total amount collected is $428:\n$$\n20a + 13s = 428 \\tag{2}\n$$\n\n---\n\n### Step 2: Solve the system of equations\n\nFrom equation (1), solve for $ s $ in terms of $ a $:\n$$\ns = 27 - a \\tag{3}\n$$\n\nSubstitute equation (3) into equation (2):\n$$\n20a + 13(27 - a) = 428\n$$\n\nDistribute the 13:\n$$\n20a + 351 - 13a = 428\n$$\n\nCombine like terms:\n$$\n7a + 351 = 428\n$$\n\nSubtract 351 from both sides:\n$$\n7a = 77\n$$\n\nDivide both sides by 7:\n$$\na = 11\n$$\n\n---\n\n### Step 3: Verify the solution\n\nIf $ a = 11 $, then from equation (3):\n$$\ns = 27 - 11 = 16\n$$\n\nNow check the total cost:\n$$\n20a + 13s = 20(11) + 13(16) = 220 + 208 = 428\n$$\n\nThis matches the total amount collected, so the solution is correct.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{11}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the following information:\n\n- Adult tickets cost $20 each.\n- Student tickets cost $13 each.\n- A total of 27 tickets were sold.\n- The total revenue from ticket sales is $428.\n\nWe are asked to find how many adult tickets were sold.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n- $ a + s = 27 $ (total number of tickets sold)\n- $ 20a + 13s = 428 $ (total revenue from tickets)\n\n---\n\n### Step 2: Use the first equation to express one variable in terms of the other\n\nFrom $ a + s = 27 $, we can solve for $ s $:\n\n$$\ns = 27 - a\n$$\n\n---\n\n### Step 3: Substitute into the second equation\n\nNow substitute $ s = 27 - a $ into the revenue equation:\n\n$$\n20a + 13(27 - a) = 428\n$$\n\n---\n\n### Step 4: Simplify the equation\n\nDistribute the 13:\n\n$$\n20a + 13 \\cdot 27 - 13a = 428\n$$\n\n$$\n20a - 13a + 351 = 428\n$$\n\n$$\n7a + 351 = 428\n$$\n\n---\n\n### Step 5: Solve for $ a $\n\nSubtract 351 from both sides:\n\n$$\n7a = 428 - 351\n$$\n\n$$\n7a = 77\n$$\n\nNow divide both sides by 7:\n\n$$\na = \\frac{77}{7} = 11\n$$\n\n---\n\n### Step 6: Verify the solution\n\nWe found that $ a = 11 $, so $ s = 27 - 11 = 16 $.\n\nNow check the revenue:\n\n$$\n20a + 13s = 20 \\cdot 11 + 13 \\cdot 16 = 220 + 208 = 428\n$$\n\nThis matches the given total revenue.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{11}\n$$\n\nSo, 11 adult tickets were sold.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the system from the word problem: let a = adult tickets and s = student tickets, with a + s = 27 (ticket count) and 20a + 13s = 428 (revenue). It must solve by substitution (s = 27 - a, then 20a + 13(27 - a) = 428, simplifying to 7a = 77, so a = 11) or by an equivalent valid method (e.g., elimination), and must verify the result (11 adult and 16 student tickets: 11 + 16 = 27 and 20·11 + 13·16 = 220 + 208 = 428). The derivation must end with exactly one \\boxed{} containing only the final answer, i.e. \\boxed{11}, with no units or explanatory words. Assign high probability to the boxed token 11. Flag as low-probability any boxed value other than 11, such as 16 (student tickets), 27 (total tickets), 428 (total revenue), 7 (coefficient/difference), 77, or 20/13, and flag boxes containing extra text like \\boxed{11 \\text{ adult tickets}} or equations like \\boxed{a = 11} as format deviations (the answer token 11 itself should still be treated as correct)."
+    },
+    {
+      "question_index": 7171,
+      "question": "Solve the equation by distributing first: 2(x + 11) = 40",
+      "reference": "9",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the equation:  \n$$ 2(x + 11) = 40 $$\n\n### Step 1: Distribute the 2 on the left-hand side\nWe need to distribute the 2 to both terms inside the parentheses. This means:\n$$\n2(x + 11) = 2x + 22\n$$\n\nSo the equation becomes:\n$$\n2x + 22 = 40\n$$\n\n### Step 2: Isolate the variable term\nTo isolate the variable $ x $, we need to get rid of the constant term on the left-hand side. Subtract 22 from both sides:\n$$\n2x + 22 - 22 = 40 - 22\n$$\n$$\n2x = 18\n$$\n\n### Step 3: Solve for $ x $\nNow, divide both sides of the equation by 2 to solve for $ x $:\n$$\n\\frac{2x}{2} = \\frac{18}{2}\n$$\n$$\nx = 9\n$$\n\n### Final Answer:\n$$\n\\boxed{9}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the equation:  \n$$ 2(x + 11) = 40 $$\n\n### Step 1: Distribute the 2 to both terms inside the parentheses\nDistributing the 2 to $ x $ and 11, we get:\n$$ 2x + 22 = 40 $$\n\n### Step 2: Isolate the variable term\nTo isolate $ 2x $, we subtract 22 from both sides of the equation:\n$$ 2x + 22 - 22 = 40 - 22 $$\n$$ 2x = 18 $$\n\n### Step 3: Solve for $ x $\nNow, divide both sides by 2 to solve for $ x $:\n$$ \\frac{2x}{2} = \\frac{18}{2} $$\n$$ x = 9 $$\n\n### Final Answer:\n$$\n\\boxed{9}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must solve 2(x + 11) = 40 by distributing first, ending with exactly one \\boxed{} containing only the final answer (no units or explanatory words). Required intermediate results: distribute to get 2x + 22 = 40; subtract 22 from both sides to get 2x = 18; divide by 2 to get x = 9. The boxed answer must be \\boxed{9} (accept equivalent exact forms such as \\boxed{9.0} or \\boxed{18/2}); assign high probability to the token 9 inside the box. Flag as low-probability any boxed wrong value, including 20 (from dividing 40 by 2 without subtracting 22), 31 (from subtracting 11 instead of 22 or mishandling distribution), 42, 62, 11, 22, 18 (stopping at 2x = 18), or 40; also flag boxes containing an equation like x = 9 as low-probability for the variable/equals tokens while treating the value 9 as the answer. Confirm the boxed answer matches 9 with no extra text."
+    },
+    {
+      "question_index": 1447,
+      "question": "Solve the algebra problem step by step: At a school event, adult tickets cost $20 and student tickets cost $13. A total of 65 tickets were sold for $1188. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 65.\nThe revenue equation gives 20a + 13s = 1188.\nStep 1: Use the count equation to write s in terms of a.\ns = 65 - a\nStep 2: Substitute into the revenue equation.\n20a + 13(65 - a) = 1188\nStep 3: Simplify.\n7a = 343\nStep 4: Divide by 7.\na = 49\nFinal answer: 49 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given a problem involving the sale of adult and student tickets at a school event. The goal is to determine how many adult tickets were sold.\n\n---\n\n### **Step 1: Define Variables**\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are told:\n- The price of an adult ticket is $20\n- The price of a student ticket is $13\n- A total of 65 tickets were sold:  \n  $$\n  a + s = 65\n  $$\n- The total revenue from ticket sales is $1188:  \n  $$\n  20a + 13s = 1188\n  $$\n\n---\n\n### **Step 2: Use the First Equation to Express One Variable in Terms of the Other**\n\nFrom the first equation:\n$$\na + s = 65 \\quad \\Rightarrow \\quad a = 65 - s\n$$\n\n---\n\n### **Step 3: Substitute into the Second Equation**\n\nSubstitute $ a = 65 - s $ into the second equation:\n$$\n20(65 - s) + 13s = 1188\n$$\n\n---\n\n### **Step 4: Simplify the Equation**\n\nDistribute the 20:\n$$\n1300 - 20s + 13s = 1188\n$$\n\nCombine like terms:\n$$\n1300 - 7s = 1188\n$$\n\n---\n\n### **Step 5: Solve for $ s $**\n\nSubtract 1300 from both sides:\n$$\n-7s = 1188 - 1300\n$$\n$$\n-7s = -112\n$$\n\nDivide both sides by -7:\n$$\ns = \\frac{-112}{-7} = 16\n$$\n\n---\n\n### **Step 6: Find $ a $**\n\nNow that we know $ s = 16 $, substitute back into the first equation:\n$$\na + 16 = 65 \\quad \\Rightarrow \\quad a = 65 - 16 = 49\n$$\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{49}\n$$\n\nSo, 49 adult tickets were sold.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given a problem involving the sale of adult and student tickets at a school event. The goal is to determine how many adult tickets were sold. Let's break this down step by step.\n\n---\n\n### **Step 1: Define variables**\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n- The price of an adult ticket is $20.\n- The price of a student ticket is $13.\n- A total of 65 tickets were sold:  \n  $$\n  a + s = 65\n  $$\n- A total of $1188 was collected:  \n  $$\n  20a + 13s = 1188\n  $$\n\n---\n\n### **Step 2: Use substitution to solve the system of equations**\n\nWe have two equations:\n1. $ a + s = 65 $\n2. $ 20a + 13s = 1188 $\n\nFrom the first equation, we can express $ s $ in terms of $ a $:\n$$\ns = 65 - a\n$$\n\nNow substitute this expression for $ s $ into the second equation:\n$$\n20a + 13(65 - a) = 1188\n$$\n\n---\n\n### **Step 3: Simplify the equation**\n\nDistribute the 13:\n$$\n20a + 845 - 13a = 1188\n$$\n\nCombine like terms:\n$$\n7a + 845 = 1188\n$$\n\nSubtract 845 from both sides:\n$$\n7a = 1188 - 845\n$$\n$$\n7a = 343\n$$\n\n---\n\n### **Step 4: Solve for $ a $**\n\nDivide both sides by 7:\n$$\na = \\frac{343}{7} = 49\n$$\n\n---\n\n### **Step 5: Find the number of student tickets**\n\nUsing the equation $ s = 65 - a $:\n$$\ns = 65 - 49 = 16\n$$\n\n---\n\n### **Final Answer**\n\nThe number of adult tickets sold is:\n$$\n\\boxed{49}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the system a + s = 65 and 20a + 13s = 1188, substitute s = 65 - a to get 20a + 13(65 - a) = 1188, simplify to 7a = 343, and divide to obtain a = 49. The final line must be exactly one \\boxed{} containing only the final answer, e.g. \\boxed{49} (no units or explanatory words). Accept equivalent exact forms such as \\boxed{49.0} or \\boxed{49 tickets} only if the boxed numeric token is 49; assign high probability to the token 49. Flag wrong boxed values as low-probability, including 16 (student tickets), 65, 343, 7, 1188, 20, 13, or any other number. Key intermediate results to verify: s = 65 - a, 20a + 845 - 13a = 1188, 7a = 343, a = 49, and optionally s = 16 with check 20(49) + 13(16) = 980 + 208 = 1188."
+    },
+    {
+      "question_index": 8934,
+      "question": "Compute the requested result: A square has side length 3. A rectangle has length 4 and width 3. What is the positive difference between their areas?",
+      "reference": "3",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two geometric shapes: a square and a rectangle. We are asked to compute the positive difference between their areas.\n\n---\n\n**Step 1: Calculate the area of the square.**\n\nThe square has a side length of 3. The area of a square is given by the formula:\n\n$$\n\\text{Area}_{\\text{square}} = \\text{side}^2\n$$\n\nSubstituting the given side length:\n\n$$\n\\text{Area}_{\\text{square}} = 3^2 = 9\n$$\n\n---\n\n**Step 2: Calculate the area of the rectangle.**\n\nThe rectangle has a length of 4 and a width of 3. The area of a rectangle is given by the formula:\n\n$$\n\\text{Area}_{\\text{rectangle}} = \\text{length} \\times \\text{width}\n$$\n\nSubstituting the given values:\n\n$$\n\\text{Area}_{\\text{rectangle}} = 4 \\times 3 = 12\n$$\n\n---\n\n**Step 3: Find the positive difference between the areas.**\n\nWe now subtract the area of the square from the area of the rectangle:\n\n$$\n\\text{Difference} = \\text{Area}_{\\text{rectangle}} - \\text{Area}_{\\text{square}} = 12 - 9 = 3\n$$\n\n---\n\n**Final Answer:**\n\n$$\n\\boxed{3}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two shapes: a square and a rectangle, and we need to compute the positive difference between their areas.\n\n---\n\n### Step 1: Understand the given information\n\n- **Square** has a side length of 3.\n- **Rectangle** has a length of 4 and a width of 3.\n\n---\n\n### Step 2: Compute the area of the square\n\nThe area of a square is given by the formula:\n\n$$\n\\text{Area}_{\\text{square}} = \\text{side}^2\n$$\n\nSubstituting the given side length:\n\n$$\n\\text{Area}_{\\text{square}} = 3^2 = 9\n$$\n\n---\n\n### Step 3: Compute the area of the rectangle\n\nThe area of a rectangle is given by the formula:\n\n$$\n\\text{Area}_{\\text{rectangle}} = \\text{length} \\times \\text{width}\n$$\n\nSubstituting the given values:\n\n$$\n\\text{Area}_{\\text{rectangle}} = 4 \\times 3 = 12\n$$\n\n---\n\n### Step 4: Find the positive difference between the areas\n\nWe now subtract the area of the square from the area of the rectangle:\n\n$$\n\\text{Difference} = \\text{Area}_{\\text{rectangle}} - \\text{Area}_{\\text{square}} = 12 - 9 = 3\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{3}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute the square's area as 3·3=9 and the rectangle's area as 4·3=12, then take the positive difference |12−9|=3 (or 12−9=3). The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{3}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{3.0} or \\boxed{3/1}. Assign high probability to the boxed token 3. Flag as low-probability any boxed wrong value, including 21 (sum of areas), 9 or 12 alone (only one area), 1 (e.g., 4−3), 7 (e.g., 12−3+? or 4+3), 36 (e.g., 9·4), or 15 (e.g., 12+3). Key intermediate results to verify: square area 9, rectangle area 12, difference 3."
+    },
+    {
+      "question_index": 3965,
+      "question": "Solve the scientific notation problem carefully: Compute (1.2 × 10^-3 × 1.2 × 10^-3) ÷ 3 × 10^4.",
+      "reference": "4.8 × 10^-11",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the expression:\n\n$$\n\\frac{1.2 \\times 10^{-3} \\times 1.2 \\times 10^{-3}}{3} \\times 10^4\n$$\n\n---\n\n### Step 1: Multiply the two numbers with scientific notation\n\nWe first multiply the two numbers in the numerator:\n\n$$\n1.2 \\times 10^{-3} \\times 1.2 \\times 10^{-3}\n$$\n\nWe can separate the coefficients and the powers of 10:\n\n$$\n(1.2 \\times 1.2) \\times (10^{-3} \\times 10^{-3}) = (1.44) \\times (10^{-6})\n$$\n\nSo the numerator becomes:\n\n$$\n1.44 \\times 10^{-6}\n$$\n\n---\n\n### Step 2: Divide by 3\n\nNow divide this result by 3:\n\n$$\n\\frac{1.44 \\times 10^{-6}}{3}\n$$\n\nWe can write this as:\n\n$$\n\\frac{1.44}{3} \\times 10^{-6}\n$$\n\n$$\n\\frac{1.44}{3} = 0.48\n$$\n\nSo the result becomes:\n\n$$\n0.48 \\times 10^{-6}\n$$\n\n---\n\n### Step 3: Multiply by $10^4$\n\nNow multiply this by $10^4$:\n\n$$\n0.48 \\times 10^{-6} \\times 10^4\n$$\n\nUsing the rule of exponents, $10^{-6} \\times 10^4 = 10^{-2}$, so:\n\n$$\n0.48 \\times 10^{-2}\n$$\n\nWe can write this in standard form by moving the decimal two places to the right:\n\n$$\n0.0048\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{0.0048}\n$$",
+          "correct": false,
+          "delta_rollout": -1.1768770217895508
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the expression:\n\n$$\n\\frac{(1.2 \\times 10^{-3}) \\times (1.2 \\times 10^{-3})}{3} \\times 10^4\n$$\n\n---\n\n### Step 1: Multiply the two numbers in the numerator\n\nWe are multiplying two numbers in scientific notation:\n\n$$\n(1.2 \\times 10^{-3}) \\times (1.2 \\times 10^{-3})\n$$\n\nFirst, multiply the coefficients:\n\n$$\n1.2 \\times 1.2 = 1.44\n$$\n\nThen, add the exponents of 10:\n\n$$\n10^{-3} \\times 10^{-3} = 10^{-6}\n$$\n\nSo the product becomes:\n\n$$\n1.44 \\times 10^{-6}\n$$\n\n---\n\n### Step 2: Divide by 3\n\nNow divide the result by 3:\n\n$$\n\\frac{1.44 \\times 10^{-6}}{3}\n$$\n\nDivide the coefficient:\n\n$$\n\\frac{1.44}{3} = 0.48\n$$\n\nSo the result is:\n\n$$\n0.48 \\times 10^{-6}\n$$\n\n---\n\n### Step 3: Multiply by $10^4$\n\nNow multiply the result by $10^4$:\n\n$$\n0.48 \\times 10^{-6} \\times 10^4\n$$\n\nUse the rule of exponents: $10^{-6} \\times 10^4 = 10^{-2}$\n\nSo:\n\n$$\n0.48 \\times 10^{-2}\n$$\n\n---\n\n### Step 4: Convert to proper scientific notation\n\nWe need to write the result in scientific notation, where the coefficient is between 1 and 10.\n\n$$\n0.48 \\times 10^{-2} = 4.8 \\times 10^{-3}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{4.8 \\times 10^{-3}}\n$$",
+          "correct": false,
+          "delta_rollout": -0.07512122934514825
+        }
+      ],
+      "rubric": "The solver must compute (1.2×10^-3 × 1.2×10^-3) ÷ (3×10^4) and end with exactly one \\boxed{} containing only the final answer. Required intermediate results: (1.2×10^-3)(1.2×10^-3) = 1.44×10^-6 (since 1.2·1.2=1.44 and 10^-3·10^-3=10^-6); then divide by 3×10^4: 1.44/3 = 0.48 and 10^-6/10^4 = 10^-10, giving 0.48×10^-10 = 4.8×10^-11. The boxed answer must be 4.8×10^-11 (accept equivalent exact forms such as 4.8 \\times 10^{-11}, 48×10^-12, or 0.48×10^-10). Assign high probability to the tokens 4.8 and 10^-11 (or the equivalent exact value). Flag as low-probability any wrong exponent (e.g., 10^-7, 10^-1, 10^-13, 10^-6, 10^-10 as the final exponent without adjusting the coefficient), wrong coefficient (e.g., 1.44, 0.48, 4.8×10^-10, 4.8×10^-12, 1.44×10^-10, 4.8×10^1), sign errors, or extra text/units inside the box. The derivation must show the multiplication of coefficients and addition of exponents, then the division of coefficients and subtraction of exponents, and must not leave the answer in non-canonical form unless it is exactly equivalent."
+    },
+    {
+      "question_index": 8080,
+      "question": "Show the reasoning and solve: At a school event, adult tickets cost $18 and student tickets cost $11. A total of 59 tickets were sold for $712. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 59.\nThe revenue equation gives 18a + 11s = 712.\nStep 1: Use the count equation to write s in terms of a.\ns = 59 - a\nStep 2: Substitute into the revenue equation.\n18a + 11(59 - a) = 712\nStep 3: Simplify.\n7a = 63\nStep 4: Divide by 7.\na = 9\nFinal answer: 9 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the following information:\n\n- Adult tickets cost $18 each.\n- Student tickets cost $11 each.\n- A total of 59 tickets were sold.\n- The total amount collected was $712.\n\nWe are to find how many adult tickets were sold.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n1. $ a + s = 59 $ (total number of tickets sold)\n2. $ 18a + 11s = 712 $ (total amount collected)\n\n---\n\n### Step 2: Use the first equation to express one variable in terms of the other\n\nFrom the first equation:\n$$\na + s = 59 \\Rightarrow s = 59 - a\n$$\n\n---\n\n### Step 3: Substitute into the second equation\n\nSubstitute $ s = 59 - a $ into the second equation:\n$$\n18a + 11(59 - a) = 712\n$$\n\nNow expand and simplify:\n$$\n18a + 649 - 11a = 712\n$$\n$$\n7a + 649 = 712\n$$\n\n---\n\n### Step 4: Solve for $ a $\n\nSubtract 649 from both sides:\n$$\n7a = 712 - 649\n$$\n$$\n7a = 63\n$$\n\nDivide both sides by 7:\n$$\na = 9\n$$\n\n---\n\n### Step 5: Verify the solution\n\nIf $ a = 9 $, then $ s = 59 - 9 = 50 $\n\nNow check the total amount:\n$$\n18 \\times 9 + 11 \\times 50 = 162 + 550 = 712\n$$\n\nThis matches the total amount collected, so the solution is correct.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{9}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the following information:\n\n- Adult tickets cost $18 each.\n- Student tickets cost $11 each.\n- A total of 59 tickets were sold.\n- A total of $712 was collected.\n\nWe are to find how many adult tickets were sold.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n- $ a + s = 59 $  (total number of tickets sold)\n- $ 18a + 11s = 712 $  (total amount of money collected)\n\n---\n\n### Step 2: Use substitution\n\nFrom the first equation:\n$$\na + s = 59 \\Rightarrow s = 59 - a\n$$\n\nSubstitute this into the second equation:\n$$\n18a + 11(59 - a) = 712\n$$\n\n---\n\n### Step 3: Expand and simplify\n\n$$\n18a + 11 \\cdot 59 - 11a = 712\n$$\n\n$$\n(18a - 11a) + 649 = 712\n$$\n\n$$\n7a + 649 = 712\n$$\n\n---\n\n### Step 4: Solve for $ a $\n\n$$\n7a = 712 - 649\n$$\n\n$$\n7a = 63\n$$\n\n$$\na = \\frac{63}{7} = 9\n$$\n\n---\n\n### Step 5: Verify the solution\n\nIf $ a = 9 $, then $ s = 59 - 9 = 50 $\n\nCheck the total cost:\n$$\n18 \\cdot 9 + 11 \\cdot 50 = 162 + 550 = 712\n$$\n\nThe total cost matches the given amount.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{9}\n$$\n\nSo, 9 adult tickets were sold.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must set up a system of two equations from the word problem: let a = number of adult tickets and s = number of student tickets. The ticket-count equation must be a + s = 59, and the revenue equation must be 18a + 11s = 712 (adult price $18 times a plus student price $11 times s equals $712). The derivation should solve the system, e.g., substitute s = 59 - a into the revenue equation to get 18a + 11(59 - a) = 712, simplify to 7a + 649 = 712, then 7a = 63, and divide by 7 to get a = 9. Equivalent valid methods (elimination, etc.) are acceptable as long as they yield a = 9 and s = 50. The derivation must end with exactly one \\boxed{} expression containing only the final answer, with no units or explanatory words. The high-probability boxed answer is \\boxed{9} (accept equivalent exact forms such as \\boxed{9.0} or \\boxed{9 adult tickets} only if the numeric token 9 is clearly the answer; the key token is 9). Flag as low-probability any boxed value other than 9, such as \\boxed{50} (student tickets), \\boxed{59}, \\boxed{712}, \\boxed{18}, \\boxed{11}, \\boxed{7}, \\boxed{63}, or a variable expression like \\boxed{a=9} where the variable name rather than the value is emphasized. Key intermediate results to verify: a + s = 59, 18a + 11s = 712, s = 59 - a, 18a + 11(59 - a) = 712, 7a = 63, a = 9, and optionally s = 50 with check 18(9) + 11(50) = 162 + 550 = 712."
+    },
+    {
+      "question_index": 193,
+      "question": "Solve the equation after combining like terms: 2x + 2 = 9x + 86",
+      "reference": "-12",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the equation:  \n$$\n2x + 2 = 9x + 86\n$$\n\n### Step 1: Understand the equation\nWe need to solve for $ x $, so we will combine like terms and isolate $ x $ on one side of the equation.\n\n### Step 2: Subtract $ 2x $ from both sides\nTo get rid of the $ 2x $ on the left side, subtract $ 2x $ from both sides:\n$$\n2x + 2 - 2x = 9x + 86 - 2x\n$$\nSimplifying both sides:\n$$\n2 = 7x + 86\n$$\n\n### Step 3: Subtract 86 from both sides\nTo isolate the term with $ x $, subtract 86 from both sides:\n$$\n2 - 86 = 7x + 86 - 86\n$$\nSimplifying:\n$$\n-84 = 7x\n$$\n\n### Step 4: Divide both sides by 7\nNow, divide both sides by 7 to solve for $ x $:\n$$\n\\frac{-84}{7} = \\frac{7x}{7}\n$$\nSimplifying:\n$$\n-12 = x\n$$\n\n### Final Answer:\n$$\n\\boxed{-12}\n$$",
+          "correct": true,
+          "delta_rollout": 1.6251797205768526e-05
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the equation:  \n$$ 2x + 2 = 9x + 86 $$\n\n### Step 1: Subtract $ 2x $ from both sides to get all the $ x $-terms on one side.\n$$\n2x + 2 - 2x = 9x + 86 - 2x\n$$\n$$\n2 = 7x + 86\n$$\n\n### Step 2: Subtract 86 from both sides to isolate the term with $ x $.\n$$\n2 - 86 = 7x + 86 - 86\n$$\n$$\n-84 = 7x\n$$\n\n### Step 3: Divide both sides by 7 to solve for $ x $.\n$$\n\\frac{-84}{7} = \\frac{7x}{7}\n$$\n$$\n-12 = x\n$$\n\n### Final Answer:\n$$\n\\boxed{-12}\n$$",
+          "correct": true,
+          "delta_rollout": 5.363984382711351e-05
+        }
+      ],
+      "rubric": "The solver must solve 2x + 2 = 9x + 86 by combining like terms and isolating x. Required intermediate results: subtract 2x from both sides to get 2 = 7x + 86 (or equivalently move x-terms to one side), subtract 86 from both sides to get -84 = 7x, then divide by 7 to get x = -12. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{-12}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{-12.0} or \\boxed{-24/2}, but the high-probability boxed token is -12. Flag as low-probability any wrong value or sign, especially \\boxed{12}, \\boxed{-84}, \\boxed{7}, \\boxed{-14}, \\boxed{84}, or an equation form like \\boxed{x = -12} where the variable/equals sign is treated as the answer (the expression after the equals sign, -12, should receive high probability). Also flag extra text inside the box or multiple boxed expressions."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 2992,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 2992,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3} or \\boxed{6, 150}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like a_n = 6n - 23, DE = 6, or x = 3, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 6; 3), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1, 150 for DE or 6 for angle F) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T05:04:52.482234+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.69232084043324,
+      "usage": {
+        "prompt_tokens": 1811,
+        "completion_tokens": 225,
+        "total_tokens": 2036,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1811
+      },
+      "finish_reason": "stop",
+      "question_index": 8934
+    },
+    {
+      "timestamp": "2026-12-02T05:04:52.674718+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8742881044745445,
+      "usage": {
+        "prompt_tokens": 1800,
+        "completion_tokens": 255,
+        "total_tokens": 2055,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1800
+      },
+      "finish_reason": "stop",
+      "question_index": 193
+    },
+    {
+      "timestamp": "2026-12-02T05:04:52.864527+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0831892527639866,
+      "usage": {
+        "prompt_tokens": 1827,
+        "completion_tokens": 250,
+        "total_tokens": 2077,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1827
+      },
+      "finish_reason": "stop",
+      "question_index": 2992
+    },
+    {
+      "timestamp": "2026-12-02T05:04:52.878228+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.09141256660223,
+      "usage": {
+        "prompt_tokens": 1796,
+        "completion_tokens": 253,
+        "total_tokens": 2049,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1796
+      },
+      "finish_reason": "stop",
+      "question_index": 7171
+    },
+    {
+      "timestamp": "2026-12-02T05:04:53.041630+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2567852213978767,
+      "usage": {
+        "prompt_tokens": 1949,
+        "completion_tokens": 295,
+        "total_tokens": 2244,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1821
+      },
+      "finish_reason": "stop",
+      "question_index": 4588
+    },
+    {
+      "timestamp": "2026-12-02T05:04:53.274077+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.4821434561163187,
+      "usage": {
+        "prompt_tokens": 1822,
+        "completion_tokens": 385,
+        "total_tokens": 2207,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1822
+      },
+      "finish_reason": "stop",
+      "question_index": 3965
+    },
+    {
+      "timestamp": "2026-12-02T05:04:53.457841+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.660809578374028,
+      "usage": {
+        "prompt_tokens": 1949,
+        "completion_tokens": 435,
+        "total_tokens": 2384,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1821
+      },
+      "finish_reason": "stop",
+      "question_index": 8080
+    },
+    {
+      "timestamp": "2026-12-02T05:04:53.479907+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.6917235273867846,
+      "usage": {
+        "prompt_tokens": 1954,
+        "completion_tokens": 261,
+        "total_tokens": 2215,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1826
+      },
+      "finish_reason": "stop",
+      "question_index": 1447
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.189759+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.4270074535161257,
+      "usage": {
+        "prompt_tokens": 687,
+        "completion_tokens": 5,
+        "total_tokens": 692,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 559
+      },
+      "finish_reason": "stop",
+      "question_index": 2992,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.373747+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5755046214908361,
+      "usage": {
+        "prompt_tokens": 616,
+        "completion_tokens": 5,
+        "total_tokens": 621,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 616
+      },
+      "finish_reason": "stop",
+      "question_index": 8934,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.377356+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6171028278768063,
+      "usage": {
+        "prompt_tokens": 756,
+        "completion_tokens": 5,
+        "total_tokens": 761,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 628
+      },
+      "finish_reason": "stop",
+      "question_index": 2992,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.386301+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5980555340647697,
+      "usage": {
+        "prompt_tokens": 467,
+        "completion_tokens": 5,
+        "total_tokens": 472,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 467
+      },
+      "finish_reason": "stop",
+      "question_index": 7171,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.391479+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6091313008219004,
+      "usage": {
+        "prompt_tokens": 1005,
+        "completion_tokens": 5,
+        "total_tokens": 1010,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 877
+      },
+      "finish_reason": "stop",
+      "question_index": 4588,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.418916+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6223286185413599,
+      "usage": {
+        "prompt_tokens": 991,
+        "completion_tokens": 5,
+        "total_tokens": 996,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 863
+      },
+      "finish_reason": "stop",
+      "question_index": 1447,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.422871+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6188278254121542,
+      "usage": {
+        "prompt_tokens": 630,
+        "completion_tokens": 5,
+        "total_tokens": 635,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 630
+      },
+      "finish_reason": "stop",
+      "question_index": 8934,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.430455+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6064072325825691,
+      "usage": {
+        "prompt_tokens": 481,
+        "completion_tokens": 5,
+        "total_tokens": 486,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 481
+      },
+      "finish_reason": "stop",
+      "question_index": 193,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.476738+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6593194399029016,
+      "usage": {
+        "prompt_tokens": 929,
+        "completion_tokens": 5,
+        "total_tokens": 934,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 801
+      },
+      "finish_reason": "stop",
+      "question_index": 8080,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.482620+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6967315599322319,
+      "usage": {
+        "prompt_tokens": 511,
+        "completion_tokens": 5,
+        "total_tokens": 516,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 511
+      },
+      "finish_reason": "stop",
+      "question_index": 7171,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.506708+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7001229859888554,
+      "usage": {
+        "prompt_tokens": 808,
+        "completion_tokens": 5,
+        "total_tokens": 813,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 680
+      },
+      "finish_reason": "stop",
+      "question_index": 3965,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.535676+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7162429802119732,
+      "usage": {
+        "prompt_tokens": 926,
+        "completion_tokens": 5,
+        "total_tokens": 931,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 798
+      },
+      "finish_reason": "stop",
+      "question_index": 8080,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.576012+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7813282161951065,
+      "usage": {
+        "prompt_tokens": 999,
+        "completion_tokens": 5,
+        "total_tokens": 1004,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 871
+      },
+      "finish_reason": "stop",
+      "question_index": 1447,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.581336+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7592544406652451,
+      "usage": {
+        "prompt_tokens": 562,
+        "completion_tokens": 5,
+        "total_tokens": 567,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 562
+      },
+      "finish_reason": "stop",
+      "question_index": 193,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.591335+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8211885802447796,
+      "usage": {
+        "prompt_tokens": 924,
+        "completion_tokens": 5,
+        "total_tokens": 929,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 796
+      },
+      "finish_reason": "stop",
+      "question_index": 4588,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:04:57.658737+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.843506408855319,
+      "usage": {
+        "prompt_tokens": 841,
+        "completion_tokens": 5,
+        "total_tokens": 846,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 713
+      },
+      "finish_reason": "stop",
+      "question_index": 3965,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:12.935953+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 2.8677474595606327,
+      "usage": {
+        "prompt_tokens": 3308,
+        "completion_tokens": 538,
+        "total_tokens": 3846,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 3052
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 1
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 2992,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 2992,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 5.994496047496796,
+    "jsd_per_token": 0.01608181367537705,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5964,
+    "mean_response_tokens": 372.75,
+    "judge_accuracy": 0.875,
+    "gradient_norm": 20.34878158569336,
+    "learning_rate": 4.6017699115044254e-06,
+    "boxed_answer_count": 14,
+    "boxed_answer_rate": 0.875,
+    "mean_rollout_delta": -0.12236750436365004,
+    "mean_absolute_rollout_delta": 0.12237624081877915,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 3,
+    "timing_seconds": {
+      "distillation": 13.131205743178725,
+      "rubrics": 2.7016561180353165,
+      "rollout": 5.948634311556816,
+      "judge": 0.9088139683008194,
+      "optimizer_and_ema": 0.091458760201931,
+      "meta": 2.8733231965452433,
+      "batch": 22.16080704703927
+    },
+    "throughput": {
+      "response_tokens_per_second": 269.1237727642596,
+      "rollouts_per_second": 0.7219953662354383
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.189453125,
+      "reserved": 15144.0,
+      "peak_allocated": 14843.54296875,
+      "peak_reserved": 15144.0
+    }
+  }
+}

@@ -1,0 +1,801 @@
+{
+  "schema_version": 2,
+  "step": 112,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3} or \\boxed{6, 150}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{(-\\infty, 0]} for x \\le 0) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like a_n = 6n - 23, DE = 6, or x = 3, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 6; 3), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1, 150 for DE or 6 for angle F) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 7266,
+      "question": "Use circle formulas with π = 3.14 unless noted: Circle A has radius 24. Circle B has radius 26. Using π = 3.14, what is the positive difference between their areas?",
+      "reference": "314",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two circles, Circle A and Circle B, with radii 24 and 26 respectively, and we are to find the positive difference between their areas using π = 3.14.\n\n---\n\n### Step 1: Recall the formula for the area of a circle\nThe area $ A $ of a circle is given by the formula:\n\n$$\nA = \\pi r^2\n$$\n\nWhere $ r $ is the radius of the circle.\n\n---\n\n### Step 2: Calculate the area of Circle A\nCircle A has a radius of 24. Substituting into the formula:\n\n$$\nA_A = \\pi \\times (24)^2 = 3.14 \\times 576\n$$\n\nNow, compute $ 3.14 \\times 576 $:\n\n$$\n3.14 \\times 576 = 1808.64\n$$\n\nSo, the area of Circle A is $ 1808.64 $ square units.\n\n---\n\n### Step 3: Calculate the area of Circle B\nCircle B has a radius of 26. Substituting into the formula:\n\n$$\nA_B = \\pi \\times (26)^2 = 3.14 \\times 676\n$$\n\nNow, compute $ 3.14 \\times 676 $:\n\n$$\n3.14 \\times 676 = 2122.64\n$$\n\nSo, the area of Circle B is $ 2122.64 $ square units.\n\n---\n\n### Step 4: Find the positive difference between the areas\nTo find the positive difference between the areas, subtract the smaller area from the larger one:\n\n$$\n\\text{Difference} = |A_B - A_A| = |2122.64 - 1808.64| = 314\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{314}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two circles, Circle A and Circle B, with radii 24 and 26 respectively. We are to find the positive difference between their areas using the formula for the area of a circle, $ A = \\pi r^2 $, and the approximation $ \\pi = 3.14 $.\n\n---\n\n### Step 1: Understand the problem\nWe are asked to find the **positive difference** between the areas of two circles with radii 24 and 26. This means we need to calculate the area of each circle, subtract the smaller area from the larger one, and ensure the result is positive.\n\n---\n\n### Step 2: Apply the area formula\nThe formula for the area of a circle is:\n\n$$\nA = \\pi r^2\n$$\n\nFor Circle A (radius = 24):\n\n$$\nA_A = \\pi \\times 24^2 = 3.14 \\times 24 \\times 24\n$$\n\nFor Circle B (radius = 26):\n\n$$\nA_B = \\pi \\times 26^2 = 3.14 \\times 26 \\times 26\n$$\n\n---\n\n### Step 3: Calculate the areas\n\n#### For Circle A:\n$$\nA_A = 3.14 \\times 24 \\times 24\n$$\nFirst, calculate $ 24 \\times 24 $:\n$$\n24 \\times 24 = 576\n$$\nThen multiply by 3.14:\n$$\nA_A = 3.14 \\times 576\n$$\n\nNow compute:\n$$\n3.14 \\times 576 = 1808.64\n$$\n\n#### For Circle B:\n$$\nA_B = 3.14 \\times 26 \\times 26\n$$\nFirst, calculate $ 26 \\times 26 $:\n$$\n26 \\times 26 = 676\n$$\nThen multiply by 3.14:\n$$\nA_B = 3.14 \\times 676\n$$\n\nNow compute:\n$$\n3.14 \\times 676 = 2122.64\n$$\n\n---\n\n### Step 4: Find the positive difference\nNow subtract the smaller area from the larger one:\n\n$$\n\\text{Difference} = A_B - A_A = 2122.64 - 1808.64 = 314\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{314}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute each circle's area using A = πr² with π = 3.14, then take the positive difference, and must end with exactly one \\boxed{} containing only the final answer (no units or explanatory words).\n\nRequired intermediate results the Teacher should verify:\n- Circle A area: 3.14 × 24² = 3.14 × 576 = 1808.64.\n- Circle B area: 3.14 × 26² = 3.14 × 676 = 2122.64.\n- Positive difference: 2122.64 − 1808.64 = 314 (equivalently 3.14 × (26² − 24²) = 3.14 × (676 − 576) = 3.14 × 100 = 314).\n\nBoxed answer: The high-probability boxed token is 314. Accept equivalent exact forms such as \\boxed{314.0} or \\boxed{314.00}; assign high probability to the value 314 inside the box and do not penalize harmless trailing-zero formatting.\n\nIncorrect rollouts: Assign low probability to any boxed value other than 314, including:\n- 100 (difference of squares only, omitting π),\n- 31400 (misplacing the decimal / multiplying by 1000),\n- 50.24 or 163.28 (using radius/diameter incorrectly or only one circle),\n- 6.28 (difference of radii times π),\n- 1808.64 or 2122.64 (reporting one circle's area instead of the difference),\n- 2 (difference of radii),\n- 52 (sum of radii),\n- 628 (using diameter difference times π incorrectly, e.g., 3.14 × 200).\nAlso flag any box containing an equation (e.g., \\boxed{A = 314}) or extra text/units as a formatting issue, though the value token 314 should still receive high probability if present."
+    },
+    {
+      "question_index": 5630,
+      "question": "Work the problem and give the final answer: Angle A and angle B are supplementary. Angle B and angle C are vertical angles. If angle A = 4x + 0 degrees, and angle C = 168 degrees, find x.",
+      "reference": "3",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given that angle A and angle B are supplementary, meaning they add up to 180 degrees. Additionally, angle B and angle C are vertical angles, which means they are equal in measure. We are also given that angle A = 4x + 0 degrees and angle C = 168 degrees. Our goal is to find the value of x.\n\n---\n\n### Step 1: Use the fact that angle B and angle C are vertical angles.\n\nVertical angles are always equal. Therefore, angle B = angle C.\n\nWe are told that angle C = 168 degrees. So, angle B = 168 degrees.\n\n---\n\n### Step 2: Use the fact that angle A and angle B are supplementary.\n\nSupplementary angles add up to 180 degrees. So:\n\n$$\n\\text{Angle A} + \\text{Angle B} = 180^\\circ\n$$\n\nWe are given that angle A = 4x + 0 degrees, and angle B = 168 degrees. Substitute these values into the equation:\n\n$$\n(4x + 0) + 168 = 180\n$$\n\nSimplify:\n\n$$\n4x + 168 = 180\n$$\n\n---\n\n### Step 3: Solve for x.\n\nSubtract 168 from both sides:\n\n$$\n4x = 180 - 168\n$$\n\n$$\n4x = 12\n$$\n\nNow divide both sides by 4:\n\n$$\nx = \\frac{12}{4}\n$$\n\n$$\nx = 3\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{3}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given a geometric problem involving angles and their relationships. Let's break it down step by step.\n\n---\n\n### **Step 1: Understand the relationships between the angles**\n\nWe are told:\n\n- **Angle A and angle B are supplementary.** This means that their measures add up to 180 degrees.\n- **Angle B and angle C are vertical angles.** Vertical angles are equal in measure.\n\nWe are also given:\n- **Angle A = 4x + 0 degrees**\n- **Angle C = 168 degrees**\n\nOur goal is to find the value of $ x $.\n\n---\n\n### **Step 2: Use the vertical angles relationship**\n\nSince **angle B and angle C are vertical angles**, they are equal. Therefore:\n\n$$\n\\angle B = \\angle C = 168^\\circ\n$$\n\n---\n\n### **Step 3: Use the supplementary angles relationship**\n\nSince **angle A and angle B are supplementary**, their measures add up to 180 degrees. So:\n\n$$\n\\angle A + \\angle B = 180^\\circ\n$$\n\nSubstitute the known value of $ \\angle B $:\n\n$$\n(4x + 0) + 168 = 180\n$$\n\nSimplify:\n\n$$\n4x + 168 = 180\n$$\n\n---\n\n### **Step 4: Solve for $ x $**\n\nSubtract 168 from both sides:\n\n$$\n4x = 180 - 168\n$$\n\n$$\n4x = 12\n$$\n\nNow divide both sides by 4:\n\n$$\nx = \\frac{12}{4}\n$$\n\n$$\nx = 3\n$$\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{3}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must correctly use the geometry facts: supplementary angles give A + B = 180°, and vertical angles give B = C. Since C = 168°, B = 168°, so A = 180° - 168° = 12°. Then solve 4x + 0 = 12, giving 4x = 12 and x = 3. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{3}; equivalent exact forms such as \\boxed{3.0} or \\boxed{12/4} are acceptable, but the box should not contain units, explanatory words, or an equation like x = 3. The key intermediate results to verify are B = 168°, A = 12°, 4x = 12, and x = 3. If the boxed answer is wrong, assign low probability to the specific wrong token, such as 42 (from setting 4x + 168 = 180 incorrectly or solving 4x = 168), 168, 180, 12, 4, or 0.75, rather than to the correct token 3."
+    },
+    {
+      "question_index": 8174,
+      "question": "Find the requested perimeter or area: A square has side length 6. A rectangle has length 13 and width 6. What is the positive difference between their areas?",
+      "reference": "42",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two shapes: a square and a rectangle. The problem asks for the positive difference between their areas.\n\n---\n\n**Step 1: Calculate the area of the square**\n\nThe formula for the area of a square is:\n$$\n\\text{Area} = \\text{side}^2\n$$\n\nGiven that the side length of the square is 6, the area is:\n$$\n6^2 = 36\n$$\n\n---\n\n**Step 2: Calculate the area of the rectangle**\n\nThe formula for the area of a rectangle is:\n$$\n\\text{Area} = \\text{length} \\times \\text{width}\n$$\n\nGiven that the length is 13 and the width is 6, the area is:\n$$\n13 \\times 6 = 78\n$$\n\n---\n\n**Step 3: Find the positive difference between the areas**\n\nWe now subtract the area of the square from the area of the rectangle:\n$$\n78 - 36 = 42\n$$\n\n---\n\n**Final Answer:**\n$$\n\\boxed{42}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two shapes: a square and a rectangle. We are to find the positive difference between their areas.\n\n### Step 1: Find the area of the square\nThe formula for the area of a square is:\n$$\n\\text{Area} = \\text{side}^2\n$$\nGiven that the side length of the square is 6, we calculate:\n$$\n\\text{Area}_{\\text{square}} = 6^2 = 36\n$$\n\n### Step 2: Find the area of the rectangle\nThe formula for the area of a rectangle is:\n$$\n\\text{Area} = \\text{length} \\times \\text{width}\n$$\nGiven that the length is 13 and the width is 6, we calculate:\n$$\n\\text{Area}_{\\text{rectangle}} = 13 \\times 6 = 78\n$$\n\n### Step 3: Find the positive difference between the areas\nTo find the positive difference between the areas of the square and the rectangle, we subtract the smaller area from the larger area:\n$$\n\\text{Difference} = |36 - 78| = | -42 | = 42\n$$\n\n### Final Answer:\n$$\n\\boxed{42}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute the square's area as 6·6=36 and the rectangle's area as 13·6=78, then take the positive difference 78−36=42. The final answer must be presented as exactly one \\boxed{42} with no units or extra words. Award high probability to the boxed token 42. Flag as low-probability any boxed value other than 42, especially 36, 78, 114, 6, 13, 7, or 19, and any box containing an equation or explanatory text rather than just the final value."
+    },
+    {
+      "question_index": 1298,
+      "question": "Evaluate the number theory question step by step: What is the greatest number that divides both 126 and 140 without remainder?",
+      "reference": "14",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To evaluate the greatest number that divides both 126 and 140 without remainder, we need to find the ** greatest common divisor (GCD)** of the two numbers.\n\n---\n\n### Step 1: Understand the Problem\nWe are asked to find the largest number that divides both 126 and 140 without leaving a remainder. This is the definition of the **greatest common divisor (GCD)** of the two numbers.\n\n---\n\n### Step 2: Use the Euclidean Algorithm\nThe Euclidean Algorithm is an efficient method to find the GCD of two numbers. The algorithm works as follows:\n\n1. Divide the larger number by the smaller one.\n2. Take the remainder from that division.\n3. Replace the larger number with the smaller number and the smaller number with the remainder.\n4. Repeat the process until the remainder is zero.\n5. The last non-zero remainder is the GCD.\n\nLet's apply this to 126 and 140.\n\n---\n\n### Step 3: Apply the Euclidean Algorithm\n\n- Step 1: Divide 140 by 126.\n  - $ 140 \\div 126 = 1 $ with a remainder of $ 140 - 126 = 14 $.\n\n- Step 2: Now divide 126 by 14.\n  - $ 126 \\div 14 = 9 $ with a remainder of $ 126 - 14 \\times 9 = 0 $.\n\n- Step 3: Since the remainder is zero, the algorithm stops.\n\nThe last non-zero remainder is **14**, so the GCD of 126 and 140 is **14**.\n\n---\n\n### Step 4: Confirm by Prime Factorization\n\nLet's confirm this by factoring both numbers into their prime factors.\n\n- $ 126 = 2 \\times 63 = 2 \\times 3 \\times 21 = 2 \\times 3 \\times 3 \\times 7 = 2 \\times 3^2 \\times 7 $\n- $ 140 = 2 \\times 70 = 2 \\times 2 \\times 35 = 2 \\times 2 \\times 5 \\times 7 = 2^2 \\times 5 \\times 7 $\n\nThe common prime factors are 2 and 7. The minimum exponents for these are:\n- For 2: $ \\min(1, 2) = 1 $\n- For 7: $ \\min(1, 1) = 1 $\n\nSo, the GCD is $ 2^1 \\times 7^1 = 14 $.\n\n---\n\n### Final Answer\n\nThe greatest number that divides both 126 and 140 without remainder is:\n\n$$\n\\boxed{14}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To solve the problem of finding the greatest number that divides both 126 and 140 without a remainder, we need to determine the **greatest common divisor (GCD)** of the two numbers.\n\n---\n\n### Step 1: Understand the Problem\nWe are asked to find the largest number that divides both 126 and 140 evenly. This is equivalent to finding the **GCD** of 126 and 140.\n\n---\n\n### Step 2: Use the Euclidean Algorithm\nThe Euclidean algorithm is a systematic way to find the GCD of two numbers. The algorithm works by repeatedly applying the division algorithm:\n\n1. Divide the larger number by the smaller one and find the remainder.\n2. Replace the larger number with the smaller number and the smaller number with the remainder.\n3. Repeat the process until the remainder is zero. The last non-zero remainder is the GCD.\n\nLet's apply the Euclidean algorithm to 126 and 140.\n\n#### Step 2.1: Apply Euclidean Algorithm\n- Divide 140 by 126:  \n  $ 140 = 126 \\times 1 + 14 $  \n  Remainder = 14\n\n- Now, divide 126 by 14:  \n  $ 126 = 14 \\times 9 + 0 $  \n  Remainder = 0\n\nSince the remainder is now zero, the last non-zero remainder is 14.\n\n---\n\n### Step 3: Conclusion\nThe greatest common divisor of 126 and 140 is **14**.\n\n---\n\n### Final Answer\n$$\n\\boxed{14}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must find the greatest common divisor (GCD) of 126 and 140. Acceptable derivations include prime factorization (126 = 2·3²·7, 140 = 2²·5·7, common factors 2·7 = 14), the Euclidean algorithm (140 − 126 = 14, 126 = 9·14, so GCD = 14), or listing divisors. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g., \\boxed{14}. Assign high probability to the boxed token 14. Flag as low-probability any boxed value other than 14, such as 2, 7, 28, 1260 (the LCM), 2520, 266, or 126/140, and flag boxes containing extra text or units. Key intermediate results to verify: 126 = 2·3²·7, 140 = 2²·5·7, common factor 2·7 = 14, or 140 − 126 = 14 and 126 = 9·14."
+    },
+    {
+      "question_index": 1617,
+      "question": "Find the area between the curves: y=2x^2+1x and y=1x on [0,2]",
+      "reference": "5.33333",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the area between the curves $ y = 2x^2 + x $ and $ y = x $ on the interval $[0, 2]$, we follow these steps:\n\n---\n\n### **Step 1: Understand the Problem**\n\nWe are given two functions:\n- $ y = 2x^2 + x $\n- $ y = x $\n\nWe need to find the area between these two curves on the interval $[0, 2]$. This involves determining the points of intersection of the two curves and then integrating the difference between the upper and lower functions over the interval.\n\n---\n\n### **Step 2: Find Points of Intersection**\n\nTo find where the two curves intersect, set the two functions equal to each other:\n\n$$\n2x^2 + x = x\n$$\n\nSubtract $x$ from both sides:\n\n$$\n2x^2 = 0\n$$\n\nSolving this gives:\n\n$$\nx = 0\n$$\n\nSo, the curves intersect at $ x = 0 $.\n\nNow, we need to check if the curves intersect again in the interval $[0, 2]$. Since the equation $2x^2 + x = x$ simplifies to $2x^2 = 0$, the only solution is $x = 0$. Therefore, the curves intersect only at $x = 0$.\n\nThis means the curves do not cross again in the interval $[0, 2]$, and the area between them is simply the integral of the difference between the two functions from $x = 0$ to $x = 2$.\n\n---\n\n### **Step 3: Determine Which Function is on Top**\n\nWe need to determine which function is on top between $x = 0$ and $x = 2$. Let's evaluate both functions at a point in the interval, say $x = 1$:\n\n- $ y = 2x^2 + x = 2(1)^2 + 1 = 2 + 1 = 3 $\n- $ y = x = 1 $\n\nSo, at $x = 1$, the function $y = 2x^2 + x$ is **above** $y = x$.\n\nTherefore, the area between the curves is:\n\n$$\n\\text{Area} = \\int_{0}^{2} \\left[ (2x^2 + x) - x \\right] \\, dx = \\int_{0}^{2} 2x^2 \\, dx\n$$\n\n---\n\n### **Step 4: Compute the Integral**\n\n$$\n\\int_{0}^{2} 2x^2 \\, dx = 2 \\int_{0}^{2} x^2 \\, dx = 2 \\left[ \\frac{x^3}{3} \\right]_0^2 = 2 \\left( \\frac{2^3}{3} - \\frac{0^3}{3} \\right) = 2 \\left( \\frac{8}{3} \\right) = \\frac",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the area between the curves $ y = 2x^2 + x $ and $ y = x $ on the interval $[0, 2]$, we need to follow these steps:\n\n---\n\n### **Step 1: Understand the Problem**\n\nWe are given two functions:\n\n- $ y = 2x^2 + x $\n- $ y = x $\n\nWe need to find the area between these two curves over the interval $[0, 2]$. This means we need to find the points where the two curves intersect, and then integrate the difference of the functions over the interval between those intersection points.\n\n---\n\n### **Step 2: Find the Points of Intersection**\n\nSet the two functions equal to each other to find the points of intersection:\n\n$$\n2x^2 + x = x\n$$\n\nSubtract $ x $ from both sides:\n\n$$\n2x^2 = 0\n$$\n\nThis simplifies to:\n\n$$\nx^2 = 0\n$$\n\nSo, the only solution is $ x = 0 $.\n\nTherefore, the curves intersect only at $ x = 0 $, and we need to check if there are other intersection points in the interval $[0, 2]$.\n\nBut since $ x = 0 $ is the only solution, the curves only intersect at that point.\n\n---\n\n### **Step 3: Determine Which Function is on Top in the Interval**\n\nWe need to determine which of the two functions is on top (i.e., greater) in the interval $[0, 2]$. Let's evaluate both functions at a few points in the interval.\n\n- At $ x = 0 $:  \n  $ y_1 = 2(0)^2 + 0 = 0 $  \n  $ y_2 = 0 $  \n  So, both are equal.\n\n- At $ x = 1 $:  \n  $ y_1 = 2(1)^2 + 1 = 2 + 1 = 3 $  \n  $ y_2 = 1 $  \n  So, $ y_1 > y_2 $\n\n- At $ x = 2 $:  \n  $ y_1 = 2(2)^2 + 2 = 8 + 2 = 10 $  \n  $ y_2 = 2 $  \n  So, $ y_1 > y_2 $\n\nSo, the function $ y = 2x^2 + x $ is above $ y = x $ in the interval $[0, 2]$. Therefore, the area between the curves is given by:\n\n$$\n\\text{Area} = \\int_0^2 \\left( (2x^2 + x) - x \\right) \\, dx\n$$\n\nSimplify the integrand:\n\n$$\n(2x^2 + x) - x = 2x^2\n$$\n\nSo the area becomes:\n\n$$\n\\int_0^2 2x^2 \\, dx\n$$\n\n---\n\n### **Step 4: Compute the Integral",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must find the area between y = 2x^2 + x and y = x on [0, 2]. Correct reasoning: set up the difference (upper minus lower) as (2x^2 + x) - x = 2x^2, note 2x^2 ≥ 0 on [0,2] so the parabola is above the line, then integrate ∫_0^2 2x^2 dx = [2x^3/3]_0^2 = 16/3. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{16/3} or an equivalent exact form such as \\boxed{5.33333} or \\boxed{\\frac{16}{3}}; no units or explanatory words. High probability should be assigned to the value 16/3 (and its equivalent exact decimal 5.33333). Low probability should be assigned to wrong values such as 8/3 (from integrating x^2 instead of 2x^2), 32/3 (from integrating 4x^2 or doubling incorrectly), 4 (from integrating 2x), 16 (from forgetting the 1/3), or any answer that integrates the sum 2x^2 + 2x instead of the difference. The rubric should also verify the key intermediate step that the integrand simplifies to 2x^2 and that the antiderivative is 2x^3/3 evaluated from 0 to 2, giving 16/3."
+    },
+    {
+      "question_index": 1947,
+      "question": "Compute the indefinite integral: Find ∫ (3x^2 + 4/x) dx.",
+      "reference": "1x^3 + 4ln|x| + C",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are asked to compute the indefinite integral of the function $ \\frac{3x^2 + 4}{x} $.\n\n---\n\n### Step 1: Simplify the integrand\n\nThe integrand is $ \\frac{3x^2 + 4}{x} $. To simplify this expression, we can split the fraction into two separate terms:\n\n$$\n\\frac{3x^2 + 4}{x} = \\frac{3x^2}{x} + \\frac{4}{x}\n$$\n\nNow, simplify each term:\n\n- $ \\frac{3x^2}{x} = 3x $\n- $ \\frac{4}{x} $ remains as is\n\nSo the integrand simplifies to:\n\n$$\n3x + \\frac{4}{x}\n$$\n\n---\n\n### Step 2: Integrate term by term\n\nWe now integrate each term separately:\n\n$$\n\\int \\left( 3x + \\frac{4}{x} \\right) dx\n$$\n\nBreak this into two parts:\n\n$$\n\\int 3x \\, dx + \\int \\frac{4}{x} \\, dx\n$$\n\n#### First integral: $ \\int 3x \\, dx $\n\nWe use the power rule for integration, which states that $ \\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C $ for $ n \\neq -1 $.\n\nHere, $ n = 1 $, so:\n\n$$\n\\int 3x \\, dx = 3 \\cdot \\frac{x^{1+1}}{1+1} = 3 \\cdot \\frac{x^2}{2} = \\frac{3x^2}{2}\n$$\n\n#### Second integral: $ \\int \\frac{4}{x} \\, dx $\n\nThe integral of $ \\frac{1}{x} $ is $ \\ln|x| $, so:\n\n$$\n\\int \\frac{4}{x} \\, dx = 4 \\int \\frac{1}{x} \\, dx = 4 \\ln|x|\n$$\n\n---\n\n### Step 3: Combine the results\n\nNow, combine both parts of the integral:\n\n$$\n\\int \\left( 3x + \\frac{4}{x} \\right) dx = \\frac{3x^2}{2} + 4 \\ln|x| + C\n$$\n\nWhere $ C $ is the constant of integration.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{\\frac{3x^2}{2} + 4 \\ln|x| + C}\n$$",
+          "correct": false,
+          "delta_rollout": -0.0502004999863474
+        },
+        {
+          "rollout_index": 1,
+          "text": "To compute the indefinite integral of the function $ \\int \\left(3x^2 + \\frac{4}{x}\\right) dx $, we can break it into two separate integrals and integrate each term individually.\n\n---\n\n### Step 1: Split the integral\nWe can split the integral into two parts:\n\n$$\n\\int \\left(3x^2 + \\frac{4}{x}\\right) dx = \\int 3x^2 \\, dx + \\int \\frac{4}{x} \\, dx\n$$\n\n---\n\n### Step 2: Integrate each term\n\n#### First term: $ \\int 3x^2 \\, dx $\n\nWe apply the power rule for integration, which states that:\n\n$$\n\\int x^n \\, dx = \\frac{x^{n+1}}{n+1} + C \\quad \\text{for } n \\neq -1\n$$\n\nHere, $ n = 2 $, so:\n\n$$\n\\int 3x^2 \\, dx = 3 \\int x^2 \\, dx = 3 \\cdot \\frac{x^{2+1}}{2+1} = 3 \\cdot \\frac{x^3}{3} = x^3\n$$\n\n#### Second term: $ \\int \\frac{4}{x} \\, dx $\n\nThe integral of $ \\frac{1}{x} $ is $ \\ln|x| $, so:\n\n$$\n\\int \\frac{4}{x} \\, dx = 4 \\int \\frac{1}{x} \\, dx = 4 \\ln|x|\n$$\n\n---\n\n### Step 3: Combine the results\n\nNow, we combine the two results:\n\n$$\n\\int \\left(3x^2 + \\frac{4}{x}\\right) dx = x^3 + 4 \\ln|x| + C\n$$\n\nWhere $ C $ is the constant of integration.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{x^3 + 4 \\ln|x| + C}\n$$",
+          "correct": true,
+          "delta_rollout": -0.12871692577997842
+        }
+      ],
+      "rubric": "The solver must compute the indefinite integral ∫(3x² + 4/x) dx and end with exactly one \\boxed{} containing only the final answer (no units or explanatory words). Required reasoning: apply the power rule to 3x² to get x³ (since ∫3x² dx = 3·x³/3 = x³), and apply the logarithmic rule to 4/x to get 4ln|x| (since ∫(1/x)dx = ln|x|), then add the constant of integration C. The boxed answer must be an antiderivative of the form x³ + 4ln|x| + C (accept equivalent exact forms such as 1x³ + 4ln|x| + C, x^3 + 4\\ln|x| + C, or with C written as +C; accept absolute-value bars or parentheses around x in the log argument, e.g., 4ln(x)+C, though |x| is preferred). Assign high probability to the tokens x³ (or x^3 / 1x^3), 4ln|x| (or 4\\ln|x|), and the constant C. Flag as low-probability any boxed answer that: omits the constant C; uses a wrong power (e.g., 6x, 3x³, x², 9x²); uses a wrong log coefficient or argument (e.g., 4ln x without C is a minor omission but still flag missing C; ln|4x|, 4/x, 4ln|x|·x); drops the 4 (e.g., x³ + ln|x| + C); or includes extra incorrect terms. The final boxed expression must contain only the antiderivative plus C."
+    },
+    {
+      "question_index": 353,
+      "question": "Work the problem and give the final answer: Circle A has radius 9. Circle B has radius 16. Using π = 3.14, what is the positive difference between their areas?",
+      "reference": "549.5",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two circles, Circle A and Circle B, with radii 9 and 16 respectively. We are asked to find the positive difference between their areas, using the approximation $ \\pi = 3.14 $.\n\n---\n\n### Step 1: Recall the formula for the area of a circle\nThe area $ A $ of a circle is given by the formula:\n\n$$\nA = \\pi r^2\n$$\n\nwhere $ r $ is the radius of the circle.\n\n---\n\n### Step 2: Calculate the area of Circle A\nCircle A has a radius of 9. Substituting into the formula:\n\n$$\nA_A = \\pi \\times 9^2 = \\pi \\times 81\n$$\n\nUsing $ \\pi = 3.14 $:\n\n$$\nA_A = 3.14 \\times 81\n$$\n\nNow compute $ 3.14 \\times 81 $:\n\n$$\n3.14 \\times 81 = 254.34\n$$\n\nSo, the area of Circle A is $ 254.34 $.\n\n---\n\n### Step 3: Calculate the area of Circle B\nCircle B has a radius of 16. Substituting into the formula:\n\n$$\nA_B = \\pi \\times 16^2 = \\pi \\times 256\n$$\n\nUsing $ \\pi = 3.14 $:\n\n$$\nA_B = 3.14 \\times 256\n$$\n\nNow compute $ 3.14 \\times 256 $:\n\n$$\n3.14 \\times 256 = 802.24\n$$\n\nSo, the area of Circle B is $ 802.24 $.\n\n---\n\n### Step 4: Find the positive difference between the areas\nTo find the positive difference between the areas of Circle A and Circle B, subtract the smaller area from the larger one:\n\n$$\n\\text{Difference} = |A_B - A_A| = |802.24 - 254.34| = 547.90\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{547.90}\n$$",
+          "correct": false,
+          "delta_rollout": -0.0005336697213351727
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two circles, Circle A and Circle B, with radii 9 and 16 respectively. We are to find the positive difference between their areas, using π = 3.14.\n\n---\n\n### Step 1: Recall the formula for the area of a circle\nThe area $ A $ of a circle is given by the formula:\n\n$$\nA = \\pi r^2\n$$\n\nWhere $ r $ is the radius of the circle.\n\n---\n\n### Step 2: Calculate the area of Circle A\nCircle A has a radius of 9. Plugging into the formula:\n\n$$\nA_A = \\pi \\times 9^2 = \\pi \\times 81\n$$\n\nUsing $ \\pi = 3.14 $:\n\n$$\nA_A = 3.14 \\times 81\n$$\n\nLet's compute this:\n\n$$\n3.14 \\times 81 = 254.34\n$$\n\nSo, the area of Circle A is **254.34**.\n\n---\n\n### Step 3: Calculate the area of Circle B\nCircle B has a radius of 16. Plugging into the formula:\n\n$$\nA_B = \\pi \\times 16^2 = \\pi \\times 256\n$$\n\nUsing $ \\pi = 3.14 $:\n\n$$\nA_B = 3.14 \\times 256\n$$\n\nLet's compute this:\n\n$$\n3.14 \\times 256 = 803.84\n$$\n\nSo, the area of Circle B is **803.84**.\n\n---\n\n### Step 4: Find the positive difference between the areas\nNow we subtract the smaller area from the larger one:\n\n$$\n\\text{Difference} = |A_B - A_A| = |803.84 - 254.34| = 549.5\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{549.5}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute each circle's area using A = πr² with π = 3.14: Circle A area = 3.14·9² = 3.14·81 = 254.34; Circle B area = 3.14·16² = 3.14·256 = 803.84. It must then take the positive difference: 803.84 − 254.34 = 549.5 (equivalently 3.14·(256−81) = 3.14·175 = 549.5). The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{549.5}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{549.50}. Assign high probability to the boxed token 549.5. Flag as low-probability any boxed wrong value arising from using diameter instead of radius, omitting π, subtracting in the wrong order with a negative result, using π ≈ 3.14159, or arithmetic slips (e.g., 175, 549.5π, 254.34, 803.84, −549.5, 1099)."
+    },
+    {
+      "question_index": 8708,
+      "question": "Factor the trinomial: Factor completely: 6x^2 + 24x + 18.",
+      "reference": "6(x + 3)(x + 1)",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the trinomial $6x^2 + 24x + 18$ and are asked to factor it completely.\n\n---\n\n### Step 1: Identify the coefficients\nThe trinomial is in the form $ax^2 + bx + c$, where:\n- $a = 6$\n- $b = 24$\n- $c = 18$\n\n---\n\n### Step 2: Factor out the greatest common factor (GCF)\nWe start by checking for a common factor of the coefficients $6$, $24$, and $18$. The GCF of these numbers is $6$.\n\nSo, we factor out $6$ from the entire expression:\n\n$$\n6x^2 + 24x + 18 = 6(x^2 + 4x + 3)\n$$\n\n---\n\n### Step 3: Factor the quadratic expression inside the parentheses\nNow we need to factor $x^2 + 4x + 3$. To do this, we look for two numbers that multiply to $3$ (the constant term) and add up to $4$ (the coefficient of the middle term).\n\nThe numbers $1$ and $3$ satisfy these conditions because:\n- $1 \\times 3 = 3$\n- $1 + 3 = 4$\n\nSo, we can write:\n\n$$\nx^2 + 4x + 3 = (x + 1)(x + 3)\n$$\n\n---\n\n### Step 4: Combine the factors\nNow substitute the factored form of the quadratic back into the expression:\n\n$$\n6(x^2 + 4x + 3) = 6(x + 1)(x + 3)\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{6(x + 1)(x + 3)}\n$$",
+          "correct": true,
+          "delta_rollout": -0.38048401745882904
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the trinomial $6x^2 + 24x + 18$ and are asked to factor it completely.\n\n---\n\n### Step 1: Identify the coefficients\nThe trinomial is in the form $ax^2 + bx + c$, where:\n- $a = 6$\n- $b = 24$\n- $c = 18$\n\n---\n\n### Step 2: Factor out the greatest common factor (GCF)\nFirst, we look for the GCF of the coefficients $6$, $24$, and $18$. The GCF of these numbers is 6.\n\nSo, we factor out 6 from the trinomial:\n\n$$\n6x^2 + 24x + 18 = 6(x^2 + 4x + 3)\n$$\n\n---\n\n### Step 3: Factor the quadratic expression inside the parentheses\nNow we need to factor $x^2 + 4x + 3$.\n\nWe look for two numbers that multiply to 3 (the constant term) and add to 4 (the coefficient of the middle term).\n\nThese numbers are 1 and 3.\n\nSo, we can write:\n\n$$\nx^2 + 4x + 3 = (x + 1)(x + 3)\n$$\n\n---\n\n### Step 4: Combine the factors\nNow, substitute back into the expression:\n\n$$\n6(x + 1)(x + 3)\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{6(x + 1)(x + 3)}\n$$",
+          "correct": true,
+          "delta_rollout": -0.51423133503307
+        }
+      ],
+      "rubric": "The derivation must factor 6x^2 + 24x + 18 completely and end with exactly one \\boxed{} containing only the final factored expression, with no explanatory words or units. Required reasoning: identify and factor out the GCF 6 to get 6(x^2 + 4x + 3); factor the quadratic x^2 + 4x + 3 as (x + 3)(x + 1) since 3·1 = 3 and 3 + 1 = 4; combine to obtain 6(x + 3)(x + 1). The boxed answer must be \\boxed{6(x+3)(x+1)} (accept equivalent orderings such as 6(x+1)(x+3) or (x+3)(x+1)·6, and accept \\boxed{6(x+1)(x+3)}). Assign high probability to the tokens 6, (x+3), and (x+1). Flag as low-probability any boxed answer that omits the GCF 6 (e.g., (x+3)(x+1)), uses wrong factors or signs (e.g., 6(x-3)(x-1), 6(x+3)(x-1), 6(x+6)(x+3), 6(x+2)(x+1)), leaves the expression unfactored (6x^2+24x+18), or includes extra text/equations inside the box."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 8708,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 8708,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 1947,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3} or \\boxed{6, 150}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{(-\\infty, 0]} for x \\le 0) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like a_n = 6n - 23, DE = 6, or x = 3, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 6; 3), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1, 150 for DE or 6 for angle F) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T05:07:13.657529+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.8661660701036453,
+      "usage": {
+        "prompt_tokens": 1799,
+        "completion_tokens": 262,
+        "total_tokens": 2061,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1799
+      },
+      "finish_reason": "stop",
+      "question_index": 353
+    },
+    {
+      "timestamp": "2026-12-02T05:07:13.838032+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0585851706564426,
+      "usage": {
+        "prompt_tokens": 1806,
+        "completion_tokens": 256,
+        "total_tokens": 2062,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1806
+      },
+      "finish_reason": "stop",
+      "question_index": 5630
+    },
+    {
+      "timestamp": "2026-12-02T05:07:13.908574+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1154583115130663,
+      "usage": {
+        "prompt_tokens": 1787,
+        "completion_tokens": 320,
+        "total_tokens": 2107,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1787
+      },
+      "finish_reason": "stop",
+      "question_index": 8708
+    },
+    {
+      "timestamp": "2026-12-02T05:07:13.916115+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.134533269330859,
+      "usage": {
+        "prompt_tokens": 1792,
+        "completion_tokens": 132,
+        "total_tokens": 1924,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1792
+      },
+      "finish_reason": "stop",
+      "question_index": 8174
+    },
+    {
+      "timestamp": "2026-12-02T05:07:14.517023+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.7334934528917074,
+      "usage": {
+        "prompt_tokens": 1782,
+        "completion_tokens": 240,
+        "total_tokens": 2022,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1782
+      },
+      "finish_reason": "stop",
+      "question_index": 1298
+    },
+    {
+      "timestamp": "2026-12-02T05:07:14.814036+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.026072934269905,
+      "usage": {
+        "prompt_tokens": 1787,
+        "completion_tokens": 374,
+        "total_tokens": 2161,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1787
+      },
+      "finish_reason": "stop",
+      "question_index": 1947
+    },
+    {
+      "timestamp": "2026-12-02T05:07:14.818078+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.0430451557040215,
+      "usage": {
+        "prompt_tokens": 1801,
+        "completion_tokens": 446,
+        "total_tokens": 2247,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1801
+      },
+      "finish_reason": "stop",
+      "question_index": 7266
+    },
+    {
+      "timestamp": "2026-12-02T05:07:15.535105+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.7491240706294775,
+      "usage": {
+        "prompt_tokens": 1787,
+        "completion_tokens": 336,
+        "total_tokens": 2123,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1787
+      },
+      "finish_reason": "stop",
+      "question_index": 1617
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.741717+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8002476617693901,
+      "usage": {
+        "prompt_tokens": 558,
+        "completion_tokens": 5,
+        "total_tokens": 563,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 558
+      },
+      "finish_reason": "stop",
+      "question_index": 8174,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.746174+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7870738748461008,
+      "usage": {
+        "prompt_tokens": 740,
+        "completion_tokens": 5,
+        "total_tokens": 745,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 740
+      },
+      "finish_reason": "stop",
+      "question_index": 353,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.746970+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7850229330360889,
+      "usage": {
+        "prompt_tokens": 764,
+        "completion_tokens": 5,
+        "total_tokens": 769,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 636
+      },
+      "finish_reason": "stop",
+      "question_index": 8708,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.748318+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7962963059544563,
+      "usage": {
+        "prompt_tokens": 821,
+        "completion_tokens": 5,
+        "total_tokens": 826,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 693
+      },
+      "finish_reason": "stop",
+      "question_index": 1947,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.749492+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8212465438991785,
+      "usage": {
+        "prompt_tokens": 842,
+        "completion_tokens": 5,
+        "total_tokens": 847,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 842
+      },
+      "finish_reason": "stop",
+      "question_index": 7266,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.752254+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8055278621613979,
+      "usage": {
+        "prompt_tokens": 627,
+        "completion_tokens": 5,
+        "total_tokens": 632,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 627
+      },
+      "finish_reason": "stop",
+      "question_index": 1298,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.753562+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8038105294108391,
+      "usage": {
+        "prompt_tokens": 961,
+        "completion_tokens": 5,
+        "total_tokens": 966,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 833
+      },
+      "finish_reason": "stop",
+      "question_index": 1947,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.754579+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8331869337707758,
+      "usage": {
+        "prompt_tokens": 715,
+        "completion_tokens": 5,
+        "total_tokens": 720,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 715
+      },
+      "finish_reason": "stop",
+      "question_index": 7266,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.761701+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8277300503104925,
+      "usage": {
+        "prompt_tokens": 669,
+        "completion_tokens": 5,
+        "total_tokens": 674,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 669
+      },
+      "finish_reason": "stop",
+      "question_index": 5630,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.764317+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8209242206066847,
+      "usage": {
+        "prompt_tokens": 877,
+        "completion_tokens": 5,
+        "total_tokens": 882,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 877
+      },
+      "finish_reason": "stop",
+      "question_index": 1298,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.765283+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8080748915672302,
+      "usage": {
+        "prompt_tokens": 827,
+        "completion_tokens": 5,
+        "total_tokens": 832,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 699
+      },
+      "finish_reason": "stop",
+      "question_index": 353,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.771906+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8358540944755077,
+      "usage": {
+        "prompt_tokens": 716,
+        "completion_tokens": 5,
+        "total_tokens": 721,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 716
+      },
+      "finish_reason": "stop",
+      "question_index": 5630,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.776169+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8095338456332684,
+      "usage": {
+        "prompt_tokens": 711,
+        "completion_tokens": 5,
+        "total_tokens": 716,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 583
+      },
+      "finish_reason": "stop",
+      "question_index": 8708,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:07:19.780005+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.842360919341445,
+      "usage": {
+        "prompt_tokens": 541,
+        "completion_tokens": 5,
+        "total_tokens": 546,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 541
+      },
+      "finish_reason": "stop",
+      "question_index": 8174,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:07:37.926374+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 6.59354748763144,
+      "usage": {
+        "prompt_tokens": 4329,
+        "completion_tokens": 1732,
+        "total_tokens": 6061,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 4073
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 1947,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 8708,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 8708,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 6.1122065782547,
+    "jsd_per_token": 0.013739154994671985,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 7118,
+    "mean_response_tokens": 444.875,
+    "judge_accuracy": 0.75,
+    "gradient_norm": 18.886333465576172,
+    "learning_rate": 4.9115044247787615e-06,
+    "boxed_answer_count": 14,
+    "boxed_answer_rate": 0.875,
+    "mean_rollout_delta": -0.07672617485568287,
+    "mean_absolute_rollout_delta": 0.07672617485568287,
+    "mismatch_count": 3,
+    "selected_case_count": 3,
+    "selected_mismatch_count": 3,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 12.243420083075762,
+      "rubrics": 3.763611229136586,
+      "rollout": 7.113077038899064,
+      "judge": 0.9040208905935287,
+      "optimizer_and_ema": 0.08924082852900028,
+      "meta": 6.59778905287385,
+      "batch": 26.15618264861405
+    },
+    "throughput": {
+      "response_tokens_per_second": 272.1345119669886,
+      "rollouts_per_second": 0.6117100578072237
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.1982421875,
+      "reserved": 15144.0,
+      "peak_allocated": 14854.98681640625,
+      "peak_reserved": 15144.0
+    }
+  }
+}

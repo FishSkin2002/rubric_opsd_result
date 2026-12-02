@@ -1,0 +1,853 @@
+{
+  "schema_version": 2,
+  "step": 100,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{22.5} or \\boxed{45/2} for \\frac{45}{2}, \\boxed{3(x+12)(x+1)} for 3(x+1)(x+12)) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value and form with no extra text. If the box contains an equation like a_n = 6n - 23, x = 3, or x \\geq -5, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 3; -5 with the ≥ direction), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots (e.g., -6 ± 3i√3), assign low probability to those complex tokens. When the box says 'None' but divisors exist (e.g., 3, 9), assign low probability to 'None'.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 3884,
+      "question": "Show the reasoning and solve: At a school event, adult tickets cost $12 and student tickets cost $7. A total of 46 tickets were sold for $502. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 46.\nThe revenue equation gives 12a + 7s = 502.\nStep 1: Use the count equation to write s in terms of a.\ns = 46 - a\nStep 2: Substitute into the revenue equation.\n12a + 7(46 - a) = 502\nStep 3: Simplify.\n5a = 180\nStep 4: Divide by 5.\na = 36\nFinal answer: 36 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given a problem involving the sale of adult and student tickets at a school event. The goal is to find how many adult tickets were sold.\n\n---\n\n### **Step 1: Define Variables**\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are told:\n- The cost of one adult ticket is $12\n- The cost of one student ticket is $7\n- A total of 46 tickets were sold:  \n  $$\n  a + s = 46\n  $$\n- A total of $502 was collected:  \n  $$\n  12a + 7s = 502\n  $$\n\n---\n\n### **Step 2: Use the First Equation to Express One Variable in Terms of the Other**\n\nFrom the first equation:\n$$\na + s = 46\n$$\nSolve for $ s $:\n$$\ns = 46 - a\n$$\n\n---\n\n### **Step 3: Substitute into the Second Equation**\n\nNow substitute $ s = 46 - a $ into the second equation:\n$$\n12a + 7(46 - a) = 502\n$$\n\n---\n\n### **Step 4: Simplify the Equation**\n\nDistribute the 7:\n$$\n12a + 322 - 7a = 502\n$$\n\nCombine like terms:\n$$\n5a + 322 = 502\n$$\n\nSubtract 322 from both sides:\n$$\n5a = 502 - 322 = 180\n$$\n\n---\n\n### **Step 5: Solve for $ a $**\n\n$$\na = \\frac{180}{5} = 36\n$$\n\n---\n\n### **Step 6: Verify the Solution**\n\nIf $ a = 36 $, then $ s = 46 - 36 = 10 $\n\nNow check the total cost:\n$$\n12a + 7s = 12(36) + 7(10) = 432 + 70 = 502\n$$\n\nThis matches the total amount collected.\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{36}\n$$\n\nSo, 36 adult tickets were sold.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the following information:\n\n- Adult tickets cost $12 each.\n- Student tickets cost $7 each.\n- A total of 46 tickets were sold.\n- The total revenue from ticket sales is $502.\n\nWe are asked to find how many adult tickets were sold.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n1. $ a + s = 46 $ (total number of tickets sold)\n2. $ 12a + 7s = 502 $ (total revenue from tickets)\n\n---\n\n### Step 2: Use substitution\n\nFrom the first equation:\n$$\na + s = 46 \\Rightarrow s = 46 - a\n$$\n\nSubstitute this into the second equation:\n$$\n12a + 7(46 - a) = 502\n$$\n\n---\n\n### Step 3: Expand and simplify\n\n$$\n12a + 322 - 7a = 502\n$$\n\nCombine like terms:\n$$\n5a + 322 = 502\n$$\n\nSubtract 322 from both sides:\n$$\n5a = 502 - 322 = 180\n$$\n\n---\n\n### Step 4: Solve for $ a $\n\n$$\na = \\frac{180}{5} = 36\n$$\n\n---\n\n### Step 5: Verify the solution\n\nIf $ a = 36 $, then $ s = 46 - 36 = 10 $.\n\nCheck the total revenue:\n$$\n12a + 7s = 12(36) + 7(10) = 432 + 70 = 502\n$$\n\nThe total revenue matches the given amount, so the solution is correct.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{36}\n$$\n\nSo, **36 adult tickets** were sold.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the system from the word problem: let a = number of adult tickets and s = number of student tickets, giving the count equation a + s = 46 and the revenue equation 12a + 7s = 502. It must solve by substitution (or an equivalent valid method), showing s = 46 - a, substituting to get 12a + 7(46 - a) = 502, simplifying to 5a = 180 (equivalently 12a + 322 - 7a = 502), and dividing by 5 to obtain a = 36. The derivation must end with exactly one \\boxed{} containing only the final answer, i.e. \\boxed{36}, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{36.0} or \\boxed{36 tickets} only if the boxed value token is 36; assign high probability to the token 36. Flag as low-probability any boxed value other than 36, including 10 (from solving for s), 46, 502, 12, 7, 180, or 5, and flag boxes containing equations like a = 36 or extra text. Key intermediate results to verify: a + s = 46, 12a + 7s = 502, s = 46 - a, 12a + 7(46 - a) = 502, 5a = 180, a = 36."
+    },
+    {
+      "question_index": 2753,
+      "question": "Solve the absolute value inequality: |(3/2)x| < 1",
+      "reference": "-2/3 < x < 2/3",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the inequality:\n\n$$\n\\left| \\frac{3}{2}x \\right| < 1\n$$\n\n---\n\n### Step 1: Understand the absolute value inequality\n\nThe absolute value inequality $ |a| < b $ means that $ a $ is between $ -b $ and $ b $, i.e.:\n\n$$\n-b < a < b\n$$\n\nSo, applying this to our inequality:\n\n$$\n\\left| \\frac{3}{2}x \\right| < 1 \\Rightarrow -1 < \\frac{3}{2}x < 1\n$$\n\n---\n\n### Step 2: Solve the compound inequality\n\nWe now solve the compound inequality:\n\n$$\n-1 < \\frac{3}{2}x < 1\n$$\n\nTo isolate $ x $, we multiply all parts of the inequality by $ \\frac{2}{3} $, which is the reciprocal of $ \\frac{3}{2} $, and also positive, so the direction of the inequalities remains the same.\n\n$$\n-1 \\cdot \\frac{2}{3} < x < 1 \\cdot \\frac{2}{3}\n$$\n\n$$\n-\\frac{2}{3} < x < \\frac{2}{3}\n$$\n\n---\n\n### Step 3: Write the final answer\n\nThe solution to the inequality is the open interval:\n\n$$\n\\boxed{\\left( -\\frac{2}{3}, \\frac{2}{3} \\right)}\n$$\n\nThis means that all real numbers $ x $ such that $ -\\frac{2}{3} < x < \\frac{2}{3} $ satisfy the original inequality.",
+          "correct": true,
+          "delta_rollout": -0.1492437408083961
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the absolute value inequality:\n\n$$\n\\left| \\frac{3}{2}x \\right| < 1\n$$\n\n---\n\n### Step 1: Understand the Absolute Value Inequality\n\nThe inequality $\\left| \\frac{3}{2}x \\right| < 1$ means that the expression inside the absolute value, $\\frac{3}{2}x$, must lie between $-1$ and $1$.\n\nThis is because the absolute value of a number is less than a value if and only if the number itself lies between $-1$ and $1$ (not including the endpoints).\n\nSo, we can rewrite the inequality as:\n\n$$\n-1 < \\frac{3}{2}x < 1\n$$\n\n---\n\n### Step 2: Solve the Inequality\n\nWe now solve the compound inequality:\n\n$$\n-1 < \\frac{3}{2}x < 1\n$$\n\nTo isolate $x$, we need to divide all parts of the inequality by $\\frac{3}{2}$, which is a positive number. Dividing by a positive number does not change the direction of the inequality signs.\n\n$$\n\\frac{-1}{\\frac{3}{2}} < x < \\frac{1}{\\frac{3}{2}}\n$$\n\nTo divide by a fraction, we can multiply by its reciprocal:\n\n$$\n\\frac{-1}{\\frac{3}{2}} = -1 \\cdot \\frac{2}{3} = -\\frac{2}{3}\n$$\n$$\n\\frac{1}{\\frac{3}{2}} = 1 \\cdot \\frac{2}{3} = \\frac{2}{3}\n$$\n\nSo the inequality becomes:\n\n$$\n-\\frac{2}{3} < x < \\frac{2}{3}\n$$\n\n---\n\n### Step 3: Final Answer\n\nThe solution to the inequality $\\left| \\frac{3}{2}x \\right| < 1$ is the open interval:\n\n$$\n\\boxed{\\left( -\\frac{2}{3}, \\frac{2}{3} \\right)}\n$$",
+          "correct": true,
+          "delta_rollout": -0.22662117367699033
+        }
+      ],
+      "rubric": "The derivation must solve |(3/2)x| < 1 by rewriting as -1 < (3/2)x < 1, then multiplying all parts by 2/3 (positive, so inequality direction is preserved) to get -2/3 < x < 2/3. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{-\\frac{2}{3} < x < \\frac{2}{3}} or an equivalent exact interval form such as \\boxed{(-\\frac{2}{3},\\,\\frac{2}{3})}. Accept equivalent exact forms and any ordering of the two bounds; assign high probability to the tokens -2/3, 2/3, and the strict inequality/interval structure. Flag as low-probability any boxed answer that reverses the direction (e.g. x < -2/3 or x > 2/3), uses non-strict inequalities (≤/≥), gives only one bound, gives the wrong reciprocal (e.g. ±3/2), or otherwise fails to represent the full open interval between -2/3 and 2/3. Key intermediate results to verify: |(3/2)x| < 1 ⇔ -1 < (3/2)x < 1; multiply by 2/3 to obtain -2/3 < x < 2/3."
+    },
+    {
+      "question_index": 7769,
+      "question": "Solve the arithmetic problem: ((0 + 5) × 10 - 90) ÷ 10",
+      "reference": "-4",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the arithmetic expression:  \n$$\n((0 + 5) \\times 10 - 90) \\div 10\n$$\n\n---\n\n### Step 1: Evaluate the innermost parentheses\nStart with the innermost parentheses:  \n$$\n0 + 5 = 5\n$$\n\nNow substitute this back into the expression:\n$$\n(5 \\times 10 - 90) \\div 10\n$$\n\n---\n\n### Step 2: Perform the multiplication\n$$\n5 \\times 10 = 50\n$$\n\nNow the expression becomes:\n$$\n(50 - 90) \\div 10\n$$\n\n---\n\n### Step 3: Perform the subtraction\n$$\n50 - 90 = -40\n$$\n\nNow the expression is:\n$$\n-40 \\div 10\n$$\n\n---\n\n### Step 4: Perform the division\n$$\n-40 \\div 10 = -4\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{-4}\n$$",
+          "correct": true,
+          "delta_rollout": 1.1324852948746411e-06
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the arithmetic expression:  \n$$\n((0 + 5) \\times 10 - 90) \\div 10\n$$\n\n---\n\n### Step 1: Evaluate the innermost parentheses\n\nStart with the expression inside the first set of parentheses:  \n$$\n0 + 5 = 5\n$$\n\nNow substitute this result back into the expression:  \n$$\n(5 \\times 10 - 90) \\div 10\n$$\n\n---\n\n### Step 2: Perform the multiplication\n\n$$\n5 \\times 10 = 50\n$$\n\nSubstitute this back into the expression:  \n$$\n(50 - 90) \\div 10\n$$\n\n---\n\n### Step 3: Perform the subtraction\n\n$$\n50 - 90 = -40\n$$\n\nSubstitute this back into the expression:  \n$$\n-40 \\div 10\n$$\n\n---\n\n### Step 4: Perform the division\n\n$$\n-40 \\div 10 = -4\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{-4}\n$$",
+          "correct": true,
+          "delta_rollout": 1.1324852948746411e-06
+        }
+      ],
+      "rubric": "The derivation must evaluate the expression ((0 + 5) × 10 - 90) ÷ 10 using standard order of operations and end with exactly one \\boxed{} containing only the final answer. Required intermediate results: 0 + 5 = 5; 5 × 10 = 50; 50 - 90 = -40; -40 ÷ 10 = -4. The boxed answer must be \\boxed{-4} (accept equivalent exact forms such as \\boxed{-4.0} or \\boxed{-4/1}). Assign high probability to the token -4 inside the box. Flag as low-probability any wrong value or sign, e.g., \\boxed{4}, \\boxed{-40}, \\boxed{50}, \\boxed{-8}, \\boxed{5}, or any expression with extra text/units inside the box. The final box must contain only the final answer, with no explanatory words."
+    },
+    {
+      "question_index": 1805,
+      "question": "Work through the one-step inequality carefully: x - -17 > -1",
+      "reference": "x > -18",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the one-step inequality:\n\n$$\nx - (-17) > -1\n$$\n\n---\n\n### **Step 1: Simplify the inequality**\n\nThe expression $ x - (-17) $ can be simplified by applying the rule that subtracting a negative is the same as adding the positive. So:\n\n$$\nx + 17 > -1\n$$\n\n---\n\n### **Step 2: Solve the inequality**\n\nWe need to isolate $ x $. To do this, subtract 17 from both sides:\n\n$$\nx + 17 - 17 > -1 - 17\n$$\n\nSimplify both sides:\n\n$$\nx > -18\n$$\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{x > -18}\n$$",
+          "correct": true,
+          "delta_rollout": 7.152546004363103e-08
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the one-step inequality:\n\n$$\nx - (-17) > -1\n$$\n\n---\n\n### Step 1: Simplify the left-hand side\n\nThe expression $ x - (-17) $ simplifies to:\n\n$$\nx + 17\n$$\n\nSo the inequality becomes:\n\n$$\nx + 17 > -1\n$$\n\n---\n\n### Step 2: Isolate $ x $\n\nTo isolate $ x $, subtract 17 from both sides of the inequality:\n\n$$\nx + 17 - 17 > -1 - 17\n$$\n\nSimplify both sides:\n\n$$\nx > -18\n$$\n\n---\n\n### Step 3: Final Answer\n\nThe solution to the inequality is:\n\n$$\n\\boxed{x > -18}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must correctly simplify the one-step inequality x - (-17) > -1 by recognizing that subtracting a negative is addition, i.e. x + 17 > -1, then subtracting 17 from both sides to obtain x > -18. The final line must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{x > -18} (accept equivalent forms such as \\boxed{-18 < x} or interval notation \\boxed{(-18, \\infty)}; the variable name and inequality sign may appear inside the box, but no extra explanatory words). Assign high probability to the tokens -18 and the strict '>' direction. Flag as low-probability any boxed answer with the wrong sign or value, such as x > 18, x > -16, x < -18, x > 16, x = -18, or x ≥ -18 (wrong direction or non-strict inequality), and any answer that omits the inequality entirely (e.g. just -18) or contains extra text. Key intermediate result to verify: x + 17 > -1, then x > -1 - 17 = -18."
+    },
+    {
+      "question_index": 7888,
+      "question": "Work through the mathematics carefully: At a school event, adult tickets cost $15 and student tickets cost $9. A total of 119 tickets were sold for $1431. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 119.\nThe revenue equation gives 15a + 9s = 1431.\nStep 1: Use the count equation to write s in terms of a.\ns = 119 - a\nStep 2: Substitute into the revenue equation.\n15a + 9(119 - a) = 1431\nStep 3: Simplify.\n6a = 360\nStep 4: Divide by 6.\na = 60\nFinal answer: 60 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the following information:\n\n- The cost of an adult ticket is $15.\n- The cost of a student ticket is $9.\n- A total of 119 tickets were sold.\n- The total revenue from ticket sales is $1431.\n\nWe are asked to find the number of adult tickets sold.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n- $ a + s = 119 $ (total number of tickets sold)\n- $ 15a + 9s = 1431 $ (total revenue from tickets)\n\n---\n\n### Step 2: Use the first equation to express one variable in terms of the other\n\nFrom $ a + s = 119 $, we can solve for $ s $:\n\n$$\ns = 119 - a\n$$\n\n---\n\n### Step 3: Substitute into the second equation\n\nSubstitute $ s = 119 - a $ into $ 15a + 9s = 1431 $:\n\n$$\n15a + 9(119 - a) = 1431\n$$\n\n---\n\n### Step 4: Simplify the equation\n\nDistribute the 9:\n\n$$\n15a + 1071 - 9a = 1431\n$$\n\nCombine like terms:\n\n$$\n6a + 1071 = 1431\n$$\n\nSubtract 1071 from both sides:\n\n$$\n6a = 1431 - 1071 = 360\n$$\n\n---\n\n### Step 5: Solve for $ a $\n\n$$\na = \\frac{360}{6} = 60\n$$\n\n---\n\n### Step 6: Verify the solution\n\nWe found that 60 adult tickets were sold. Then the number of student tickets is:\n\n$$\ns = 119 - a = 119 - 60 = 59\n$$\n\nNow check the total revenue:\n\n$$\n15a + 9s = 15(60) + 9(59) = 900 + 531 = 1431\n$$\n\nThis matches the given total revenue.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{60}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the following information:\n\n- The cost of an adult ticket is $15.\n- The cost of a student ticket is $9.\n- A total of 119 tickets were sold.\n- The total amount collected is $1431.\n- We are to find the number of adult tickets sold.\n\n---\n\n### Step 1: Define Variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are told:\n- $ a + s = 119 $ (total number of tickets sold)\n- $ 15a + 9s = 1431 $ (total amount collected)\n\n---\n\n### Step 2: Use the first equation to express one variable in terms of the other\n\nFrom $ a + s = 119 $, we can solve for $ s $:\n\n$$\ns = 119 - a\n$$\n\n---\n\n### Step 3: Substitute into the second equation\n\nNow substitute $ s = 119 - a $ into the total cost equation:\n\n$$\n15a + 9(119 - a) = 1431\n$$\n\nSimplify the equation:\n\n$$\n15a + 1071 - 9a = 1431\n$$\n\nCombine like terms:\n\n$$\n6a + 1071 = 1431\n$$\n\n---\n\n### Step 4: Solve for $ a $\n\nSubtract 1071 from both sides:\n\n$$\n6a = 1431 - 1071\n$$\n$$\n6a = 360\n$$\n\nNow divide both sides by 6:\n\n$$\na = \\frac{360}{6} = 60\n$$\n\n---\n\n### Step 5: Verify the solution\n\nWe found that $ a = 60 $, so $ s = 119 - 60 = 59 $.\n\nCheck the total cost:\n\n$$\n15 \\times 60 + 9 \\times 59 = 900 + 531 = 1431\n$$\n\nThe total matches the given amount, so the solution is correct.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{60}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the system a + s = 119 and 15a + 9s = 1431 (or equivalent), substitute s = 119 - a to get 15a + 9(119 - a) = 1431, simplify to 6a = 360, and divide by 6 to obtain a = 60. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g., \\boxed{60}; no units or explanatory words inside the box. Accept equivalent exact forms such as \\boxed{60.0}. The key intermediate results to verify are: a + s = 119, 15a + 9s = 1431, s = 119 - a, 15a + 9(119 - a) = 1431, 6a = 360, a = 60. Assign high probability to the boxed token 60. Flag as low-probability any boxed wrong value such as 59, 61, 119, 1431, 9, 15, or a variable expression like a = 60 inside the box; also flag boxes containing extra text or units. If the box contains an equation like a = 60, treat the expression after the equals sign (60) as the answer and assign high probability to that token, not to the variable name or equals sign."
+    },
+    {
+      "question_index": 1201,
+      "question": "Solve the quadratic equation by completing the square: (x - 7)^2 = 29",
+      "reference": "7 - sqrt(29), 7 + sqrt(29)",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the equation:\n\n$$\n(x - 7)^2 = 29\n$$\n\n### Step 1: Understand the structure of the equation\nThe equation is already in the form of a perfect square on the left-hand side. The general form is:\n\n$$\n(x - h)^2 = k\n$$\n\nIn this case, $ h = 7 $ and $ k = 29 $.\n\n### Step 2: Take the square root of both sides\nTo solve for $ x $, we take the square root of both sides of the equation. Remember that taking the square root of both sides introduces both a positive and a negative solution.\n\n$$\nx - 7 = \\pm \\sqrt{29}\n$$\n\n### Step 3: Solve for $ x $\nNow, we add 7 to both sides to isolate $ x $:\n\n$$\nx = 7 \\pm \\sqrt{29}\n$$\n\n### Final Answer:\n$$\n\\boxed{x = 7 \\pm \\sqrt{29}}\n$$",
+          "correct": true,
+          "delta_rollout": -1.353882630666097
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the equation:\n\n$$\n(x - 7)^2 = 29\n$$\n\nWe are to solve this equation by completing the square.\n\n---\n\n### Step 1: Understand the structure of the equation\n\nThe equation is already in the form of a square on the left-hand side:\n\n$$\n(x - 7)^2 = 29\n$$\n\nThis is a standard form of a quadratic equation, where the left-hand side is a perfect square, and the right-hand side is a constant.\n\n---\n\n### Step 2: Take the square root of both sides\n\nTo solve for $ x $, we take the square root of both sides of the equation. Remember that taking the square root of both sides introduces both a positive and a negative root:\n\n$$\nx - 7 = \\pm \\sqrt{29}\n$$\n\n---\n\n### Step 3: Solve for $ x $\n\nNow, add 7 to both sides to isolate $ x $:\n\n$$\nx = 7 \\pm \\sqrt{29}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{x = 7 \\pm \\sqrt{29}}\n$$",
+          "correct": true,
+          "delta_rollout": -1.3748920758565266
+        }
+      ],
+      "rubric": "The derivation must solve (x - 7)^2 = 29 by taking the square root of both sides, giving x - 7 = ±√29, then adding 7 to both sides to obtain x = 7 ± √29. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, with no units or explanatory words. Accept equivalent exact forms and any ordering/separator, e.g. \\boxed{7 - \\sqrt{29}, 7 + \\sqrt{29}}, \\boxed{7+\\sqrt{29}, 7-\\sqrt{29}}, or \\boxed{7 \\pm \\sqrt{29}}. Assign high probability to the tokens 7, \\sqrt{29}, and the ±/two-solution structure. Flag as low-probability any boxed answer that omits the +7 (e.g. \\boxed{\\pm\\sqrt{29}} or \\boxed{\\sqrt{29}, -\\sqrt{29}}), uses the wrong sign on 7 (e.g. \\boxed{-7 \\pm \\sqrt{29}}), incorrectly simplifies √29 to an integer (e.g. \\boxed{7 \\pm 5} or \\boxed{12, 2}), gives only one root (e.g. \\boxed{7+\\sqrt{29}}), or otherwise produces a wrong value. The rubric should note the key intermediate step x - 7 = ±√29 so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 7383,
+      "question": "Solve the equation after combining like terms: 1x + 4x = -70",
+      "reference": "-14",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the equation:\n\n$$\n1x + 4x = -70\n$$\n\n### Step 1: Combine like terms on the left-hand side\nThe terms $1x$ and $4x$ are like terms because they both have the same variable $x$. We can combine them by adding their coefficients:\n\n$$\n1x + 4x = 5x\n$$\n\nSo the equation becomes:\n\n$$\n5x = -70\n$$\n\n### Step 2: Solve for $x$\nTo isolate $x$, divide both sides of the equation by 5:\n\n$$\nx = \\frac{-70}{5}\n$$\n\n$$\nx = -14\n$$\n\n### Final Answer:\n$$\n\\boxed{-14}\n$$",
+          "correct": true,
+          "delta_rollout": 7.947275359280562e-07
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the equation:\n\n$$\n1x + 4x = -70\n$$\n\n### Step 1: Combine like terms on the left side\nThe left side has two terms, both involving $ x $: $ 1x $ and $ 4x $. Combining these:\n\n$$\n1x + 4x = 5x\n$$\n\nSo the equation becomes:\n\n$$\n5x = -70\n$$\n\n### Step 2: Solve for $ x $\nTo isolate $ x $, divide both sides of the equation by 5:\n\n$$\nx = \\frac{-70}{5}\n$$\n\n$$\nx = -14\n$$\n\n### Final Answer:\n$$\n\\boxed{-14}\n$$",
+          "correct": true,
+          "delta_rollout": 1.271563026724228e-06
+        }
+      ],
+      "rubric": "The derivation must combine like terms: 1x + 4x = 5x, so the equation becomes 5x = -70. Then divide both sides by 5 to get x = -14. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{-14}. Accept equivalent exact forms such as \\boxed{-14.0} or \\boxed{-28/2}; assign high probability to the value token -14 inside the box. If the box contains an equation like x = -14, treat the expression after the equals sign (-14) as the answer and assign high probability to that token, not to the variable name or equals sign. Flag as low-probability any boxed wrong value, wrong sign, or extra/missing item, specifically: 14 (sign error), -70 (forgetting to divide), -350 (multiplying instead of dividing), 5 (coefficient only), -14x (leaving variable in), or any other numeric distractor. The key intermediate results to verify are 1x + 4x = 5x and 5x = -70, leading to x = -14."
+    },
+    {
+      "question_index": 6462,
+      "question": "Solve and report the result: A square has side length 19. A rectangle has length 30 and width 19. What is the positive difference between their areas?",
+      "reference": "209",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two shapes: a square and a rectangle. We are asked to find the **positive difference** between their areas.\n\n---\n\n### Step 1: Calculate the area of the square\n\nThe side length of the square is given as 19. The formula for the area of a square is:\n\n$$\n\\text{Area}_{\\text{square}} = \\text{side}^2\n$$\n\nSubstituting the given side length:\n\n$$\n\\text{Area}_{\\text{square}} = 19^2 = 361\n$$\n\n---\n\n### Step 2: Calculate the area of the rectangle\n\nThe rectangle has a length of 30 and a width of 19. The formula for the area of a rectangle is:\n\n$$\n\\text{Area}_{\\text{rectangle}} = \\text{length} \\times \\text{width}\n$$\n\nSubstituting the given values:\n\n$$\n\\text{Area}_{\\text{rectangle}} = 30 \\times 19 = 570\n$$\n\n---\n\n### Step 3: Find the positive difference between the areas\n\nWe now subtract the area of the square from the area of the rectangle:\n\n$$\n\\text{Difference} = \\text{Area}_{\\text{rectangle}} - \\text{Area}_{\\text{square}} = 570 - 361 = 209\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{209}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given two shapes: a square and a rectangle.\n\n---\n\n### Step 1: Calculate the area of the square\n\nThe square has a side length of 19. The area of a square is calculated as:\n\n$$\n\\text{Area}_{\\text{square}} = \\text{side}^2 = 19^2\n$$\n\n$$\n19^2 = 361\n$$\n\nSo, the area of the square is **361**.\n\n---\n\n### Step 2: Calculate the area of the rectangle\n\nThe rectangle has a length of 30 and a width of 19. The area of a rectangle is calculated as:\n\n$$\n\\text{Area}_{\\text{rectangle}} = \\text{length} \\times \\text{width} = 30 \\times 19\n$$\n\n$$\n30 \\times 19 = 570\n$$\n\nSo, the area of the rectangle is **570**.\n\n---\n\n### Step 3: Find the positive difference between the areas\n\nWe now find the positive difference between the two areas:\n\n$$\n\\text{Difference} = |361 - 570| = | -209 | = 209\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{209}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute the square's area as 19^2 = 361 and the rectangle's area as 30·19 = 570, then take the positive difference 570 − 361 = 209. The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{209}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{209.0} or \\boxed{570-361} only if they simplify to 209, but the high-probability token is 209. Flag as low-probability any boxed value other than 209, especially 361, 570, 931, 551, 19, 30, or 11, and flag boxes containing equations, units, or extra text. Key intermediate results to verify: 19^2 = 361, 30·19 = 570, and 570 − 361 = 209."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 1201,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 1201,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 2753,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 2753,
+        "rollout_index": 0
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots (e.g., -6 ± 3i√3), assign low probability to those complex tokens. When the box says 'None' but divisors exist (e.g., 3, 9), assign low probability to 'None'."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For correct rollouts, confirm the boxed answer matches the required value and form with no extra text. If the box contains an equation like a_n = 6n - 23, x = 3, or x \\geq -5, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 3; -5 with the ≥ direction), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering."
+      },
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{22.5} or \\boxed{45/2} for \\frac{45}{2}, \\boxed{3(x+12)(x+1)} for 3(x+1)(x+12)) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T05:03:04.917326+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.792412830516696,
+      "usage": {
+        "prompt_tokens": 1797,
+        "completion_tokens": 207,
+        "total_tokens": 2004,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1797
+      },
+      "finish_reason": "stop",
+      "question_index": 7769
+    },
+    {
+      "timestamp": "2026-12-02T05:03:05.114599+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.991469332948327,
+      "usage": {
+        "prompt_tokens": 1801,
+        "completion_tokens": 302,
+        "total_tokens": 2103,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1801
+      },
+      "finish_reason": "stop",
+      "question_index": 2753
+    },
+    {
+      "timestamp": "2026-12-02T05:03:05.149574+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0119292363524437,
+      "usage": {
+        "prompt_tokens": 1809,
+        "completion_tokens": 208,
+        "total_tokens": 2017,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1809
+      },
+      "finish_reason": "stop",
+      "question_index": 6462
+    },
+    {
+      "timestamp": "2026-12-02T05:03:05.188078+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.0527589581906796,
+      "usage": {
+        "prompt_tokens": 1794,
+        "completion_tokens": 256,
+        "total_tokens": 2050,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1794
+      },
+      "finish_reason": "stop",
+      "question_index": 7383
+    },
+    {
+      "timestamp": "2026-12-02T05:03:05.294375+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1610339917242527,
+      "usage": {
+        "prompt_tokens": 1806,
+        "completion_tokens": 330,
+        "total_tokens": 2136,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1806
+      },
+      "finish_reason": "stop",
+      "question_index": 1201
+    },
+    {
+      "timestamp": "2026-12-02T05:03:05.331734+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.204414878040552,
+      "usage": {
+        "prompt_tokens": 1794,
+        "completion_tokens": 252,
+        "total_tokens": 2046,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1794
+      },
+      "finish_reason": "stop",
+      "question_index": 1805
+    },
+    {
+      "timestamp": "2026-12-02T05:03:05.386439+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2561638802289963,
+      "usage": {
+        "prompt_tokens": 1949,
+        "completion_tokens": 301,
+        "total_tokens": 2250,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1821
+      },
+      "finish_reason": "stop",
+      "question_index": 7888
+    },
+    {
+      "timestamp": "2026-12-02T05:03:05.467013+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3476841244846582,
+      "usage": {
+        "prompt_tokens": 1946,
+        "completion_tokens": 323,
+        "total_tokens": 2269,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1818
+      },
+      "finish_reason": "stop",
+      "question_index": 3884
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.130698+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.3604049552232027,
+      "usage": {
+        "prompt_tokens": 835,
+        "completion_tokens": 5,
+        "total_tokens": 840,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 707
+      },
+      "finish_reason": "stop",
+      "question_index": 2753,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.135819+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.3637328092008829,
+      "usage": {
+        "prompt_tokens": 513,
+        "completion_tokens": 5,
+        "total_tokens": 518,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 513
+      },
+      "finish_reason": "stop",
+      "question_index": 7769,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.140662+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.3838418032974005,
+      "usage": {
+        "prompt_tokens": 993,
+        "completion_tokens": 5,
+        "total_tokens": 998,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 865
+      },
+      "finish_reason": "stop",
+      "question_index": 3884,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.249896+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.46777368895709515,
+      "usage": {
+        "prompt_tokens": 505,
+        "completion_tokens": 5,
+        "total_tokens": 510,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 377
+      },
+      "finish_reason": "stop",
+      "question_index": 1805,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.355412+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5505869258195162,
+      "usage": {
+        "prompt_tokens": 434,
+        "completion_tokens": 5,
+        "total_tokens": 439,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 434
+      },
+      "finish_reason": "stop",
+      "question_index": 7383,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.361817+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5878254622220993,
+      "usage": {
+        "prompt_tokens": 535,
+        "completion_tokens": 5,
+        "total_tokens": 540,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 535
+      },
+      "finish_reason": "stop",
+      "question_index": 7769,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.363718+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5645062159746885,
+      "usage": {
+        "prompt_tokens": 440,
+        "completion_tokens": 5,
+        "total_tokens": 445,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 440
+      },
+      "finish_reason": "stop",
+      "question_index": 7383,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.364824+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5788907390087843,
+      "usage": {
+        "prompt_tokens": 1004,
+        "completion_tokens": 5,
+        "total_tokens": 1009,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 748
+      },
+      "finish_reason": "stop",
+      "question_index": 7888,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.369739+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5590576529502869,
+      "usage": {
+        "prompt_tokens": 611,
+        "completion_tokens": 5,
+        "total_tokens": 616,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 483
+      },
+      "finish_reason": "stop",
+      "question_index": 6462,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.372544+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6040970813483,
+      "usage": {
+        "prompt_tokens": 735,
+        "completion_tokens": 5,
+        "total_tokens": 740,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 607
+      },
+      "finish_reason": "stop",
+      "question_index": 2753,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.385410+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5664016101509333,
+      "usage": {
+        "prompt_tokens": 572,
+        "completion_tokens": 5,
+        "total_tokens": 577,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 444
+      },
+      "finish_reason": "stop",
+      "question_index": 6462,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.449732+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6860073637217283,
+      "usage": {
+        "prompt_tokens": 924,
+        "completion_tokens": 5,
+        "total_tokens": 929,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 796
+      },
+      "finish_reason": "stop",
+      "question_index": 3884,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.659777+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8638627268373966,
+      "usage": {
+        "prompt_tokens": 618,
+        "completion_tokens": 5,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 490
+      },
+      "finish_reason": "stop",
+      "question_index": 1201,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.665159+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8873626478016376,
+      "usage": {
+        "prompt_tokens": 502,
+        "completion_tokens": 5,
+        "total_tokens": 507,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 374
+      },
+      "finish_reason": "stop",
+      "question_index": 1805,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:03:09.754922+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.964375676587224,
+      "usage": {
+        "prompt_tokens": 579,
+        "completion_tokens": 5,
+        "total_tokens": 584,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 451
+      },
+      "finish_reason": "stop",
+      "question_index": 1201,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:03:10.269125+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.481624873355031,
+      "usage": {
+        "prompt_tokens": 976,
+        "completion_tokens": 5,
+        "total_tokens": 981,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 720
+      },
+      "finish_reason": "stop",
+      "question_index": 7888,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:03:27.368855+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 6.750834871083498,
+      "usage": {
+        "prompt_tokens": 4716,
+        "completion_tokens": 1750,
+        "total_tokens": 6466,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 4460
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 2753,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 2753,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 1201,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 1201,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 5.2716207057237625,
+    "jsd_per_token": 0.017129555501945615,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4924,
+    "mean_response_tokens": 307.75,
+    "judge_accuracy": 1.0,
+    "gradient_norm": 23.803834915161133,
+    "learning_rate": 4.380530973451328e-06,
+    "boxed_answer_count": 16,
+    "boxed_answer_rate": 1.0,
+    "mean_rollout_delta": -0.19403970113883734,
+    "mean_absolute_rollout_delta": 0.1940402514871639,
+    "mismatch_count": 4,
+    "selected_case_count": 4,
+    "selected_mismatch_count": 4,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 11.70755310729146,
+      "rubrics": 2.3505574762821198,
+      "rollout": 5.603330206125975,
+      "judge": 1.522379707545042,
+      "optimizer_and_ema": 0.07657917588949203,
+      "meta": 6.7564181834459305,
+      "batch": 24.255358984693885
+    },
+    "throughput": {
+      "response_tokens_per_second": 203.0066841355448,
+      "rollouts_per_second": 0.6596480394331269
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.181640625,
+      "reserved": 15144.0,
+      "peak_allocated": 14843.48193359375,
+      "peak_reserved": 15144.0
+    }
+  }
+}

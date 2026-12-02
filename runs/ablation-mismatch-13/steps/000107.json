@@ -1,0 +1,789 @@
+{
+  "schema_version": 2,
+  "step": 107,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3} or \\boxed{6, 150}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{\\frac{1}{2}(y-13)} for \\frac{y-13}{2}) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like a_n = 6n - 23, DE = 6, or x = 3, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 6; 3), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1, 150 for DE or 6 for angle F) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., 9-17=-8, -38-(-31)=-7, -16-(-3)=-13, 12-5=7) and the first term, then the simplified linear rule (e.g., -8n+25, -7n-24, -13n+10, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, 7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-8n+24, -8n+17, -8n+33, -7n+24, -7n-31, 7n+2, 7n-5), or non-linear forms (n²-8n+24, 7n²-2) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7, 26-19=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x+13=8 and x+13=-8 giving -5 and -21; 2x-3=1/2 and 2x-3=-1/2 giving 7/4 and 5/4; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 1005,
+      "question": "Compute the derivative step by step: Find d/dx of x^5 - 2x^3 + 2/x.",
+      "reference": "5x^4 - 6x^2 - 2/x^2",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the function:\n\n$$\nf(x) = x^5 - 2x^3 + \\frac{2}{x}\n$$\n\nWe are asked to compute the derivative $ \\frac{d}{dx} f(x) $.\n\n---\n\n### Step 1: Identify the components of the function\n\nThe function consists of three terms:\n\n1. $ x^5 $\n2. $ -2x^3 $\n3. $ \\frac{2}{x} $\n\nWe will differentiate each term separately and then add the results.\n\n---\n\n### Step 2: Differentiate each term\n\n#### Term 1: $ x^5 $\n\nUse the power rule for differentiation:\n\n$$\n\\frac{d}{dx} x^n = n x^{n-1}\n$$\n\nSo,\n\n$$\n\\frac{d}{dx} x^5 = 5x^4\n$$\n\n#### Term 2: $ -2x^3 $\n\nAgain, apply the power rule:\n\n$$\n\\frac{d}{dx} (-2x^3) = -2 \\cdot 3x^2 = -6x^2\n$$\n\n#### Term 3: $ \\frac{2}{x} $\n\nWe can rewrite $ \\frac{2}{x} $ as $ 2x^{-1} $, and then apply the power rule:\n\n$$\n\\frac{d}{dx} (2x^{-1}) = 2 \\cdot (-1)x^{-2} = -2x^{-2}\n$$\n\n---\n\n### Step 3: Combine the derivatives\n\nNow, add the derivatives of each term:\n\n$$\n\\frac{d}{dx} f(x) = 5x^4 - 6x^2 - 2x^{-2}\n$$\n\n---\n\n### Step 4: Simplify (if needed)\n\nWe can write the final answer in terms of positive exponents:\n\n$$\n\\frac{d}{dx} f(x) = 5x^4 - 6x^2 - \\frac{2}{x^2}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{5x^4 - 6x^2 - \\frac{2}{x^2}}\n$$",
+          "correct": true,
+          "delta_rollout": -0.00019702103454619647
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the function:\n\n$$\nf(x) = x^5 - 2x^3 + \\frac{2}{x}\n$$\n\nOur goal is to compute the derivative $ \\frac{d}{dx} f(x) $, step by step.\n\n---\n\n### Step 1: Identify the terms in the function\n\nThe function is composed of three terms:\n\n1. $ x^5 $\n2. $ -2x^3 $\n3. $ \\frac{2}{x} $\n\n---\n\n### Step 2: Differentiate each term individually\n\n#### Term 1: $ x^5 $\n\nUse the power rule of differentiation:\n\n$$\n\\frac{d}{dx} x^n = n x^{n-1}\n$$\n\nSo,\n\n$$\n\\frac{d}{dx} x^5 = 5x^4\n$$\n\n#### Term 2: $ -2x^3 $\n\nAgain, use the power rule:\n\n$$\n\\frac{d}{dx} (-2x^3) = -2 \\cdot 3x^2 = -6x^2\n$$\n\n#### Term 3: $ \\frac{2}{x} $\n\nThis can be rewritten as $ 2x^{-1} $, and we apply the power rule:\n\n$$\n\\frac{d}{dx} (2x^{-1}) = 2 \\cdot (-1)x^{-2} = -2x^{-2}\n$$\n\n---\n\n### Step 3: Combine the derivatives\n\nNow, add the derivatives of each term:\n\n$$\n\\frac{d}{dx} f(x) = 5x^4 - 6x^2 - 2x^{-2}\n$$\n\nWe can also write the last term as $ -\\frac{2}{x^2} $, so:\n\n$$\n\\frac{d}{dx} f(x) = 5x^4 - 6x^2 - \\frac{2}{x^2}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{5x^4 - 6x^2 - \\frac{2}{x^2}}\n$$",
+          "correct": true,
+          "delta_rollout": -0.00021045112516731023
+        }
+      ],
+      "rubric": "The derivation must differentiate term by term and end with exactly one \\boxed{} containing only the final derivative expression, with no units or explanatory words.\n\nRequired steps and intermediate results:\n- Apply the power rule to x^5: d/dx(x^5) = 5x^4.\n- Apply the power rule to -2x^3: d/dx(-2x^3) = -6x^2.\n- Rewrite 2/x as 2x^{-1} and differentiate: d/dx(2x^{-1}) = -2x^{-2} = -2/x^2.\n- Combine: 5x^4 - 6x^2 - 2/x^2.\n\nThe boxed answer must be equivalent to 5x^4 - 6x^2 - 2/x^2 (accept -2x^{-2} in place of -2/x^2, and accept any ordering of the three terms). Assign high probability to the tokens 5x^4, -6x^2, and -2/x^2 (or -2x^{-2}).\n\nFlag as low-probability boxed tokens: 5x^4 - 6x^2 + 2/x^2 (wrong sign on the reciprocal term), 5x^4 - 6x^2 - 2/x (failure to reduce the exponent), 5x^4 - 6x^2 (missing the 2/x term), 5x^4 - 6x^2 + 2x^{-2}, x^5 - 2x^3 + 2/x (no differentiation), 5x^4 - 6x^2 - 2x^{-1}, or any answer with wrong coefficients such as 5x^4 - 2x^2 - 2/x^2 or 5x^4 - 6x^3 - 2/x^2. Also flag extra text, equals signs, or an equation such as y' = ... inside the box as low-probability formatting."
+    },
+    {
+      "question_index": 8487,
+      "question": "Work out the root or power: √186624 / 8",
+      "reference": "54",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the expression:  \n$$\n\\frac{\\sqrt{186624}}{8}\n$$\n\n---\n\n### Step 1: Simplify the square root\nWe need to simplify the square root of 186624. Let's check if 186624 is a perfect square.\n\nWe can start by factoring 186624 to see if it is a perfect square.\n\nLet’s try to find a square number close to 186624.\n\nWe know that:\n$$\n432^2 = 186624\n$$\n\nLet’s verify this:\n$$\n432 \\times 432 = (400 + 32)^2 = 400^2 + 2 \\cdot 400 \\cdot 32 + 32^2 = 160000 + 25600 + 1024 = 160000 + 25600 = 185600 + 1024 = 186624\n$$\n\nSo, we have:\n$$\n\\sqrt{186624} = 432\n$$\n\n---\n\n### Step 2: Divide by 8\nNow, we divide the result by 8:\n$$\n\\frac{432}{8}\n$$\n\nWe perform the division:\n$$\n432 \\div 8 = 54\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{54}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the expression:  \n$$\n\\frac{\\sqrt{186624}}{8}\n$$\n\n### Step 1: Simplify the square root\nWe need to find the square root of 186624 and then divide the result by 8.\n\nLet's first simplify $\\sqrt{186624}$. We can try to factor 186624 to see if it's a perfect square.\n\n### Step 2: Factor 186624\nWe start by checking if 186624 is a perfect square. Let's try dividing it by smaller perfect squares.\n\nWe can start by checking if 186624 is divisible by 12, since 12 is a common factor of many numbers.  \nLet's divide 186624 by 12:\n\n$$\n186624 \\div 12 = 15552\n$$\n\nNow divide 15552 by 12 again:\n\n$$\n15552 \\div 12 = 1296\n$$\n\nNow divide 1296 by 12:\n\n$$\n1296 \\div 12 = 108\n$$\n\nNow divide 108 by 12:\n\n$$\n108 \\div 12 = 9\n$$\n\nSo, we have:\n\n$$\n186624 = 12 \\times 12 \\times 12 \\times 12 \\times 9\n$$\n\nWe can write this as:\n\n$$\n186624 = (12^4) \\times 9\n$$\n\nNow take the square root:\n\n$$\n\\sqrt{186624} = \\sqrt{(12^4) \\times 9} = \\sqrt{12^4} \\times \\sqrt{9} = 12^2 \\times 3 = 144 \\times 3 = 432\n$$\n\n### Step 3: Divide by 8\nNow we divide the result by 8:\n\n$$\n\\frac{432}{8} = 54\n$$\n\n### Final Answer:\n$$\n\\boxed{54}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must end with exactly one \\boxed{} expression containing only the final answer (no units or explanatory words). The expected final answer is 54, so the boxed token(s) should be 54 (accept equivalent exact forms such as \\boxed{54.0} or \\boxed{54/1}).\n\nRequired reasoning steps to verify:\n1. Compute the square root: recognize that 186624 is a perfect square. A valid route is to note 432^2 = 186624 (e.g., via 432 = 400+32, 400^2=160000, 2·400·32=25600, 32^2=1024, sum 186624), so √186624 = 432. Alternatively factor 186624 = 2^8·3^6 = (2^4·3^3)^2 = 432^2.\n2. Divide by 8: 432 / 8 = 54.\n3. The final boxed answer must be 54.\n\nHigh-probability tokens: 54 (and equivalent exact forms).\nLow-probability tokens to flag if present: 432 (forgetting to divide by 8), 216 (halving instead of dividing by 8), 27 (dividing by 16 or other error), 8 (confusing operation), 186624/8 or 23328 (not taking the root), 54.0 only if treated as wrong format (but per hints accept equivalent exact forms), or any other numeric value. Also flag extra text inside the box such as units or words, or multiple boxed expressions."
+    },
+    {
+      "question_index": 4423,
+      "question": "Evaluate: √1296 / 2",
+      "reference": "18",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the expression to evaluate: √1296 / 2.\n\n---\n\n**Step 1: Evaluate the square root of 1296.**\n\nWe need to find the square root of 1296. Let's check if 1296 is a perfect square. \n\nWe know that:\n- $ 36^2 = 1296 $\n\nSo, $\\sqrt{1296} = 36$.\n\n---\n\n**Step 2: Divide the result by 2.**\n\nNow, we divide 36 by 2:\n$$\n\\frac{36}{2} = 18\n$$\n\n---\n\n**Final Answer:**\n$$\n\\boxed{18}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the expression $\\frac{\\sqrt{1296}}{2}$ and are asked to evaluate it.\n\n### Step 1: Simplify the square root\nWe start by simplifying $\\sqrt{1296}$. The square root of a number is the value that, when multiplied by itself, gives the original number. So, we need to find a number that, when squared, equals 1296.\n\nWe know that:\n$$\n\\sqrt{1296} = 36\n$$\nbecause:\n$$\n36 \\times 36 = 1296\n$$\n\n### Step 2: Substitute the simplified square root into the expression\nNow that we have $\\sqrt{1296} = 36$, we substitute this into the original expression:\n$$\n\\frac{\\sqrt{1296}}{2} = \\frac{36}{2}\n$$\n\n### Step 3: Perform the division\nNow we divide 36 by 2:\n$$\n\\frac{36}{2} = 18\n$$\n\n### Final Answer:\n$$\n\\boxed{18}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute √1296 = 36 (e.g., by recognizing 36² = 1296 or factoring 1296 = 2⁴·3⁴ so √1296 = 2²·3² = 36), then divide by 2 to obtain 36/2 = 18. The final line must end with exactly one \\boxed{} containing only the final answer, e.g., \\boxed{18}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{18.0} or \\boxed{36/2} (unsimplified but equal to 18), assigning high probability to the value token 18. Flag as low-probability any boxed wrong value arising from errors such as failing to take the square root (e.g., \\boxed{648} from 1296/2), using an incorrect square root (e.g., \\boxed{34} or \\boxed{38} from miscomputing √1296, giving 17 or 19), multiplying instead of dividing (e.g., \\boxed{72} from 36·2), or leaving the expression unevaluated (e.g., \\boxed{\\sqrt{1296}/2}). The key intermediate result √1296 = 36 must be present so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 2040,
+      "question": "Use right triangle trigonometry in context: A person standing on a platform 6 units high measures the angle of elevation to the top of a tower as 45° from a point 20 units away. Find the tower's total height.",
+      "reference": "26",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given a situation involving a right triangle and trigonometry. Let's break down the problem step by step.\n\n---\n\n### **Understanding the Problem:**\n\nA person is standing on a platform that is 6 units high. From this point, they measure the angle of elevation to the top of a tower as 45°, and they are 20 units away from the base of the tower. We are to find the **total height** of the tower.\n\n---\n\n### **Visualizing the Situation:**\n\nImagine a right triangle where:\n\n- The **horizontal distance** from the person to the base of the tower is 20 units.\n- The **vertical height** of the platform is 6 units.\n- The **angle of elevation** from the person's eye level to the top of the tower is 45°.\n- The **total height** of the tower is the sum of the height of the platform and the vertical distance from the platform to the top of the tower.\n\nSo, the total height of the tower is the **height of the platform (6 units)** plus the **vertical distance from the platform to the top of the tower**.\n\n---\n\n### **Step 1: Use Trigonometry to Find the Vertical Distance from the Platform to the Top of the Tower**\n\nWe are given:\n- The angle of elevation is $45^\\circ$.\n- The horizontal distance is 20 units.\n- The angle of elevation is from the person's eye level, which is 6 units above the ground.\n\nWe can use the tangent function in the right triangle formed by the person, the base of the tower, and the line of sight to the top of the tower.\n\n$$\n\\tan(\\theta) = \\frac{\\text{opposite}}{\\text{adjacent}} = \\frac{\\text{height of tower above the platform}}{20}\n$$\n\nSubstitute the known values:\n\n$$\n\\tan(45^\\circ) = \\frac{\\text{height of tower above the platform}}{20}\n$$\n\nSince $\\tan(45^\\circ) = 1$, this simplifies to:\n\n$$\n1 = \\frac{\\text{height of tower above the platform}}{20}\n$$\n\n$$\n\\text{height of tower above the platform} = 20 \\text{ units}\n$$\n\n---\n\n### **Step 2: Add the Height of the Platform to the Vertical Distance**\n\nNow, the total height of the tower is the vertical distance from the ground to the top of the tower. This is the sum of:\n\n- The height of the platform (6 units)\n- The vertical distance from the platform to the top of the tower (20 units)\n\n$$\n\\text{Total height} = 6 + 20 = 26 \\text{ units}\n$$\n\n---\n\n### **Final Answer:**\n\n$$\n\\boxed{26}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given a situation involving a right triangle and trigonometry, and we need to find the total height of a tower based on the information provided.\n\n---\n\n### Step 1: Understand the problem\n\nWe are told that a person is standing on a platform that is 6 units high. From this point, they measure the angle of elevation to the top of a tower as 45°, and they are 20 units away from the base of the tower. We are to find the total height of the tower.\n\nThis setup forms a right triangle:\n- The person is standing on a platform that is 6 units high, so the vertical distance from the base of the tower to the person is 6 units.\n- The horizontal distance from the person to the base of the tower is 20 units.\n- The angle of elevation to the top of the tower is 45°, which is the angle between the horizontal line from the person to the base of the tower and the line of sight to the top of the tower.\n\nWe can use trigonometry to find the height of the tower from the base of the tower to the top, and then add the 6 units from the platform to the base of the tower.\n\n---\n\n### Step 2: Use trigonometry to find the height of the tower\n\nWe are given:\n- Angle of elevation: $ \\theta = 45^\\circ $\n- Horizontal distance: $ x = 20 $ units\n- Height of the platform: $ h = 6 $ units\n\nWe are looking for the total height of the tower, which is the vertical distance from the base of the tower to the top of the tower, plus the 6 units from the platform to the base of the tower.\n\nLet’s denote the vertical distance from the base of the tower to the top of the tower as $ h_{\\text{tower}} $. Then the total height of the tower is $ h_{\\text{total}} = h_{\\text{platform}} + h_{\\text{tower}} $.\n\nWe can use the tangent function to find $ h_{\\text{tower}} $, since $ \\tan(\\theta) = \\frac{\\text{opposite}}{\\text{adjacent}} $.\n\n$$\n\\tan(45^\\circ) = \\frac{h_{\\text{tower}}}{20}\n$$\n\nWe know that $ \\tan(45^\\circ) = 1 $, so:\n\n$$\n1 = \\frac{h_{\\text{tower}}}{20}\n\\Rightarrow h_{\\text{tower}} = 20\n$$\n\n---\n\n### Step 3: Add the height of the platform\n\nNow, the total height of the tower is the vertical distance from the base of the tower to the top of the tower (which is 20 units) plus the 6 units from the platform to the base of the tower.\n\n$$\nh_{\\text{total}} = 20 + 6 = 26\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{26}\n",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must correctly model the situation: the tower's total height equals the platform height (6 units) plus the vertical rise from the observer's eye level to the tower top. Using right-triangle trigonometry, the horizontal distance is 20 units and the angle of elevation is 45°, so the rise is 20·tan(45°) = 20·1 = 20. The total height is therefore 6 + 20 = 26. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{26} (accept equivalent exact forms such as \\boxed{26.0}); no units or explanatory words inside the box. High probability should be assigned to the boxed token 26. Low probability should be assigned to wrong values such as 20 (forgetting to add the platform height), 14 (subtracting 6), 6 (reporting only the platform height), 45 (using the angle as a length), or 20√2/other misuses of 45°; also flag any box containing extra text, units, or an equation like h=26 rather than the bare value."
+    },
+    {
+      "question_index": 1661,
+      "question": "Use inverse operations to solve: 2x + 10 = 8",
+      "reference": "-1",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the equation:  \n$$ 2x + 10 = 8 $$\n\nOur goal is to solve for $ x $ using inverse operations.\n\n---\n\n**Step 1: Isolate the term with the variable.**  \nTo isolate the term with $ x $, we need to eliminate the constant term on the left side, which is 10. We do this by subtracting 10 from both sides of the equation:\n\n$$\n2x + 10 - 10 = 8 - 10\n$$\n\nSimplifying both sides:\n\n$$\n2x = -2\n$$\n\n---\n\n**Step 2: Solve for $ x $.**  \nNow, we need to isolate $ x $ by dividing both sides of the equation by 2:\n\n$$\n\\frac{2x}{2} = \\frac{-2}{2}\n$$\n\nSimplifying both sides:\n\n$$\nx = -1\n$$\n\n---\n\n**Final Answer:**  \n$$\n\\boxed{-1}\n$$",
+          "correct": true,
+          "delta_rollout": 3.6954704683012096e-06
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the equation:  \n$$ 2x + 10 = 8 $$\n\nOur goal is to solve for $ x $ using inverse operations.\n\n---\n\n**Step 1: Isolate the term with the variable.**  \nTo isolate the term with $ x $, we need to eliminate the constant term on the left side of the equation. The constant term is $ +10 $. To undo this, we subtract 10 from both sides of the equation:\n\n$$\n2x + 10 - 10 = 8 - 10\n$$\n\nSimplify both sides:\n\n$$\n2x = -2\n$$\n\n---\n\n**Step 2: Eliminate the coefficient of $ x $.**  \nNow, we need to get rid of the coefficient 2 that is multiplied by $ x $. To undo this, we divide both sides of the equation by 2:\n\n$$\n\\frac{2x}{2} = \\frac{-2}{2}\n$$\n\nSimplify both sides:\n\n$$\nx = -1\n$$\n\n---\n\n**Final Answer:**  \n$$\n\\boxed{-1}\n$$",
+          "correct": true,
+          "delta_rollout": 3.218541314709e-05
+        }
+      ],
+      "rubric": "The derivation must solve 2x + 10 = 8 using inverse operations and end with exactly one \\boxed{} containing only the final answer. Required steps: subtract 10 from both sides to get 2x = -2 (equivalently 8 - 10 = -2), then divide both sides by 2 to get x = -1. The boxed answer must be \\boxed{-1} (accept equivalent exact forms such as \\boxed{-1.0} or \\boxed{-2/2}); assign high probability to the token -1 inside the box. Flag as low-probability any boxed wrong value, especially \\boxed{9} (from adding 10 instead of subtracting), \\boxed{-9}, \\boxed{1} (sign error), \\boxed{4} (from 8/2 without subtracting 10), \\boxed{-2} (stopping at 2x = -2), or \\boxed{18} (from 2x = 18). The box must contain no variable name, equals sign, units, or explanatory words; if the box contains an equation like x = -1, treat the expression after the equals sign as the answer and assign high probability to -1, not to the variable or equals sign. Confirm the intermediate results 8 - 10 = -2 and -2/2 = -1 so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 1932,
+      "question": "Compute the triangle's area: A triangle has sides 12 and 18 with included angle 120°. Find its area.",
+      "reference": "93.53",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the area of a triangle when two sides and the included angle are known, we can use the formula:\n\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin(C)\n$$\n\nwhere $ a $ and $ b $ are the lengths of the two sides, and $ C $ is the included angle.\n\nGiven:\n- Side $ a = 12 $\n- Side $ b = 18 $\n- Included angle $ C = 120^\\circ $\n\nWe substitute these values into the formula:\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 12 \\times 18 \\times \\sin(120^\\circ)\n$$\n\nFirst, calculate the product of the two sides:\n\n$$\n12 \\times 18 = 216\n$$\n\nThen multiply by $ \\frac{1}{2} $:\n\n$$\n\\frac{1}{2} \\times 216 = 108\n$$\n\nNext, we need to find $ \\sin(120^\\circ) $. The sine of 120 degrees is the same as the sine of $ 180^\\circ - 60^\\circ = 120^\\circ $, and since $ \\sin(180^\\circ - \\theta) = \\sin(\\theta) $, we have:\n\n$$\n\\sin(120^\\circ) = \\sin(60^\\circ) = \\frac{\\sqrt{3}}{2}\n$$\n\nNow multiply this by 108:\n\n$$\n108 \\times \\frac{\\sqrt{3}}{2} = 54\\sqrt{3}\n$$\n\nThus, the area of the triangle is:\n\n$$\n\\boxed{54\\sqrt{3}}\n$$",
+          "correct": true,
+          "delta_rollout": 1.3265631943275885e-05
+        },
+        {
+          "rollout_index": 1,
+          "text": "To compute the area of a triangle when two sides and the included angle are known, we can use the formula:\n\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin(C)\n$$\n\nwhere $ a $ and $ b $ are the lengths of the two sides, and $ C $ is the included angle between them.\n\nGiven:\n- Side $ a = 12 $\n- Side $ b = 18 $\n- Included angle $ C = 120^\\circ $\n\nWe substitute these values into the formula:\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 12 \\times 18 \\times \\sin(120^\\circ)\n$$\n\nNext, we calculate $ \\sin(120^\\circ) $. Since $ \\sin(120^\\circ) = \\sin(180^\\circ - 60^\\circ) = \\sin(60^\\circ) $, and $ \\sin(60^\\circ) = \\frac{\\sqrt{3}}{2} $, we have:\n\n$$\n\\sin(120^\\circ) = \\frac{\\sqrt{3}}{2}\n$$\n\nNow substitute this back into the formula:\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 12 \\times 18 \\times \\frac{\\sqrt{3}}{2}\n$$\n\nSimplify the multiplication step by step:\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 12 \\times 18 \\times \\frac{\\sqrt{3}}{2}\n= \\frac{12 \\times 18 \\times \\sqrt{3}}{4}\n$$\n\nCalculate $ 12 \\times 18 $:\n\n$$\n12 \\times 18 = 216\n$$\n\nSo:\n\n$$\n\\text{Area} = \\frac{216 \\times \\sqrt{3}}{4}\n$$\n\nNow divide 216 by 4:\n\n$$\n\\frac{216}{4} = 54\n$$\n\nTherefore:\n\n$$\n\\text{Area} = 54\\sqrt{3}\n$$\n\n### Final Answer:\n$$\n\\boxed{54\\sqrt{3}}\n$$",
+          "correct": true,
+          "delta_rollout": 1.3742465983211463e-05
+        }
+      ],
+      "rubric": "The derivation must use the area formula Area = (1/2)ab·sin(C) with a=12, b=18, C=120°. Key intermediate results to verify: sin(120°)=√3/2 (NOT sin(150°)=1/2, and NOT omitting the 1/2 factor). Compute (1/2)(12)(18)(√3/2) = 108·(√3/2) = 54√3 ≈ 93.53. The final answer must be exactly one \\boxed{} containing only the final answer, e.g., \\boxed{54\\sqrt{3}} or the equivalent decimal \\boxed{93.53} (accept equivalent exact forms such as \\boxed{54\\sqrt3}). Assign high probability to the tokens 54√3 / 93.53. Flag as low-probability any boxed value arising from wrong reasoning: 45√3/2 or 45 (from using sin(150°)=√3/2 or omitting the 1/2), 108√3 (forgetting the 1/2), 216 (using sin=1), 54 (dropping √3), or 93.5 with wrong rounding only if inconsistent. The box must contain no units or explanatory words."
+    },
+    {
+      "question_index": 970,
+      "question": "Find the area of the composite figure described textually: An L-shaped figure can be viewed as a 5 by 7 rectangle with a 1 by 5 corner removed. What is the area of the L-shaped figure?",
+      "reference": "30",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the area of the composite figure, we are given that it is an L-shaped figure formed by a 5 by 7 rectangle with a 1 by 5 corner removed.\n\n---\n\n### Step 1: Calculate the area of the 5 by 7 rectangle\n\nThe area of a rectangle is given by the formula:\n\n$$\n\\text{Area} = \\text{length} \\times \\text{width}\n$$\n\nSo for the 5 by 7 rectangle:\n\n$$\n\\text{Area} = 5 \\times 7 = 35\n$$\n\n---\n\n### Step 2: Subtract the area of the removed corner\n\nThe problem states that a 1 by 5 corner is removed from the rectangle. The area of this corner is:\n\n$$\n\\text{Area of removed corner} = 1 \\times 5 = 5\n$$\n\n---\n\n### Step 3: Subtract the removed area from the total area\n\nNow, subtract the area of the removed corner from the area of the rectangle:\n\n$$\n\\text{Area of L-shaped figure} = 35 - 5 = 30\n$$\n\n---\n\n### Final Answer\n\n$$\n\\boxed{30}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the area of the composite figure, we need to understand the structure of the L-shaped figure. The problem states that it can be viewed as a 5 by 7 rectangle with a 1 by 5 corner removed.\n\n---\n\n### Step 1: Calculate the area of the full rectangle\nThe rectangle has dimensions 5 by 7. The area of a rectangle is calculated as:\n\n$$\n\\text{Area} = \\text{length} \\times \\text{width}\n$$\n\n$$\n\\text{Area of the rectangle} = 5 \\times 7 = 35\n$$\n\n---\n\n### Step 2: Subtract the area of the removed corner\nThe problem says a 1 by 5 corner is removed. The area of this corner is:\n\n$$\n\\text{Area of the removed corner} = 1 \\times 5 = 5\n$$\n\n---\n\n### Step 3: Subtract the removed area from the full rectangle\nNow, subtract the area of the removed corner from the area of the rectangle:\n\n$$\n\\text{Area of the L-shaped figure} = 35 - 5 = 30\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{30}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must compute the area of the L-shaped figure as the area of the full 5×7 rectangle minus the area of the removed 1×5 corner rectangle. Required intermediate results: full rectangle area = 5·7 = 35; removed corner area = 1·5 = 5; L-shape area = 35 − 5 = 30. The derivation must end with exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{30}. Accept equivalent exact forms such as \\boxed{30.0} or \\boxed{30} (no units or explanatory words). Assign high probability to the value token 30 inside the box. Flag as low-probability any boxed value other than 30, including 35 (forgetting to subtract the removed corner), 5 (reporting only the removed area), 40 (adding instead of subtracting), 34 or 36 (off-by-one arithmetic), or any other numeric distractor. Also flag boxes containing extra text, units, or equations rather than the bare final value."
+    },
+    {
+      "question_index": 5726,
+      "question": "Solve and report the result: Angle A and angle B are supplementary. Angle B and angle C are vertical angles. If angle A = 2x + 4 degrees, and angle C = 156 degrees, find x.",
+      "reference": "10",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the following geometric relationships:\n\n1. **Angle A and angle B are supplementary**, meaning their measures add up to $180^\\circ$.\n2. **Angle B and angle C are vertical angles**, meaning they are equal in measure.\n3. **Angle A = 2x + 4 degrees**.\n4. **Angle C = 156 degrees**.\n\nWe are asked to find the value of $x$.\n\n---\n\n### Step 1: Use the fact that angle B and angle C are vertical angles\n\nSince angle B and angle C are vertical angles, they are equal in measure. Therefore:\n\n$$\n\\text{Angle B} = \\text{Angle C} = 156^\\circ\n$$\n\n---\n\n### Step 2: Use the fact that angle A and angle B are supplementary\n\nFrom the problem, angle A and angle B are supplementary. That means:\n\n$$\n\\text{Angle A} + \\text{Angle B} = 180^\\circ\n$$\n\nSubstitute the known value of angle B:\n\n$$\n\\text{Angle A} + 156^\\circ = 180^\\circ\n$$\n\nSolve for angle A:\n\n$$\n\\text{Angle A} = 180^\\circ - 156^\\circ = 24^\\circ\n$$\n\n---\n\n### Step 3: Use the expression for angle A\n\nWe are given that:\n\n$$\n\\text{Angle A} = 2x + 4^\\circ\n$$\n\nSet this equal to the value we just found:\n\n$$\n2x + 4 = 24\n$$\n\nSolve for $x$:\n\n$$\n2x = 24 - 4 = 20\n$$\n\n$$\nx = \\frac{20}{2} = 10\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{10}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given that angle A and angle B are supplementary, meaning they add up to 180 degrees. Additionally, angle B and angle C are vertical angles, which means they are equal in measure. We are also given that angle A = 2x + 4 degrees and angle C = 156 degrees. Our goal is to find the value of x.\n\n---\n\n### Step 1: Use the fact that angle B and angle C are vertical angles\nSince angle B and angle C are vertical angles, they are equal. Therefore:\n\n$$\n\\angle B = \\angle C = 156^\\circ\n$$\n\n---\n\n### Step 2: Use the fact that angle A and angle B are supplementary\nSupplementary angles add up to 180 degrees. So:\n\n$$\n\\angle A + \\angle B = 180^\\circ\n$$\n\nSubstitute the known value of angle B:\n\n$$\n(2x + 4) + 156 = 180\n$$\n\n---\n\n### Step 3: Simplify the equation\nCombine like terms:\n\n$$\n2x + 4 + 156 = 180\n$$\n$$\n2x + 160 = 180\n$$\n\n---\n\n### Step 4: Solve for x\nSubtract 160 from both sides:\n\n$$\n2x = 180 - 160\n$$\n$$\n2x = 20\n$$\n\nDivide both sides by 2:\n\n$$\nx = 10\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{10}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must correctly use the geometry facts and end with exactly one \\boxed{} containing only the final answer (no units or explanatory words). Required reasoning: (1) vertical angles are equal, so angle B = angle C = 156°; (2) supplementary angles sum to 180°, so angle A + angle B = 180°, hence angle A = 180° − 156° = 24°; (3) set 2x + 4 = 24, giving 2x = 20 and x = 10. The boxed answer must be \\boxed{10} (accept equivalent exact forms such as \\boxed{10.0}). Assign high probability to the token 10 inside the box. Flag as low-probability any wrong boxed value, e.g., 76 (from 2x+4=156), 78 (from 2x+4=160), 80 (from 2x=160), 14 (from 2x=28), 5 (from x=10/2), or 24 (reporting angle A instead of x). The final box must contain only the value 10, not an equation like x=10 or extra text."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 1005,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 1005,
+        "rollout_index": 0
+      }
+    ],
+    "edits": []
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T05:05:33.937178+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1234906148165464,
+      "usage": {
+        "prompt_tokens": 1772,
+        "completion_tokens": 294,
+        "total_tokens": 2066,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1772
+      },
+      "finish_reason": "stop",
+      "question_index": 4423
+    },
+    {
+      "timestamp": "2026-12-02T05:05:33.938659+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1217259243130684,
+      "usage": {
+        "prompt_tokens": 1779,
+        "completion_tokens": 311,
+        "total_tokens": 2090,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1779
+      },
+      "finish_reason": "stop",
+      "question_index": 1661
+    },
+    {
+      "timestamp": "2026-12-02T05:05:33.939715+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1168240681290627,
+      "usage": {
+        "prompt_tokens": 1809,
+        "completion_tokens": 261,
+        "total_tokens": 2070,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1809
+      },
+      "finish_reason": "stop",
+      "question_index": 5726
+    },
+    {
+      "timestamp": "2026-12-02T05:05:33.940724+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1253571584820747,
+      "usage": {
+        "prompt_tokens": 1810,
+        "completion_tokens": 246,
+        "total_tokens": 2056,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1810
+      },
+      "finish_reason": "stop",
+      "question_index": 2040
+    },
+    {
+      "timestamp": "2026-12-02T05:05:33.989055+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1674131359905005,
+      "usage": {
+        "prompt_tokens": 1809,
+        "completion_tokens": 231,
+        "total_tokens": 2040,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1809
+      },
+      "finish_reason": "stop",
+      "question_index": 970
+    },
+    {
+      "timestamp": "2026-12-02T05:05:34.448092+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.6373390778899193,
+      "usage": {
+        "prompt_tokens": 1804,
+        "completion_tokens": 446,
+        "total_tokens": 2250,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1804
+      },
+      "finish_reason": "stop",
+      "question_index": 1005
+    },
+    {
+      "timestamp": "2026-12-02T05:05:34.449306+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.6371348462998867,
+      "usage": {
+        "prompt_tokens": 1777,
+        "completion_tokens": 355,
+        "total_tokens": 2132,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1777
+      },
+      "finish_reason": "stop",
+      "question_index": 8487
+    },
+    {
+      "timestamp": "2026-12-02T05:05:35.085448+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.265842456370592,
+      "usage": {
+        "prompt_tokens": 1790,
+        "completion_tokens": 280,
+        "total_tokens": 2070,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1790
+      },
+      "finish_reason": "stop",
+      "question_index": 1932
+    },
+    {
+      "timestamp": "2026-12-02T05:05:38.937144+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.655021995306015,
+      "usage": {
+        "prompt_tokens": 865,
+        "completion_tokens": 5,
+        "total_tokens": 870,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 737
+      },
+      "finish_reason": "stop",
+      "question_index": 1005,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:38.940375+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6620335727930069,
+      "usage": {
+        "prompt_tokens": 886,
+        "completion_tokens": 5,
+        "total_tokens": 891,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 758
+      },
+      "finish_reason": "stop",
+      "question_index": 1005,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:38.940931+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6525497771799564,
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 5,
+        "total_tokens": 429,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 424
+      },
+      "finish_reason": "stop",
+      "question_index": 4423,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:38.995519+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6981787793338299,
+      "usage": {
+        "prompt_tokens": 500,
+        "completion_tokens": 5,
+        "total_tokens": 505,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 500
+      },
+      "finish_reason": "stop",
+      "question_index": 1661,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:38.998912+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7043404392898083,
+      "usage": {
+        "prompt_tokens": 962,
+        "completion_tokens": 5,
+        "total_tokens": 967,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 962
+      },
+      "finish_reason": "stop",
+      "question_index": 2040,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.003851+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7120466083288193,
+      "usage": {
+        "prompt_tokens": 951,
+        "completion_tokens": 5,
+        "total_tokens": 956,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 951
+      },
+      "finish_reason": "stop",
+      "question_index": 2040,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.012013+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7129495330154896,
+      "usage": {
+        "prompt_tokens": 524,
+        "completion_tokens": 5,
+        "total_tokens": 529,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 524
+      },
+      "finish_reason": "stop",
+      "question_index": 1661,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.022882+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7113746497780085,
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 5,
+        "total_tokens": 651,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 646
+      },
+      "finish_reason": "stop",
+      "question_index": 5726,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.027575+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7378866393119097,
+      "usage": {
+        "prompt_tokens": 497,
+        "completion_tokens": 5,
+        "total_tokens": 502,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 497
+      },
+      "finish_reason": "stop",
+      "question_index": 4423,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.269251+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.96498703956604,
+      "usage": {
+        "prompt_tokens": 574,
+        "completion_tokens": 5,
+        "total_tokens": 579,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 574
+      },
+      "finish_reason": "stop",
+      "question_index": 970,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.273468+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9644622523337603,
+      "usage": {
+        "prompt_tokens": 732,
+        "completion_tokens": 5,
+        "total_tokens": 737,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 732
+      },
+      "finish_reason": "stop",
+      "question_index": 5726,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.274302+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9883261825889349,
+      "usage": {
+        "prompt_tokens": 701,
+        "completion_tokens": 5,
+        "total_tokens": 706,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 701
+      },
+      "finish_reason": "stop",
+      "question_index": 8487,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.275391+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9754112046211958,
+      "usage": {
+        "prompt_tokens": 724,
+        "completion_tokens": 5,
+        "total_tokens": 729,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 596
+      },
+      "finish_reason": "stop",
+      "question_index": 1932,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.276162+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9925594367086887,
+      "usage": {
+        "prompt_tokens": 561,
+        "completion_tokens": 5,
+        "total_tokens": 566,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 561
+      },
+      "finish_reason": "stop",
+      "question_index": 8487,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.277175+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9746801033616066,
+      "usage": {
+        "prompt_tokens": 835,
+        "completion_tokens": 5,
+        "total_tokens": 840,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 707
+      },
+      "finish_reason": "stop",
+      "question_index": 1932,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:39.277980+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9715165048837662,
+      "usage": {
+        "prompt_tokens": 573,
+        "completion_tokens": 5,
+        "total_tokens": 578,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 573
+      },
+      "finish_reason": "stop",
+      "question_index": 970,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:05:50.713277+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 2.5865218099206686,
+      "usage": {
+        "prompt_tokens": 3960,
+        "completion_tokens": 575,
+        "total_tokens": 4535,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 3704
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 3
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 1005,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 1005,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 7.164253264665604,
+    "jsd_per_token": 0.01921677321620279,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5965,
+    "mean_response_tokens": 372.8125,
+    "judge_accuracy": 1.0,
+    "gradient_norm": 21.70973014831543,
+    "learning_rate": 4.690265486725664e-06,
+    "boxed_answer_count": 16,
+    "boxed_answer_rate": 1.0,
+    "mean_rollout_delta": -2.153644863572676e-05,
+    "mean_absolute_rollout_delta": 2.9397571328461578e-05,
+    "mismatch_count": 2,
+    "selected_case_count": 2,
+    "selected_mismatch_count": 2,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 9.714664636179805,
+      "rubrics": 3.2776937689632177,
+      "rollout": 6.443448243662715,
+      "judge": 1.0307668764144182,
+      "optimizer_and_ema": 0.07530100084841251,
+      "meta": 2.5915865916758776,
+      "batch": 18.907695850357413
+    },
+    "throughput": {
+      "response_tokens_per_second": 315.48000598323796,
+      "rollouts_per_second": 0.8462162775744857
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.1904296875,
+      "reserved": 15144.0,
+      "peak_allocated": 14857.01904296875,
+      "peak_reserved": 15144.0
+    }
+  }
+}

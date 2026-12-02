@@ -1,0 +1,775 @@
+{
+  "schema_version": 2,
+  "step": 43,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{-\\frac{39}{20}} for -1\\frac{19}{20}, \\boxed{a^{9}} for a^9, \\boxed{8x^3 - 4x - \\frac{2}{x^2}} for 8x^3 - 4x - 2x^{-2}) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value and form with no extra text. If the box contains an equation like a_n = 6n - 23, x = 3, or x \\geq -6, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 3; -6 with the ≥ direction), not to the variable name, equals sign, or separator words like 'or'/'and'. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots (e.g., -6 ± 3i√3), assign low probability to those complex tokens. When the box says 'None' but divisors exist (e.g., 3, 9), assign low probability to 'None'.",
+    "Include key intermediate results (e.g., digit sum 10, 78/3=26, 477/3=159, denominator 0, -12x \\leq 108, 25/20 - 64/20 = -39/20, a^9·a^5 = a^14, x-1=2 and x-1=-2, 3·6=18, 3√5+6√5=9√5, √5·√5=5, 18+5=23, -3x÷(-3)=x, 12÷(-3)=-4, discriminant 484-588=-96, (-8)+(-6)=-14, (-5)×2=-10, -14-(-10)=-4, d/dx(x^5)=5x^4, d/dx(-2x^3)=-6x^2, d/dx(3x^{-1})=-3x^{-2}, (0+3)^2=9, (7-3)^2=16, 9+16=25, 0.90x=213, 213×10/9=710/3≈236.67) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state that the derivation ends with exactly one \\boxed{} containing only the final answer, with no units or explanatory words unless the answer itself is a word like undefined or a phrase like 'no real solution'. For multi-solution answers, accept 'or'/'and'/comma separators and any ordering. For decimal answers, accept trailing zeros (\\boxed{7.50} for 7.5) and assign high probability to the numeric tokens.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, 7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no}, \\boxed{34}, or \\boxed{25} as low-probability.",
+    "For transformation problems, enumerate each required fact (direction and magnitude of shifts, opening direction, stretch factor) and flag wrong directions (left vs right, up vs down) as low-probability boxed tokens. Note y=2(x-(-3))^2+0 means shift RIGHT 3 (since x-(-3)=x+3), no vertical shift, opens up, vertical stretch by 2; flag 'left 3' as low-probability. For right-triangle trig, verify opposite/adjacent assignment and flag reciprocal or wrong ratios as low-probability.",
+    "When the boxed answer is an equation (e.g., a_n = 11 - 6n), state that the variable name and equals sign are acceptable but the Teacher's probability should concentrate on the expression tokens after the equals sign (11 - 6n); equivalent reorderings like -6n + 11 are also correct. For derivative answers, concentrate probability on each term's coefficient and exponent (8x^3, -4x, -2/x^2) and flag wrong signs or coefficients as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -16-(-3)=-13, -11-(-17)=6, -1-5=-6) and the first term, then the simplified linear rule (e.g., -13n+10, 6n-23, -6n+11) as the high-probability boxed answer. Flag wrong slope sign (13n+10), wrong constant (-13n-10, -13n-3), or non-linear forms as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., 2x+12=8 and 2x+12=-8 giving -2 and -10; x-11=6 and x-11=-6 giving 17 and 5; 2x-5=5 and 2x-5=-5 giving 5 and 0) or the simplified inside (|2x-21|>4) and boundary values (17/2, 25/2). For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, or dropping one ray as low-probability boxed tokens. Accept 8.5/12.5 or 17/2/25/2 and any interval ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 2373,
+      "question": "Find the requested rate: A particle satisfies x^2 + y^2 = r^2. At an instant x=6, dx/dt=2, y=4, and dy/dt=2. Find dr/dt.",
+      "reference": "(12+8)/√52",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the equation:\n\n$$\nx^2 + y^2 = r^2\n$$\n\nThis is the equation of a **circle** in the $xy$-plane, with radius $r$, and the particle is moving along this circle.\n\nWe are given the following values at a particular instant:\n\n- $x = 6$\n- $y = 4$\n- $\\frac{dx}{dt} = 2$\n- $\\frac{dy}{dt} = 2$\n\nWe are asked to find $\\frac{dr}{dt}$, the rate at which the radius is changing.\n\n---\n\n### Step 1: Differentiate both sides with respect to time $t$\n\nDifferentiate both sides of the equation $x^2 + y^2 = r^2$ with respect to $t$:\n\n$$\n\\frac{d}{dt}(x^2 + y^2) = \\frac{d}{dt}(r^2)\n$$\n\nUsing the chain rule:\n\n$$\n2x \\frac{dx}{dt} + 2y \\frac{dy}{dt} = 2r \\frac{dr}{dt}\n$$\n\n---\n\n### Step 2: Plug in the known values\n\nWe are given:\n\n- $x = 6$\n- $y = 4$\n- $\\frac{dx}{dt} = 2$\n- $\\frac{dy}{dt} = 2$\n\nSubstitute into the equation:\n\n$$\n2(6)(2) + 2(4)(2) = 2r \\frac{dr}{dt}\n$$\n\n$$\n24 + 16 = 2r \\frac{dr}{dt}\n$$\n\n$$\n40 = 2r \\frac{dr}{dt}\n$$\n\n---\n\n### Step 3: Solve for $\\frac{dr}{dt}$\n\n$$\n\\frac{dr}{dt} = \\frac{40}{2r} = \\frac{20}{r}\n$$\n\n---\n\n### Step 4: Find $r$ from the original equation\n\nWe know that:\n\n$$\nx^2 + y^2 = r^2\n$$\n\nSubstitute $x = 6$, $y = 4$:\n\n$$\nr^2 = 6^2 + 4^2 = 36 + 16 = 52\n$$\n\n$$\nr = \\sqrt{52} = 2\\sqrt{13}\n$$\n\n---\n\n### Step 5: Substitute $r$ back into the expression for $\\frac{dr}{dt}$\n\n$$\n\\frac{dr}{dt} = \\frac{20}{r} = \\frac{20}{2\\sqrt{13}} = \\frac{10}{\\sqrt{13}}\n$$\n\nRationalize the denominator:\n\n$$\n\\frac{10}{\\sqrt{13}} = \\frac{10\\sqrt{13}}{13}\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\frac{10\\sqrt{",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the equation of a particle's position in the plane:\n\n$$\nx^2 + y^2 = r^2\n$$\n\nThis is the equation of a **circle** with radius $ r $, centered at the origin.\n\nWe are told:\n\n- At a certain instant, $ x = 6 $, $ y = 4 $\n- $ \\frac{dx}{dt} = 2 $\n- $ \\frac{dy}{dt} = 2 $\n- We are to find $ \\frac{dr}{dt} $\n\n---\n\n### Step 1: Differentiate both sides with respect to time $ t $\n\nDifferentiate the equation $ x^2 + y^2 = r^2 $ with respect to $ t $:\n\n$$\n\\frac{d}{dt}(x^2 + y^2) = \\frac{d}{dt}(r^2)\n$$\n\nApply the chain rule:\n\n$$\n2x \\frac{dx}{dt} + 2y \\frac{dy}{dt} = 2r \\frac{dr}{dt}\n$$\n\nDivide both sides by 2:\n\n$$\nx \\frac{dx}{dt} + y \\frac{dy}{dt} = r \\frac{dr}{dt}\n$$\n\n---\n\n### Step 2: Plug in the known values\n\nWe are given:\n\n- $ x = 6 $\n- $ y = 4 $\n- $ \\frac{dx}{dt} = 2 $\n- $ \\frac{dy}{dt} = 2 $\n\nSo:\n\n$$\n6(2) + 4(2) = r \\frac{dr}{dt}\n$$\n\n$$\n12 + 8 = r \\frac{dr}{dt}\n$$\n\n$$\n20 = r \\frac{dr}{dt}\n$$\n\n---\n\n### Step 3: Solve for $ \\frac{dr}{dt} $\n\n$$\n\\frac{dr}{dt} = \\frac{20}{r}\n$$\n\n---\n\n### Step 4: Find $ r $ from the original equation\n\nWe are given $ x = 6 $, $ y = 4 $, so:\n\n$$\nr^2 = x^2 + y^2 = 6^2 + 4^2 = 36 + 16 = 52\n$$\n\n$$\nr = \\sqrt{52} = 2\\sqrt{13}\n$$\n\n---\n\n### Step 5: Plug in $ r $ to find $ \\frac{dr}{dt} $\n\n$$\n\\frac{dr}{dt} = \\frac{20}{2\\sqrt{13}} = \\frac{10}{\\sqrt{13}}\n$$\n\nRationalize the denominator:\n\n$$\n\\frac{10}{\\sqrt{13}} = \\frac{10\\sqrt{13}}{13}\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{\\frac{10\\sqrt{13}}{13}}\n$$",
+          "correct": true,
+          "delta_rollout": -9.36967747596403e-07
+        }
+      ],
+      "rubric": "The derivation must differentiate the relation x^2 + y^2 = r^2 with respect to t, obtaining 2x(dx/dt) + 2y(dy/dt) = 2r(dr/dt), equivalently x(dx/dt) + y(dy/dt) = r(dr/dt). It must compute r from x=6, y=4 as r = sqrt(6^2 + 4^2) = sqrt(36+16) = sqrt(52) = 2*sqrt(13). It must substitute x=6, dx/dt=2, y=4, dy/dt=2 to get 6*2 + 4*2 = 12 + 8 = 20, so dr/dt = 20/sqrt(52) = 20/(2*sqrt(13)) = 10/sqrt(13) = 10*sqrt(13)/13. The final answer must be exactly one \\boxed{} containing only the final answer, with no units or explanatory words; accept equivalent exact forms such as \\boxed{\\frac{20}{\\sqrt{52}}}, \\boxed{\\frac{10}{\\sqrt{13}}}, \\boxed{\\frac{10\\sqrt{13}}{13}}, or a decimal approximation like \\boxed{2.7735} (with reasonable rounding). The Teacher should assign high probability to the correct value tokens (20/sqrt(52), 10/sqrt(13), 10sqrt(13)/13, or the matching decimal) and to the intermediate results 12+8=20 and r=sqrt(52). Flag as low-probability any boxed answer with a wrong sign (e.g., -20/sqrt(52)), a wrong numerator such as 12-8=4 or 8-12=-4, a wrong denominator such as sqrt(6^2-4^2)=sqrt(20), or a missing square root (e.g., 20/52 or 5/13)."
+    },
+    {
+      "question_index": 3486,
+      "question": "Use parallel-line angle relationships: Two parallel lines are cut by a transversal. One same-side interior angle is 3x + 18 degrees and the other same-side interior angle is 126 degrees. Find x.",
+      "reference": "12",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given two **same-side interior angles** formed by a **transversal** cutting **two parallel lines**.\n\n### Given:\n- One angle: $ 3x + 18^\\circ $\n- The other angle: $ 126^\\circ $\n\n### Key Concept:\nWhen two **parallel lines** are cut by a **transversal**, **same-side interior angles** are **supplementary**. That is:\n\n$$\n\\text{Same-side interior angles} = 180^\\circ\n$$\n\nSo, we can set up the equation:\n\n$$\n(3x + 18) + 126 = 180\n$$\n\n### Solve the equation:\n\n$$\n3x + 18 + 126 = 180\n$$\n$$\n3x + 144 = 180\n$$\n$$\n3x = 180 - 144\n$$\n$$\n3x = 36\n$$\n$$\nx = \\frac{36}{3}\n$$\n$$\nx = 12\n$$\n\n### Final Answer:\n$$\n\\boxed{12}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given that two **parallel lines** are cut by a **transversal**, and we are told:\n\n- One **same-side interior angle** is $ 3x + 18^\\circ $\n- The **other same-side interior angle** is $ 126^\\circ $\n\n---\n\n### Step 1: Use the property of same-side interior angles\n\n**Same-side interior angles** are **supplementary**, meaning their **sum is 180 degrees**.\n\nSo, we can write the equation:\n\n$$\n(3x + 18) + 126 = 180\n$$\n\n---\n\n### Step 2: Simplify the equation\n\n$$\n3x + 18 + 126 = 180\n$$\n$$\n3x + 144 = 180\n$$\n\n---\n\n### Step 3: Solve for $ x $\n\n$$\n3x = 180 - 144\n$$\n$$\n3x = 36\n$$\n$$\nx = \\frac{36}{3}\n$$\n$$\nx = 12\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{12}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must correctly apply the same-side interior angle relationship: same-side interior angles formed by parallel lines and a transversal are supplementary, so (3x + 18) + 126 = 180. Key intermediate results to verify: 3x + 18 + 126 = 180, i.e., 3x + 144 = 180; subtract 144 to get 3x = 36; divide by 3 to get x = 12. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g., \\boxed{12}, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{12.0}. Assign high probability to the token 12 inside the box. Flag as low-probability any boxed value other than 12, including 6 (from mistakenly setting 3x + 18 = 126, giving 3x = 108), 36 (stopping at 3x = 36 without dividing), 48 (from 3x + 18 = 162 or similar), 54 (from treating the angles as equal and solving 3x + 18 = 126 incorrectly), or 144 (from 3x + 144 = 180 without solving). Also flag any box containing an equation like x = 12 as acceptable in value but note the Teacher should concentrate probability on the numeric token 12, not on the variable name or equals sign."
+    },
+    {
+      "question_index": 6195,
+      "question": "Use the distributive property and solve: 2(x + -11) = -44",
+      "reference": "-11",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the equation:\n\n$$\n2(x + -11) = -44\n$$\n\n---\n\n### Step 1: Simplify the left-hand side using the distributive property\n\nThe distributive property states:\n\n$$\na(b + c) = ab + ac\n$$\n\nApply this to the left-hand side:\n\n$$\n2(x + (-11)) = 2x + 2(-11)\n$$\n\n$$\n2(x - 11) = 2x - 22\n$$\n\nSo the equation becomes:\n\n$$\n2x - 22 = -44\n$$\n\n---\n\n### Step 2: Solve for $ x $\n\nAdd 22 to both sides:\n\n$$\n2x = -44 + 22\n$$\n\n$$\n2x = -22\n$$\n\nNow divide both sides by 2:\n\n$$\nx = \\frac{-22}{2}\n$$\n\n$$\nx = -11\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{-11}\n$$",
+          "correct": true,
+          "delta_rollout": 0.00030531400504211587
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the equation:\n\n$$\n2(x + -11) = -44\n$$\n\n### Step 1: Simplify the left-hand side using the distributive property\n\nThe distributive property states:\n\n$$\na(b + c) = ab + ac\n$$\n\nApply this to the left-hand side:\n\n$$\n2(x + (-11)) = 2x + 2(-11)\n$$\n\n$$\n2(x - 11) = 2x - 22\n$$\n\nSo the equation becomes:\n\n$$\n2x - 22 = -44\n$$\n\n### Step 2: Solve for $ x $\n\nAdd 22 to both sides:\n\n$$\n2x = -44 + 22\n$$\n\n$$\n2x = -22\n$$\n\nNow divide both sides by 2:\n\n$$\nx = \\frac{-22}{2}\n$$\n\n$$\nx = -11\n$$\n\n### ✅ Final Answer:\n\n$$\n\\boxed{-11}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0008271592669188976
+        }
+      ],
+      "rubric": "The derivation must solve 2(x + -11) = -44 using the distributive property and end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words. Accept \\boxed{-11} as the canonical correct form; equivalent exact forms such as \\boxed{x=-11} are acceptable, but the Teacher's probability should concentrate on the value token -11 (not on the variable name or equals sign). Key intermediate results to verify: distribute to get 2x + 2(-11) = -44, i.e., 2x - 22 = -44; add 22 to both sides to get 2x = -22; divide both sides by 2 to get x = -11. Alternatively, dividing both sides by 2 first gives x + -11 = -22, then x = -11. The Teacher should assign high probability to the boxed token -11 and to the intermediate values -22 (after adding 22 or after dividing by 2) and 2x = -22. Flag as low-probability any boxed wrong value such as 11, -33, -22, 22, -55, or 0, and any sign error (e.g., 2x = -66 from subtracting 22 instead of adding, or x = 11 from mishandling the negative). Also flag extra text, units, or multiple boxed expressions as low-probability formatting."
+    },
+    {
+      "question_index": 7312,
+      "question": "Solve the algebra problem step by step: At a school event, adult tickets cost $12 and student tickets cost $7. A total of 146 tickets were sold for $1402. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 146.\nThe revenue equation gives 12a + 7s = 1402.\nStep 1: Use the count equation to write s in terms of a.\ns = 146 - a\nStep 2: Substitute into the revenue equation.\n12a + 7(146 - a) = 1402\nStep 3: Simplify.\n5a = 380\nStep 4: Divide by 5.\na = 76\nFinal answer: 76 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the following information:\n\n- **Adult tickets cost $12 each**\n- **Student tickets cost $7 each**\n- **Total number of tickets sold:** 146\n- **Total amount collected:** $1402\n\nWe are asked to find the **number of adult tickets sold**.\n\n---\n\n### Step 1: Define variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n$$\na + s = 146 \\quad \\text{(1)}\n$$\n$$\n12a + 7s = 1402 \\quad \\text{(2)}\n$$\n\n---\n\n### Step 2: Solve equation (1) for one variable\n\nFrom equation (1):\n$$\ns = 146 - a\n$$\n\n---\n\n### Step 3: Substitute into equation (2)\n\nSubstitute $ s = 146 - a $ into equation (2):\n$$\n12a + 7(146 - a) = 1402\n$$\n\nNow expand and simplify:\n$$\n12a + 1022 - 7a = 1402\n$$\n$$\n5a + 1022 = 1402\n$$\n\n---\n\n### Step 4: Solve for $ a $\n\n$$\n5a = 1402 - 1022\n$$\n$$\n5a = 380\n$$\n$$\na = \\frac{380}{5} = 76\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{76}\n$$\n\nSo, **76 adult tickets** were sold.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the following information:\n\n- **Adult tickets cost $12 each**\n- **Student tickets cost $7 each**\n- **Total number of tickets sold = 146**\n- **Total amount collected = $1402**\n\nWe are asked to find the **number of adult tickets sold**.\n\n---\n\n### Step 1: Define variables\n\nLet:\n\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nWe are given:\n\n$$\na + s = 146 \\quad \\text{(1)}\n$$\n\n$$\n12a + 7s = 1402 \\quad \\text{(2)}\n$$\n\n---\n\n### Step 2: Solve equation (1) for one variable\n\nFrom equation (1):\n\n$$\ns = 146 - a\n$$\n\n---\n\n### Step 3: Substitute into equation (2)\n\nSubstitute $ s = 146 - a $ into equation (2):\n\n$$\n12a + 7(146 - a) = 1402\n$$\n\n$$\n12a + 1022 - 7a = 1402\n$$\n\n$$\n5a + 1022 = 1402\n$$\n\n$$\n5a = 1402 - 1022 = 380\n$$\n\n$$\na = \\frac{380}{5} = 76\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{76}\n$$\n\nSo, **76 adult tickets** were sold.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the system a + s = 146 and 12a + 7s = 1402 (or equivalent), substitute s = 146 - a into the revenue equation, simplify to 5a = 380, and divide to get a = 76. The final answer must be exactly one \\boxed{} containing only the number 76 (no units or explanatory words). Accept equivalent exact forms such as \\boxed{76.0}. The Teacher should assign high probability to the token 76 inside the box and verify the intermediate results: s = 146 - a, 12a + 7(146 - a) = 1402, 5a = 380, a = 76. Flag as low-probability any boxed value other than 76 (e.g., 70, 76 adult tickets with extra text, or a wrong variable value such as s = 70)."
+    },
+    {
+      "question_index": 2788,
+      "question": "Work the problem and give the final answer: Two parallel lines are cut by a transversal. One same-side interior angle is 1x + 14 degrees and the other same-side interior angle is 159 degrees. Find x.",
+      "reference": "7",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given that two **parallel lines** are cut by a **transversal**, and we are told:\n\n- One **same-side interior angle** is $ 1x + 14^\\circ $\n- The **other same-side interior angle** is $ 159^\\circ $\n\n---\n\n### Step 1: Use the property of same-side interior angles\n\n**Same-side interior angles** are **supplementary**, meaning they add up to **180 degrees**.\n\nSo, we set up the equation:\n\n$$\n(1x + 14) + 159 = 180\n$$\n\n---\n\n### Step 2: Simplify the equation\n\n$$\nx + 14 + 159 = 180\n$$\n$$\nx + 173 = 180\n$$\n\n---\n\n### Step 3: Solve for $ x $\n\n$$\nx = 180 - 173\n$$\n$$\nx = 7\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{7}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given that two parallel lines are cut by a transversal, and we are told that:\n\n- One same-side interior angle is $ 1x + 14^\\circ $\n- The other same-side interior angle is $ 159^\\circ $\n\n---\n\n### Step 1: Use the property of same-side interior angles\n\n**Same-side interior angles** are **supplementary**, meaning their **sum is 180 degrees**.\n\nSo, we set up the equation:\n\n$$\n(1x + 14) + 159 = 180\n$$\n\n---\n\n### Step 2: Simplify the equation\n\n$$\nx + 14 + 159 = 180\n$$\n$$\nx + 173 = 180\n$$\n\n---\n\n### Step 3: Solve for $ x $\n\n$$\nx = 180 - 173\n$$\n$$\nx = 7\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{7}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must use the same-side interior angles theorem: when two parallel lines are cut by a transversal, same-side interior angles are supplementary, so their measures add to 180°. The key intermediate equation is (x + 14) + 159 = 180, which simplifies to x + 173 = 180 and then x = 7. The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words; the boxed answer must be \\boxed{7}. Accept equivalent exact forms such as \\boxed{7.0} and assign high probability to the numeric token 7. Flag as low-probability any boxed value other than 7, including 173, 180, 159, 14, 21, 166, or 345, and flag any box containing an equation like x = 7 as acceptable only if the expression after the equals sign is treated as the answer token 7. The Teacher should verify the supplementary-angle setup and the arithmetic 180 - 159 = 21 and 21 - 14 = 7 before assigning high probability to the boxed token 7."
+    },
+    {
+      "question_index": 3370,
+      "question": "Compute the requested result: A square has side length 13. A rectangle has length 25 and width 13. What is the positive difference between their areas?",
+      "reference": "156",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given:\n\n- A **square** with side length **13**.\n- A **rectangle** with **length 25** and **width 13**.\n\n---\n\n### Step 1: Compute the area of the square\n\nThe area of a square is:\n\n$$\n\\text{Area}_{\\text{square}} = \\text{side}^2 = 13^2 = 169\n$$\n\n---\n\n### Step 2: Compute the area of the rectangle\n\nThe area of a rectangle is:\n\n$$\n\\text{Area}_{\\text{rectangle}} = \\text{length} \\times \\text{width} = 25 \\times 13 = 325\n$$\n\n---\n\n### Step 3: Find the positive difference between the areas\n\n$$\n\\text{Difference} = |169 - 325| = 156\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{156}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given:\n\n- A **square** with side length **13**.\n- A **rectangle** with **length 25** and **width 13**.\n\nWe are to find the **positive difference** between their **areas**.\n\n---\n\n### Step 1: Compute the area of the square\n\nThe area of a square is:\n\n$$\n\\text{Area}_{\\text{square}} = \\text{side}^2 = 13^2 = 169\n$$\n\n---\n\n### Step 2: Compute the area of the rectangle\n\nThe area of a rectangle is:\n\n$$\n\\text{Area}_{\\text{rectangle}} = \\text{length} \\times \\text{width} = 25 \\times 13 = 325\n$$\n\n---\n\n### Step 3: Find the positive difference between the two areas\n\n$$\n\\text{Difference} = |\\text{Area}_{\\text{rectangle}} - \\text{Area}_{\\text{square}}| = |325 - 169| = 156\n$$\n\n---\n\n### ✅ Final Answer:\n\n$$\n\\boxed{156}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must compute the square's area as 13×13 = 169 and the rectangle's area as 25×13 = 325, then take the positive difference |325 − 169| = 156 (equivalently 325 − 169 = 156). The final answer must be presented as exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{156}, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{156.0} or \\boxed{156} and assign high probability to the numeric token 156 inside the box. Flag as low-probability any boxed value other than 156, including 169, 325, 494, 12, or 13, and any box containing extra text or multiple items. The Teacher should verify the intermediate results 13×13 = 169 and 25×13 = 325 before accepting the boxed difference."
+    },
+    {
+      "question_index": 8628,
+      "question": "Solve and report the result: Factor out -5 from -5x + 5.",
+      "reference": "-5(1x - 1)",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the expression:\n\n$$\n-5x + 5\n$$\n\nWe are asked to **factor out -5** from this expression.\n\n---\n\n### Step 1: Identify the common factor\n\nThe terms in the expression are:\n\n- $-5x$\n- $+5$\n\nBoth terms have a common factor of **-5**.\n\n---\n\n### Step 2: Factor out -5\n\nWe factor out -5 from each term:\n\n$$\n-5x + 5 = -5(x) + (-5)(-1)\n$$\n\nSo:\n\n$$\n-5x + 5 = -5(x - 1)\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{-5(x - 1)}\n$$",
+          "correct": true,
+          "delta_rollout": -0.0009535455277987889
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the expression:\n\n$$\n-5x + 5\n$$\n\nWe are asked to **factor out -5** from this expression.\n\n---\n\n### Step 1: Identify the common factor\n\nThe terms in the expression are:\n\n- $-5x$\n- $+5$\n\nWe can see that both terms are divisible by $-5$.\n\n---\n\n### Step 2: Factor out -5\n\nWe factor out $-5$ from both terms:\n\n$$\n-5x + 5 = -5(x) + (-5)(-1)\n$$\n\nSo,\n\n$$\n-5x + 5 = -5(x - 1)\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{-5(x - 1)}\n$$",
+          "correct": true,
+          "delta_rollout": -0.00095495894285185
+        }
+      ],
+      "rubric": "The derivation must factor out -5 from -5x + 5 by dividing each term by -5: (-5x)/(-5) = x and 5/(-5) = -1, giving -5(x - 1). The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{-5(x-1)}, \\boxed{-5(1x-1)}, \\boxed{-5(x-1)} with optional spacing, and \\boxed{5(1-x)} or \\boxed{-5(-x+1)} if algebraically equivalent; assign high probability to the tokens -5, x, and -1 (or equivalent 1-x form). Flag as low-probability any boxed answer with wrong sign or missing factor, such as \\boxed{5(x-1)}, \\boxed{-5(x+1)}, \\boxed{5(x+1)}, \\boxed{-5x-5}, \\boxed{x-1}, or \\boxed{-5x+5} (unfactored). Key intermediate results to verify: (-5x)/(-5)=x and 5/(-5)=-1, so the factored form is -5(x-1)."
+    },
+    {
+      "question_index": 1508,
+      "question": "Work with the factors carefully: Which of 2, 3, 5, 9, and 10 divide 219 evenly?",
+      "reference": "3",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "We are given the numbers: **2, 3, 5, 9, and 10**, and we are asked to determine which of these **divide 219 evenly** (i.e., divide 219 without leaving a remainder).\n\n---\n\n### Step 1: Understand the question\nWe need to check which of the numbers **2, 3, 5, 9, and 10** divide **219** evenly. That means we need to check if **219 ÷ number** is an **integer**.\n\n---\n\n### Step 2: Perform the division\n\nLet’s divide 219 by each number:\n\n- **219 ÷ 2 = 109.5** → Not an integer → **Does not divide evenly**\n- **219 ÷ 3 = 73** → Integer → **Divides evenly**\n- **219 ÷ 5 = 43.8** → Not an integer → **Does not divide evenly**\n- **219 ÷ 9 = 24.333...** → Not an integer → **Does not divide evenly**\n- **219 ÷ 10 = 21.9** → Not an integer → **Does not divide evenly**\n\n---\n\n### Step 3: Conclusion\n\nOnly **3** divides 219 evenly.\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{3}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the numbers: **2, 3, 5, 9, and 10**, and we are asked to determine which of them **divide 219 evenly** (i.e., divide 219 without leaving a remainder).\n\n---\n\n### Step 1: Understand the question\nWe need to check which of the numbers **2, 3, 5, 9, 10** divide **219** evenly.\n\nThis means we need to check if **219 ÷ number** is an **integer**.\n\n---\n\n### Step 2: Perform division for each number\n\n#### 1. **219 ÷ 2**\n- 219 ÷ 2 = 109.5 → **Not an integer**  \n→ **Does not divide evenly**\n\n#### 2. **219 ÷ 3**\n- 219 ÷ 3 = 73 → **Integer**  \n→ **Divides evenly**\n\n#### 3. **219 ÷ 5**\n- 219 ÷ 5 = 43.8 → **Not an integer**  \n→ **Does not divide evenly**\n\n#### 4. **219 ÷ 9**\n- 219 ÷ 9 = 24.333... → **Not an integer**  \n→ **Does not divide evenly**\n\n#### 5. **219 ÷ 10**\n- 219 ÷ 10 = 21.9 → **Not an integer**  \n→ **Does not divide evenly**\n\n---\n\n### Step 3: Final Answer\n\nOnly **3** divides 219 evenly.\n\n---\n\n### ✅ Final Answer:\n$$\n\\boxed{3}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must test each candidate divisor 2, 3, 5, 9, and 10 against 219 and end with exactly one \\boxed{} containing only the final answer (no units or explanatory words). Key intermediate checks: 219 is odd, so 2 does not divide it; digit sum 2+1+9=12, so 3 divides 219 (219/3=73) and 9 does not (12 is not a multiple of 9); 219 does not end in 0 or 5, so 5 does not divide it; 219 does not end in 0, so 10 does not divide it. The correct boxed answer is \\boxed{3}. Accept equivalent exact forms such as \\boxed{3} only; for multi-item answers accept comma/'or'/'and' separators and any ordering, but here only 3 is correct. Assign high probability to the token 3 inside the box. Flag as low-probability any box containing 2, 5, 9, 10, combinations such as 3, 9, or 'None', since 219 is divisible only by 3 among the listed candidates."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 8628,
+        "rollout_index": 1
+      },
+      {
+        "question_index": 8628,
+        "rollout_index": 0
+      },
+      {
+        "question_index": 2373,
+        "rollout_index": 1
+      }
+    ],
+    "edits": []
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T04:44:01.775274+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7444965746253729,
+      "usage": {
+        "prompt_tokens": 1614,
+        "completion_tokens": 204,
+        "total_tokens": 1818,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1614
+      },
+      "finish_reason": "stop",
+      "question_index": 3370
+    },
+    {
+      "timestamp": "2026-12-02T04:44:02.016292+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.9904222749173641,
+      "usage": {
+        "prompt_tokens": 1757,
+        "completion_tokens": 198,
+        "total_tokens": 1955,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1629
+      },
+      "finish_reason": "stop",
+      "question_index": 7312
+    },
+    {
+      "timestamp": "2026-12-02T04:44:02.282612+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2620972134172916,
+      "usage": {
+        "prompt_tokens": 1632,
+        "completion_tokens": 425,
+        "total_tokens": 2057,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1632
+      },
+      "finish_reason": "stop",
+      "question_index": 2373
+    },
+    {
+      "timestamp": "2026-12-02T04:44:02.289426+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2652454804629087,
+      "usage": {
+        "prompt_tokens": 1599,
+        "completion_tokens": 308,
+        "total_tokens": 1907,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1599
+      },
+      "finish_reason": "stop",
+      "question_index": 6195
+    },
+    {
+      "timestamp": "2026-12-02T04:44:02.577110+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.55451394058764,
+      "usage": {
+        "prompt_tokens": 1624,
+        "completion_tokens": 309,
+        "total_tokens": 1933,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1624
+      },
+      "finish_reason": "stop",
+      "question_index": 3486
+    },
+    {
+      "timestamp": "2026-12-02T04:44:02.871669+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8378122560679913,
+      "usage": {
+        "prompt_tokens": 1609,
+        "completion_tokens": 256,
+        "total_tokens": 1865,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1609
+      },
+      "finish_reason": "stop",
+      "question_index": 1508
+    },
+    {
+      "timestamp": "2026-12-02T04:44:02.975036+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.942816412076354,
+      "usage": {
+        "prompt_tokens": 1605,
+        "completion_tokens": 273,
+        "total_tokens": 1878,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1605
+      },
+      "finish_reason": "stop",
+      "question_index": 8628
+    },
+    {
+      "timestamp": "2026-12-02T04:44:03.030698+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.0024738144129515,
+      "usage": {
+        "prompt_tokens": 1627,
+        "completion_tokens": 246,
+        "total_tokens": 1873,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1627
+      },
+      "finish_reason": "stop",
+      "question_index": 2788
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.578583+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.42133039236068726,
+      "usage": {
+        "prompt_tokens": 837,
+        "completion_tokens": 5,
+        "total_tokens": 842,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 581
+      },
+      "finish_reason": "stop",
+      "question_index": 7312,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.581281+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.42852149717509747,
+      "usage": {
+        "prompt_tokens": 507,
+        "completion_tokens": 5,
+        "total_tokens": 512,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 251
+      },
+      "finish_reason": "stop",
+      "question_index": 6195,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.604130+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.44978853687644005,
+      "usage": {
+        "prompt_tokens": 495,
+        "completion_tokens": 5,
+        "total_tokens": 500,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 367
+      },
+      "finish_reason": "stop",
+      "question_index": 6195,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.750597+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5949965417385101,
+      "usage": {
+        "prompt_tokens": 855,
+        "completion_tokens": 5,
+        "total_tokens": 860,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 599
+      },
+      "finish_reason": "stop",
+      "question_index": 7312,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.753617+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.59491310082376,
+      "usage": {
+        "prompt_tokens": 527,
+        "completion_tokens": 5,
+        "total_tokens": 532,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 143
+      },
+      "finish_reason": "stop",
+      "question_index": 2788,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.842157+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6775478236377239,
+      "usage": {
+        "prompt_tokens": 544,
+        "completion_tokens": 5,
+        "total_tokens": 549,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 160
+      },
+      "finish_reason": "stop",
+      "question_index": 3370,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.847268+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6992342453449965,
+      "usage": {
+        "prompt_tokens": 534,
+        "completion_tokens": 5,
+        "total_tokens": 539,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 406
+      },
+      "finish_reason": "stop",
+      "question_index": 3486,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.850862+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.677610432729125,
+      "usage": {
+        "prompt_tokens": 660,
+        "completion_tokens": 5,
+        "total_tokens": 665,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 404
+      },
+      "finish_reason": "stop",
+      "question_index": 1508,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.851322+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6838087048381567,
+      "usage": {
+        "prompt_tokens": 519,
+        "completion_tokens": 5,
+        "total_tokens": 524,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 391
+      },
+      "finish_reason": "stop",
+      "question_index": 8628,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.867222+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.6957189850509167,
+      "usage": {
+        "prompt_tokens": 584,
+        "completion_tokens": 5,
+        "total_tokens": 589,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 456
+      },
+      "finish_reason": "stop",
+      "question_index": 1508,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.871622+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.7096627037972212,
+      "usage": {
+        "prompt_tokens": 501,
+        "completion_tokens": 5,
+        "total_tokens": 506,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 245
+      },
+      "finish_reason": "stop",
+      "question_index": 3370,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T04:44:06.884146+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.723999222740531,
+      "usage": {
+        "prompt_tokens": 521,
+        "completion_tokens": 5,
+        "total_tokens": 526,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 137
+      },
+      "finish_reason": "stop",
+      "question_index": 2788,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:44:07.137570+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9872974846512079,
+      "usage": {
+        "prompt_tokens": 554,
+        "completion_tokens": 5,
+        "total_tokens": 559,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 426
+      },
+      "finish_reason": "stop",
+      "question_index": 3486,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:44:07.141548+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9720582645386457,
+      "usage": {
+        "prompt_tokens": 521,
+        "completion_tokens": 5,
+        "total_tokens": 526,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 137
+      },
+      "finish_reason": "stop",
+      "question_index": 8628,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:44:07.278480+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.134891264140606,
+      "usage": {
+        "prompt_tokens": 1049,
+        "completion_tokens": 5,
+        "total_tokens": 1054,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 921
+      },
+      "finish_reason": "stop",
+      "question_index": 2373,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T04:44:18.327991+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 3.1999848131090403,
+      "usage": {
+        "prompt_tokens": 3921,
+        "completion_tokens": 714,
+        "total_tokens": 4635,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 3665
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 3
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 2373,
+      "rollout_index": 1
+    },
+    {
+      "question_index": 8628,
+      "rollout_index": 0
+    },
+    {
+      "question_index": 8628,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 8.589912444353104,
+    "jsd_per_token": 0.02839053896088611,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 4841,
+    "mean_response_tokens": 302.5625,
+    "judge_accuracy": 0.9375,
+    "gradient_norm": 27.90151596069336,
+    "learning_rate": 1.8584070796460179e-06,
+    "boxed_answer_count": 15,
+    "boxed_answer_rate": 0.9375,
+    "mean_rollout_delta": -5.179787776248145e-05,
+    "mean_absolute_rollout_delta": 0.0002027943140239499,
+    "mismatch_count": 3,
+    "selected_case_count": 3,
+    "selected_mismatch_count": 3,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 8.887081179767847,
+      "rubrics": 3.0132730677723885,
+      "rollout": 6.097750522196293,
+      "judge": 1.1443868596106768,
+      "optimizer_and_ema": 0.06432979740202427,
+      "meta": 3.2043699380010366,
+      "batch": 18.31227163411677
+    },
+    "throughput": {
+      "response_tokens_per_second": 264.35824548282426,
+      "rollouts_per_second": 0.8737310323745482
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.1806640625,
+      "reserved": 15144.0,
+      "peak_allocated": 14857.51806640625,
+      "peak_reserved": 15144.0
+    }
+  }
+}

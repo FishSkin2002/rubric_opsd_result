@@ -1,0 +1,524 @@
+{
+  "schema_version": 2,
+  "step": 376,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{10, (-1, 0)}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{9\\pi} for 9π, \\boxed{\\frac{81\\sqrt{2}}{2}} for 81√2/2) and any ordering of multiple items; assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value or omits a required item, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like y-6=-3(x-4) or x<2, treat the expression after the relation as the answer and assign high probability to those tokens, not separator words. For multi-solution answers accept comma, 'or', 'and', or '\\text{ and }' separators and any ordering. For exponent answers, accept y^7 and y^{7} equally.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, b^7 instead of b^2, 12/5 instead of 5/12, only 11 or only -12, 2x+5y=10 instead of 2x+5y=-10, x/2+16 instead of (x+16)/2, y^{15} or y^{11} instead of y^7, 8/3 or -3/8 instead of -8/3, -5 instead of x>-5, x >= -2 or x <= 2 instead of x <= -2) so the Teacher assigns low probability to those boxed tokens.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 81√3/2 or 81√2 from using sin135°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(135°)=√2/2, (1/2)(9)(18)(√2/2)=81√2/2≈57.28, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x ≤ 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 67/2, 15·67=1005, 1005/2=502.5, GCF 3, x^2+24x+135=(x+9)(x+15)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require exactly one \\boxed{} with only the final answer, no units or extra words unless the answer is a word (yes/no/undefined) or phrase ('no real solution'). For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms; assign high probability to the yes/no token, not surrounding wording. For inequalities, accept \\boxed{x \\ge 16}, \\boxed{x>=16}, \\boxed{16 \\le x} equally; flag \\boxed{x \\le 16}, \\boxed{x<16}, \\boxed{x \\ge -16}, \\boxed{x=16}, or bare \\boxed{16} as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis, or wrong opening as low-probability boxed tokens. E.g., y=2(x-9)^2-9 means right 9, down 9, vertical stretch by 2, opens up; flag 'left 9', 'up 9', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -18-(-17)=-1, so d=-1) and the first term a_1=-17, then the simplified linear rule (e.g., -n-16, equivalently -16-n) as the high-probability boxed answer. Flag wrong slope sign (n-16, n+16, 1n-16), wrong constant (-n+16, -n-17, -n-15, -n-18, -n-20), or non-linear forms (n^2-16, -n^2-16) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n^2+4, 7n^2-2) as low-probability.",
+    "For absolute-value inequalities |ax+b|<c, require rewriting as -c<ax+b<c, then subtracting b and dividing by a to get both bounds (e.g., |x+14|<11 gives -11<x+14<11, then -25<x<-3). The box must contain the full interval/compound inequality (e.g., \\boxed{(-25,-3)} or \\boxed{-25<x<-3}); assign high probability to both endpoint tokens with correct order/signs. Flag one-sided bounds, reversed direction, wrong endpoints (-3<x<25, x<-3, x>-25), or equations as low-probability."
+  ],
+  "questions": [
+    {
+      "question_index": 2325,
+      "question": "Compute the requested line equation: For y = 1x^2 + 5x, find both the tangent and normal lines at x = 1.",
+      "reference": "tangent: y - 6 = 7(x - 1); normal: y - 6 = -1/7(x - 1)",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's compute the tangent and normal lines for the function $ y = x^2 + 5x $ at $ x = 1 $, following the instructions and the provided constraints.\n\n---\n\n### Step 1: Find the value of the function at $ x = 1 $\n\nWe substitute $ x = 1 $ into the function:\n$$\ny = (1)^2 + 5(1) = 1 + 5 = 6\n$$\nSo, the point on the graph is $ (1, 6) $.\n\n---\n\n### Step 2: Compute the derivative of the function\n\nThe derivative $ y' $ gives the slope of the tangent line at any point $ x $. We differentiate:\n$$\ny = x^2 + 5x \\Rightarrow y' = 2x + 5\n$$\nAt $ x = 1 $, the slope is:\n$$\ny'(1) = 2(1) + 5 = 2 + 5 = 7\n$$\nSo, the slope of the tangent line is 7.\n\n---\n\n### Step 3: Write the equation of the tangent line\n\nUsing the point-slope form:\n$$\ny - y_1 = m(x - x_1)\n$$\nSubstitute $ (x_1, y_1) = (1, 6) $ and $ m = 7 $:\n$$\ny - 6 = 7(x - 1)\n$$\nSimplify:\n$$\ny = 7x - 7 + 6 = 7x - 1\n$$\nThis is the equation of the tangent line.\n\n---\n\n### Step 4: Compute the normal line\n\nThe normal line is perpendicular to the tangent line, so its slope is the negative reciprocal of the tangent's slope. The tangent has a slope of 7, so the normal line has a slope of:\n$$\nm_{\\text{normal}} = -\\frac{1}{7}\n$$\nUsing the point-slope form again with the point $ (1, 6) $ and slope $ -\\frac{1}{7} $:\n$$\ny - 6 = -\\frac{1}{7}(x - 1)\n$$\nSimplify:\n$$\ny = -\\frac{1}{7}x + \\frac{1}{7} + 6\n$$\n$$\ny = -\\frac{1}{7}x + \\frac{43}{7}\n$$\nThis is the equation of the normal line.\n\n---\n\n### Step 5: Check for consistency and correctness\n\n- The tangent line was computed correctly using the point-slope form and simplified to $ y = 7x - 1 $.\n- The normal line's slope was computed correctly as $ -\\frac{1}{7} $, and the point-slope form was applied correctly.\n- The final equations were simplified correctly, and the final forms match the expected format.\n- The final equations are in the correct format and match the expected output: the tangent line is $ y",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem of finding the tangent and normal lines to the parabola $ y = x^2 + 5x $ at $ x = 1 $, step by step, following the provided instructions and the reasoning in the thought process.\n\n---\n\n### Step 1: Find the Point on the Curve\nWe need the point on the curve where $ x = 1 $. Substitute $ x = 1 $ into the equation $ y = x^2 + 5x $:\n$$\ny = (1)^2 + 5(1) = 1 + 5 = 6\n$$\nSo, the point is $ (1, 6) $.\n\n---\n\n### Step 2: Compute the Derivative (Slope of the Tangent Line)\nWe differentiate the function $ y = x^2 + 5x $ to find the slope of the tangent line at $ x = 1 $:\n$$\n\\frac{dy}{dx} = 2x + 5\n$$\nSubstitute $ x = 1 $:\n$$\n\\frac{dy}{dx} = 2(1) + 5 = 2 + 5 = 7\n$$\nSo, the slope of the tangent line is $ m = 7 $.\n\n---\n\n### Step 3: Use the Point-Slope Form for the Tangent Line\nThe point-slope form of a line is:\n$$\ny - y_1 = m(x - x_1)\n$$\nSubstitute $ m = 7 $, $ x_1 = 1 $, and $ y_1 = 6 $:\n$$\ny - 6 = 7(x - 1)\n$$\nSimplify:\n$$\ny = 7x - 7 + 6 = 7x - 1\n$$\nSo, the equation of the tangent line is $ y = 7x - 1 $.\n\n---\n\n### Step 4: Find the Normal Line\nThe normal line is perpendicular to the tangent line, so its slope is the negative reciprocal of the tangent's slope. Since the tangent has slope 7, the normal slope is:\n$$\nm_{\\text{normal}} = -\\frac{1}{7}\n$$\nNow use the point-slope form with the point $ (1, 6) $ and slope $ -\\frac{1}{7} $:\n$$\ny - 6 = -\\frac{1}{7}(x - 1)\n$$\nSimplify:\n$$\ny = -\\frac{1}{7}x + \\frac{1}{7} + 6\n$$\n$$\ny = -\\frac{1}{7}x + \\frac{1}{7} + \\frac{42}{7} = -\\frac{1}{7}x + \\frac{43}{7}\n$$\nSo, the normal line is $ y = -\\frac{1}{7}x + \\frac{43}{7} $.\n\n---\n\n### Step 5:",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must compute the derivative of y = x^2 + 5x, obtaining y' = 2x + 5. At x = 1, the point is (1, 6) since y(1) = 1 + 5 = 6, and the slope is y'(1) = 2(1) + 5 = 7. The tangent line is therefore y - 6 = 7(x - 1). The normal line has slope -1/7 (negative reciprocal of 7) and passes through the same point, giving y - 6 = -1/7(x - 1). The final boxed answer must contain both lines, in any order and with equivalent exact forms accepted (e.g., y - 6 = 7(x - 1) and y - 6 = -1/7(x - 1), or y = 7x - 1 and y = -x/7 + 43/7). Assign high probability to the correct slope 7 for the tangent, correct normal slope -1/7, and correct point (1, 6) or equivalent intercepts. Flag as low-probability any boxed answer with wrong tangent slope (e.g., 2, 5, 6, 12), wrong normal slope (e.g., 1/7, -7, 7), wrong point (e.g., using y(1) = 5 or 7), missing one of the two lines, or an incorrect sign in either equation. The box must contain exactly the final answer with no extra explanatory text."
+    },
+    {
+      "question_index": 6478,
+      "question": "Solve and report the result: An isosceles triangle has two equal angles each measuring 4x + 12 degrees. The third angle measures 28 degrees. Find x.",
+      "reference": "16",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided in the thought process.\n\n---\n\n### Step 1: Understand the Problem\nWe are given an isosceles triangle where two of its angles are equal, each measuring $4x + 12$ degrees. The third angle is given as 28 degrees. The goal is to find the value of $x$.\n\nIn an isosceles triangle, the sum of the three angles must be 180 degrees. Since two angles are equal, we can use this property to form an equation.\n\n---\n\n### Step 2: Form the Equation\nThe two equal angles are each $4x + 12$, and the third angle is 28 degrees. So the sum of the angles is:\n$$\n(4x + 12) + (4x + 12) + 28 = 180\n$$\n\nWe simplify the left-hand side:\n$$\n4x + 12 + 4x + 12 + 28 = 180\n$$\n$$\n8x + 32 + 28 = 180\n$$\n$$\n8x + 60 = 180\n$$\n\n---\n\n### Step 3: Solve the Equation\nWe subtract 60 from both sides:\n$$\n8x = 120\n$$\n\nThen divide both sides by 8:\n$$\nx = 15\n$$\n\n---\n\n### Step 4: Verify the Solution\nNow we substitute $x = 15$ back into the expression for the angles:\n- Each of the two equal angles is $4(15) + 12 = 60 + 12 = 72$ degrees.\n- The third angle is 28 degrees.\n- Adding them: $72 + 72 + 28 = 172$ degrees, which is not equal to 180. Wait, this is a problem.\n\nHold on! The error here is in the calculation of the sum. Let's recheck that step.\n\nThe correct sum is:\n$$\n(4x + 12) + (4x + 12) + 28 = 180\n$$\nSubstituting $x = 15$:\n$$\n(4(15) + 12) + (4(15) + 12) + 28 = 72 + 72 + 28 = 172\n$$\nThis is **not** 180. So the answer is wrong. This is a critical mistake.\n\n---\n\n### Step 5: Identify the Error\nThe mistake was in the initial equation. When we added the angles, we must ensure that the third angle is included correctly. The correct sum is:\n$$\n(4x + 12) + (4x + 12) + 28 = 180\n$$\nBut",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided in the thought process.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given an isosceles triangle with two equal angles each measuring $4x + 12$ degrees. The third angle measures 28 degrees. We are to find the value of $x$.\n\nIn an isosceles triangle, the sum of all three angles must equal $180$ degrees. Since two angles are equal, we can use this to form an equation.\n\n---\n\n### Step 2: Form the Equation\n\nThe two equal angles are each $4x + 12$, and the third angle is 28 degrees. So the total sum of the angles is:\n$$\n(4x + 12) + (4x + 12) + 28 = 180\n$$\n\nSimplify the left-hand side:\n$$\n(4x + 12) + (4x + 12) = 8x + 24\n$$\nAdding the third angle:\n$$\n8x + 24 + 28 = 8x + 52\n$$\n\nNow set the total equal to 180:\n$$\n8x + 52 = 180\n$$\n\n---\n\n### Step 3: Solve the Equation\n\nSubtract 52 from both sides:\n$$\n8x = 180 - 52 = 128\n$$\n\nNow divide both sides by 8:\n$$\nx = \\frac{128}{8} = 16\n$$\n\n---\n\n### Step 4: Verify the Solution\n\nLet's check if this value of $x$ satisfies the original problem.\n\n- First angle: $4x + 12 = 4(16) + 12 = 64 + 12 = 76$\n- Second angle: Same as the first, also 76\n- Third angle: 28\n\nSum: $76 + 76 + 28 = 180$, which matches the required total.\n\nAlso, check if the value of $x = 16$ satisfies the conditions of the problem. The angles are 76, 76, and 28, which are all valid and sum to 180.\n\n---\n\n### Step 5: Consider Possible Errors\n\n- **Incorrect equation formation**: If someone mistakenly adds 28 to $4x + 12$ instead of $4x + 12$ twice, the equation would be incorrect. For example, $4x + 12 + 28 + 4x + 12$ would be wrong. But in our solution, we correctly added the two equal angles and then the third angle.\n- **Incorrect arithmetic**: If someone subtracts 52 from 180 incorrectly, they might get a different result. For instance, $180 - 52",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must set up the isosceles-triangle angle sum: (4x+12)+(4x+12)+28=180, simplify to 8x+52=180, then 8x=128, so x=16. The final answer must be exactly one \\boxed{} containing only 16 (accept \\boxed{16}; equivalent exact forms such as \\boxed{16.0} are acceptable). Assign high probability to the boxed token 16. Flag as low-probability any boxed value other than 16, especially 14, 15, 17, 20, 32, 64, or 128, as well as boxes containing an equation like x=16 or extra text/units. Key intermediate results to verify: 4x+12 repeated twice, sum equation 8x+52=180, subtraction 180-52=128, and division 128/8=16. The box must contain only the final answer with no extra words."
+    },
+    {
+      "question_index": 1027,
+      "question": "Show the reasoning and solve: At a school event, adult tickets cost $15 and student tickets cost $9. A total of 21 tickets were sold for $231. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 21.\nThe revenue equation gives 15a + 9s = 231.\nStep 1: Use the count equation to write s in terms of a.\ns = 21 - a\nStep 2: Substitute into the revenue equation.\n15a + 9(21 - a) = 231\nStep 3: Simplify.\n6a = 42\nStep 4: Divide by 6.\na = 7\nFinal answer: 7 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given:\n- Adult tickets cost $15 each.\n- Student tickets cost $9 each.\n- A total of 21 tickets were sold.\n- The total revenue from ticket sales is $231.\n- We need to find how many adult tickets were sold.\n\n---\n\n### Step 2: Define Variables\n\nLet:\n- $ a $ = number of adult tickets sold\n- $ s $ = number of student tickets sold\n\nFrom the problem, we know:\n- $ a + s = 21 $ (total tickets sold)\n- $ 15a + 9s = 231 $ (total revenue)\n\nThis is the system of equations we need to solve.\n\n---\n\n### Step 3: Use Substitution to Solve the System\n\nFrom the first equation, we can express $ s $ in terms of $ a $:\n$$\ns = 21 - a\n$$\n\nNow substitute this into the second equation:\n$$\n15a + 9(21 - a) = 231\n$$\n\nDistribute the 9:\n$$\n15a + 189 - 9a = 231\n$$\n\nCombine like terms:\n$$\n6a + 189 = 231\n$$\n\nSubtract 189 from both sides:\n$$\n6a = 42\n$$\n\nDivide both sides by 6:\n$$\na = 7\n$$\n\n---\n\n### Step 4: Verify the Solution\n\nLet’s verify that this value of $ a = 7 $ satisfies both equations.\n\n- From the first equation: $ a + s = 21 $, so $ s = 21 - 7 = 14 $\n- From the second equation: $ 15a + 9s = 15(7) + 9(14) = 105 + 126 = 231 $, which matches the total revenue.\n\nBoth equations are satisfied, so the solution is correct.\n\n---\n\n### Step 5: Final Answer\n\nWe are asked to provide the final answer in a box, as specified. The number of adult tickets sold is $ a = 7 $, and the correct form is:\n$$\n\\boxed{7}\n$$\n\n---\n\n### Step 6: Address Potential Issues\n\n- **Incorrect Substitution**: If someone incorrectly substitutes $ s = 21 - a $ into the second equation, they might make a mistake in the algebra, such as not distributing the 9 or combining terms incorrectly.\n- **Incorrect Equation**: If someone uses the wrong total revenue equation (e.g., $ 15a + 9s = 231 $ is not used), they would not get the correct answer.\n- **Invalid Step**: If someone tries to solve the equations by dividing both sides by 6 without checking the result, they might get an incorrect value for $",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and ensuring that each step is logically derived and consistent with the problem's constraints.\n\n---\n\n### Step 1: Define Variables\n\nWe are given that adult tickets cost $15 and student tickets cost $9. Let:\n- $ a $ be the number of adult tickets sold.\n- $ s $ be the number of student tickets sold.\n\nFrom the problem, we know:\n- The total number of tickets sold is 21, so:\n  $$\n  a + s = 21\n  $$\n- The total revenue from tickets is $231, so:\n  $$\n  15a + 9s = 231\n  $$\n\n---\n\n### Step 2: Use the First Equation to Substitute\n\nFrom the first equation, we can express $ s $ in terms of $ a $:\n$$\ns = 21 - a\n$$\n\nNow substitute this expression for $ s $ into the second equation:\n$$\n15a + 9(21 - a) = 231\n$$\n\n---\n\n### Step 3: Expand and Simplify\n\nWe now expand the equation:\n$$\n15a + 189 - 9a = 231\n$$\n\nCombine like terms:\n$$\n6a + 189 = 231\n$$\n\n---\n\n### Step 4: Solve for $ a $\n\nSubtract 189 from both sides:\n$$\n6a = 231 - 189\n$$\n$$\n6a = 42\n$$\n\nNow divide both sides by 6:\n$$\na = \\frac{42}{6}\n$$\n$$\na = 7\n$$\n\n---\n\n### Step 5: Verify the Solution\n\nWe can verify the solution by substituting back into the original equations.\n\n- From the first equation: $ a + s = 21 $, so $ s = 21 - 7 = 14 $\n- From the second equation: $ 15a + 9s = 231 $, so:\n  $$\n  15(7) + 9(14) = 105 + 126 = 231\n  $$\n  This matches the total revenue.\n\nAlso, the total number of tickets is:\n$$\na + s = 7 + 14 = 21\n$$\nThis also matches the given total.\n\n---\n\n### Step 6: Final Answer\n\nThe problem asks for the number of adult tickets sold, which is $ a $. From the calculation above, we have:\n$$\na = 7\n$$\n\nWe must ensure that the final answer is in the correct format, as per the instructions. The final answer must be in a box, and the value must be an integer, which it is. The problem also specifies that the answer must not include any extra text or explanation.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{7}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solution must set up a system of equations from the ticket-count and revenue information, solve it correctly, and end with exactly one \\boxed{} containing only the final answer.\n\nRequired reasoning steps (verify these appear and are correct):\n1. Define variables, e.g., a = number of adult tickets, s = number of student tickets.\n2. Write the ticket-count equation: a + s = 21.\n3. Write the revenue equation: 15a + 9s = 231.\n4. Solve the system, e.g., substitute s = 21 - a into the revenue equation: 15a + 9(21 - a) = 231.\n5. Simplify correctly: 15a + 189 - 9a = 231, so 6a = 42.\n6. Divide by 6 to get a = 7.\n7. Optionally check: s = 21 - 7 = 14, and 15(7) + 9(14) = 105 + 126 = 231.\n\nFinal answer requirement: The derivation must end with exactly one \\boxed{} expression containing only the final answer. The correct boxed answer is \\boxed{7}. Accept equivalent exact forms such as \\boxed{7.0} or \\boxed{7 adult tickets} only if the numeric value 7 is clearly the answer; however, the preferred canonical form is \\boxed{7} with no extra words or units.\n\nHigh-probability tokens: the boxed value 7 (and equivalent exact forms like 7.0).\n\nLow-probability tokens / errors to flag:\n- Any boxed value other than 7, such as 14 (student tickets), 21, 231, 15, 9, 6, 42, or 189.\n- A box containing an equation or extra text, e.g., \\boxed{a=7} or \\boxed{7 adult tickets} (unless the numeric value is clearly the answer; still prefer \\boxed{7}).\n- Missing or multiple \\boxed{} expressions.\n- Incorrect setup, such as reversing the cost coefficients (9a + 15s = 231) or using a wrong total (e.g., a + s = 231).\n- Arithmetic mistakes in simplification, e.g., 15a + 9(21 - a) = 231 leading to 24a = 42 or 6a = 231.\n\nKey intermediate results the Teacher should look for: a + s = 21; 15a + 9s = 231; s = 21 - a; 15a + 9(21 - a) = 231; 6a = 42; a = 7; check s = 14 and 15(7) + 9(14) = 231."
+    },
+    {
+      "question_index": 6950,
+      "question": "Use angle relationships: Angle A and angle B are supplementary. Angle B and angle C are vertical angles. If angle A = 1x + 7 degrees, and angle C = 165 degrees, find x.",
+      "reference": "8",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the provided reasoning.\n\n---\n\n### Step 1: Understand the Problem\nWe are given that:\n- Angle A and Angle B are supplementary.\n- Angle B and Angle C are vertical angles.\n- Angle A = 1x + 7 degrees.\n- Angle C = 165 degrees.\n- We need to find the value of x.\n\n---\n\n### Step 2: Use the Vertical Angle Relationship\nVertical angles are equal. Since Angle B and Angle C are vertical angles, we know:\n$$\n\\text{Angle B} = \\text{Angle C}\n$$\nGiven that Angle C = 165 degrees, this means:\n$$\n\\text{Angle B} = 165^\\circ\n$$\n\n---\n\n### Step 3: Use the Supplementary Angle Relationship\nAngle A and Angle B are supplementary. This means:\n$$\n\\text{Angle A} + \\text{Angle B} = 180^\\circ\n$$\nWe are given that Angle A = 1x + 7 degrees and Angle B = 165 degrees. Substituting these into the equation:\n$$\n(1x + 7) + 165 = 180\n$$\n\n---\n\n### Step 4: Simplify the Equation\nCombine the like terms on the left-hand side:\n$$\n1x + 7 + 165 = 1x + 172\n$$\nSo the equation becomes:\n$$\n1x + 172 = 180\n$$\n\n---\n\n### Step 5: Solve for x\nTo isolate x, subtract 172 from both sides:\n$$\n1x = 180 - 172\n$$\n$$\n1x = 8\n$$\n\n---\n\n### Step 6: Final Answer\nThe value of x is 8. We need to present the final answer in the box, as per the instructions. The answer must be in the form \\boxed{8}, and it must be a single integer. Since the problem specifies that x is an integer and the steps confirm this, the final answer is correct.\n\n---\n\n### Step 7: Verify the Solution\nLet's verify the result:\n- Angle A = 1x + 7 = 8 + 7 = 15 degrees.\n- Angle B = 165 degrees.\n- Angle A + Angle B = 15 + 165 = 180 degrees, which is correct.\n- Angle B = 165 degrees, and Angle C = 165 degrees, which confirms the vertical angle relationship.\n- All steps are logically sound and follow the problem's constraints.\n\n---\n\n### Step 8: Addressing Potential Errors\n- The problem states that Angle A and Angle B are supplementary. We correctly used that.\n- The vertical angle relationship is correctly applied, and the value of Angle C is used to find Angle B.\n- The equation is correctly formed and solved.\n- The final answer is a single",
+          "correct": true,
+          "delta_rollout": 8.940656698541716e-06
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the logic of the problem.\n\n---\n\n### Step 1: Understand the Problem and Given Information\n\nWe are given:\n- Angle A and angle B are **supplementary**.\n- Angle B and angle C are **vertical angles**.\n- Angle A = 1x + 7 degrees.\n- Angle C = 165 degrees.\n- We need to find the value of x.\n\nFrom the problem, we know that angle A and angle B are supplementary, which means their sum is 180 degrees. Also, angle B and angle C are vertical angles, which means they are equal in measure. So, angle B is equal to angle C, and since angle C is given as 165 degrees, angle B must also be 165 degrees.\n\n---\n\n### Step 2: Use the Vertical Angle Relationship\n\nSince angle B = angle C, and angle C = 165 degrees, we can substitute:\n- Angle B = 165 degrees.\n\nNow, since angle A and angle B are supplementary, their sum must be 180 degrees. That means:\n- Angle A + Angle B = 180 degrees.\n\nSubstituting the known value of angle B:\n- (1x + 7) + 165 = 180.\n\n---\n\n### Step 3: Simplify the Equation\n\nCombine like terms on the left side:\n- 1x + 7 + 165 = 1x + 172.\n\nSo the equation becomes:\n- 1x + 172 = 180.\n\n---\n\n### Step 4: Solve for x\n\nTo isolate x, subtract 172 from both sides:\n- 1x = 180 - 172.\n\nThis simplifies to:\n- 1x = 8.\n\nThus, x = 8.\n\n---\n\n### Step 5: Verify the Solution\n\nLet's check if the final answer is correct:\n- If x = 8, then angle A = 1x + 7 = 1*8 + 7 = 15 degrees.\n- Angle B = 165 degrees (from vertical angles).\n- Angle A + Angle B = 15 + 165 = 180, which is correct for supplementary angles.\n- Angle C = 165 degrees, which matches the given value.\n\nAll conditions are satisfied, and the answer is consistent with the problem.\n\n---\n\n### Step 6: Address the Final Answer Format\n\nThe problem specifies that the final answer should be in the form \\boxed{} and that the answer must be a number. The correct value is 8, and we must ensure that the box contains only the numerical value, not any other text or symbols.\n\n---\n\n### Step 7: Eliminate Incorrect Choices\n\nWe must not include any other values, such as 165, 172, or 180, as they are not the correct answers. The correct answer is 8",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "<text>\nProblem: Angle A and angle B are supplementary; angle B and angle C are vertical angles; A = x + 7; C = 165; find x.\n\nRequired reasoning steps (Teacher should verify these before judging the box):\n1. Vertical angles are equal, so B = C = 165°.\n2. Supplementary angles sum to 180°, so A + B = 180, i.e., (x + 7) + 165 = 180.\n3. Simplify: x + 172 = 180, so x = 8.\n\nBoxed-answer requirement:\n- The derivation must end with exactly one \\boxed{} containing only the final answer, with no units or extra words.\n- The correct boxed answer is \\boxed{8}. Equivalent exact forms such as \\boxed{8.0} are acceptable; no other value is acceptable.\n\nHigh-probability tokens: the boxed value 8 (and equivalent exact forms like 8.0).\n\nLow-probability / incorrect tokens to flag:\n- \\boxed{172} (from solving x + 172 = 180 incorrectly or stopping at the sum).\n- \\boxed{180}, \\boxed{165}, \\boxed{7}, \\boxed{15}, \\boxed{173}, \\boxed{-158}, \\boxed{352}, \\boxed{330}.\n- Any box containing an equation (e.g., \\boxed{x=8}) should be treated as giving the value 8 and accepted, but the preferred form is the bare value.\n- Any box with extra text, units, or multiple items should be flagged unless it is an equivalent exact form of 8.\n\nKey intermediate results the Teacher should look for: B = 165° (vertical angles), A + B = 180° (supplementary), x + 7 + 165 = 180, x + 172 = 180, x = 8.\n</text>"
+    },
+    {
+      "question_index": 3881,
+      "question": "Find the value of the decimal expression: 11.9 × 0.5",
+      "reference": "5.95",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem of finding the value of the decimal expression 11.9 × 0.5, following the detailed steps outlined in the thought process and the instructions for the final answer.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given the multiplication of two decimal numbers: 11.9 and 0.5. The goal is to compute the product of these two numbers. The result must be a decimal, and the answer must be in the form of a box with a single decimal point, as specified in the problem.\n\n---\n\n### Step 2: Convert to Fractions (Optional but Useful)\n\nA common method for multiplying decimals is to convert them to fractions. However, this is not necessary for this problem, as we can solve it directly using decimal multiplication. But for clarity, let's briefly consider this approach.\n\n- 11.9 is equivalent to 119/10\n- 0.5 is equivalent to 1/2\n\nMultiplying these gives:\n$$\n\\frac{119}{10} \\times \\frac{1}{2} = \\frac{119}{20}\n$$\n\nNow, we convert this back to a decimal:\n$$\n\\frac{119}{20} = 5.95\n$$\n\nThis is the same result as the direct multiplication. So, the correct answer is 5.95.\n\n---\n\n### Step 3: Direct Decimal Multiplication\n\nWe can also perform the multiplication directly using the standard algorithm for multiplying decimals.\n\n1. Multiply 11.9 by 0.5:\n   - Multiply 11.9 by 5 (ignoring the decimal point for now): 11.9 × 5 = 59.5\n   - Then, since the 0.5 has one decimal place, we move the decimal point one place to the left: 59.5 becomes 5.95\n\nThis is the correct result, and it aligns with the previous method.\n\n---\n\n### Step 4: Check for Common Errors\n\nNow, we must consider potential mistakes that could occur during the process:\n\n- **Incorrect placement of the decimal point:** For example, if someone mistakenly moves the decimal point two places instead of one, the result would be 595, which is wrong.\n- **Misunderstanding the decimal places:** If someone forgets that 0.5 has one decimal place, they might multiply and end up with 59.5 instead of 5.95.\n- **Incorrect conversion from fractions to decimals:** For instance, if someone converts 119/20 to 5.95 correctly, that's fine, but if they misread the fraction as 5.950, that would be incorrect.\n\nNone of these errors would be present in the correct solution.\n\n---\n\n### Step 5: Final Answer\n\nAfter verifying the correctness of the steps and ensuring that the final answer is in the required format, the correct and final answer is:\n\n$$\n\\boxed{5",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the given reasoning.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are asked to compute the product of 11.9 and 0.5. The problem requires us to find the correct decimal multiplication, not just the numerical result, but also to ensure that we follow the correct steps and avoid common mistakes.\n\n---\n\n### Step 2: Convert to Fractions (Optional, but Useful for Verification)\n\nOne way to approach the problem is to convert the decimals to fractions and then multiply them. This is a common method used in math to avoid errors in decimal multiplication.\n\n- 11.9 can be written as $\\frac{119}{10}$ because 11.9 = 11 + 0.9 = 11 + 9/10 = 119/10.\n- 0.5 is equal to $\\frac{1}{2}$.\n\nNow, multiplying these two fractions:\n$$\n\\frac{119}{10} \\times \\frac{1}{2} = \\frac{119 \\times 1}{10 \\times 2} = \\frac{119}{20}\n$$\n\nWe can now convert this back to a decimal by dividing 119 by 20:\n$$\n\\frac{119}{20} = 5.95\n$$\n\nThis gives us the same result as the direct decimal multiplication.\n\n---\n\n### Step 3: Direct Decimal Multiplication\n\nWe can also solve the problem directly by multiplying the two decimals:\n- 11.9 × 0.5\n\nWe can think of this as:\n$$\n11.9 \\times 0.5 = 11.9 \\times \\left(\\frac{1}{2}\\right)\n$$\n\nMultiplying 11.9 by 1/2 is the same as dividing 11.9 by 2:\n$$\n11.9 \\div 2 = 5.95\n$$\n\nThis is the same as the previous result.\n\n---\n\n### Step 4: Verify the Answer\n\nLet's check the answer using a different method. We can use the distributive property:\n$$\n11.9 \\times 0.5 = (11 + 0.9) \\times 0.5 = 11 \\times 0.5 + 0.9 \\times 0.5\n$$\n$$\n= 5.5 + 0.45 = 5.95\n$$\n\nThis also gives us 5.95, confirming the correctness of the result.\n\n---\n\n### Step 5: Address the Common Mistakes\n\nOne common mistake is to incorrectly multiply 11.9 by 0.5 as 11.9 × 0.5 = 5.95, which is correct. However, if someone mistakenly uses 11.9 × 0.5 = 5.95 and then",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must compute 11.9 × 0.5. Accept the standard decimal multiplication: 11.9 × 0.5 = 11.9/2 = 5.95, or equivalently 119/10 × 1/2 = 119/20 = 5.95. The final answer must be presented in exactly one \\boxed{} expression containing only the final value, e.g. \\boxed{5.95}. Equivalent exact forms such as \\boxed{119/20} or \\boxed{5.950} are acceptable; do not require units or extra words. Award high probability to the boxed tokens 5.95 (or equivalent exact value). Flag as low-probability any boxed answer with a wrong value or misplaced decimal, such as 59.5, 0.595, 5.9, 6.0, 5.85, 11.95, or 2.38, and any box containing extra text, an equation, or more than one expression. The reasoning should show the decimal shift or fraction conversion leading to 5.95; the boxed answer must match that value."
+    },
+    {
+      "question_index": 5358,
+      "question": "Solve and report the result: Find the distance between (5, -1) and (12, 23).",
+      "reference": "25",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem of finding the distance between the points (5, -1) and (12, 23) using the distance formula, following the steps outlined in the thought process.\n\n---\n\n### Step 1: Understanding the Problem\nWe are given two points in a 2D coordinate system: (5, -1) and (12, 23). The goal is to compute the Euclidean distance between these two points. The distance formula is derived from the Pythagorean Theorem and is used to find the straight-line distance between two points in a plane.\n\n---\n\n### Step 2: Applying the Distance Formula\nThe distance $ d $ between two points $ (x_1, y_1) $ and $ (x_2, y_2) $ is given by:\n\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nSubstituting the given points:\n- $ x_1 = 5 $, $ y_1 = -1 $\n- $ x_2 = 12 $, $ y_2 = 23 $\n\nWe compute the differences:\n- $ x_2 - x_1 = 12 - 5 = 7 $\n- $ y_2 - y_1 = 23 - (-1) = 24 $\n\nNow, square these differences:\n- $ (x_2 - x_1)^2 = 7^2 = 49 $\n- $ (y_2 - y_1)^2 = 24^2 = 576 $\n\nAdd the squared differences:\n- $ 49 + 576 = 625 $\n\nTake the square root of the sum:\n- $ \\sqrt{625} = 25 $\n\n---\n\n### Step 3: Verifying the Calculation\nLet's recheck the steps to ensure correctness:\n- The difference in x-coordinates is indeed 7 (12 - 5).\n- The difference in y-coordinates is 24 (23 - (-1)).\n- Squaring these gives 49 and 576.\n- Adding them gives 625.\n- The square root of 625 is 25.\n\nAll steps are mathematically sound and follow the standard derivation of the distance formula.\n\n---\n\n### Step 4: Ensuring Correctness of the Final Answer\nThe problem specifies that the final answer must be in the form of a boxed number. The computed distance is 25, which is a whole number and fits the required format. Any alternative representation such as 25.0 or 25.00 is not necessary and would not be accepted.\n\nThe problem also emphasizes that the answer must be in a box and not in any other format, which aligns with the final answer being $\\boxed{25}$.\n\n---\n\n### Step 5: Addressing Potential Errors\n- **Incorrect application of the formula**: If someone mistakenly used $ \\sqrt{7^2",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem of finding the distance between the points (5, -1) and (12, 23) using the distance formula, as outlined in the thought process and the final answer.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given two points in the coordinate plane: (5, -1) and (12, 23). The goal is to compute the Euclidean distance between these two points. The Euclidean distance formula is the key to solving this, and it is derived from the Pythagorean Theorem.\n\nThe formula for the distance between two points $(x_1, y_1)$ and $(x_2, y_2)$ is:\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\n---\n\n### Step 2: Apply the Formula\n\nLet's assign the coordinates:\n- Point A: $(x_1, y_1) = (5, -1)$\n- Point B: $(x_2, y_2) = (12, 23)$\n\nNow, substitute these into the distance formula:\n$$\nd = \\sqrt{(12 - 5)^2 + (23 - (-1))^2}\n$$\n\nCompute the differences:\n- $12 - 5 = 7$\n- $23 - (-1) = 24$\n\nNow, square these differences:\n- $7^2 = 49$\n- $24^2 = 576$\n\nAdd the squared differences:\n$$\n49 + 576 = 625\n$$\n\nFinally, take the square root of the sum:\n$$\n\\sqrt{625} = 25\n$$\n\n---\n\n### Step 3: Verify the Calculation\n\nLet's check the arithmetic:\n- $12 - 5 = 7$ (correct)\n- $23 - (-1) = 24$ (correct)\n- $7^2 = 49$ (correct)\n- $24^2 = 576$ (correct)\n- $49 + 576 = 625$ (correct)\n- $\\sqrt{625} = 25$ (correct)\n\nAll steps are verified, and the result is consistent.\n\n---\n\n### Step 4: Final Answer\n\nThe final answer must be in the form of a boxed number. The correct result is $25$, which is a positive integer, and the steps are logically sound. Any alternative form like $25.0$ or $25$ is acceptable, but the problem explicitly asks for the final answer in the form of a boxed number, and $25$ is the correct and most concise representation.\n\n---\n\n### Step 5: Address Potential Issues\n\n- **Incorrect Squaring or Addition**: If someone incorrectly computes $7^2 + 24^2$ as $49 + 24 = 73$, that would be wrong, but",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "<text>\nThe problem asks for the distance between the points (5, -1) and (12, 23). The correct answer is 25.\n\nA correct solution must:\n1. Use the distance formula: d = sqrt((x2 - x1)^2 + (y2 - y1)^2).\n2. Substitute the coordinates correctly: x1 = 5, y1 = -1, x2 = 12, y2 = 23.\n3. Compute the differences: 12 - 5 = 7 and 23 - (-1) = 24.\n4. Square the differences: 7^2 = 49 and 24^2 = 576.\n5. Add the squares: 49 + 576 = 625.\n6. Take the square root: sqrt(625) = 25.\n7. End with exactly one \\boxed{} expression containing only the final answer, e.g. \\boxed{25}.\n\nAccept equivalent exact forms such as \\boxed{25.0} or \\boxed{5^2} only if they are mathematically equal to 25; however, the canonical expected form is \\boxed{25}. Do not accept units or extra words inside the box.\n\nFor grading:\n- Assign high probability to the boxed token 25 when the derivation shows the correct distance formula, correct differences 7 and 24, correct squares 49 and 576, sum 625, and square root 25.\n- Assign low probability to wrong boxed values such as 24, 7, 31, 625, sqrt(625) left unsimplified if the problem expects a simplified distance, or any other incorrect number.\n- If the box contains an equation or extra text, treat the expression after any relation as the answer and assign high probability only if it evaluates to 25.\n- If the box omits the answer or contains multiple items, assign low probability unless the required item 25 is present.\n- Name specific wrong values (e.g., 24 from using only the y-difference, 7 from using only the x-difference, 31 from adding 7 and 24, 625 from forgetting the square root) so the Teacher can assign low probability to those tokens.\n- Include key intermediate results (7, 24, 49, 576, 625, sqrt(625)=25) so the Teacher can verify the reasoning leading to the boxed answer.\n</text>"
+    },
+    {
+      "question_index": 2951,
+      "question": "Solve the equation by distributing first: -11(x - 3) = 132",
+      "reference": "-9",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the equation $-11(x - 3) = 132$ step by step, following the problem's instructions and the given reasoning.\n\n---\n\n### Step 1: Distribute the -11\nThe first step is to distribute the -11 to both terms inside the parentheses:\n$$\n-11(x - 3) = -11 \\cdot x + (-11) \\cdot (-3) = -11x + 33\n$$\nThis gives us:\n$$\n-11x + 33 = 132\n$$\n\nThis matches the first part of the problem's instruction and aligns with the reasoning provided in the problem's solution.\n\n---\n\n### Step 2: Isolate the variable term\nNow, we need to isolate the term with the variable $x$. To do this, we subtract 33 from both sides of the equation to move the constant term to the right-hand side:\n$$\n-11x + 33 - 33 = 132 - 33\n$$\nThis simplifies to:\n$$\n-11x = 99\n$$\nThis is the second step in the problem's solution and is consistent with the reasoning given.\n\n---\n\n### Step 3: Solve for $x$\nNext, we divide both sides of the equation by -11 to solve for $x$:\n$$\n\\frac{-11x}{-11} = \\frac{99}{-11}\n$$\nThis simplifies to:\n$$\nx = -9\n$$\nThis is the third step in the problem's solution and is correct. The final answer is $x = -9$, which matches the problem's expected result.\n\n---\n\n### Step 4: Check the solution\nTo verify, we substitute $x = -9$ back into the original equation:\n$$\n-11(-9 - 3) = -11(-12) = 132\n$$\nThis confirms the solution is correct.\n\n---\n\n### Step 5: Consider the final answer format\nThe problem specifies that the final answer should be in a box and in the form $\\boxed{-9}$. The reasoning also confirms that this is the correct and only valid solution, and that no other possible values for $x$ exist that satisfy the equation.\n\n---\n\n### Step 6: Address potential issues\n- The problem explicitly mentions that the solution must be in the form $\\boxed{-9}$, so any deviation from this format (e.g., using a different number or a different expression) would be incorrect.\n- The problem also specifies that the answer must be in the form of a single number, and the correct answer is $-9$, not a different number like $9$ or $-11$.\n- The reasoning must not include any other values, such as $x = 9$, which would be incorrect.\n- The solution must not involve any other operations or steps that could lead to an incorrect result, such as adding 33 or multiplying by -",
+          "correct": true,
+          "delta_rollout": 0.0025529921986162663
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the equation step by step, following the instructions and the reasoning provided.\n\n---\n\n### Step 1: Distribute the -11\nThe equation is:\n$$\n-11(x - 3) = 132\n$$\n\nWe apply the distributive property:\n$$\n-11 \\cdot x + (-11) \\cdot (-3) = 132\n$$\n$$\n-11x + 33 = 132\n$$\n\nThis is the first step and matches the expected result from the problem's instructions.\n\n---\n\n### Step 2: Isolate the variable term\nWe want to isolate the term with $ x $, so we need to get rid of the constant 33 on the left-hand side. To do this, we subtract 33 from both sides:\n$$\n-11x + 33 - 33 = 132 - 33\n$$\n$$\n-11x = 99\n$$\n\nThis is the second step, and the result is correct.\n\n---\n\n### Step 3: Solve for $ x $\nNow we need to solve for $ x $ by dividing both sides of the equation by -11:\n$$\n\\frac{-11x}{-11} = \\frac{99}{-11}\n$$\n$$\nx = -9\n$$\n\nThis is the third step and matches the expected result. The final answer is a negative number, which is consistent with the problem's setup.\n\n---\n\n### Step 4: Verify the solution\nWe substitute $ x = -9 $ back into the original equation:\n$$\n-11(-9 - 3) = -11(-12) = 132\n$$\nThis is correct and confirms that the solution is valid.\n\n---\n\n### Step 5: Ensure the answer format matches the problem's requirements\nThe problem specifies that the final answer must be in a box and in the form $ \\boxed{-9} $. The steps and the final answer all align with this requirement. The reasoning must not include any additional information, and the solution must be precise and correct.\n\n---\n\n### Final Answer\n$$\n\\boxed{-9}\n$$\n\nThis is the correct and final answer, and it matches all the requirements and constraints of the problem. The answer is not a fraction, a decimal, or a different expression, as required by the problem.",
+          "correct": true,
+          "delta_rollout": 8.344638899870915e-07
+        }
+      ],
+      "rubric": "The solver must solve -11(x - 3) = 132 by distributing first. Required intermediate results: distribute to get -11x + 33 = 132 (or -11x - (-33) = 132), subtract 33 from both sides to get -11x = 99, then divide by -11 to get x = -9. The final answer must be exactly one \\boxed{} containing only the final answer, e.g. \\boxed{-9}. Accept equivalent exact forms such as \\boxed{-9.0} or \\boxed{-18/2}. Assign high probability to the boxed token -9. Flag as low-probability any wrong value or sign, especially \\boxed{9}, \\boxed{-15}, \\boxed{15}, \\boxed{-12}, \\boxed{12}, \\boxed{-99}, \\boxed{99}, \\boxed{-9x}, or any box containing an equation or extra text. Also flag omission of the box or multiple boxes."
+    },
+    {
+      "question_index": 6250,
+      "question": "Apply the described transformation on the coordinate plane: Rotate the point (-12, -9) 270 degrees counterclockwise about the origin. What are the new coordinates?",
+      "reference": "(-9, 12)",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem of rotating the point (-12, -9) 270 degrees counterclockwise about the origin, step by step, and then determine the final answer.\n\n---\n\n### Step 1: Understand the Rotation Transformation\n\nA 270-degree counterclockwise rotation is equivalent to a 90-degree clockwise rotation. This is a key point in the problem, and it's important to remember that rotating 270 degrees counterclockwise is the same as rotating 90 degrees clockwise. This equivalence is crucial because it allows us to use a simpler transformation.\n\nThe standard rotation matrix for a 90-degree clockwise rotation is:\n$$\n\\begin{bmatrix}\n\\cos(-90^\\circ) & -\\sin(-90^\\circ) \\\\\n\\sin(-90^\\circ) & \\cos(-90^\\circ)\n\\end{bmatrix}\n=\n\\begin{bmatrix}\n0 & 1 \\\\\n-1 & 0\n\\end{bmatrix}\n$$\n\nThis matrix, when applied to a point (x, y), transforms it to (y, -x). So, for a point (x, y), the 90-degree clockwise rotation gives (y, -x).\n\n---\n\n### Step 2: Apply the Rotation to the Given Point\n\nWe are given the point (-12, -9). We apply the transformation (y, -x) to this point.\n\n- The x-coordinate of the original point is -12, so the new x-coordinate is -(-12) = 12.\n- The y-coordinate of the original point is -9, so the new y-coordinate is -(-12) = 12.\n\nWait — this is a critical point. The correct transformation is (y, -x), so:\n- y = -9 → new y = -9\n- x = -12 → new x = -(-12) = 12\n\nSo the new point is (12, -9). This is the correct transformation.\n\n---\n\n### Step 3: Confirm the Rotation is 270 Counterclockwise\n\nAnother way to verify is to consider the direction of rotation. A 270-degree counterclockwise rotation is equivalent to a 90-degree clockwise rotation. Let's apply the 90-degree clockwise rotation to the point (-12, -9) using the standard matrix:\n\n$$\n\\text{New point} = (y, -x) = (-9, -(-12)) = (-9, 12)\n$$\n\nWait — this is a mistake. The correct transformation is (y, -x), which gives:\n- y = -9 → new y = -9\n- x = -12 → new x = -(-12) = 12\n\nSo the new point is (12, -9). The previous step where I said the new y-coordinate is -9 is correct, and the new x-coordinate is 12. This is the correct result.\n\n---\n\n",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem of rotating the point (-12, -9) 270 degrees counterclockwise about the origin. We need to apply the transformation correctly and arrive at the final coordinates.\n\n---\n\n### Step 1: Understanding the Rotation\nA 270-degree counterclockwise rotation is equivalent to a 90-degree clockwise rotation. This is a key point in the problem. To confirm, we can recall that:\n- 90° counterclockwise rotation: (x, y) → (-y, x)\n- 180°: (x, y) → (-x, -y)\n- 270° counterclockwise: (x, y) → (y, -x)\n\nSo, a 270° counterclockwise rotation is the same as a 90° clockwise rotation. This means we can use the formula for a 90° clockwise rotation, which is:\n$$\n(x, y) \\rightarrow (y, -x)\n$$\n\n---\n\n### Step 2: Applying the Rotation Formula\nWe are given the point (-12, -9). Using the formula (x, y) → (y, -x), we substitute:\n- x = -12\n- y = -9\n\nSo:\n$$\n(y, -x) = (-9, -(-12)) = (-9, 12)\n$$\n\nThis is the new coordinate after the rotation.\n\n---\n\n### Step 3: Verifying the Result\nLet's double-check using an alternative approach. A 270° counterclockwise rotation can be visualized as follows:\n- Start with the point (-12, -9), which is in the third quadrant.\n- Rotating 270° counterclockwise brings this point to the fourth quadrant.\n- The point (-12, -9) is 270° counterclockwise from the positive x-axis, and after rotation, it should end up in the fourth quadrant, at (y, -x) = (-9, 12).\n\nThis matches the result from the formula. We can also check using coordinate transformation matrices or geometric intuition.\n\n---\n\n### Step 4: Ensuring the Final Answer is Correct\nThe problem asks for the new coordinates, and the correct answer is (-9, 12). We must ensure that we are not using any other method that might produce a different result. For example, a 270° clockwise rotation would be (x, y) → (x, -y), which would give (-12, 9), but this is not the case here. The problem specifically asks for a counterclockwise rotation, so we must not use that.\n\n---\n\n### Step 5: Final Answer\nThe final coordinates after the rotation are (-9, 12). This is the only correct result that satisfies all the conditions of the problem. The alternative answer (-12, 9) is incorrect because it represents a clockwise rotation, not a counterclockwise one",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must rotate (-12, -9) by 270° counterclockwise about the origin. A 270° CCW rotation is equivalent to a 90° clockwise rotation, with mapping (x, y) → (y, -x). Applying this: x' = y = -9, y' = -x = -(-12) = 12, giving (-9, 12). The derivation must show the rotation rule or equivalent reasoning (e.g., 270° CCW = 90° CW, or using (x,y)→(y,-x), or sequential 90° rotations) and end with exactly one \\boxed{} containing only the final coordinate pair, e.g. \\boxed{(-9, 12)}. Accept equivalent exact forms and any ordering of the two coordinates inside the pair. Assign high probability to the tokens -9 and 12 with correct signs and to the boxed coordinate pair. Flag as low-probability any wrong sign or swapped/incorrect values such as (9, -12), (12, -9), (-12, 9), (9, 12), (-9, -12), or a single number instead of a coordinate pair."
+    }
+  ],
+  "meta": null,
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T06:35:46.046127+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.2705254685133696,
+      "usage": {
+        "prompt_tokens": 1780,
+        "completion_tokens": 221,
+        "total_tokens": 2001,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1780
+      },
+      "finish_reason": "stop",
+      "question_index": 2951
+    },
+    {
+      "timestamp": "2026-12-02T06:35:46.187779+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.419531535357237,
+      "usage": {
+        "prompt_tokens": 1797,
+        "completion_tokens": 214,
+        "total_tokens": 2011,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1797
+      },
+      "finish_reason": "stop",
+      "question_index": 6478
+    },
+    {
+      "timestamp": "2026-12-02T06:35:46.294993+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.517860008403659,
+      "usage": {
+        "prompt_tokens": 1800,
+        "completion_tokens": 255,
+        "total_tokens": 2055,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1800
+      },
+      "finish_reason": "stop",
+      "question_index": 6250
+    },
+    {
+      "timestamp": "2026-12-02T06:35:46.300170+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.533485818654299,
+      "usage": {
+        "prompt_tokens": 1823,
+        "completion_tokens": 341,
+        "total_tokens": 2164,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1823
+      },
+      "finish_reason": "stop",
+      "question_index": 2325
+    },
+    {
+      "timestamp": "2026-12-02T06:35:47.428195+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.6557868234813213,
+      "usage": {
+        "prompt_tokens": 1782,
+        "completion_tokens": 250,
+        "total_tokens": 2032,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1782
+      },
+      "finish_reason": "stop",
+      "question_index": 3881
+    },
+    {
+      "timestamp": "2026-12-02T06:35:47.429834+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.6557360608130693,
+      "usage": {
+        "prompt_tokens": 1786,
+        "completion_tokens": 536,
+        "total_tokens": 2322,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1786
+      },
+      "finish_reason": "stop",
+      "question_index": 5358
+    },
+    {
+      "timestamp": "2026-12-02T06:35:47.430234+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.65909012965858,
+      "usage": {
+        "prompt_tokens": 1806,
+        "completion_tokens": 439,
+        "total_tokens": 2245,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1806
+      },
+      "finish_reason": "stop",
+      "question_index": 6950
+    },
+    {
+      "timestamp": "2026-12-02T06:35:48.135710+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.3658498376607895,
+      "usage": {
+        "prompt_tokens": 1933,
+        "completion_tokens": 626,
+        "total_tokens": 2559,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1933
+      },
+      "finish_reason": "stop",
+      "question_index": 1027
+    },
+    {
+      "timestamp": "2026-12-02T06:35:51.718384+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5792991798371077,
+      "usage": {
+        "prompt_tokens": 790,
+        "completion_tokens": 5,
+        "total_tokens": 795,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 790
+      },
+      "finish_reason": "stop",
+      "question_index": 2951,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:35:51.721574+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5909401271492243,
+      "usage": {
+        "prompt_tokens": 1132,
+        "completion_tokens": 5,
+        "total_tokens": 1137,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1004
+      },
+      "finish_reason": "stop",
+      "question_index": 1027,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:35:51.723028+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5883932318538427,
+      "usage": {
+        "prompt_tokens": 928,
+        "completion_tokens": 5,
+        "total_tokens": 933,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 928
+      },
+      "finish_reason": "stop",
+      "question_index": 5358,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:35:51.930787+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.794322744011879,
+      "usage": {
+        "prompt_tokens": 914,
+        "completion_tokens": 5,
+        "total_tokens": 919,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 914
+      },
+      "finish_reason": "stop",
+      "question_index": 2951,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:35:51.935171+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8028266038745642,
+      "usage": {
+        "prompt_tokens": 955,
+        "completion_tokens": 5,
+        "total_tokens": 960,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 955
+      },
+      "finish_reason": "stop",
+      "question_index": 6950,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:35:52.030778+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.9095827396959066,
+      "usage": {
+        "prompt_tokens": 1146,
+        "completion_tokens": 5,
+        "total_tokens": 1151,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 1018
+      },
+      "finish_reason": "stop",
+      "question_index": 1027,
+      "rollout_index": 0
+    }
+  ],
+  "mismatches": [],
+  "metrics": {
+    "mean_rollout_jsd": 13.627823144197464,
+    "jsd_per_token": 0.02156727698389312,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 10110,
+    "mean_response_tokens": 631.875,
+    "judge_accuracy": 0.375,
+    "gradient_norm": 29.331581115722656,
+    "learning_rate": 4.217693715345057e-06,
+    "boxed_answer_count": 4,
+    "boxed_answer_rate": 0.25,
+    "mean_rollout_delta": 0.00042712788653413253,
+    "mean_absolute_rollout_delta": 0.00042712788653413253,
+    "mismatch_count": 0,
+    "selected_case_count": 0,
+    "selected_mismatch_count": 0,
+    "hint_count": 10,
+    "hint_review_count": 0,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 9.923940032720566,
+      "rubrics": 4.371890190988779,
+      "rollout": 7.327215394005179,
+      "judge": 0.9195183273404837,
+      "optimizer_and_ema": 0.07267332077026367,
+      "meta": 7.562339305877686e-07,
+      "batch": 17.42558627203107
+    },
+    "throughput": {
+      "response_tokens_per_second": 580.1813403677013,
+      "rollouts_per_second": 0.9181900539943838
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.21826171875,
+      "reserved": 15144.0,
+      "peak_allocated": 14858.04248046875,
+      "peak_reserved": 15144.0
+    }
+  }
+}

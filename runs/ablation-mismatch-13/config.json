@@ -1,0 +1,47 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "dataset": "AtlasUnified/atlas-math-sets-2.5",
+  "dataset_config": "default",
+  "dataset_revision": "67fad3236724270e5cfb9e13031665495ab4fa22",
+  "dataset_num_questions": 10000,
+  "dataset_levels": [
+    5
+  ],
+  "dataset_size": 9000,
+  "deepseek_models": {
+    "rubric": "deepseek-flash",
+    "judge": "deepseek-flash",
+    "meta": "deepseek-flash"
+  },
+  "batch_size": 8,
+  "rollouts": 2,
+  "teacher_context": "online-rubric",
+  "mismatch_top_k": 5,
+  "meta_case_selection": "mismatch",
+  "max_new_tokens": 640,
+  "rollout_sampling": {
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0.0
+  },
+  "jsd_top_k_source": "mixture",
+  "learning_rate": 5e-06,
+  "finetuning": "lora",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "ema_decay": 0.99,
+  "seed": 42,
+  "rollout_backend": "vllm",
+  "optimizer": "adamw",
+  "user_prompt_templates": {
+    "student": "Problem: {question}\n\nPlease reason step by step, and put your final answer within \\boxed{{}}.",
+    "reference": "Problem: {question}\n\nHere is a reference solution to this problem:\n=== Reference Solution Begin ===\n{guidance}\n=== Reference Solution End ===\n\n\nAfter reading the reference solution above, make sure you truly understand the reasoning behind each step \u2014 do not copy or paraphrase it. Now, using your own words and independent reasoning, derive the same final answer to the problem above. Think step by step, explore different approaches, and don't be afraid to backtrack or reconsider if something doesn't work out:\n\nPlease reason step by step, and put your final answer within \\boxed{{}}.",
+    "rubric": "Problem: {question}\n\nHere is a rubric for this problem:\n=== Rubric Begin ===\n{guidance}\n=== Rubric End ===\n\n\nAfter reading the rubric above, make sure you truly understand the reasoning behind each step \u2014 do not copy or paraphrase it. Now, using your own words and independent reasoning, derive the same final answer to the problem above. Think step by step, explore different approaches, and don't be afraid to backtrack or reconsider if something doesn't work out:\n\nPlease reason step by step, and put your final answer within \\boxed{{}}."
+  },
+  "lr_scheduler": {
+    "type": "cosine",
+    "warmup_steps": 113,
+    "total_steps": 1125
+  }
+}

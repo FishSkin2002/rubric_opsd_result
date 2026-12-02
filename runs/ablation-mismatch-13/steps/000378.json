@@ -1,0 +1,616 @@
+{
+  "schema_version": 2,
+  "step": 378,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{10, (-1, 0)}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{9\\pi} for 9π, \\boxed{\\frac{81\\sqrt{2}}{2}} for 81√2/2) and any ordering of multiple items; assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value or omits a required item, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like y-6=-3(x-4) or x<2, treat the expression after the relation as the answer and assign high probability to those tokens, not separator words. For multi-solution answers accept comma, 'or', 'and', or '\\text{ and }' separators and any ordering. For exponent answers, accept y^7 and y^{7} equally.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, b^7 instead of b^2, 12/5 instead of 5/12, only 11 or only -12, 2x+5y=10 instead of 2x+5y=-10, x/2+16 instead of (x+16)/2, y^{15} or y^{11} instead of y^7, 8/3 or -3/8 instead of -8/3, -5 instead of x>-5, x >= -2 or x <= 2 instead of x <= -2) so the Teacher assigns low probability to those boxed tokens.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 81√3/2 or 81√2 from using sin135°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(135°)=√2/2, (1/2)(9)(18)(√2/2)=81√2/2≈57.28, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x ≤ 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 67/2, 15·67=1005, 1005/2=502.5, GCF 3, x^2+24x+135=(x+9)(x+15)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require exactly one \\boxed{} with only the final answer, no units or extra words unless the answer is a word (yes/no/undefined) or phrase ('no real solution'). For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms; assign high probability to the yes/no token, not surrounding wording. For inequalities, accept \\boxed{x \\ge 16}, \\boxed{x>=16}, \\boxed{16 \\le x} equally; flag \\boxed{x \\le 16}, \\boxed{x<16}, \\boxed{x \\ge -16}, \\boxed{x=16}, or bare \\boxed{16} as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis, or wrong opening as low-probability boxed tokens. E.g., y=2(x-9)^2-9 means right 9, down 9, vertical stretch by 2, opens up; flag 'left 9', 'up 9', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -18-(-17)=-1, so d=-1) and the first term a_1=-17, then the simplified linear rule (e.g., -n-16, equivalently -16-n) as the high-probability boxed answer. Flag wrong slope sign (n-16, n+16, 1n-16), wrong constant (-n+16, -n-17, -n-15, -n-18, -n-20), or non-linear forms (n^2-16, -n^2-16) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n^2+4, 7n^2-2) as low-probability.",
+    "For absolute-value inequalities |ax+b|<c, require rewriting as -c<ax+b<c, then subtracting b and dividing by a to get both bounds (e.g., |x+14|<11 gives -11<x+14<11, then -25<x<-3). The box must contain the full interval/compound inequality (e.g., \\boxed{(-25,-3)} or \\boxed{-25<x<-3}); assign high probability to both endpoint tokens with correct order/signs. Flag one-sided bounds, reversed direction, wrong endpoints (-3<x<25, x<-3, x>-25), or equations as low-probability."
+  ],
+  "questions": [
+    {
+      "question_index": 6212,
+      "question": "Solve the algebra problem step by step: At a school event, adult tickets cost $18 and student tickets cost $11. A total of 120 tickets were sold for $1649. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 120.\nThe revenue equation gives 18a + 11s = 1649.\nStep 1: Use the count equation to write s in terms of a.\ns = 120 - a\nStep 2: Substitute into the revenue equation.\n18a + 11(120 - a) = 1649\nStep 3: Simplify.\n7a = 329\nStep 4: Divide by 7.\na = 47\nFinal answer: 47 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided.\n\n---\n\n### Step 1: Define Variables\nWe are given that adult tickets cost $18 and student tickets cost $11. Let:\n- $ a $ represent the number of adult tickets sold.\n- $ s $ represent the number of student tickets sold.\n\nWe are told that the total number of tickets sold is 120. So:\n$$\na + s = 120\n$$\n\nWe are also told that the total revenue is $1649. Since adult tickets are $18 and student tickets are $11, the total revenue can be expressed as:\n$$\n18a + 11s = 1649\n$$\n\n---\n\n### Step 2: Solve the System of Equations\nFrom the first equation, we can express $ s $ in terms of $ a $:\n$$\ns = 120 - a\n$$\n\nSubstitute this into the second equation:\n$$\n18a + 11(120 - a) = 1649\n$$\n\nNow distribute the 11:\n$$\n18a + 1320 - 11a = 1649\n$$\n\nCombine like terms:\n$$\n7a + 1320 = 1649\n$$\n\nSubtract 1320 from both sides:\n$$\n7a = 1649 - 1320\n$$\n\nCalculate the difference:\n$$\n7a = 329\n$$\n\nNow divide both sides by 7:\n$$\na = \\frac{329}{7} = 47\n$$\n\n---\n\n### Step 3: Verify the Solution\nWe can verify the solution by substituting $ a = 47 $ back into the original equations.\n\nFrom the first equation:\n$$\na + s = 120 \\Rightarrow s = 120 - 47 = 73\n$$\n\nNow check the revenue equation:\n$$\n18a + 11s = 18 \\times 47 + 11 \\times 73\n$$\n\nCalculate each term:\n- $ 18 \\times 47 = 846 $\n- $ 11 \\times 73 = 803 $\n\nAdd the results:\n$$\n846 + 803 = 1649\n$$\n\nThis matches the given total revenue, confirming the solution is correct.\n\n---\n\n### Step 4: Final Answer\nThe number of adult tickets sold is $ \\boxed{47} $, which is the correct and only valid answer. The problem specifies that the answer must be in a box and the final answer must be in the form of a single boxed expression, so the correct final answer is:\n$$\n\\boxed{47}\n$$",
+          "correct": true,
+          "delta_rollout": 1.7881390590446244e-07
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the reasoning and ensuring that the final answer is correct and matches the expected format.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given:\n- Adult tickets cost $18 each.\n- Student tickets cost $11 each.\n- A total of 120 tickets were sold.\n- The total revenue from ticket sales is $1649.\n- We need to find the number of adult tickets sold.\n\nWe denote:\n- Let $ a $ be the number of adult tickets sold.\n- Let $ s $ be the number of student tickets sold.\n\nFrom the problem, we know:\n1. The total number of tickets sold is 120:\n   $$\n   a + s = 120\n   $$\n2. The total revenue from tickets is $1649:\n   $$\n   18a + 11s = 1649\n   $$\n\n---\n\n### Step 2: Solve the System of Equations\n\nFrom the first equation, we can express $ s $ in terms of $ a $:\n$$\ns = 120 - a\n$$\n\nNow substitute this expression for $ s $ into the second equation:\n$$\n18a + 11(120 - a) = 1649\n$$\n\nDistribute the 11:\n$$\n18a + 1320 - 11a = 1649\n$$\n\nCombine like terms:\n$$\n(18a - 11a) + 1320 = 1649\n$$\n$$\n7a + 1320 = 1649\n$$\n\nSubtract 1320 from both sides:\n$$\n7a = 1649 - 1320\n$$\n$$\n7a = 329\n$$\n\nNow solve for $ a $:\n$$\na = \\frac{329}{7}\n$$\n\nDivide:\n$$\na = 47\n$$\n\n---\n\n### Step 3: Verify the Solution\n\nWe check that the total number of tickets is 120:\n$$\na + s = 47 + (120 - 47) = 47 + 73 = 120\n$$\nThis is correct.\n\nWe check the total revenue:\n$$\n18a + 11s = 18(47) + 11(73)\n$$\n$$\n= 846 + 803 = 1649\n$$\nThis is also correct.\n\n---\n\n### Step 4: Final Answer\n\nThe final answer must be in the box format, and the answer must be an integer. The correct value is $ a = 47 $, which is an integer and satisfies all conditions.\n\n---\n\n### Final Answer\n\n$$\n\\boxed{47}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solution must set up a system: let a = adult tickets and s = student tickets, with a + s = 120 and 18a + 11s = 1649. It should substitute s = 120 - a into the revenue equation, simplify to 18a + 1320 - 11a = 1649, then 7a = 329, and divide by 7 to get a = 47. The final boxed answer must be exactly \\boxed{47} (or an equivalent exact form such as \\boxed{47.0}), with no units or extra words. Award high probability to the token 47 inside the box. Flag as low-probability any boxed value other than 47, including 73 (student tickets), 120, 329, 7, 1649, 18, 11, or an equation such as a=47. Also flag missing or multiple \\boxed{} expressions. Key intermediate results to verify: s = 120 - a, 18a + 11(120 - a) = 1649, 7a = 329, a = 47."
+    },
+    {
+      "question_index": 5182,
+      "question": "Find the area of the composite figure described textually: An L-shaped figure can be viewed as a 5 by 9 rectangle with a 1 by 2 corner removed. What is the area of the L-shaped figure?",
+      "reference": "43",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided.\n\n---\n\n### Step 1: Understand the Problem\nWe are given an L-shaped figure that is described as a 5 by 9 rectangle with a 1 by 2 corner removed. The goal is to find the area of this composite figure.\n\nThe key here is to recognize that the L-shape can be thought of as a rectangle minus a smaller rectangle. This is a common approach in geometry problems where a figure is formed by removing a part from a larger shape.\n\n---\n\n### Step 2: Calculate the Area of the Rectangle\nThe first step is to calculate the area of the original rectangle. The dimensions are 5 by 9, so the area is:\n\n$$\n\\text{Area of rectangle} = 5 \\times 9 = 45\n$$\n\nThis is straightforward multiplication, and the result is 45 square units.\n\n---\n\n### Step 3: Determine the Area of the Removed Part\nThe problem states that a 1 by 2 corner is removed. This is a smaller rectangle with dimensions 1 by 2. The area of this smaller rectangle is:\n\n$$\n\\text{Area of removed part} = 1 \\times 2 = 2\n$$\n\nThis is also a simple multiplication, and the result is 2 square units.\n\n---\n\n### Step 4: Subtract the Removed Area from the Original Rectangle\nTo find the area of the L-shaped figure, we subtract the area of the removed part from the area of the original rectangle:\n\n$$\n\\text{Area of L-shaped figure} = 45 - 2 = 43\n$$\n\nThis is a subtraction operation, and the result is 43 square units.\n\n---\n\n### Step 5: Verify the Solution\nWe can double-check the calculation by considering the L-shape as a combination of two rectangles. One is the 5 by 9 rectangle (area 45), and the other is the 1 by 2 rectangle (area 2). The L-shape is formed by removing the 1 by 2 rectangle from the 5 by 9, so the total area is indeed 45 - 2 = 43.\n\nWe also need to ensure that we are not using any alternative methods that could lead to errors. For instance, if someone tried to add the areas of the two parts, they would be incorrect because the L-shape is not a simple addition of two separate rectangles. The correct approach is to subtract the area of the removed part from the total.\n\n---\n\n### Step 6: Consider the Correct Answer Format\nThe problem specifies that the final answer must be in the form of a boxed integer. The correct answer is 43, and the final answer should be written as \\boxed{43}.\n\n---\n\n### Step 7: Address Potential Errors\nIt is important to note that if the student incorrectly subtracts 1 from 5 or 2 from 9, they might arrive at an incorrect answer. For example, if they subtract 1 from 5, they",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem of finding the area of the L-shaped figure step by step, following the instructions and the reasoning provided.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given an L-shaped figure that can be viewed as a 5 by 9 rectangle with a 1 by 2 corner removed. The goal is to find the area of this composite figure.\n\n---\n\n### Step 2: Calculate the Area of the Rectangle\n\nThe L-shaped figure is described as a 5 by 9 rectangle. The area of a rectangle is calculated as:\n\n$$\n\\text{Area} = \\text{length} \\times \\text{width}\n$$\n\nSubstituting the given dimensions:\n\n$$\n\\text{Area} = 5 \\times 9 = 45\n$$\n\nSo, the area of the full rectangle is 45 square units.\n\n---\n\n### Step 3: Understand the Removal of the Corner\n\nThe problem states that a 1 by 2 corner is removed. This means we need to subtract the area of the removed rectangle from the total area of the 5 by 9 rectangle.\n\nThe area of the removed corner is:\n\n$$\n\\text{Area of removed part} = 1 \\times 2 = 2\n$$\n\nSo, we subtract this from the total area:\n\n$$\n\\text{Area of L-shaped figure} = 45 - 2 = 43\n$$\n\n---\n\n### Step 4: Verify the Reasoning\n\nWe must ensure that we are not missing any parts of the L-shape or miscounting. The L-shape is formed by removing a 1 by 2 rectangle from a 5 by 9 rectangle. The removal is a single corner, and the area of that corner is exactly 2 square units. Therefore, the correct calculation is 45 minus 2, which equals 43.\n\nWe must also ensure that the final answer is in the correct format and that we do not use any alternative methods or incorrect operations. For example, we must not add instead of subtract, or consider the shape in a different way than described.\n\n---\n\n### Step 5: Final Answer\n\nAfter verifying all the steps, the final answer is:\n\n$$\n\\boxed{43}\n$$\n\nThis is the correct and only possible answer that satisfies the problem's conditions, and it is presented in the required format. No other possible answers are valid, and the reasoning is consistent with the problem's description and the given constraints.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "<text>\nThe problem asks for the area of an L-shaped figure formed by a 5×9 rectangle with a 1×2 corner removed. The correct final answer is 43.\n\nGrading criteria:\n\n1. Correct final answer (high probability): The boxed expression must be exactly \\boxed{43} (or an equivalent exact form such as \\boxed{43.0}). The box should contain only the final answer, with no units or extra words. Assign high probability to the token 43 inside the box.\n\n2. Correct reasoning/intermediate results (verify before awarding full credit): The solver should compute the area of the full rectangle as 5×9 = 45 and the area of the removed corner as 1×2 = 2, then subtract: 45 − 2 = 43. These intermediate values (45, 2, 43) should be present in the reasoning. If the boxed answer is 43 but the reasoning shows a different decomposition that still yields 43, that is acceptable.\n\n3. Incorrect final answers (low probability): Assign low probability to any boxed value other than 43, including but not limited to:\n   - 45 (forgetting to subtract the removed corner)\n   - 47 (adding instead of subtracting)\n   - 2 (reporting only the removed area)\n   - 90 (doubling the rectangle area)\n   - 44, 42, 40, 35, 9, 5, 10, 18, or any other value\n   - Expressions like 5×9−1×2 left unevaluated (e.g., \\boxed{5\\times 9 - 1\\times 2}) should be treated as low probability because the final answer must be a single evaluated number.\n\n4. Format requirements: There must be exactly one \\boxed{} containing only the final answer. If the box contains extra text, units, or an equation, assign low probability to the extraneous tokens and high probability to the correct value token 43 if present. If the box is missing entirely, assign low probability to the rollout.\n\n5. For incorrect rollouts, name the specific wrong value (e.g., 45, 47, 2, 90) so the Teacher assigns low probability to those boxed tokens.\n</text>"
+    },
+    {
+      "question_index": 803,
+      "question": "Determine the result: Find the distance between (-20, -9) and (-20, -8) along a horizontal or vertical line.",
+      "reference": "1",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided in the thought process.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given two points: (-20, -9) and (-20, -8). The task is to find the distance between these two points along a horizontal or vertical line.\n\nFirst, we need to determine whether the line connecting these two points is horizontal or vertical. The x-coordinates of both points are the same, which is -20. This means the line is vertical because the x-values are identical, and the y-values differ. Therefore, the distance is along the vertical line.\n\n---\n\n### Step 2: Identify the Vertical Distance\n\nSince the points are on a vertical line, the distance between them is the absolute difference of their y-coordinates. The y-coordinates are -9 and -8. To find the distance, we subtract the smaller y-coordinate from the larger one (or vice versa), and take the absolute value.\n\nSo, the calculation is:\n$$\n| -8 - (-9) | = | -8 + 9 | = | 1 | = 1\n$$\n\nThis is the correct vertical distance between the two points.\n\n---\n\n### Step 3: Confirm the Answer Format\n\nThe problem specifies that the final answer should be in the form of a box with the correct units and a single number. The absolute value ensures that the result is always non-negative, which is essential for distance.\n\nThe final answer is the number 1, and the correct format is \\boxed{1}.\n\n---\n\n### Step 4: Consider Possible Errors\n\n- **Misidentifying the line as horizontal**: If someone incorrectly assumes the line is horizontal (since the x-coordinates are the same), they would calculate the horizontal distance. However, the x-coordinates are the same, so the line is vertical. A horizontal line would have the same y-coordinates, which is not the case here.\n- **Incorrectly using the absolute value**: If someone forgot to take the absolute value, the result would be -1, which is invalid for distance.\n- **Incorrectly subtracting the y-values**: If someone subtracts the larger y-value from the smaller one (e.g., -8 - (-9) = 1, which is correct), but then forgot to take the absolute value, they would get 1, which is correct.\n- **Miscalculating the absolute value**: For example, if someone thought | -8 - (-9) | = -1, they would get an incorrect answer, which is not acceptable.\n\n---\n\n### Step 5: Final Answer\n\nAfter verifying all the steps and ensuring that the answer is consistent with the problem's requirements, the correct and final answer is \\boxed{1}. This is the only valid result that satisfies all the conditions of the problem and the constraints provided.\n\n---\n\n### Conclusion\n\nThe key steps are:\n1. Recognizing the vertical line due to the same x-coordinate.\n2. Calculating the vertical distance using the absolute difference of y-values.\n3. Ensuring the answer is in",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided.\n\n---\n\n### Step 1: Understand the Problem\nWe are given two points: (-20, -9) and (-20, -8). The task is to find the distance between these two points along a horizontal or vertical line. \n\nThe key here is that the points lie on a vertical line since their x-coordinates are both -20. This means the line connecting them is vertical, and the distance between them can be found using the vertical difference in their y-coordinates.\n\n---\n\n### Step 2: Identify the Coordinates\nWe are given:\n- Point A: (-20, -9)\n- Point B: (-20, -8)\n\nThese points have the same x-coordinate, which is crucial. The vertical distance between them is determined by the difference in their y-values.\n\n---\n\n### Step 3: Calculate the Vertical Distance\nTo find the vertical distance, subtract the smaller y-coordinate from the larger one:\n- The y-coordinates are -9 and -8.\n- Since -9 < -8, we subtract -9 from -8: \n  $$\n  -8 - (-9) = -8 + 9 = 1\n  $$\n\nThis result is the absolute value of the difference, which is 1. The distance cannot be negative, so we take the absolute value to ensure the result is positive.\n\n---\n\n### Step 4: Apply the Absolute Value\nThe absolute value of 1 is 1, which is the correct distance. This ensures that the answer is non-negative, as required by the problem.\n\n---\n\n### Step 5: Consider the Horizontal or Vertical Line\nThe problem specifies that the distance should be along a horizontal or vertical line. Since the points are on a vertical line (same x-coordinate), the distance is indeed the vertical difference. A horizontal line would not be appropriate here, as the points are not aligned horizontally. Thus, the vertical distance is the correct measure.\n\n---\n\n### Step 6: Verify the Final Answer\nWe must ensure that the final answer is in the correct format and that we do not include any unnecessary information. The problem specifies that the answer must be in a box, and the final answer must be a single number. The correct answer is 1, and all steps lead to this result.\n\n---\n\n### Step 7: Address Potential Errors\n- **Incorrect Use of Absolute Value**: If someone forgets to take the absolute value, they might mistakenly write 1 or -1, which is incorrect.\n- **Misinterpreting the Points**: If someone thought the points were on a horizontal line, they might calculate the horizontal difference (e.g., -20 - (-20) = 0), which would be wrong.\n- **Incorrect Calculation of Difference**: If someone subtracts the larger y-coordinate from the smaller one (e.g., -8 - (-9) = 1), that's correct, but if they subtract in the wrong order, they might get -1, which is invalid.\n- **Misreading the Coordinates**: If someone thought the",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The problem asks for the distance between (-20, -9) and (-20, -8) along a horizontal or vertical line. Since the x-coordinates are equal (-20 = -20), the segment is vertical, so the distance is the absolute difference of the y-coordinates: |-9 - (-8)| = |-9 + 8| = |-1| = 1. The final boxed answer must be exactly \\boxed{1}. Award high probability to the token 1 inside the box. Accept equivalent exact forms such as \\boxed{1.0} or \\boxed{1/1} only if they simplify to 1, but the canonical form is \\boxed{1}. The derivation should show that the x-coordinates match, so the distance is |y_2 - y_1| = |-8 - (-9)| = |1| = 1 (or equivalently |-9 - (-8)| = 1). Flag as low-probability any boxed value other than 1, including -1, 0, 17, 2, 19, or any expression that does not equal 1. Also flag extra text or units inside the box; the box should contain only the final answer."
+    },
+    {
+      "question_index": 4089,
+      "question": "Evaluate the percent expression: What is 10% of (70 + 155)?",
+      "reference": "22.5",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's evaluate the percent expression: \"What is 10% of (70 + 155)?\" by following the problem-solving steps outlined in the thought process.\n\n---\n\n### Step 1: Understand the Problem\nWe are asked to find 10% of the sum of 70 and 155. The expression is 10% of (70 + 155). This means we need to compute the sum first, then apply the percentage.\n\n---\n\n### Step 2: Perform the Addition\nWe start with the addition inside the parentheses:\n$$\n70 + 155 = 225\n$$\nThis is the first step in the calculation, as per the problem's instructions.\n\n---\n\n### Step 3: Convert the Percentage to a Decimal\nNext, we convert 10% to its decimal form. To do this, we divide by 100:\n$$\n10\\% = \\frac{10}{100} = 0.10\n$$\nThis is the second key step, as the problem emphasizes that we need to convert percentages to decimals.\n\n---\n\n### Step 4: Multiply the Decimal by the Sum\nNow, we multiply the sum (225) by the decimal (0.10):\n$$\n225 \\times 0.10 = 22.5\n$$\nThis is the third step, and it's crucial to ensure that the multiplication is done correctly. The result is 22.5, which is the correct value for 10% of 225.\n\n---\n\n### Step 5: Verify the Result\nWe can verify the result by checking that 10% of 225 is indeed 22.5. Since 10% is 0.1, and 225 × 0.1 = 22.5, this confirms the correctness of the calculation.\n\n---\n\n### Step 6: Consider the Final Answer Format\nThe problem specifies that the final answer should be in a box, and the correct answer is 22.5. It is important to ensure that the answer is not rounded or written in a different form, such as 22.5% or 22.50, which would be incorrect. The correct representation is 22.5, and the box should contain this exact value.\n\n---\n\n### Step 7: Address Potential Missteps\nOne common mistake is to add the numbers incorrectly, such as 70 + 155 = 225 or 70 + 155 = 2250, which would lead to an incorrect result. Another mistake could be forgetting to convert the percentage to a decimal or miscalculating the multiplication (e.g., 225 × 0.1 = 22.50 instead of 22.5). However, the correct multiplication is 225 × 0.1 = 22.5.\n\n---\n\n### Step 8: Final",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's evaluate the percent expression: \"What is 10% of (70 + 155)?\" with the given reasoning and constraints.\n\n---\n\n### Step 1: Understand the Problem\nThe question asks for 10% of the sum of 70 and 155. This is a straightforward percentage calculation, and we are to compute it as a percentage of a sum, not a percentage of a number or a percentage of another percentage.\n\n---\n\n### Step 2: Compute the Sum Inside the Parentheses\nWe begin by adding 70 and 155:\n$$\n70 + 155 = 225\n$$\nThis is the first step in the calculation. We must verify that this addition is correct. If we mistakenly add 70 and 155 in a different order or make an arithmetic error, the result will be incorrect. The correct sum is 225, and we must ensure that this is not changed by any other operations or errors.\n\n---\n\n### Step 3: Convert the Percentage to a Decimal\nNext, we convert 10% into its decimal form:\n$$\n10\\% = 0.10\n$$\nThis is a crucial step. If we incorrectly convert 10% to 10 instead of 0.10, the entire calculation would be wrong. We must ensure that this step is accurate. The correct decimal form is 0.10, and we must not make any other changes here.\n\n---\n\n### Step 4: Multiply the Decimal by the Sum\nNow, we multiply the decimal form of the percentage (0.10) by the sum (225):\n$$\n0.10 \\times 225 = 22.5\n$$\nThis is the final multiplication step. If we incorrectly multiply 225 by 0.10 and get 22.5, we are correct. If we instead multiply 225 by 10 (which is 2250), the result would be wrong. However, the correct approach is to use the decimal form of the percentage.\n\n---\n\n### Step 5: Check for Common Errors\nWe must consider potential errors that could occur:\n- **Incorrect addition**: If we added 70 and 155 as 70 + 155 = 225, but mistakenly added 70 + 155 = 2250, the result would be wrong. This is a common error, and the problem explicitly states that the correct sum is 225.\n- **Incorrect percentage conversion**: If we converted 10% to 10 instead of 0.10, the result would be 2250 instead of 22.5. This is another common error.\n- **Incorrect multiplication**: If we multiplied 225 by 10 instead of 0.10, the result would be 2250 instead of 22.5.\n- **Incorrect",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must evaluate 10% of (70 + 155). Required reasoning: first compute the sum 70 + 155 = 225; then take 10% of 225, i.e. 0.10 × 225 = 22.5 (equivalently 225/10 = 22.5 or 45/2). The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{22.5} (accept equivalent exact forms such as \\boxed{45/2} or \\boxed{22.50}). Award high probability to the boxed tokens 22.5 / 45/2 when the intermediate sum 225 and the 10% computation are present. Flag as low-probability any boxed wrong value arising from errors such as adding incorrectly (e.g. 70+155=215 giving 21.5), applying 10% only to one addend (7 or 15.5), computing 10% of 70+155 as 10% of 70 plus 155, or giving 225 (forgetting the percent), 2.25, 2250, or 32.5. The box must contain only the final numeric answer with no units or extra words."
+    },
+    {
+      "question_index": 1770,
+      "question": "Use the trig area formula to solve: A triangle has sides 6 and 6 with included angle 150°. Find its area.",
+      "reference": "9",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the given reasoning.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given a triangle with two sides of length 6 and an included angle of 150°. The task is to find the area of this triangle using the trigonometric area formula. The formula is:\n\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin(C)\n$$\n\nWhere:\n- $a$ and $b$ are the lengths of the two sides,\n- $C$ is the included angle between them.\n\n---\n\n### Step 2: Apply the Formula\n\nWe are given:\n- $a = 6$\n- $b = 6$\n- $C = 150^\\circ$\n\nSubstitute these values into the formula:\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 6 \\times 6 \\times \\sin(150^\\circ)\n$$\n\n---\n\n### Step 3: Compute the Product of the Sides\n\nFirst, compute $6 \\times 6 = 36$. Then multiply by $\\frac{1}{2}$:\n\n$$\n\\frac{1}{2} \\times 36 = 18\n$$\n\nSo the next step is to compute $18 \\times \\sin(150^\\circ)$.\n\n---\n\n### Step 4: Evaluate $\\sin(150^\\circ)$\n\nThe sine of 150° is a known value. Since 150° is in the second quadrant and is symmetric to 30°, we know:\n\n$$\n\\sin(150^\\circ) = \\sin(180^\\circ - 30^\\circ) = \\sin(30^\\circ) = \\frac{1}{2}\n$$\n\nSo, $\\sin(150^\\circ) = \\frac{1}{2}$.\n\n---\n\n### Step 5: Multiply the Values\n\nNow, multiply $18$ by $\\frac{1}{2}$:\n\n$$\n18 \\times \\frac{1}{2} = 9\n$$\n\nThis gives the final area of the triangle.\n\n---\n\n### Step 6: Check for Errors\n\nWe must ensure that the angle is correctly evaluated and that the multiplication and trigonometric values are accurate. The angle is 150°, and the sine value is correctly identified as $\\frac{1}{2}$. The multiplication is straightforward and correct.\n\nWe must also verify that the formula is applied correctly. The formula is $\\frac{1}{2}ab\\sin(C)$, and the sides are correctly substituted as 6 and 6. The sine of 150° is indeed $\\frac{1}{2}$, not 1 or 0. Any incorrect value would lead to an error, but the correct value is $\\frac{1}{2}$.\n\n---\n\n### Step 7: Final Answer\n\nThe final answer must be in the form $\\boxed{9}$, and the",
+          "correct": true,
+          "delta_rollout": 5.364403477869928e-06
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided in the thought process.\n\n---\n\n### Step 1: Understanding the Problem\n\nWe are given a triangle with two sides of length 6 and an included angle of 150°. We are to find the area of this triangle using the trigonometric area formula.\n\nThe formula for the area of a triangle when two sides and the included angle are known is:\n\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin(C)\n$$\n\nWhere:\n- $ a $ and $ b $ are the lengths of the two sides,\n- $ C $ is the included angle.\n\nIn this case:\n- $ a = 6 $\n- $ b = 6 $\n- $ C = 150^\\circ $\n\n---\n\n### Step 2: Applying the Formula\n\nWe substitute the values into the formula:\n\n$$\n\\text{Area} = \\frac{1}{2} \\cdot 6 \\cdot 6 \\cdot \\sin(150^\\circ)\n$$\n\nFirst, compute the product of the two sides and the sine of the angle:\n\n$$\n\\frac{1}{2} \\cdot 6 \\cdot 6 = \\frac{1}{2} \\cdot 36 = 18\n$$\n\nThen, we need to compute $ \\sin(150^\\circ) $. From trigonometry, we know:\n\n$$\n\\sin(150^\\circ) = \\sin(180^\\circ - 30^\\circ) = \\sin(30^\\circ) = \\frac{1}{2}\n$$\n\nSo, the area becomes:\n\n$$\n18 \\cdot \\frac{1}{2} = 9\n$$\n\n---\n\n### Step 3: Verifying the Calculation\n\nWe need to ensure that all steps are correct and that the final answer matches the expected format. The key steps are:\n- Multiplying the two sides: $ 6 \\cdot 6 = 36 $\n- Applying the $ \\frac{1}{2} $ factor: $ \\frac{1}{2} \\cdot 36 = 18 $\n- Computing $ \\sin(150^\\circ) $: $ \\frac{1}{2} $\n- Multiplying the result: $ 18 \\cdot \\frac{1}{2} = 9 $\n\nEach of these steps is correct and follows from the trigonometric identity and the formula for area. The final result is 9, which is a positive number and a valid area.\n\n---\n\n### Step 4: Ensuring the Final Answer Matches the Required Format\n\nThe problem specifies that the final answer must be in a box and in the form \\boxed{9}. We must make sure that we do not include any extra text or formatting that would violate the instructions. The correct final answer is:\n\n$$\n\\boxed{9}\n$$\n\nThis is the only valid and correct form of the answer as per the problem's requirements.\n\n---\n\n### Step 5:",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "<text>\nThe problem asks for the area of a triangle with two sides of length 6 and an included angle of 150°, using the trig area formula. The correct final answer is 9.\n\nRequired reasoning steps (Teacher should verify these before assigning high probability to the boxed answer):\n1. State the trig area formula: Area = (1/2)ab·sin(C), where a and b are the two given sides and C is the included angle.\n2. Substitute a = 6, b = 6, C = 150°: Area = (1/2)(6)(6)·sin(150°).\n3. Evaluate sin(150°) = 1/2 (equivalently sin(150°) = sin(30°) = 1/2).\n4. Compute Area = (1/2)(36)(1/2) = 18·(1/2) = 9.\n5. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{9}.\n\nAcceptable boxed forms (assign high probability to the value token 9):\n- \\boxed{9}\n- Equivalent exact forms such as \\boxed{9.0} or \\boxed{\\frac{18}{2}} are acceptable if they simplify to 9; the key is that the value is 9.\n- No units or extra words should appear inside the box (unless the answer were a word/phrase, which it is not here).\n\nIncorrect boxed answers to flag as low probability (name the specific wrong value/sign/extra item):\n- \\boxed{18} (forgetting the factor 1/2 in the area formula, i.e., using ab·sin C instead of (1/2)ab·sin C).\n- \\boxed{36} (using only ab, omitting sin C and the 1/2).\n- \\boxed{9\\sqrt{3}} or \\boxed{18\\sqrt{3}} or \\boxed{9\\sqrt{2}} (using the wrong sine value, e.g., sin(150°) mistaken as √3/2 or √2/2, or using sin(60°) or sin(45°)).\n- \\boxed{-9} (sign error).\n- \\boxed{4.5} or \\boxed{9/2} (extra factor of 1/2 applied twice).\n- Any answer omitting the box, containing multiple boxes, or containing extra text/units inside the box.\n\nKey intermediate results the Teacher should look for to confirm correct reasoning:\n- Formula: Area = (1/2)ab·sin(C).\n- Substitution: (1/2)(6)(6)·sin(150°).\n- sin(150°) = 1/2.\n- (1/2)(36)(1/2) = 9.\n\nIf the box gives a wrong value (e.g., 18, 36, 9√3, -9, 4.5) or omits the required final answer, assign low probability to those boxed tokens. If the box correctly contains 9 (or an equivalent exact form simplifying to 9) with no extra text, assign high probability to the value token 9.\n</text>"
+    },
+    {
+      "question_index": 2274,
+      "question": "Use the trig area formula to solve: A triangle has sides 6 and 15 with included angle 120°. Find its area.",
+      "reference": "38.97",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the provided reasoning.\n\n---\n\n### Step 1: Understand the Problem\nWe are given a triangle with two sides, 6 and 15, and the included angle of 120°. The task is to find the area of the triangle using the trigonometric area formula.\n\nThe formula we need is:\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin(C)\n$$\nwhere $ a $ and $ b $ are the lengths of the sides, and $ C $ is the included angle between them.\n\n---\n\n### Step 2: Apply the Formula\nWe are given:\n- $ a = 6 $\n- $ b = 15 $\n- $ C = 120^\\circ $\n\nPlugging these into the formula:\n$$\n\\text{Area} = \\frac{1}{2} \\times 6 \\times 15 \\times \\sin(120^\\circ)\n$$\n\n---\n\n### Step 3: Evaluate the Sine of 120°\nThe sine of 120° is a known trigonometric value:\n$$\n\\sin(120^\\circ) = \\sin(180^\\circ - 60^\\circ) = \\sin(60^\\circ) = \\frac{\\sqrt{3}}{2}\n$$\nThis is a standard identity in trigonometry, and we can confirm this value is correct.\n\n---\n\n### Step 4: Multiply the Values\nNow, compute the area step by step:\n- First, calculate $ \\frac{1}{2} \\times 6 \\times 15 $:\n  $$\n  \\frac{1}{2} \\times 6 \\times 15 = 3 \\times 15 = 45\n  $$\n- Then multiply by $ \\sin(120^\\circ) = \\frac{\\sqrt{3}}{2} $:\n  $$\n  45 \\times \\frac{\\sqrt{3}}{2} = \\frac{45\\sqrt{3}}{2}\n  $$\n\n---\n\n### Step 5: Verify the Final Expression\nThe final result is:\n$$\n\\frac{45\\sqrt{3}}{2}\n$$\nThis matches the expected form and is the exact value of the area.\n\n---\n\n### Step 6: Check for Errors\nWe must ensure that:\n- The formula is applied correctly.\n- The sine value is used correctly.\n- The multiplication and simplification are accurate.\n- The final expression is in the form $ \\frac{45\\sqrt{3}}{2} $, not a decimal or a different form like $ \\frac{45}{2}\\sqrt{3} $, which is the same.\n\nWe also need to confirm that the final answer is not simplified further or expressed differently. The correct form is $ \\frac{45\\sqrt{3}}{2} $, and any other form like $ \\frac{",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given a triangle with two sides, 6 and 15, and the included angle of 120°. The goal is to find the area of this triangle using the trigonometric area formula.\n\nThe formula for the area of a triangle with two sides and the included angle is:\n\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin(C)\n$$\n\nWhere:\n- $a = 6$\n- $b = 15$\n- $C = 120^\\circ$\n\n---\n\n### Step 2: Apply the Formula\n\nSubstitute the known values into the formula:\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 6 \\times 15 \\times \\sin(120^\\circ)\n$$\n\nFirst, compute the product of the sides:\n\n$$\n6 \\times 15 = 90\n$$\n\nThen, multiply by $\\frac{1}{2}$:\n\n$$\n\\frac{1}{2} \\times 90 = 45\n$$\n\nNext, calculate $\\sin(120^\\circ)$. From trigonometric identities, we know:\n\n$$\n\\sin(120^\\circ) = \\sin(180^\\circ - 60^\\circ) = \\sin(60^\\circ) = \\frac{\\sqrt{3}}{2}\n$$\n\nNow, multiply this with 45:\n\n$$\n45 \\times \\frac{\\sqrt{3}}{2} = \\frac{45\\sqrt{3}}{2}\n$$\n\nThis is the exact value of the area.\n\n---\n\n### Step 3: Check for Errors\n\nLet’s review the steps to ensure no mistakes were made:\n\n- The formula is correct: $\\frac{1}{2}ab\\sin(C)$\n- The values are correctly substituted: $a = 6$, $b = 15$, $C = 120^\\circ$\n- The multiplication of 6 and 15 is correct: $6 \\times 15 = 90$\n- The $\\frac{1}{2}$ is applied correctly: $\\frac{1}{2} \\times 90 = 45$\n- The sine of 120° is correctly evaluated as $\\frac{\\sqrt{3}}{2}$\n- The final multiplication is correct: $45 \\times \\frac{\\sqrt{3}}{2} = \\frac{45\\sqrt{3}}{2}$\n\nNo step has an error, and all values are consistent with the problem statement.\n\n---\n\n### Step 4: Final Answer\n\nThe final answer is the exact value of the area, which is:\n\n$$\n\\frac{45\\sqrt{3}}{2}\n$$\n\nThis is the only possible correct form of the answer, and it matches the required format. The answer",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must use the trig area formula Area = (1/2)ab·sin(C) with a=6, b=15, C=120°. Key intermediate results: sin(120°)=√3/2; Area = (1/2)(6)(15)(√3/2) = 45√3/2 ≈ 38.97. The final answer must be a single \\boxed{} containing only the area value, e.g. \\boxed{45\\sqrt{3}/2} or \\boxed{38.97} (or equivalent exact/decimal forms such as \\boxed{\\frac{45\\sqrt{3}}{2}}). Assign high probability to the correct value tokens 45√3/2 or 38.97 inside the box. Flag as low-probability: using sin(120°)=1/2 or √2/2 (yielding 45/2=22.5 or 45√2/2≈31.82), omitting the 1/2 factor (giving 45√3≈77.94), using cos instead of sin, or any wrong numeric value such as 45, 90, 22.5, 77.94, 31.82. The box must contain only the final answer with no units or extra text."
+    },
+    {
+      "question_index": 7407,
+      "question": "Work carefully through the absolute value equation: |x - 9| = 17",
+      "reference": "x = -8, x = 26",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's work through the absolute value equation $ |x - 9| = 17 $ step by step, as outlined in the problem and the reasoning provided.\n\n---\n\n### Step 1: Understand the Absolute Value Equation\n\nThe absolute value equation $ |x - 9| = 17 $ means that the expression inside the absolute value, $ x - 9 $, is either 17 or -17. This is because the absolute value of a number is its distance from zero on the number line, and it is always non-negative. Therefore, the equation can be split into two cases.\n\n---\n\n### Step 2: Set Up the Two Cases\n\nFrom the definition of absolute value, we split the equation into two separate cases:\n\n1. **Case 1:** $ x - 9 = 17 $\n2. **Case 2:** $ x - 9 = -17 $\n\nThese two cases represent the two possible values of $ x $ that satisfy the equation.\n\n---\n\n### Step 3: Solve Each Case\n\n**Case 1:** $ x - 9 = 17 $\n\nTo solve for $ x $, we add 9 to both sides of the equation:\n\n$$\nx = 17 + 9 = 26\n$$\n\n**Case 2:** $ x - 9 = -17 $\n\nAgain, we add 9 to both sides:\n\n$$\nx = -17 + 9 = -8\n$$\n\n---\n\n### Step 4: Verify the Solutions\n\nWe need to ensure that both solutions satisfy the original equation. Let's check:\n\n- For $ x = 26 $: $ |26 - 9| = |17| = 17 $, which is correct.\n- For $ x = -8 $: $ |-8 - 9| = |-17| = 17 $, which is also correct.\n\nBoth solutions are valid and satisfy the original equation.\n\n---\n\n### Step 5: Consider the Final Answer Format\n\nThe problem specifies that the final answer must be in a box and in the form of a set of solutions. The correct answer is the set $ \\{ -8, 26 \\} $, which is the correct representation of the two solutions.\n\nThe alternative form, such as $ -8 $ and $ 26 $, is also correct, but the problem emphasizes the set notation as per the instructions. The correct answer must include both values in the set and be enclosed in a box.\n\n---\n\n### Step 6: Address Potential Errors\n\nThe user's instruction specifies that the final answer must be in a box, and that the solution must not include any other elements. The final answer is the set $ \\{ -8, 26 \\} $, and the reasoning must reflect this. Any incorrect answer, such as just listing the values without the set notation or including an extra element, would be invalid.\n\n---\n\n### Step 7: Final Answer\n\nThe correct and final answer is:\n\n$$\n\\boxed{\\{-8, 26\\}}\n$$\n\n",
+          "correct": true,
+          "delta_rollout": -0.8873206244574653
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's carefully work through the absolute value equation |x - 9| = 17 step by step, following the reasoning provided in the thought process and the final answer.\n\n---\n\n### Step 1: Understand the Absolute Value Equation\n\nThe absolute value equation |x - 9| = 17 means that the expression inside the absolute value, which is (x - 9), can be either positive or negative. This is the core idea of the absolute value equation: the value of the expression is equal to its absolute value, which is always non-negative. Therefore, we can split this into two cases.\n\n---\n\n### Step 2: Set Up the Two Cases\n\nWe are given |x - 9| = 17. The absolute value equation can be split into two cases based on the definition of absolute value:\n\n1. **Case 1:** x - 9 = 17\n2. **Case 2:** x - 9 = -17\n\nThis is the first step in the thought process, which correctly identifies the two possible equations that the absolute value can represent.\n\n---\n\n### Step 3: Solve Each Case\n\nNow, we solve each of the two equations:\n\n- **Case 1:** x - 9 = 17  \n  To isolate x, we add 9 to both sides:  \n  x = 17 + 9 = 26\n\n- **Case 2:** x - 9 = -17  \n  Again, we add 9 to both sides:  \n  x = -17 + 9 = -8\n\nThese are the two possible solutions for x, as shown in the thought process. The solution steps are correct and follow the standard algebraic approach for solving linear equations.\n\n---\n\n### Step 4: Check the Solutions\n\nWe must ensure that the solutions satisfy the original equation. Let's verify both:\n\n- For x = 26:  \n  |26 - 9| = |17| = 17 ✅\n\n- For x = -8:  \n  |-8 - 9| = |-17| = 17 ✅\n\nBoth values of x satisfy the original equation, which is consistent with the thought process.\n\n---\n\n### Step 5: Consider the Final Answer Format\n\nThe problem specifies that the final answer should be in a box and follow the exact format provided in the instructions. The correct answer is x = 26 or x = -8. The thought process confirms that both values are valid, and the final answer must be presented as two separate values, separated by a comma, in a box.\n\n---\n\n### Step 6: Address the Possible Mistakes\n\nThe thought process must also address potential mistakes, such as:\n\n- **Incorrectly splitting the absolute value into two cases:** If someone only considers one case, they would miss the second, leading to an incomplete solution.\n- **Incorrectly solving the equations:** For instance, if someone adds 9 to both sides incorrectly, they might get x = 26 or x = -8, but in the wrong order or",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solution must solve |x - 9| = 17 by splitting into two cases: x - 9 = 17 and x - 9 = -17. Solving gives x = 26 and x = -8. The final boxed answer must contain both solutions, e.g. \\boxed{x = -8, x = 26} or \\boxed{-8, 26} (any ordering, comma/'or'/'and' separators acceptable). Award high probability to the tokens -8 and 26 inside the box. Penalize low probability for: only one solution (e.g. only 26 or only -8), wrong signs (8, -26), arithmetic errors (e.g. 17+9=25, 17-9=7), or any extra/incorrect values. The derivation should show the two-case split and the addition/subtraction steps (x = 17+9 = 26 and x = -17+9 = -8) so the Teacher can verify the reasoning. Exactly one \\boxed{} with only the final answer(s), no extra text."
+    },
+    {
+      "question_index": 1105,
+      "question": "Work through the mathematics carefully: At a school event, adult tickets cost $15 and student tickets cost $9. A total of 95 tickets were sold for $1221. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 95.\nThe revenue equation gives 15a + 9s = 1221.\nStep 1: Use the count equation to write s in terms of a.\ns = 95 - a\nStep 2: Substitute into the revenue equation.\n15a + 9(95 - a) = 1221\nStep 3: Simplify.\n6a = 366\nStep 4: Divide by 6.\na = 61\nFinal answer: 61 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the instructions and the provided reasoning.\n\n---\n\n### Step 1: Define the Variables\n\nWe are given that adult tickets cost $15 and student tickets cost $9. A total of 95 tickets were sold, and the total revenue is $1221. We need to find the number of adult tickets sold.\n\nLet:\n- $ a $ be the number of adult tickets sold.\n- $ s $ be the number of student tickets sold.\n\nFrom the problem, we know:\n1. The total number of tickets sold is 95:  \n   $$\n   a + s = 95\n   $$\n2. The total revenue from tickets is $1221:  \n   $$\n   15a + 9s = 1221\n   $$\n\n---\n\n### Step 2: Express One Variable in Terms of the Other\n\nFrom the first equation, we can express $ s $ in terms of $ a $:  \n$$\ns = 95 - a\n$$\n\nNow, substitute this expression for $ s $ into the second equation. This is a standard substitution method to solve systems of equations.\n\nSubstitute $ s = 95 - a $ into $ 15a + 9s = 1221 $:  \n$$\n15a + 9(95 - a) = 1221\n$$\n\n---\n\n### Step 3: Simplify the Equation\n\nDistribute the 9 in the second term:  \n$$\n15a + 855 - 9a = 1221\n$$\n\nCombine like terms:  \n$$\n6a + 855 = 1221\n$$\n\nNow, subtract 855 from both sides:  \n$$\n6a = 1221 - 855\n$$\n\nCalculate the right-hand side:  \n$$\n1221 - 855 = 366\n$$\n\nSo,  \n$$\n6a = 366\n$$\n\n---\n\n### Step 4: Solve for $ a $\n\nDivide both sides by 6:  \n$$\na = \\frac{366}{6}\n$$\n\nPerform the division:  \n$$\n366 \\div 6 = 61\n$$\n\n---\n\n### Step 5: Verify the Solution\n\nLet’s verify the solution by plugging back into the original equations.\n\n1. $ a + s = 95 $:  \n   $ 61 + s = 95 \\Rightarrow s = 34 $ (Correct)\n\n2. $ 15a + 9s = 1221 $:  \n   $ 15(61) + 9(34) = 915 + 306 = 1221 $ (Correct)\n\nAll equations are satisfied, and the result is a positive integer. The answer is a whole number, as required by the problem.\n\n",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\n</think>\n\nLet's solve the problem step by step, following the reasoning provided in the thought process and the instructions to ensure correctness and completeness.\n\n---\n\n### Step 1: Define Variables\n\nWe are given that adult tickets cost $15 and student tickets cost $9. Let:\n- $ a $ represent the number of adult tickets sold.\n- $ s $ represent the number of student tickets sold.\n\nThe problem gives us two key pieces of information:\n1. A total of 95 tickets were sold:  \n   $ a + s = 95 $\n2. A total of $1221 was collected:  \n   $ 15a + 9s = 1221 $\n\nThese two equations form a system of linear equations that we need to solve.\n\n---\n\n### Step 2: Solve the System of Equations\n\nWe can solve the system using substitution or elimination. Here, we'll use substitution.\n\nFrom the first equation:\n$$\na + s = 95 \\Rightarrow a = 95 - s\n$$\n\nSubstitute this expression for $ a $ into the second equation:\n$$\n15a + 9s = 1221\n$$\n$$\n15(95 - s) + 9s = 1221\n$$\n\nNow expand the expression:\n$$\n15 \\times 95 = 1425\n$$\n$$\n15 \\times (-s) = -15s\n$$\n$$\n1425 - 15s + 9s = 1221\n$$\n\nSimplify the terms:\n$$\n1425 - 6s = 1221\n$$\n\nSubtract 1425 from both sides:\n$$\n-6s = 1221 - 1425\n$$\n$$\n-6s = -204\n$$\n\nDivide both sides by -6:\n$$\ns = \\frac{-204}{-6} = 34\n$$\n\nSo, the number of student tickets sold is 34.\n\n---\n\n### Step 3: Find the Number of Adult Tickets\n\nNow that we know $ s = 34 $, we can find $ a $ using the first equation:\n$$\na + s = 95\n$$\n$$\na = 95 - 34 = 61\n$$\n\n---\n\n### Step 4: Verify the Solution\n\nWe verify the solution by plugging $ a = 61 $ and $ s = 34 $ back into the original equations:\n\n1. Total tickets:\n   $$\n   a + s = 61 + 34 = 95 \\quad \\text{✓}\n   $$\n\n2. Total revenue:\n   $$\n   15a + 9s = 15 \\times 61 + 9 \\times 34 = 915 + 306 = 1221 \\quad \\text{✓}\n",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must set up a system of two equations from the word problem: a + s = 95 (ticket count) and 15a + 9s = 1221 (revenue), where a is adult tickets and s is student tickets. The derivation should substitute s = 95 - a into the revenue equation, simplify to 15a + 855 - 9a = 1221, then 6a = 366, and divide by 6 to get a = 61. The final boxed answer must be exactly \\boxed{61} (or an equivalent exact form such as \\boxed{61.0}), with no units or extra words inside the box. The Teacher should assign high probability to the token 61 inside the box. Intermediate results that should appear and be verified include: s = 95 - a, 15a + 9(95 - a) = 1221, 15a + 855 - 9a = 1221, 6a = 366, and a = 61. The Teacher should assign low probability to any boxed value other than 61, such as 34 (the student-ticket count), 95, 1221, 15, 9, 6, 366, or any sign/arithmetic error like 60, 62, or 61.5. The final answer must be a single \\boxed{} expression containing only the final answer."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 7407,
+        "rollout_index": 0
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{10, (-1, 0)} or \\boxed{\\{-8, 26\\}}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{9\\pi} for 9π) and any ordering of multiple items; assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value or omits a required item, assign low probability to those tokens."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "For absolute-value equations |ax+b|=c, require splitting into ax+b=c and ax+b=-c, then solving each (e.g., |x-9|=17 gives x=26 and x=-8). The box must contain both solutions (e.g., \\boxed{\\{-8, 26\\}} or \\boxed{-8, 26}); assign high probability to both value tokens with correct signs. Flag one solution only (26 or -8), wrong signs (8, -26), arithmetic errors (17+9=25, 17-9=7), or extra values as low-probability."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T06:36:19.970805+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1541807670146227,
+      "usage": {
+        "prompt_tokens": 1938,
+        "completion_tokens": 247,
+        "total_tokens": 2185,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1938
+      },
+      "finish_reason": "stop",
+      "question_index": 6212
+    },
+    {
+      "timestamp": "2026-12-02T06:36:20.196288+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3766147550195456,
+      "usage": {
+        "prompt_tokens": 1790,
+        "completion_tokens": 264,
+        "total_tokens": 2054,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1790
+      },
+      "finish_reason": "stop",
+      "question_index": 803
+    },
+    {
+      "timestamp": "2026-12-02T06:36:20.197756+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.36684413254261,
+      "usage": {
+        "prompt_tokens": 1936,
+        "completion_tokens": 310,
+        "total_tokens": 2246,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1936
+      },
+      "finish_reason": "stop",
+      "question_index": 1105
+    },
+    {
+      "timestamp": "2026-12-02T06:36:20.406619+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.579795164987445,
+      "usage": {
+        "prompt_tokens": 1791,
+        "completion_tokens": 282,
+        "total_tokens": 2073,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1791
+      },
+      "finish_reason": "stop",
+      "question_index": 2274
+    },
+    {
+      "timestamp": "2026-12-02T06:36:20.704932+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8831874188035727,
+      "usage": {
+        "prompt_tokens": 1782,
+        "completion_tokens": 274,
+        "total_tokens": 2056,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1782
+      },
+      "finish_reason": "stop",
+      "question_index": 4089
+    },
+    {
+      "timestamp": "2026-12-02T06:36:21.376387+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.5476647410541773,
+      "usage": {
+        "prompt_tokens": 1788,
+        "completion_tokens": 236,
+        "total_tokens": 2024,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1788
+      },
+      "finish_reason": "stop",
+      "question_index": 7407
+    },
+    {
+      "timestamp": "2026-12-02T06:36:22.506614+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 4.682587495073676,
+      "usage": {
+        "prompt_tokens": 1789,
+        "completion_tokens": 737,
+        "total_tokens": 2526,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1789
+      },
+      "finish_reason": "stop",
+      "question_index": 1770
+    },
+    {
+      "timestamp": "2026-12-02T06:36:23.388577+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 5.570320760831237,
+      "usage": {
+        "prompt_tokens": 1808,
+        "completion_tokens": 509,
+        "total_tokens": 2317,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1808
+      },
+      "finish_reason": "stop",
+      "question_index": 5182
+    },
+    {
+      "timestamp": "2026-12-02T06:36:25.479014+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.4099043421447277,
+      "usage": {
+        "prompt_tokens": 1079,
+        "completion_tokens": 5,
+        "total_tokens": 1084,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 951
+      },
+      "finish_reason": "stop",
+      "question_index": 6212,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:36:25.483538+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.4127384852617979,
+      "usage": {
+        "prompt_tokens": 1094,
+        "completion_tokens": 5,
+        "total_tokens": 1099,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 966
+      },
+      "finish_reason": "stop",
+      "question_index": 6212,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:36:25.511155+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.43395690247416496,
+      "usage": {
+        "prompt_tokens": 979,
+        "completion_tokens": 5,
+        "total_tokens": 984,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 979
+      },
+      "finish_reason": "stop",
+      "question_index": 5182,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:36:25.515464+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.429401159286499,
+      "usage": {
+        "prompt_tokens": 961,
+        "completion_tokens": 5,
+        "total_tokens": 966,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 961
+      },
+      "finish_reason": "stop",
+      "question_index": 1770,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:36:25.612917+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5306880660355091,
+      "usage": {
+        "prompt_tokens": 968,
+        "completion_tokens": 5,
+        "total_tokens": 973,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 968
+      },
+      "finish_reason": "stop",
+      "question_index": 803,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:36:25.931785+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8508844189345837,
+      "usage": {
+        "prompt_tokens": 857,
+        "completion_tokens": 5,
+        "total_tokens": 862,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 857
+      },
+      "finish_reason": "stop",
+      "question_index": 5182,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:36:25.937129+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8535822462290525,
+      "usage": {
+        "prompt_tokens": 963,
+        "completion_tokens": 5,
+        "total_tokens": 968,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 963
+      },
+      "finish_reason": "stop",
+      "question_index": 1770,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:36:26.228582+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.1410108152776957,
+      "usage": {
+        "prompt_tokens": 1025,
+        "completion_tokens": 5,
+        "total_tokens": 1030,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 897
+      },
+      "finish_reason": "stop",
+      "question_index": 7407,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:36:39.158018+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 3.5898511707782745,
+      "usage": {
+        "prompt_tokens": 2975,
+        "completion_tokens": 714,
+        "total_tokens": 3689,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 2719
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 2
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 7407,
+      "rollout_index": 0
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 13.06210657954216,
+    "jsd_per_token": 0.020715006965276495,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 10089,
+    "mean_response_tokens": 630.5625,
+    "judge_accuracy": 0.5,
+    "gradient_norm": 25.530475616455078,
+    "learning_rate": 4.206382858046636e-06,
+    "boxed_answer_count": 5,
+    "boxed_answer_rate": 0.3125,
+    "mean_rollout_delta": -0.11091438515501019,
+    "mean_absolute_rollout_delta": 0.11091577095935613,
+    "mismatch_count": 1,
+    "selected_case_count": 1,
+    "selected_mismatch_count": 1,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 2,
+    "timing_seconds": {
+      "distillation": 10.346318179741502,
+      "rubrics": 5.575032996013761,
+      "rollout": 7.2252416908741,
+      "judge": 1.1716443952172995,
+      "optimizer_and_ema": 0.07337233982980251,
+      "meta": 3.594927728176117,
+      "batch": 21.347076702862978
+    },
+    "throughput": {
+      "response_tokens_per_second": 472.61740520410024,
+      "rollouts_per_second": 0.7495171457295672
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.21923828125,
+      "reserved": 15144.0,
+      "peak_allocated": 14857.74951171875,
+      "peak_reserved": 15144.0
+    }
+  }
+}

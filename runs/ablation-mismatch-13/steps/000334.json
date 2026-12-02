@@ -1,0 +1,626 @@
+{
+  "schema_version": 2,
+  "step": 334,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{4, 7} or \\boxed{4 \\text{ and } 7}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{(-8,8)} for -8<x<8) and any ordering of multiple items; assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value or omits a required item, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like y-6=-3(x-4) or x<2, treat the expression after the relation as the answer and assign high probability to those tokens, not separator words. For multi-solution answers accept comma, 'or', 'and', or '\\text{ and }' separators and any ordering. For exponent answers, accept y^7 and y^{7} equally.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, b^7 instead of b^2, 12/5 instead of 5/12, only 11 or only -12, 2x+5y=10 instead of 2x+5y=-10, x/2+16 instead of (x+16)/2, y^{15} or y^{11} instead of y^7) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(135°)=√2/2, (1/2)(9)(10)(√2/2)=45√2/2≈31.82, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x ≤ 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require exactly one \\boxed{} with only the final answer, no units or extra words unless the answer is a word (yes/no/undefined) or phrase ('no real solution'). For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors (e.g., 169, 25, 144) as low-probability boxed tokens. Flag unsimplified expressions (e.g., \\boxed{9/8+6/5}, \\boxed{y^{11}/y^4}) as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis, or wrong opening as low-probability boxed tokens. E.g., y=2(x-9)^2-9 means right 9, down 9, vertical stretch by 2, opens up; flag 'left 9', 'up 9', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -18-(-17)=-1, so d=-1) and the first term a_1=-17, then the simplified linear rule (e.g., -n-16, equivalently -16-n) as the high-probability boxed answer. Flag wrong slope sign (n-16, n+16, 1n-16), wrong constant (-n+16, -n-17, -n-15, -n-18, -n-20), or non-linear forms (n^2-16, -n^2-16) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n^2+4, 7n^2-2) as low-probability.",
+    "For factoring problems, require the GCF step (e.g., 64x^2-36=4(16x^2-9)) and the difference-of-squares step (16x^2-9=(4x-3)(4x+3)), then the fully factored boxed form 4(4x-3)(4x+3) (any binomial order) as high-probability. Flag partially factored forms like 4(16x^2-9), (8x-6)(8x+6), 2(32x^2-18), missing factor 4, wrong signs, or squared binomials as low-probability. For slope problems, flag wrong sign (-3/4), reciprocal (4/3), or wrong numerator/denominator (3, 4, -9, -12) as low-probability."
+  ],
+  "questions": [
+    {
+      "question_index": 2289,
+      "question": "Compute the result: Given a_n=1n+2, find a_6 and S_6.",
+      "reference": "a_6=8, S_6=33",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning process.\n\n---\n\n### Step 1: Understand the problem\nWe are given a recurrence relation:  \n$$\na_n = 1n + 2\n$$\nWe need to compute two things:\n1. $ a_6 $: the value of the sequence at the 6th term.\n2. $ S_6 $: the sum of the first 6 terms of the sequence.\n\n---\n\n### Step 2: Compute $ a_6 $\nThe formula for $ a_n $ is given as:\n$$\na_n = 1n + 2\n$$\nSubstitute $ n = 6 $ into the formula:\n$$\na_6 = 1 \\cdot 6 + 2 = 6 + 2 = 8\n$$\nThis is straightforward. We can verify the arithmetic: 1 times 6 is 6, plus 2 is 8. So, $ a_6 = 8 $.\n\n---\n\n### Step 3: Compute $ S_6 $\nThe sum $ S_6 $ is the sum of the first 6 terms of the sequence:\n$$\nS_6 = a_1 + a_2 + a_3 + a_4 + a_5 + a_6\n$$\nWe already know $ a_6 = 8 $, so we need to compute the other five terms.\n\nUsing the formula $ a_n = n + 2 $, we find:\n- $ a_1 = 1 + 2 = 3 $\n- $ a_2 = 2 + 2 = 4 $\n- $ a_3 = 3 + 2 = 5 $\n- $ a_4 = 4 + 2 = 6 $\n- $ a_5 = 5 + 2 = 7 $\n\nNow sum them up:\n$$\nS_6 = 3 + 4 + 5 + 6 + 7 + 8\n$$\nLet's compute the sum step by step:\n- $ 3 + 4 = 7 $\n- $ 7 + 5 = 12 $\n- $ 12 + 6 = 18 $\n- $ 18 + 7 = 25 $\n- $ 25 + 8 = 33 $\n\nWe can also verify this using the formula for the sum of an arithmetic sequence. The sequence is:\n$$\n3, 4, 5, 6, 7, 8\n$$\nThis is an arithmetic sequence with first term $ a = 3 $, common difference $ d = 1 $, and number of terms $ n = 6 $. The sum of an arithmetic sequence is:\n$$\nS_n = \\frac{n}{2} \\cdot (a + l)\n$$\nwhere $ l $ is the last term. Here, $ l = 8 $, so:\n$$\nS_6 = \\frac{6}{2} \\cdot (3 + 8) = 3 \\cdot ",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the provided reasoning.\n\n---\n\n### Step 1: Understand the problem\n\nWe are given a recurrence relation:\n$$\na_n = 1n + 2\n$$\nWe are to compute:\n- $ a_6 $, which is the value of the sequence at the 6th term.\n- $ S_6 $, which is the sum of the first 6 terms of the sequence.\n\n---\n\n### Step 2: Compute $ a_6 $\n\nThe formula for $ a_n $ is given as:\n$$\na_n = 1n + 2\n$$\nSubstitute $ n = 6 $:\n$$\na_6 = 1 \\times 6 + 2 = 6 + 2 = 8\n$$\nSo, the value of $ a_6 $ is **8**.\n\n---\n\n### Step 3: Compute $ S_6 $, the sum of the first 6 terms\n\nTo compute $ S_6 $, we need to find the sum of the first 6 terms of the sequence. That is:\n$$\nS_6 = a_1 + a_2 + a_3 + a_4 + a_5 + a_6\n$$\nWe already know $ a_6 = 8 $, so we need to compute the other terms.\n\nUsing the formula $ a_n = n + 2 $, we calculate each term:\n\n- $ a_1 = 1 + 2 = 3 $\n- $ a_2 = 2 + 2 = 4 $\n- $ a_3 = 3 + 2 = 5 $\n- $ a_4 = 4 + 2 = 6 $\n- $ a_5 = 5 + 2 = 7 $\n- $ a_6 = 6 + 2 = 8 $\n\nNow sum them up:\n$$\nS_6 = 3 + 4 + 5 + 6 + 7 + 8\n$$\nWe can compute this step by step:\n- $ 3 + 4 = 7 $\n- $ 7 + 5 = 12 $\n- $ 12 + 6 = 18 $\n- $ 18 + 7 = 25 $\n- $ 25 + 8 = 33 $\n\nSo, $ S_6 = 33 $.\n\n---\n\n### Step 4: Verify the final answer\n\nThe problem asks for the final answer in a box, and the correct values are:\n- $ a_6 = 8 $\n- $ S_6 = 33 $\n\nWe need to ensure that the answer is in the form of two boxed values, as per the instructions.\n\n---\n\n### Step 5: Final Answer\n\nThe final answer is:\n$$\n\\boxed{8} \\quad \\text{and} \\quad \\boxed{33}\n$$\n\nThese are the correct results for $ a_6 $ and $ S_6 $, computed using the given formula and verified step",
+          "correct": false,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must compute a_6 and S_6 for the arithmetic sequence a_n = 1n + 2 (i.e., a_n = n + 2). Required reasoning: identify a_1 = 1 + 2 = 3 and common difference d = 1 (or list terms 3, 4, 5, 6, 7, 8); compute a_6 = 6 + 2 = 8; compute S_6 either as the sum 3+4+5+6+7+8 = 33 or via S_n = n(a_1 + a_n)/2 = 6(3 + 8)/2 = 6·11/2 = 33. The derivation must end with exactly one \\boxed{} containing only the final answer(s), e.g., \\boxed{a_6=8,\\ S_6=33} or \\boxed{8,\\ 33} (accept any ordering and comma/'and'/\\text{ and } separators; accept equivalent exact forms). High probability should be assigned to the value tokens 8 and 33 inside the box. Low probability should be assigned to wrong values such as a_6 = 7 (using n instead of n+2), a_6 = 9, S_6 = 30, S_6 = 36, S_6 = 48, or any box that omits one of the two required items (only 8 or only 33). Also flag boxes containing extra text, units, or unsimplified expressions as low-probability."
+    },
+    {
+      "question_index": 6162,
+      "question": "Solve and report the result: For the points A(-3, -5) and B(3, 3), find both the distance AB and the midpoint of AB. Write the answer as distance, midpoint.",
+      "reference": "10, (0, -1)",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning process.\n\n---\n\n### **Step 1: Understand the Problem**\n\nWe are given two points, A(-3, -5) and B(3, 3). We need to compute:\n1. The **distance** between A and B.\n2. The **midpoint** of the segment AB.\n\n---\n\n### **Step 2: Compute the Distance AB**\n\nThe distance between two points $(x_1, y_1)$ and $(x_2, y_2)$ is given by the distance formula:\n$$\n\\text{Distance} = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nSubstituting the coordinates of A and B:\n- $x_1 = -3$, $y_1 = -5$\n- $x_2 = 3$, $y_2 = 3$\n\nSo,\n$$\n\\text{Distance} = \\sqrt{(3 - (-3))^2 + (3 - (-5))^2}\n$$\n$$\n= \\sqrt{(3 + 3)^2 + (3 + 5)^2}\n$$\n$$\n= \\sqrt{6^2 + 8^2}\n$$\n$$\n= \\sqrt{36 + 64}\n$$\n$$\n= \\sqrt{100}\n$$\n$$\n= 10\n$$\n\nThis is the correct and straightforward calculation. The final distance is **10**.\n\n---\n\n### **Step 3: Compute the Midpoint of AB**\n\nThe midpoint formula is:\n$$\n\\text{Midpoint} = \\left( \\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2} \\right)\n$$\n\nSubstituting the coordinates:\n- $x_1 = -3$, $x_2 = 3$\n- $y_1 = -5$, $y_2 = 3$\n\nSo,\n$$\n\\text{Midpoint} = \\left( \\frac{-3 + 3}{2}, \\frac{-5 + 3}{2} \\right)\n$$\n$$\n= \\left( \\frac{0}{2}, \\frac{-2}{2} \\right)\n$$\n$$\n= (0, -1)\n$$\n\nThis is the correct and final calculation. The midpoint is **(0, -1)**.\n\n---\n\n### **Step 4: Format the Final Answer**\n\nThe problem asks for the result in the format: **distance, midpoint**. We must ensure the final answer is in the form:\n- The distance is **10**\n- The midpoint is **(0, -1)**\n\nWe also need to make sure the final answer is in the box as specified, using the exact format and ensuring the coordinates are written in parentheses with the correct order.\n\n---\n\n### **Step 5: Final Check and Formatting**\n\n- The distance is clearly 10, and the midpoint is correctly calculated as (0",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the logic provided.\n\n---\n\n### **Step 1: Understand the Problem**\n\nWe are given two points, A(-3, -5) and B(3, 3), and we need to find:\n1. The **distance** between A and B.\n2. The **midpoint** of the segment AB.\n\nThe final answer should be written as **distance, midpoint**, and both must be in the correct format.\n\n---\n\n### **Step 2: Calculate the Distance AB**\n\nThe distance between two points in a 2D plane is given by the **distance formula**:\n$$\nd = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nSubstituting the coordinates of A and B:\n- $x_1 = -3$, $y_1 = -5$\n- $x_2 = 3$, $y_2 = 3$\n\nSo,\n$$\nd = \\sqrt{(3 - (-3))^2 + (3 - (-5))^2}\n$$\n$$\n= \\sqrt{(3 + 3)^2 + (3 + 5)^2}\n$$\n$$\n= \\sqrt{6^2 + 8^2}\n$$\n$$\n= \\sqrt{36 + 64}\n$$\n$$\n= \\sqrt{100}\n$$\n$$\n= 10\n$$\n\nWe have the correct distance: **10**.\n\n---\n\n### **Step 3: Calculate the Midpoint of AB**\n\nThe midpoint formula is:\n$$\n\\text{Midpoint} = \\left( \\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2} \\right)\n$$\n\nSubstituting the coordinates:\n- $x_1 = -3$, $x_2 = 3$\n- $y_1 = -5$, $y_2 = 3$\n\nSo,\n$$\n\\text{Midpoint} = \\left( \\frac{-3 + 3}{2}, \\frac{-5 + 3}{2} \\right)\n$$\n$$\n= \\left( \\frac{0}{2}, \\frac{-2}{2} \\right)\n$$\n$$\n= (0, -1)\n$$\n\nThis is the correct midpoint: **(0, -1)**.\n\n---\n\n### **Step 4: Format the Final Answer**\n\nThe problem specifies that the answer should be written as **distance, midpoint**, and both must be in the correct format.\n\n- The distance is **10**.\n- The midpoint is **(0, -1)**.\n\nWe must ensure that the midpoint is written in the correct format: **(0, -1)**, not just \"0, -1\" or \"0 -1\".\n\n---\n\n### **Step 5: Verify Against the Guidelines**\n\n- The final answer must be in the form **distance, midpoint**.\n- The midpoint must be in parentheses, not in a",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must compute the distance AB using the distance formula: AB = sqrt((3 - (-3))^2 + (3 - (-5))^2) = sqrt(6^2 + 8^2) = sqrt(36 + 64) = sqrt(100) = 10. The solver must compute the midpoint using the midpoint formula: ((x1+x2)/2, (y1+y2)/2) = ((-3+3)/2, (-5+3)/2) = (0/2, -2/2) = (0, -1). The final boxed answer must contain both required items, distance and midpoint, in the form \\boxed{10, (0, -1)} or an equivalent exact form with the same values (e.g., \\boxed{(0,-1), 10} or \\boxed{10 \\text{ and } (0,-1)}). Accept any ordering of the two items and comma/and separators. Assign high probability to the value tokens 10 and (0, -1) inside the box. Flag as low-probability boxed tokens: a wrong distance such as 8, 14, sqrt(28), sqrt(64), or 100; a wrong midpoint such as (0, 1), (0, -2), (0, 2), (6, 8), (-3, -1), or (3, -1); omission of either the distance or the midpoint; or extra unrelated items in the box. Require exactly one \\boxed{} containing only the final answer, with no units or explanatory text."
+    },
+    {
+      "question_index": 5882,
+      "question": "Solve the coordinate geometry problem: For the points A(-4, -4) and B(2, 4), find both the distance AB and the midpoint of AB. Write the answer as distance, midpoint.",
+      "reference": "10, (-1, 0)",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nOkay, let's tackle this problem step by step. The user wants the distance between points A(-4, -4) and B(2, 4), as well as the midpoint of segment AB. The final answer needs to be in the format \"distance, midpoint\" with each part boxed separately.\n\nFirst, I need to recall the formula for the distance between two points. The distance formula is derived from the Pythagorean theorem. If we have two points (x1, y1) and (x2, y2), the distance is sqrt[(x2 - x1)^2 + (y2 - y1)^2]. So, applying this to points A(-4, -4) and B(2, 4), I should plug in the coordinates. Let me check the differences: x2 - x1 is 2 - (-4) which is 6, and y2 - y1 is 4 - (-4) which is 8. Then, squaring those gives 6² = 36 and 8² = 64. Adding them together gives 36 + 64 = 100. The square root of 100 is 10. So the distance is 10. That seems straightforward. I should verify that I didn't mix up the signs. Since the x-coordinates are -4 and 2, subtracting -4 from 2 is indeed 6, and the same for y. Yep, that's correct. So the distance is 10. \n\nNext, the midpoint. The midpoint formula is the average of the x-coordinates and the average of the y-coordinates. So for the x-coordinate, it's (-4 + 2)/2. Let me calculate that: -4 + 2 is -2, divided by 2 gives -1. For the y-coordinate, it's (-4 + 4)/2. That's 0 divided by 2, which is 0. So the midpoint is (-1, 0). Wait, but the problem says to write the answer as \"distance, midpoint\". The midpoint is a point, so it's written as (-1, 0). I need to make sure that the midpoint is correctly calculated. Another way to check is to see if the midpoint is equidistant from both points. If I take the midpoint (-1, 0), then the distance from A to the midpoint is sqrt[(-1 - (-4))² + (0 - (-4))²] = sqrt[(3)² + (4)²] = sqrt[9 + 16] = sqrt[25] = 5. Similarly, the distance from B to the midpoint is sqrt[(-1 - 2)² + (0 - 4)²] = sqrt[(-3)² + (-4)²] = sqrt[9 + 16] = 5. So that checks out. Therefore, the midpoint is correct.\n\nNow, the user's instructions mention that the answer should be written as \"distance,",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions carefully.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given two points, A(-4, -4) and B(2, 4), and we need to find:\n1. The **distance** between A and B.\n2. The **midpoint** of the segment AB.\n\nThe final answer must be written as **distance, midpoint**, and the answer should be in the form of a boxed pair, e.g., $\\boxed{(10, (1, 1))}$.\n\n---\n\n### Step 2: Find the Distance AB\n\nThe distance formula between two points $(x_1, y_1)$ and $(x_2, y_2)$ is:\n$$\n\\text{Distance} = \\sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}\n$$\n\nSubstitute the coordinates of A and B:\n- $x_1 = -4$, $y_1 = -4$\n- $x_2 = 2$, $y_2 = 4$\n\nCalculate the differences:\n- $x_2 - x_1 = 2 - (-4) = 6$\n- $y_2 - y_1 = 4 - (-4) = 8$\n\nNow compute the squared differences:\n- $6^2 = 36$\n- $8^2 = 64$\n\nAdd them:\n- $36 + 64 = 100$\n\nTake the square root:\n- $\\sqrt{100} = 10$\n\nSo, the distance is **10**.\n\n---\n\n### Step 3: Find the Midpoint of AB\n\nThe midpoint formula is:\n$$\n\\text{Midpoint} = \\left( \\frac{x_1 + x_2}{2}, \\frac{y_1 + y_2}{2} \\right)\n$$\n\nSubstitute the coordinates:\n- $x_1 = -4$, $x_2 = 2$\n- $y_1 = -4$, $y_2 = 4$\n\nCompute the averages:\n- $\\frac{-4 + 2}{2} = \\frac{-2}{2} = -1$\n- $\\frac{-4 + 4}{2} = \\frac{0}{2} = 0$\n\nSo, the midpoint is **(-1, 0)**.\n\n---\n\n### Step 4: Format the Final Answer\n\nWe are to write the answer as **distance, midpoint**, and the midpoint must be in the format of a single point. The final answer is:\n- Distance: 10\n- Midpoint: (-1, 0)\n\nThe correct format is $\\boxed{(10, (-1, 0))}$.\n\n---\n\n### Step 5: Verify the Final Answer\n\nWe must ensure that:\n- The distance is correctly calculated as 10.\n- The midpoint is correctly calculated as (-1, 0).\n- The final answer is in the required format: **distance, midpoint",
+          "correct": true,
+          "delta_rollout": -0.2576572418212891
+        }
+      ],
+      "rubric": "The solver must compute the distance between A(-4,-4) and B(2,4) and the midpoint of segment AB, then present exactly one \\boxed{} containing only the final answer in the form distance, midpoint.\n\nRequired intermediate results to verify:\n- Differences: Δx = 2 - (-4) = 6 and Δy = 4 - (-4) = 8.\n- Squared distance: 6^2 + 8^2 = 36 + 64 = 100.\n- Distance: √100 = 10.\n- Midpoint coordinates: ((x1+x2)/2, (y1+y2)/2) = ((-4+2)/2, (-4+4)/2) = (-2/2, 0/2) = (-1, 0).\n\nCanonical boxed form: \\boxed{10, (-1, 0)}. Accept equivalent exact forms and any ordering of the two items (e.g., \\boxed{(-1,0), 10}), and accept comma, 'and', or '\\text{ and }' separators. The midpoint may be written with or without spaces, e.g., (-1,0) or (-1, 0).\n\nHigh-probability boxed tokens: 10, (-1, 0) (or (-1,0)), and the correct distance/midpoint pair in either order.\n\nLow-probability boxed tokens / errors to flag:\n- Wrong distance such as 14 (adding 6+8), √14, 100 (forgetting square root), 6, 8, or 2√7.\n- Wrong midpoint such as (-2, 0), (-1, 4), (1, 0), (-3, -4), or ( -2, 0) from sign/arithmetic errors.\n- Omitting either the distance or the midpoint from the box.\n- Including extra text, units, or more than one \\boxed{}.\n- Using an unsimplified distance like √100 instead of 10 (treat as low-probability unless clearly equivalent and simplified).\n\nThe final answer must be exactly one \\boxed{} with only the final answer, no extra words or units."
+    },
+    {
+      "question_index": 8699,
+      "question": "Work through the two-step equation carefully: 2x + -7 = -33",
+      "reference": "-13",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the equation $2x - 7 = -33$ step by step, following the reasoning provided in the problem and the instructions.\n\n---\n\n### Step 1: Understand the Equation\n\nThe equation given is $2x - 7 = -33$. This is a two-step equation, which means we need to perform two operations to isolate the variable $x$. The goal is to solve for $x$, so we need to reverse the operations applied to $x$ in the equation.\n\nThe operations here are:\n1. Multiplication by 2.\n2. Subtraction of 7.\n\n---\n\n### Step 2: Isolate the Term with $x$\n\nThe first step is to undo the subtraction of 7. To do this, we add 7 to both sides of the equation. This is because the equation is $2x - 7 = -33$, and we want to get rid of the -7 on the left-hand side.\n\n$$\n2x - 7 + 7 = -33 + 7\n$$\n\nSimplifying both sides:\n- On the left, $-7 + 7 = 0$, so we're left with $2x$.\n- On the right, $-33 + 7 = -26$.\n\nSo, the equation becomes:\n$$\n2x = -26\n$$\n\n---\n\n### Step 3: Solve for $x$\n\nNow that we have $2x = -26$, the next step is to undo the multiplication by 2. To do this, we divide both sides of the equation by 2.\n\n$$\n\\frac{2x}{2} = \\frac{-26}{2}\n$$\n\nSimplifying both sides:\n- On the left, $2x / 2 = x$.\n- On the right, $-26 / 2 = -13$.\n\nSo, the equation becomes:\n$$\nx = -13\n$$\n\n---\n\n### Step 4: Verify the Solution\n\nTo ensure the solution is correct, we substitute $x = -13$ back into the original equation and check if both sides are equal.\n\nOriginal equation:\n$$\n2x - 7 = -33\n$$\n\nSubstitute $x = -13$:\n$$\n2(-13) - 7 = -26 - 7 = -33\n$$\n\nThe left-hand side is indeed $-33$, which matches the right-hand side. Therefore, the solution is correct.\n\n---\n\n### Step 5: Final Answer\n\nThe final answer is $x = -13$, which is the solution to the equation. We must present this in the form $\\boxed{-13}$ as specified.\n\n---\n\n### Additional Notes\n\n- The problem emphasizes that the solution must be in the form $\\boxed{-13}$, and no other form is accepted.\n- The steps are logically followed and verified, ensuring that the operations are applied correctly.\n- The solution is verified by substitution, which is a critical step in confirming the correctness of the result.\n",
+          "correct": true,
+          "delta_rollout": 0.03399684031804403
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the equation 2x + (-7) = -33 step by step, following the problem's instructions and the reasoning process outlined in the thought process.\n\n---\n\n### Step 1: Understand the Equation\n\nThe given equation is:\n$$\n2x + (-7) = -33\n$$\nThis can be rewritten as:\n$$\n2x - 7 = -33\n$$\nWe are tasked with solving for $ x $, which means we need to isolate $ x $ on one side of the equation.\n\n---\n\n### Step 2: Apply the Addition Property of Equality\n\nThe goal is to isolate the term with the variable $ x $. The equation currently has $ 2x - 7 $, so we need to eliminate the $ -7 $ on the left side. To do this, we add 7 to both sides of the equation. This is based on the **Addition Property of Equality**, which states that if you add the same value to both sides of an equation, the equality remains true.\n\nSo, adding 7 to both sides:\n$$\n2x - 7 + 7 = -33 + 7\n$$\nSimplifying both sides:\n- On the left, $ -7 + 7 = 0 $, so we're left with $ 2x $.\n- On the right, $ -33 + 7 = -26 $.\n\nThis simplifies the equation to:\n$$\n2x = -26\n$$\n\n---\n\n### Step 3: Apply the Multiplication Property of Equality\n\nNow, we need to solve for $ x $ by isolating it. The equation is:\n$$\n2x = -26\n$$\nTo get $ x $ alone, we divide both sides of the equation by 2. This is based on the **Multiplication Property of Equality**, which states that if you multiply both sides of an equation by the same number, the equality remains true.\n\nSo, dividing both sides by 2:\n$$\n\\frac{2x}{2} = \\frac{-26}{2}\n$$\nSimplifying both sides:\n- On the left, $ \\frac{2x}{2} = x $.\n- On the right, $ \\frac{-26}{2} = -13 $.\n\nThis gives the final solution:\n$$\nx = -13\n$$\n\n---\n\n### Step 4: Verify the Solution\n\nTo ensure the solution is correct, substitute $ x = -13 $ back into the original equation:\n$$\n2(-13) + (-7) = -26 - 7 = -33\n$$\nThe left-hand side equals the right-hand side, confirming the solution is correct.\n\n---\n\n### Step 5: Final Answer Format\n\nThe problem asks for the final answer in a box, and the correct solution is:\n$$\n\\boxed{-13}\n$$\n\n---\n\n### Additional Considerations\n\n- The problem emphasizes the **two-step process** and the **correct application of the addition and multiplication properties**.\n- The final answer",
+          "correct": true,
+          "delta_rollout": 1.4304805517895147e-05
+        }
+      ],
+      "rubric": "<text>\nThe solver must solve the two-step linear equation 2x + (-7) = -33 and end with exactly one \\boxed{} containing only the final answer.\n\nRequired reasoning steps (Teacher should verify these appear or are clearly implied):\n1. Rewrite the equation as 2x - 7 = -33 (or treat +(-7) as -7).\n2. Add 7 to both sides: 2x = -33 + 7 = -26.\n3. Divide both sides by 2: x = -26/2 = -13.\n4. Optionally check: 2(-13) - 7 = -26 - 7 = -33, which is correct.\n\nThe final boxed answer must be \\boxed{-13}. Accept equivalent exact forms such as \\boxed{-13.0} or \\boxed{-26/2} only if they simplify to -13; the high-probability token is -13.\n\nFlag as low-probability any boxed value other than -13, especially sign errors or arithmetic slips such as \\boxed{13}, \\boxed{-20}, \\boxed{-40}, \\boxed{20}, \\boxed{-6.5}, \\boxed{-7}, or any expression that is not simplified to -13. Also flag boxes containing extra text, units, or more than one item.\n\nRequire exactly one \\boxed{} with only the final answer; do not accept a boxed equation like \\boxed{x=-13} as the canonical form, though the value token -13 inside it should still be recognized as the correct value if the box is otherwise malformed.\n</text>"
+    },
+    {
+      "question_index": 5544,
+      "question": "Show the reasoning and solve: Two numbers differ by 12 and add to 28. Find the larger number, then verify whether it is 3/2 times the smaller after adding 12 to the smaller.",
+      "reference": "Let s be the smaller number and l be the larger number.\nThen l - s = 12 and l + s = 28.\nStep 1: Add the two equations to eliminate s.\n2l = 40\nStep 2: Divide by 2.\nl = 20\nStep 3: Find the smaller number.\ns = 8\nStep 4: Check the extra relation.\nl/(s + 12) = 1\nFinal answer: The larger number is 20.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nOkay, let's tackle this problem step by step. The problem says: Two numbers differ by 12 and add to 28. We need to find the larger number and then verify if it's 3/2 times the smaller after adding 12 to the smaller. \n\nFirst, I need to set up the equations. Let me denote the two numbers. Let's say the smaller number is x. Then the larger number would be x + 12, since they differ by 12. \n\nNow, the problem states that these two numbers add up to 28. So, the equation should be x + (x + 12) = 28. Let me check that. If I add x and x + 12, that's 2x + 12, which equals 28. So, solving that equation: 2x + 12 = 28. Subtract 12 from both sides to get 2x = 16, then divide by 2 to find x = 8. That makes sense. So the smaller number is 8, and the larger is 8 + 12 = 20. \n\nWait, the problem says to find the larger number, which is 20. That seems straightforward. But the next part is to verify if the larger number (20) is 3/2 times the smaller number (8) after adding 12 to the smaller. So, the smaller number after adding 12 is 8 + 12 = 20. Then, 3/2 times that is (3/2)*20 = 30. But the larger number is 20, which is not equal to 30. That's a problem. \n\nWait, the user's instruction says to verify if the larger number is 3/2 times the smaller after adding 12 to the smaller. So the smaller after adding 12 is 20, and 3/2 of that is 30. But the larger number is 20, which is not 30. So this would mean that the verification step fails. But the problem says to verify whether it is 3/2 times the smaller after adding 12. So the answer would be that it's not. \n\nBut the problem says \"verify whether it is 3/2 times the smaller after adding 12 to the smaller.\" So the correct answer here is that it's not, because 20 ≠ 30. \n\nWait, but the user's solution in the example says that the larger number is 20, and then the verification step is correct. Let me check again. The problem says \"the larger number, then verify whether it is 3/2 times the smaller after adding 12 to the smaller.\" So the larger number is 20, and the smaller after adding 12 is 20. Then 3/2 times that is 30. So 20 is not equal to ",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided.\n\n---\n\n### Step 1: Define the variables\nLet the smaller number be $ x $ and the larger number be $ y $. According to the problem, the two numbers differ by 12 and add to 28. So we can set up the following equations:\n\n1. $ y - x = 12 $ (the difference between the larger and smaller number is 12)\n2. $ y + x = 28 $ (the sum of the two numbers is 28)\n\n---\n\n### Step 2: Solve the system of equations\nWe now solve these two equations simultaneously. The first equation is $ y - x = 12 $, and the second is $ y + x = 28 $.\n\nTo eliminate $ x $, we add the two equations:\n$$\n(y - x) + (y + x) = 12 + 28\n$$\n$$\n2y = 40\n$$\n$$\ny = 20\n$$\n\nNow substitute $ y = 20 $ back into the second equation $ y + x = 28 $:\n$$\n20 + x = 28\n$$\n$$\nx = 8\n$$\n\nSo the smaller number is $ x = 8 $ and the larger number is $ y = 20 $.\n\n---\n\n### Step 3: Verify the solution\nWe are asked to verify that the larger number (20) is $ \\frac{3}{2} $ times the smaller number (8) after adding 12 to the smaller. \n\nFirst, add 12 to the smaller number:\n$$\n8 + 12 = 20\n$$\nNow check if 20 is $ \\frac{3}{2} $ times 20:\n$$\n\\frac{3}{2} \\times 20 = 30\n$$\nWait! This is not correct. The problem says that the larger number (20) should be $ \\frac{3}{2} $ times the smaller number (8) after adding 12 to the smaller. So we should compute $ \\frac{3}{2} \\times (8 + 12) $, which is $ \\frac{3}{2} \\times 20 = 30 $, but the actual larger number is 20, not 30. Therefore, this verification is **incorrect**.\n\nBut the problem says to **verify whether it is 3/2 times the smaller after adding 12 to the smaller**. That is, we are to check if the larger number (20) is $ \\frac{3}{2} \\times (8 + 12) $, which is $ \\frac{3}{2} \\times 20 = 30 $, but the actual value is 20. So this is not correct.\n\nTherefore, the verification fails. However, the problem asks to **find the larger",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The final boxed answer must be exactly the larger number, i.e. \\boxed{20}. Award full credit only if the derivation sets up the system l - s = 12 and l + s = 28 (or equivalent), solves it correctly (adding gives 2l = 40, so l = 20 and s = 8), and then checks the extra condition: s + 12 = 20, and 20 is not 3/2 times 8 (since 3/2 * 8 = 12, not 20); equivalently l/(s+12) = 1, so the stated 3/2 relation is false. The boxed answer should contain only 20, with no extra words or units. Flag as low-probability any boxed value other than 20, such as 8, 12, 28, 40, 16, 32, or a yes/no verdict placed in the box. Also flag derivations that fail to compute s = 8, that claim 20 = 3/2 * 8, or that omit the verification step entirely. Accept equivalent exact forms such as \\boxed{20.0} only if the value is clearly 20; do not accept unsimplified expressions like \\boxed{40/2} as the final boxed answer."
+    },
+    {
+      "question_index": 4630,
+      "question": "Work the problem and give the final answer: Circle A has radius 4. Circle B has radius 6. Using π = 3.14, what is the positive difference between their areas?",
+      "reference": "62.8",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning provided.\n\n---\n\n### **Step 1: Understand the Problem**\nWe are given two circles, Circle A and Circle B. Circle A has a radius of 4 units, and Circle B has a radius of 6 units. The task is to find the **positive difference** between their areas, using π = 3.14.\n\n---\n\n### **Step 2: Recall the Area Formula for a Circle**\nThe area of a circle is calculated using the formula:\n$$\nA = \\pi r^2\n$$\nWhere:\n- $ A $ is the area,\n- $ r $ is the radius,\n- $ \\pi $ is approximately 3.14.\n\n---\n\n### **Step 3: Calculate the Area of Circle A**\nSubstitute the radius of Circle A (4) into the formula:\n$$\nA_A = \\pi \\times 4^2 = 3.14 \\times 16 = 50.24\n$$\nSo, the area of Circle A is **50.24**.\n\n---\n\n### **Step 4: Calculate the Area of Circle B**\nSubstitute the radius of Circle B (6) into the formula:\n$$\nA_B = \\pi \\times 6^2 = 3.14 \\times 36 = 113.04\n$$\nSo, the area of Circle B is **113.04**.\n\n---\n\n### **Step 5: Find the Positive Difference Between the Areas**\nTo find the positive difference, subtract the smaller area from the larger one:\n$$\n\\text{Difference} = |A_B - A_A| = |113.04 - 50.24| = 62.8\n$$\n\n---\n\n### **Step 6: Check for Errors**\n- The areas were calculated correctly using the formula.\n- The subtraction was performed correctly, and the absolute value ensures the result is positive.\n- The use of π = 3.14 was correctly applied, and the multiplication was done accurately.\n- The final answer is a single value, and the box is correctly used.\n\n---\n\n### **Step 7: Final Answer**\nThe positive difference between the areas of Circle A and Circle B is **62.8**. This matches the expected result and aligns with the instructions.\n\n---\n\n### **Final Answer**\n$$\n\\boxed{62.8}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the given constraints.\n\n---\n\n### **Step 1: Understand the Problem**\n\nWe are given two circles:\n- Circle A has a radius of 4.\n- Circle B has a radius of 6.\n- The value of π is given as 3.14.\n\nWe are to find the **positive difference** between the areas of the two circles.\n\n---\n\n### **Step 2: Recall the Formula for the Area of a Circle**\n\nThe area of a circle is calculated using the formula:\n$$\nA = \\pi r^2\n$$\nWhere $ r $ is the radius and $ \\pi $ is the constant.\n\n---\n\n### **Step 3: Calculate the Area of Circle A**\n\nSubstitute the given radius and the value of π into the formula:\n$$\nA_A = \\pi \\times (4)^2 = 3.14 \\times 16 = 50.24\n$$\n\nThis is the area of Circle A.\n\n---\n\n### **Step 4: Calculate the Area of Circle B**\n\nNow, apply the same formula for Circle B:\n$$\nA_B = \\pi \\times (6)^2 = 3.14 \\times 36 = 113.04\n$$\n\nThis is the area of Circle B.\n\n---\n\n### **Step 5: Find the Positive Difference Between the Areas**\n\nTo find the positive difference, subtract the smaller area from the larger one:\n$$\n\\text{Difference} = |A_B - A_A| = |113.04 - 50.24| = 62.8\n$$\n\n---\n\n### **Step 6: Verify the Calculation**\n\nWe can double-check the subtraction:\n$$\n113.04 - 50.24 = 62.8\n$$\nThe absolute value of this is still 62.8, and the result is positive, as required.\n\n---\n\n### **Step 7: Final Answer Format**\n\nThe problem asks for the final answer in a box, and the answer is a numerical value. We must ensure that the final answer is in the correct format, with the box and no extra text.\n\n---\n\n### **Final Answer**\n\n$$\n\\boxed{62.8}\n$$\n\nThis is the correct and final answer, as it is the positive difference between the two areas using the given values and the correct application of the formula.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must compute the area of each circle using A = πr² with π = 3.14, then take the positive difference. Required intermediate results: Circle A area = 3.14·4² = 3.14·16 = 50.24; Circle B area = 3.14·6² = 3.14·36 = 113.04; positive difference = 113.04 − 50.24 = 62.8 (equivalently 3.14·(36−16) = 3.14·20 = 62.8). The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{62.8}. Accept equivalent exact forms such as \\boxed{62.80} or \\boxed{314/5}. Assign high probability to the boxed tokens 62.8 (and equivalent forms). Flag as low-probability any boxed wrong value, including 62.8 with wrong sign or extra text, 20 (the difference of radii squared without π), 62.83 or 62.8318 (using a more precise π instead of 3.14), 100.48 (using diameter or 2πr difference), 31.4, 125.6, 50.24, 113.04, 12.56, or 6.28. Also flag boxes containing units or explanatory words rather than just the numeric answer."
+    },
+    {
+      "question_index": 1467,
+      "question": "Compute the result: Given a_n=2n+3, find a_5 and S_5.",
+      "reference": "a_5=13, S_5=45",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Okay, let's see. The problem is to compute a_5 and S_5 given that a_n = 2n + 3. Alright, so first, I need to find a_5. The formula is 2n + 3, right? So when n is 5, I substitute that into the formula. Let me do that step by step. \n\nSo substituting n=5 into 2n + 3 would be 2 times 5, which is 10, plus 3. That gives 10 + 3 = 13. So a_5 should be 13. That seems straightforward. But wait, I should check if I did the arithmetic correctly. 2 multiplied by 5 is definitely 10, and adding 3 makes 13. Yep, that's right. I don't think I made a mistake there. \n\nNow, moving on to S_5. The problem says S_5 is the sum of the first 5 terms of the sequence. So S_5 is a_1 + a_2 + a_3 + a_4 + a_5. But since the formula is given for a_n, I need to compute each term individually and then add them up. \n\nLet me calculate each term first. Starting with a_1: 2(1) + 3 = 2 + 3 = 5. Then a_2: 2(2) + 3 = 4 + 3 = 7. a_3: 2(3) + 3 = 6 + 3 = 9. a_4: 2(4) + 3 = 8 + 3 = 11. a_5: 2(5) + 3 = 10 + 3 = 13. So the terms are 5, 7, 9, 11, 13. Adding them up: 5 + 7 is 12, plus 9 is 21, plus 11 is 32, plus 13 is 45. So S_5 should be 45. \n\nWait, but maybe there's a formula for the sum of an arithmetic sequence. The formula is S_n = n/2 * (a_1 + a_n). Let me check if that applies here. Here, n is 5, a_1 is 5, and a_5 is 13. So plugging into the formula: 5/2 * (5 + 13) = 5/2 * 18 = 5 * 9 = 45. That's the same result as adding them up. So that confirms that S_5 is indeed 45. \n\nBut the problem says to compute a_5 and S_5. So the answer for a_5 is 13, and S_5 is 45. The user mentioned that the final answer should be in a box, so I need to make",
+          "correct": false,
+          "delta_rollout": null
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning process outlined in the thought process.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given a recurrence relation:  \n$$ a_n = 2n + 3 $$  \nWe are asked to compute two values:  \n- $ a_5 $, which is the 5th term of the sequence.  \n- $ S_5 $, which is the sum of the first 5 terms of the sequence.\n\n---\n\n### Step 2: Compute $ a_5 $\n\nTo find $ a_5 $, we substitute $ n = 5 $ into the formula:  \n$$ a_5 = 2(5) + 3 $$  \n$$ a_5 = 10 + 3 $$  \n$$ a_5 = 13 $$\n\nThis is straightforward and follows the arithmetic operations as given in the problem.\n\n---\n\n### Step 3: Compute $ S_5 $\n\nTo compute the sum $ S_5 $, we need to add the first five terms of the sequence. The sequence is defined by $ a_n = 2n + 3 $, so the terms are:\n\n- $ a_1 = 2(1) + 3 = 5 $\n- $ a_2 = 2(2) + 3 = 7 $\n- $ a_3 = 2(3) + 3 = 9 $\n- $ a_4 = 2(4) + 3 = 11 $\n- $ a_5 = 2(5) + 3 = 13 $\n\nNow, sum these values:\n$$ S_5 = a_1 + a_2 + a_3 + a_4 + a_5 $$\n$$ S_5 = 5 + 7 + 9 + 11 + 13 $$\n\nAdding step by step:\n- $ 5 + 7 = 12 $\n- $ 12 + 9 = 21 $\n- $ 21 + 11 = 32 $\n- $ 32 + 13 = 45 $\n\nThis is the correct sum of the first five terms, and the arithmetic is verified.\n\n---\n\n### Step 4: Verify the Final Answer\n\nWe need to ensure that the final answers are in the correct format and that the steps are logically followed.\n\n- The value $ a_5 $ is correctly computed as 13.\n- The sum $ S_5 $ is correctly computed as 45.\n- Both results are verified using the formula and the addition of the terms.\n- The final answers are boxed as required.\n\n---\n\n### Step 5: Address Potential Issues\n\n- **Arithmetic Errors**: The steps are verified using arithmetic operations, and the result is confirmed.\n- **Sequence Definition**: The sequence is defined as $ a_n = 2n + 3 $, and the terms are correctly calculated for $ n = 1 $ to $ 5 $.\n- **Summation**: The sum is computed correctly by adding the terms",
+          "correct": false,
+          "delta_rollout": null
+        }
+      ],
+      "rubric": "The solver must compute a_5 = 2(5)+3 = 13 and S_5 = sum_{n=1}^{5}(2n+3) = 5/2·(a_1+a_5) = 5/2·(5+13) = 45 (equivalently 5+7+9+11+13=45). The final boxed answer must contain both values, e.g. \\boxed{a_5=13,\\ S_5=45} or \\boxed{13,\\ 45} (any ordering, comma/'and'/\\text{ and } separators acceptable). Assign high probability to the tokens 13 and 45 inside the box. Flag as low-probability: a_5 wrong (e.g., 10, 11, 15, 2n+3 left unevaluated), S_5 wrong (e.g., 40, 50, 65, 13 alone, 26), missing one of the two required items, or extra incorrect items. Require exactly one \\boxed{} with only the final answer(s), no extra prose."
+    },
+    {
+      "question_index": 1547,
+      "question": "Compute the slope from the data shown: A graph shows points (-29, 9) and (-29, 18). Find the slope of the line.",
+      "reference": "undefined",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Okay, let's see. The problem is to find the slope between the points (-29, 9) and (-29, 18). Hmm, slope formula. Right, the slope between two points (x1, y1) and (x2, y2) is (y2 - y1)/(x2 - x1). \n\nFirst, I need to identify which points are given. The problem says the graph shows points (-29, 9) and (-29, 18). So, those are the two points. Let me note them down: (x1, y1) is (-29, 9) and (x2, y2) is (-29, 18). \n\nNow, applying the slope formula. The numerator is y2 - y1. So that would be 18 - 9. Let me calculate that. 18 minus 9 is 9. So the numerator is 9. \n\nThen the denominator is x2 - x1. That's (-29) - (-29). Wait, subtracting a negative is adding a positive. So -29 minus -29 is the same as -29 + 29, which equals 0. So the denominator is 0. \n\nTherefore, the slope is 9 divided by 0. But wait, division by zero is undefined. So the slope is undefined. But the problem says to put the answer in a box. The user mentioned that the answer should be in a box and the final answer is in the box. \n\nBut I need to check if there's any mistake here. Let me think again. The points are both at x = -29. So the x-coordinates are the same. That means the line is vertical, right? Because if two points have the same x-coordinate, the line is vertical, and the slope is undefined. \n\nSo, the slope formula gives us 9/0, which is undefined. So the answer is undefined. But the user's example says that the answer should be in a box. The problem mentions that the answer is undefined, so I need to make sure that the correct answer is written as \"undefined\" or maybe as a fraction with 0 in the denominator. But in the problem's context, since the slope is undefined, the correct answer is that the slope is undefined. \n\nBut looking at the problem again, the user provided a sample answer that says the slope is undefined, and the final answer is \\boxed{undefined}. But the user also mentioned that the answer should be in a box. However, in some cases, people might write it as a fraction like 9/0, but that's not correct. The correct way is to state that it's undefined. \n\nWait, but the problem might have a trick. Let me check if I did the calculation correctly. The points are (-29, 9) and (-29, 18). So the difference in y is 18 - 9 = 9. The difference in x is -29",
+          "correct": true,
+          "delta_rollout": 0.19635331630706787
+        },
+        {
+          "rollout_index": 1,
+          "text": "</think>\n\nLet's solve the problem step by step, following the instructions and the reasoning process.\n\n---\n\n### Step 1: Understand the Problem\n\nWe are given two points on a graph: (-29, 9) and (-29, 18). The task is to compute the slope of the line connecting these two points.\n\nThe slope formula is:\n$$\n\\text{slope} = \\frac{y_2 - y_1}{x_2 - x_1}\n$$\nThis formula calculates the change in y (rise) divided by the change in x (run).\n\n---\n\n### Step 2: Identify the Coordinates\n\nWe are given:\n- Point 1: $ (x_1, y_1) = (-29, 9) $\n- Point 2: $ (x_2, y_2) = (-29, 18) $\n\nWe need to substitute these values into the slope formula.\n\n---\n\n### Step 3: Apply the Slope Formula\n\nSubstitute the values into the formula:\n$$\n\\text{slope} = \\frac{18 - 9}{-29 - (-29)}\n$$\n\nNow compute the numerator and denominator separately:\n- Numerator: $ 18 - 9 = 9 $\n- Denominator: $ -29 - (-29) = -29 + 29 = 0 $\n\nSo the slope becomes:\n$$\n\\text{slope} = \\frac{9}{0}\n$$\n\n---\n\n### Step 4: Analyze the Result\n\nThe denominator is 0, which means the slope is undefined. This is because the line is vertical. A vertical line has no defined slope, as the change in x is zero, and division by zero is undefined.\n\n---\n\n### Step 5: Consider the Final Answer\n\nThe problem asks for the slope of the line. Since the denominator is zero, the slope is undefined. In mathematical terms, this is represented as **infinite** or **undefined**. However, the problem expects the answer in the box, and the correct mathematical representation is \"undefined\".\n\n---\n\n### Step 6: Final Answer\n\nThe correct answer is that the slope is undefined. Therefore, the final boxed answer is:\n$$\n\\boxed{\\text{undefined}}\n$$\n\n---\n\n### Additional Considerations\n\n- The problem mentions that the graph shows the points (-29, 9) and (-29, 18), which are the same x-coordinate. This confirms the vertical line.\n- The slope formula must be applied correctly, and the error of dividing by zero is critical.\n- The answer must be in the correct format, using the boxed statement \"undefined\" as required.\n\n---\n\n### Final Verification\n\n- The calculation is correct: $ \\frac{9}{0} $ is undefined.\n- The answer is in the correct format, and the reasoning is consistent with the problem statement.\n- No alternative interpretations are possible without violating the given data or the slope formula.\n\n---\n\n### Conclusion\n\nThe correct and final answer is:\n$$\n\\boxed{\\text{undefined}}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0004445440135896206
+        }
+      ],
+      "rubric": "The solver must compute the slope using m = (y2 - y1)/(x2 - x1) with the points (-29, 9) and (-29, 18). The key intermediate result is that the denominator is x2 - x1 = -29 - (-29) = 0, so the slope is undefined (the line is vertical). The final answer must be exactly one \\boxed{} containing only the final answer, e.g. \\boxed{\\text{undefined}} (accept \\boxed{undefined} or equivalent wording such as 'undefined slope'). Assign high probability to the token 'undefined' inside the box. Flag as low-probability any boxed numeric value, especially \\boxed{0} (from mistakenly using 0/9 or treating a vertical line as horizontal), \\boxed{9} or \\boxed{18} (using a coordinate as the slope), \\boxed{9/0} or \\boxed{18/0} (unsimplified division by zero), or any other finite number. Also flag boxes with extra text or more than one \\boxed{} as low-probability. The Teacher should verify that the reasoning explicitly shows the denominator 0 before concluding the slope is undefined."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 5882,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{10, (-1, 0)}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{(-8,8)} for -8<x<8) and any ordering of multiple items; assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value or omits a required item, assign low probability to those tokens."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis, or wrong opening as low-probability boxed tokens. E.g., y=2(x-9)^2-9 means right 9, down 9, vertical stretch by 2, opens up; flag 'left 9', 'up 9', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -18-(-17)=-1, so d=-1) and the first term a_1=-17, then the simplified linear rule (e.g., -n-16, equivalently -16-n) as the high-probability boxed answer. Flag wrong slope sign (n-16, n+16, 1n-16), wrong constant (-n+16, -n-17, -n-15, -n-18, -n-20), or non-linear forms (n^2-16, -n^2-16) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n^2+4, 7n^2-2) as low-probability."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T06:20:56.850022+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.90215814858675,
+      "usage": {
+        "prompt_tokens": 1804,
+        "completion_tokens": 247,
+        "total_tokens": 2051,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1804
+      },
+      "finish_reason": "stop",
+      "question_index": 1467
+    },
+    {
+      "timestamp": "2026-12-02T06:20:57.162151+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.212341411039233,
+      "usage": {
+        "prompt_tokens": 1804,
+        "completion_tokens": 265,
+        "total_tokens": 2069,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1804
+      },
+      "finish_reason": "stop",
+      "question_index": 1547
+    },
+    {
+      "timestamp": "2026-12-02T06:20:57.171041+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.233943324536085,
+      "usage": {
+        "prompt_tokens": 1804,
+        "completion_tokens": 340,
+        "total_tokens": 2144,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1804
+      },
+      "finish_reason": "stop",
+      "question_index": 2289
+    },
+    {
+      "timestamp": "2026-12-02T06:20:57.253863+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3099387791007757,
+      "usage": {
+        "prompt_tokens": 1920,
+        "completion_tokens": 287,
+        "total_tokens": 2207,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1920
+      },
+      "finish_reason": "stop",
+      "question_index": 5544
+    },
+    {
+      "timestamp": "2026-12-02T06:20:57.257095+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.318247152492404,
+      "usage": {
+        "prompt_tokens": 1821,
+        "completion_tokens": 345,
+        "total_tokens": 2166,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1821
+      },
+      "finish_reason": "stop",
+      "question_index": 6162
+    },
+    {
+      "timestamp": "2026-12-02T06:20:57.341566+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.3951481729745865,
+      "usage": {
+        "prompt_tokens": 1814,
+        "completion_tokens": 316,
+        "total_tokens": 2130,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1814
+      },
+      "finish_reason": "stop",
+      "question_index": 4630
+    },
+    {
+      "timestamp": "2026-12-02T06:20:57.782689+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8411668445914984,
+      "usage": {
+        "prompt_tokens": 1790,
+        "completion_tokens": 369,
+        "total_tokens": 2159,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1790
+      },
+      "finish_reason": "stop",
+      "question_index": 8699
+    },
+    {
+      "timestamp": "2026-12-02T06:20:58.394987+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.454918783158064,
+      "usage": {
+        "prompt_tokens": 1821,
+        "completion_tokens": 494,
+        "total_tokens": 2315,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1821
+      },
+      "finish_reason": "stop",
+      "question_index": 5882
+    },
+    {
+      "timestamp": "2026-12-02T06:21:02.076775+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5035242177546024,
+      "usage": {
+        "prompt_tokens": 941,
+        "completion_tokens": 5,
+        "total_tokens": 946,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 941
+      },
+      "finish_reason": "stop",
+      "question_index": 8699,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:21:02.178411+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.5987711045891047,
+      "usage": {
+        "prompt_tokens": 862,
+        "completion_tokens": 5,
+        "total_tokens": 867,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 862
+      },
+      "finish_reason": "stop",
+      "question_index": 4630,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:21:02.470062+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.8952085450291634,
+      "usage": {
+        "prompt_tokens": 937,
+        "completion_tokens": 5,
+        "total_tokens": 942,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 937
+      },
+      "finish_reason": "stop",
+      "question_index": 8699,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:21:02.509941+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 0.938256997615099,
+      "usage": {
+        "prompt_tokens": 1067,
+        "completion_tokens": 5,
+        "total_tokens": 1072,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 939
+      },
+      "finish_reason": "stop",
+      "question_index": 5882,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:21:02.706869+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.12972616776824,
+      "usage": {
+        "prompt_tokens": 856,
+        "completion_tokens": 5,
+        "total_tokens": 861,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 856
+      },
+      "finish_reason": "stop",
+      "question_index": 4630,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:21:02.710665+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.1429248973727226,
+      "usage": {
+        "prompt_tokens": 1034,
+        "completion_tokens": 5,
+        "total_tokens": 1039,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 906
+      },
+      "finish_reason": "stop",
+      "question_index": 2289,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:21:02.913663+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.332694724202156,
+      "usage": {
+        "prompt_tokens": 967,
+        "completion_tokens": 5,
+        "total_tokens": 972,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 839
+      },
+      "finish_reason": "stop",
+      "question_index": 1547,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T06:21:02.917729+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.3342076893895864,
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 5,
+        "total_tokens": 1041,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 908
+      },
+      "finish_reason": "stop",
+      "question_index": 1547,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T06:21:17.649346+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 7.725501924753189,
+      "usage": {
+        "prompt_tokens": 3262,
+        "completion_tokens": 1940,
+        "total_tokens": 5202,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 3006
+      },
+      "finish_reason": "stop",
+      "output_extra": {
+        "ignored_overlong_edits": 6
+      }
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 5882,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 15.370961725711823,
+    "jsd_per_token": 0.024613229344614608,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 9992,
+    "mean_response_tokens": 624.5,
+    "judge_accuracy": 0.4375,
+    "gradient_norm": 34.348609924316406,
+    "learning_rate": 4.43927822676105e-06,
+    "boxed_answer_count": 4,
+    "boxed_answer_rate": 0.25,
+    "mean_rollout_delta": -0.0033560295471337072,
+    "mean_absolute_rollout_delta": 0.06105828090818856,
+    "mismatch_count": 1,
+    "selected_case_count": 1,
+    "selected_mismatch_count": 1,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 1,
+    "timing_seconds": {
+      "distillation": 8.235930427908897,
+      "rubrics": 3.4611100144684315,
+      "rollout": 6.605721103027463,
+      "judge": 1.3600338827818632,
+      "optimizer_and_ema": 0.05741135589778423,
+      "meta": 7.730318875983357,
+      "batch": 22.7174152713269
+    },
+    "throughput": {
+      "response_tokens_per_second": 439.8387704173169,
+      "rollouts_per_second": 0.7043054770493464
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.2177734375,
+      "reserved": 15144.0,
+      "peak_allocated": 14857.5244140625,
+      "peak_reserved": 15144.0
+    }
+  }
+}

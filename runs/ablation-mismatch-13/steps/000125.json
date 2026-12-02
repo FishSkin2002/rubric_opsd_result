@@ -1,0 +1,829 @@
+{
+  "schema_version": 2,
+  "step": 125,
+  "session_id": "46d2002cdbd34e4c8272ff923a92a06a",
+  "status": "completed",
+  "hints_before": [
+    "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{14/\\sqrt{34}} or \\boxed{\\frac{14\\sqrt{34}}{34}} for 14/√34) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens.",
+    "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like a_n = 6n - 23, DE = 6, or x = 3, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 6; 3), not to the variable name, equals sign, or separator words. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1, 150 for DE or 6 for angle F) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'.",
+    "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer.",
+    "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability.",
+    "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -2-(-4)=2, 0-(-2)=2, 2-0=2; or 9-17=-8, -38-(-31)=-7, 12-5=7) and the first term, then the simplified linear rule (e.g., 2n-6, -8n+25, -7n-24, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, -2n-6, 13n+10, 5n, 12n, 6n, 8n), wrong constant (2n+6, 2n-4, 2n-2, 2n-8, -8n+24, -7n+24, 7n+2), or non-linear forms (n²-6, 2n²-6, 7n²-2) as low-probability.",
+    "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability.",
+    "For absolute-value equations/inequalities, verify the split into two cases (e.g., x-10=1 and x-10=-1 giving 11 and 9; 2x+8=16 and 2x+8=-16 giving 4 and -12; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+  ],
+  "questions": [
+    {
+      "question_index": 3285,
+      "question": "Find the derivative: Find d/dx of x^6 - 3x^3 + 2/x.",
+      "reference": "6x^5 - 9x^2 - 2/x^2",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's find the derivative of the function $ f(x) = x^6 - 3x^3 + \\frac{2}{x} $.\n\n### Step 1: Understand the function\nThe function consists of three terms:\n1. $ x^6 $\n2. $ -3x^3 $\n3. $ \\frac{2}{x} $\n\nWe will differentiate each term separately and then combine the results.\n\n---\n\n### Step 2: Differentiate each term\n\n#### Term 1: $ x^6 $\nUse the power rule for derivatives: $ \\frac{d}{dx} x^n = n x^{n-1} $\n\n$$\n\\frac{d}{dx} x^6 = 6x^5\n$$\n\n#### Term 2: $ -3x^3 $\nAgain, use the power rule:\n\n$$\n\\frac{d}{dx} (-3x^3) = -3 \\cdot 3x^2 = -9x^2\n$$\n\n#### Term 3: $ \\frac{2}{x} $\nThis is equivalent to $ 2x^{-1} $. Use the power rule again:\n\n$$\n\\frac{d}{dx} (2x^{-1}) = 2 \\cdot (-1)x^{-2} = -2x^{-2}\n$$\n\n---\n\n### Step 3: Combine the derivatives\n\nNow, add the derivatives of all three terms:\n\n$$\n\\frac{d}{dx} \\left( x^6 - 3x^3 + \\frac{2}{x} \\right) = 6x^5 - 9x^2 - 2x^{-2}\n$$\n\nWe can also write $ -2x^{-2} $ as $ -\\frac{2}{x^2} $, so the final derivative is:\n\n$$\n6x^5 - 9x^2 - \\frac{2}{x^2}\n$$\n\n---\n\n### Final Answer:\n\n$$\n\\boxed{6x^5 - 9x^2 - \\frac{2}{x^2}}\n$$",
+          "correct": true,
+          "delta_rollout": 1.1204924521734939e-05
+        },
+        {
+          "rollout_index": 1,
+          "text": "We are given the function $ f(x) = x^6 - 3x^3 + \\frac{2}{x} $ and we need to find its derivative, $ f'(x) $.\n\n### Step 1: Identify the components of the function\nThe function consists of three terms:\n1. $ x^6 $\n2. $ -3x^3 $\n3. $ \\frac{2}{x} $\n\nWe will differentiate each term separately.\n\n---\n\n### Step 2: Differentiate each term\n\n#### Term 1: $ x^6 $\n\nWe apply the power rule: $ \\frac{d}{dx} x^n = n x^{n-1} $.\n\nSo, the derivative of $ x^6 $ is:\n$$\n\\frac{d}{dx} x^6 = 6x^5\n$$\n\n#### Term 2: $ -3x^3 $\n\nAgain, apply the power rule. The derivative of $ x^3 $ is $ 3x^2 $, so the derivative of $ -3x^3 $ is:\n$$\n\\frac{d}{dx} (-3x^3) = -3 \\cdot 3x^2 = -9x^2\n$$\n\n#### Term 3: $ \\frac{2}{x} $\n\nThis can be rewritten as $ 2x^{-1} $. Using the power rule again:\n$$\n\\frac{d}{dx} (2x^{-1}) = 2 \\cdot (-1) x^{-2} = -2x^{-2}\n$$\n\n---\n\n### Step 3: Combine the derivatives\n\nNow, we add the derivatives of each term together:\n$$\nf'(x) = 6x^5 - 9x^2 - 2x^{-2}\n$$\n\n---\n\n### Step 4: Simplify if needed\n\nThe term $ -2x^{-2} $ can be written as $ -\\frac{2}{x^2} $, but unless the problem specifically asks for a certain form, both forms are acceptable. However, it's often preferred to write in terms of positive exponents, so we can write:\n$$\nf'(x) = 6x^5 - 9x^2 - \\frac{2}{x^2}\n$$\n\n---\n\n### Final Answer:\n$$\n\\boxed{6x^5 - 9x^2 - \\frac{2}{x^2}}\n$$",
+          "correct": true,
+          "delta_rollout": 6.821239367127419e-05
+        }
+      ],
+      "rubric": "The derivation must correctly apply the power rule and rewrite the last term as 2x^{-1} before differentiating. Key intermediate results to verify: d/dx(x^6)=6x^5; d/dx(-3x^3)=-9x^2; 2/x=2x^{-1} so d/dx(2x^{-1})=-2x^{-2}=-2/x^2. The final derivative is 6x^5 - 9x^2 - 2/x^2. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{6x^5 - 9x^2 - \\frac{2}{x^2}} (accept equivalent exact forms such as \\boxed{6x^5-9x^2-2x^{-2}} or \\boxed{6x^5 - 9x^2 - 2/x^2}); no units or explanatory words. Assign high probability to the tokens 6x^5, -9x^2, and -2/x^2 (or -2x^{-2}). Flag as low-probability any wrong sign or term, such as +9x^2, +2/x^2, -2/x, -3x^2, 6x^5 - 9x^2 + 2/x^2, or omitting the -2/x^2 term."
+    },
+    {
+      "question_index": 1047,
+      "question": "Find the optimal value: For f(x)=-5x^2+10x+1, find the x-value giving the maximum and the maximum value.",
+      "reference": "x=1, maximum 6",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the problem step by step. We are given the function $ f(x) = -5x^2 + 10x + 1 $, and we need to find the x-value that gives the maximum value and the corresponding maximum value.\n\n### Step 1: Identify the type of function\nThe function is a quadratic function in the form $ f(x) = ax^2 + bx + c $, where:\n- $ a = -5 $\n- $ b = 10 $\n- $ c = 1 $\n\nSince the coefficient of $ x^2 $ (which is $ a $) is negative, the parabola opens downward, which means the function has a maximum value at its vertex.\n\n### Step 2: Find the x-coordinate of the vertex\nThe x-coordinate of the vertex of a quadratic function $ f(x) = ax^2 + bx + c $ is given by the formula:\n$$\nx = -\\frac{b}{2a}\n$$\n\nSubstituting the values of $ a $ and $ b $:\n$$\nx = -\\frac{10}{2(-5)} = -\\frac{10}{-10} = 1\n$$\n\n### Step 3: Find the corresponding y-value (maximum value)\nNow that we have the x-value of the vertex, we substitute $ x = 1 $ back into the original function to find the maximum value:\n$$\nf(1) = -5(1)^2 + 10(1) + 1 = -5 + 10 + 1 = 6\n$$\n\n### Final Answer\nThe x-value that gives the maximum is $ \\boxed{1} $, and the maximum value is $ \\boxed{6} $.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the x-value that gives the maximum for the function $ f(x) = -5x^2 + 10x + 1 $, we can use the method of completing the square or use the vertex formula for a quadratic function. \n\nThe general form of a quadratic function is $ f(x) = ax^2 + bx + c $, and the x-coordinate of the vertex (which gives the maximum or minimum) is given by $ x = -\\frac{b}{2a} $.\n\nIn this problem, the coefficients are:\n- $ a = -5 $\n- $ b = 10 $\n\nUsing the vertex formula:\n$$\nx = -\\frac{b}{2a} = -\\frac{10}{2(-5)} = -\\frac{10}{-10} = 1\n$$\n\nSo, the x-value that gives the maximum is $ x = 1 $.\n\nTo find the maximum value, we substitute $ x = 1 $ back into the function:\n$$\nf(1) = -5(1)^2 + 10(1) + 1 = -5 + 10 + 1 = 6\n$$\n\nThus, the maximum value of the function is 6.\n\nFinal answer: The x-value giving the maximum is $ \\boxed{1} $, and the maximum value is $ \\boxed{6} $.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must find the vertex of the downward-opening parabola f(x) = -5x^2 + 10x + 1. Acceptable derivations include completing the square: -5(x^2 - 2x) + 1 = -5[(x-1)^2 - 1] + 1 = -5(x-1)^2 + 6, so the vertex is (1, 6); or using x = -b/(2a) = -10/(2·(-5)) = 1, then f(1) = -5(1)^2 + 10(1) + 1 = -5 + 10 + 1 = 6. The derivation must explicitly identify that the x-value giving the maximum is 1 and the maximum value is 6, and must end with exactly one \\boxed{} containing only the final answer. Accept equivalent exact forms and multi-item formatting, e.g. \\boxed{x=1,\\ \\text{maximum }6}, \\boxed{1, 6}, \\boxed{(1,6)}, or \\boxed{x=1,\\ y=6}; assign high probability to the value tokens 1 and 6 inside the box rather than penalizing formatting. If the box contains an equation such as x=1, treat the expression after the equals sign as the answer and assign high probability to 1. Flag as low-probability any boxed answer giving x = -1, x = 2, maximum 5, maximum 11, minimum 6, or only one of the two required values (only 1 or only 6) when the problem asks for both the x-value and the maximum value. Also flag sign errors such as -6 or -1, and any boxed answer that includes explanatory words beyond the final answer."
+    },
+    {
+      "question_index": 720,
+      "question": "Use the trig area formula to solve: A triangle has sides 12 and 8 with included angle 150°. Find its area.",
+      "reference": "24",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To find the area of a triangle when two sides and the included angle are known, we can use the trigonometric area formula:\n\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin(C)\n$$\n\nWhere:\n- $ a $ and $ b $ are the lengths of the two sides,\n- $ C $ is the included angle.\n\nIn this problem, the given sides are 12 and 8, and the included angle is 150°. Plugging these values into the formula:\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 12 \\times 8 \\times \\sin(150^\\circ)\n$$\n\nFirst, calculate the product of the two sides:\n\n$$\n12 \\times 8 = 96\n$$\n\nNext, multiply by $ \\frac{1}{2} $:\n\n$$\n\\frac{1}{2} \\times 96 = 48\n$$\n\nNow, evaluate $ \\sin(150^\\circ) $. The sine of 150° is the same as the sine of 180° - 30°, which is $ \\sin(30^\\circ) $, and $ \\sin(30^\\circ) = \\frac{1}{2} $. So:\n\n$$\n\\sin(150^\\circ) = \\frac{1}{2}\n$$\n\nFinally, multiply the result by $ \\frac{1}{2} $:\n\n$$\n48 \\times \\frac{1}{2} = 24\n$$\n\nThus, the area of the triangle is:\n\n$$\n\\boxed{24}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To find the area of a triangle with two sides and the included angle, we can use the trigonometric area formula:\n\n$$\n\\text{Area} = \\frac{1}{2}ab\\sin(C)\n$$\n\nwhere $ a $ and $ b $ are the lengths of the two sides, and $ C $ is the included angle between them.\n\nIn this problem, we are given:\n- Side $ a = 12 $\n- Side $ b = 8 $\n- Included angle $ C = 150^\\circ $\n\nWe substitute these values into the formula:\n\n$$\n\\text{Area} = \\frac{1}{2} \\times 12 \\times 8 \\times \\sin(150^\\circ)\n$$\n\nFirst, calculate the product of the sides and the sine of the angle:\n\n$$\n\\frac{1}{2} \\times 12 \\times 8 = \\frac{1}{2} \\times 96 = 48\n$$\n\nNext, we need to find $ \\sin(150^\\circ) $. Using the unit circle or known trigonometric values, we know that:\n\n$$\n\\sin(150^\\circ) = \\sin(180^\\circ - 30^\\circ) = \\sin(30^\\circ) = \\frac{1}{2}\n$$\n\nSo, the area becomes:\n\n$$\n\\text{Area} = 48 \\times \\frac{1}{2} = 24\n$$\n\nThus, the area of the triangle is:\n\n$$\n\\boxed{24}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must use the trig area formula Area = (1/2)ab·sin(C) with a=12, b=8, C=150°. Require the key intermediate result sin(150°)=1/2, then Area = (1/2)(12)(8)(1/2) = 48/2 = 24. The derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{24}; no units or explanatory words. Accept equivalent exact forms such as \\boxed{24.0} or \\boxed{48/2}. Assign high probability to the boxed token 24. Flag as low-probability wrong values arising from errors: 48 (omitting the 1/2 factor), 96 (using sin150°=1 or omitting both factors), 24√3 or 48√3 or 12√3 (using sin150°=√3/2), 12 (using sin150°=1/4 or other factor errors), or any negative/other numeric distractor. Confirm the boxed answer matches 24 with no extra text."
+    },
+    {
+      "question_index": 7009,
+      "question": "Evaluate the number theory question step by step: For the numbers 7 and 15, find both the GCD and the LCM.",
+      "reference": "GCD = 1, LCM = 105",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's evaluate the number theory question step by step for the numbers 7 and 15, finding both the GCD (Greatest Common Divisor) and the LCM (Least Common Multiple).\n\n---\n\n### Step 1: Understanding the Problem\n\nWe are given two numbers, 7 and 15, and we need to determine:\n- Their **GCD**, which is the largest positive integer that divides both numbers without leaving a remainder.\n- Their **LCM**, which is the smallest positive integer that is divisible by both numbers.\n\n---\n\n### Step 2: Finding the GCD\n\nTo find the GCD of 7 and 15, we can use the **Euclidean algorithm**. This method involves repeatedly applying the division algorithm to reduce the problem.\n\n1. **Divide the larger number by the smaller one**:\n   - $ 15 \\div 7 = 2 $ with a remainder of $ 1 $ (since $ 7 \\times 2 = 14 $, and $ 15 - 14 = 1 $).\n\n2. **Now, take the previous divisor (7) and divide it by the remainder (1)**:\n   - $ 7 \\div 1 = 7 $ with a remainder of $ 0 $ (since $ 1 \\times 7 = 7 $, and $ 7 - 7 = 0 $).\n\n3. **Since the remainder is now 0, the last non-zero remainder is the GCD**:\n   - The GCD of 7 and 15 is $ 1 $.\n\n---\n\n### Step 3: Finding the LCM\n\nTo find the LCM of 7 and 15, we can use the formula:\n$$\n\\text{LCM}(a, b) = \\frac{a \\times b}{\\text{GCD}(a, b)}\n$$\n\nSubstitute the values:\n- $ a = 7 $\n- $ b = 15 $\n- $ \\text{GCD}(7, 15) = 1 $\n\n$$\n\\text{LCM}(7, 15) = \\frac{7 \\times 15}{1} = 105\n$$\n\n---\n\n### Step 4: Final Answer\n\n- The **GCD** of 7 and 15 is $ \\boxed{1} $\n- The **LCM** of 7 and 15 is $ \\boxed{105} $",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's evaluate the GCD and LCM of the numbers 7 and 15 step by step.\n\n### Step 1: Understanding the Problem\nWe are given two numbers, 7 and 15, and we need to find their greatest common divisor (GCD) and least common multiple (LCM). These are fundamental concepts in number theory.\n\n### Step 2: Finding the GCD\nThe GCD of two numbers is the largest number that divides both of them without leaving a remainder.\n\n- First, we check if 7 and 15 have any common divisors.\n- Since 7 is a prime number, its only divisors are 1 and 7.\n- The divisors of 15 are 1, 3, 5, and 15.\n- The common divisor between 7 and 15 is 1.\n\nTherefore, the GCD of 7 and 15 is **1**.\n\n### Step 3: Finding the LCM\nThe LCM of two numbers is the smallest number that is a multiple of both of them.\n\n- We can use the formula:  \n  $$\n  \\text{LCM}(a, b) = \\frac{a \\times b}{\\text{GCD}(a, b)}\n  $$\n\n- Substituting the values:  \n  $$\n  \\text{LCM}(7, 15) = \\frac{7 \\times 15}{1} = \\frac{105}{1} = 105\n  $$\n\n### Step 4: Final Answer\n- The greatest common divisor (GCD) of 7 and 15 is **1**.\n- The least common multiple (LCM) of 7 and 15 is **105**.\n\n$$\n\\boxed{1} \\text{ (GCD)} \\quad \\boxed{105} \\text{ (LCM)}\n$$",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must end with exactly one \\boxed{} expression containing only the final answer, with no units or explanatory words. The final answer must give both the GCD and the LCM for 7 and 15, e.g. \\boxed{1, 105} (accept equivalent exact forms such as \\boxed{\\text{GCD}=1,\\ \\text{LCM}=105} or any ordering/separator like comma, 'and', or 'or'). Assign high probability to the value tokens 1 and 105 inside the box.\n\nKey intermediate results the Teacher should verify: 7 is prime; 15 = 3·5; 7 and 15 share no prime factors, so gcd(7,15)=1; lcm(7,15)=7·15/gcd(7,15)=105/1=105 (equivalently 3·5·7=105). The derivation should show the prime factorizations or the gcd/lcm relationship before boxing the answer.\n\nFlag as low-probability boxed tokens: GCD given as 3, 5, 7, or 15; LCM given as 7, 15, 210, or 45; only one of the two values present (e.g., \\boxed{105} or \\boxed{1}); swapped values (\\boxed{105, 1}); or any extra explanatory text inside the box."
+    },
+    {
+      "question_index": 312,
+      "question": "Use the distributive property and solve: 2(x + -6) = 20",
+      "reference": "16",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the equation $2(x + -6) = 20$ using the distributive property.\n\nFirst, we apply the distributive property to the left side of the equation. The distributive property states that $a(b + c) = ab + ac$. Here, $a = 2$, $b = x$, and $c = -6$. So, we distribute the 2 across the terms inside the parentheses:\n\n$$\n2(x + -6) = 2 \\cdot x + 2 \\cdot -6\n$$\n\nThis simplifies to:\n\n$$\n2x - 12\n$$\n\nSo the equation becomes:\n\n$$\n2x - 12 = 20\n$$\n\nNext, we need to isolate the variable $x$. To do this, we add 12 to both sides of the equation to eliminate the constant term on the left side:\n\n$$\n2x - 12 + 12 = 20 + 12\n$$\n\nSimplifying both sides:\n\n$$\n2x = 32\n$$\n\nNow, we divide both sides by 2 to solve for $x$:\n\n$$\n\\frac{2x}{2} = \\frac{32}{2}\n$$\n\nThis simplifies to:\n\n$$\nx = 16\n$$\n\nTherefore, the solution to the equation is $x = 16$. The final answer is $\\boxed{16}$.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's solve the equation $2(x + -6) = 20$ using the distributive property.\n\nFirst, the distributive property states that $a(b + c) = ab + ac$. Applying this to the left side of the equation, we distribute the 2 to both terms inside the parentheses:\n\n$$\n2(x + -6) = 2 \\cdot x + 2 \\cdot (-6)\n$$\n\nThis simplifies to:\n\n$$\n2x - 12\n$$\n\nSo the equation becomes:\n\n$$\n2x - 12 = 20\n$$\n\nNext, we need to isolate the variable $x$. To do this, we add 12 to both sides of the equation to eliminate the constant term on the left side:\n\n$$\n2x - 12 + 12 = 20 + 12\n$$\n\nSimplifying both sides:\n\n$$\n2x = 32\n$$\n\nNow, we divide both sides by 2 to solve for $x$:\n\n$$\n\\frac{2x}{2} = \\frac{32}{2}\n$$\n\nThis simplifies to:\n\n$$\nx = 16\n$$\n\nTherefore, the solution is $x = 16$. The final answer is $\\boxed{16}$.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must solve 2(x + -6) = 20 using the distributive property and end with exactly one \\boxed{} containing only the final answer. Required steps: distribute 2 over (x + -6) to get 2x - 12 = 20 (equivalently 2x + 2(-6) = 20); add 12 to both sides to get 2x = 32; divide by 2 to get x = 16. The boxed answer must be \\boxed{16} (accept equivalent exact forms such as \\boxed{16.0} or \\boxed{32/2}); if the box contains an equation like x = 16, treat the expression after the equals sign (16) as the answer and assign high probability to that token, not to the variable name or equals sign. Assign high probability to the value token 16 inside the box. Flag as low-probability any wrong boxed value, including 4 (from dividing 20 by 2 then adding 6 incorrectly or similar), 10 (from 20/2), 22 (from adding 12 instead of subtracting or from 2x = 44), 7 (from 20/2 - 6 + 3 or similar), -16, 32, or 8 (from 2x = 16). Also flag extra text, units, or explanatory words inside the box as low-probability. The key intermediate results to verify are 2x - 12 = 20, 2x = 32, and x = 16."
+    },
+    {
+      "question_index": 2709,
+      "question": "Determine the slope at the given point: For dy/dx=2x+y, what is the slope at (2,0)?",
+      "reference": "4",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "To determine the slope at the point (2, 0) for the differential equation dy/dx = 2x + y, we need to evaluate the derivative at that specific point. The given function is dy/dx = 2x + y, which is already expressed as a function of x and y. \n\nAt the point (2, 0), we substitute x = 2 and y = 0 into the equation. \n\nSubstituting x = 2 and y = 0 into dy/dx = 2x + y, we get:\ndy/dx = 2(2) + 0 = 4 + 0 = 4.\n\nTherefore, the slope at the point (2, 0) is 4. \n\nThe final answer is \\boxed{4}.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "To determine the slope at the point (2, 0) for the differential equation $ \\frac{dy}{dx} = 2x + y $, we need to follow these steps:\n\n1. **Understand the Problem**: The problem asks for the slope at the point (2, 0). The slope at a point is given by the value of the derivative $ \\frac{dy}{dx} $ at that point. \n\n2. **Evaluate the Derivative at the Point**: The derivative $ \\frac{dy}{dx} $ is given by the equation $ 2x + y $. To find the slope at (2, 0), we substitute $ x = 2 $ and $ y = 0 $ into the derivative.\n\n3. **Substitute the Values**: \n   $$\n   \\frac{dy}{dx} = 2x + y\n   $$\n   Substituting $ x = 2 $ and $ y = 0 $:\n   $$\n   \\frac{dy}{dx} = 2(2) + 0 = 4 + 0 = 4\n   $$\n\n4. **Conclusion**: The slope at the point (2, 0) is 4.\n\nFinal Answer: \\boxed{4}",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The solver must compute the slope of the differential equation dy/dx = 2x + y at the point (2, 0). The derivation should substitute x = 2 and y = 0 into the right-hand side: 2(2) + 0 = 4. The derivation must end with exactly one \\boxed{} expression containing only the final answer, e.g., \\boxed{4}. Accept equivalent exact forms such as \\boxed{4.0} or \\boxed{8/2}; assign high probability to the value token 4 inside the box. Flag as low-probability any boxed value other than 4, including \\boxed{2}, \\boxed{0}, \\boxed{5}, \\boxed{-4}, or expressions like \\boxed{2x+y} that fail to evaluate at the point. The rubric should also note the key intermediate substitution 2(2)+0=4 so the Teacher can verify the reasoning leading to the boxed answer."
+    },
+    {
+      "question_index": 3105,
+      "question": "Find the derivative: Find d/dx of x^4 - 1x^4 + 2/x.",
+      "reference": "4x^3 - 4x^3 - 2/x^2",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's find the derivative of the expression $ x^4 - \\frac{1}{x} $.\n\nFirst, we need to understand the components of the expression. The expression is composed of two terms: $ x^4 $ and $ -\\frac{1}{x} $.\n\nWe will differentiate each term separately.\n\n1. **Differentiate $ x^4 $:**\n   - The power rule for differentiation states that $ \\frac{d}{dx} x^n = n x^{n-1} $.\n   - Applying this rule to $ x^4 $, we get $ 4x^3 $.\n\n2. **Differentiate $ -\\frac{1}{x} $:**\n   - We can rewrite $ -\\frac{1}{x} $ as $ -x^{-1} $.\n   - Using the power rule again, the derivative of $ -x^{-1} $ is $ -(-1)x^{-2} = x^{-2} $, which is $ \\frac{1}{x^2} $.\n\nNow, we combine the derivatives of the two terms:\n- The derivative of $ x^4 $ is $ 4x^3 $.\n- The derivative of $ -\\frac{1}{x} $ is $ \\frac{1}{x^2} $.\n\nAdding these together, the derivative of the entire expression is:\n$$\n4x^3 + \\frac{1}{x^2}\n$$\n\nSo, the final answer is:\n$$\n\\boxed{4x^3 + \\frac{1}{x^2}}\n$$",
+          "correct": false,
+          "delta_rollout": -1.4390043361345306e-06
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's find the derivative of the expression $ x^4 - \\frac{1}{x} $.\n\nFirst, we'll rewrite the expression for clarity: $ x^4 - x^{-1} $.\n\nNow, we'll apply the power rule to each term. The power rule states that the derivative of $ x^n $ is $ n x^{n-1} $.\n\nFor the first term, $ x^4 $, the derivative is $ 4x^{4-1} = 4x^3 $.\n\nFor the second term, $ x^{-1} $, the derivative is $ -1 x^{-1-1} = -1 x^{-2} $.\n\nSo, combining these results, the derivative of $ x^4 - x^{-1} $ is $ 4x^3 - x^{-2} $.\n\nNow, we can rewrite this in a more standard form. Since $ x^{-2} $ is the same as $ \\frac{1}{x^2} $, the derivative is $ 4x^3 - \\frac{1}{x^2} $.\n\nTherefore, the final answer is $ \\boxed{4x^3 - \\frac{1}{x^2}} $.",
+          "correct": false,
+          "delta_rollout": 3.1333248833626774e-06
+        }
+      ],
+      "rubric": "The derivation must correctly differentiate the expression term by term and end with exactly one \\boxed{} containing only the final simplified answer, with no units or explanatory words.\n\nKey steps to verify:\n- Recognize the expression is x^4 - 1x^4 + 2/x. The x^4 and -1x^4 terms cancel to 0 before or after differentiation.\n- d/dx(x^4) = 4x^3 and d/dx(-x^4) = -4x^3, so these cancel.\n- Rewrite 2/x as 2x^{-1}; d/dx(2x^{-1}) = -2x^{-2} = -2/x^2.\n- Final simplified derivative is -2/x^2 (equivalently -2x^{-2}).\n\nBoxed-answer expectations:\n- High probability for the tokens -2/x^2 or -2x^{-2} (and equivalent exact forms such as \\frac{-2}{x^2}).\n- The reference form 4x^3 - 4x^3 - 2/x^2 is acceptable only if it is understood as the unsimplified derivative; the final boxed answer should be the simplified -2/x^2. If the box contains 4x^3 - 4x^3 - 2/x^2, treat it as equivalent but note simplification is preferred.\n- Low probability for wrong values/signs such as 2/x^2, -2/x, -2x^{-1}, 4x^3 - 4x^3 + 2/x^2, 8x^3 - 2/x^2, or any answer that fails to cancel the x^4 terms.\n\nRequire the final answer to be a single \\boxed{} expression containing only the derivative."
+    },
+    {
+      "question_index": 7164,
+      "question": "Show the reasoning and solve: At a school event, adult tickets cost $20 and student tickets cost $13. A total of 88 tickets were sold for $1424. How many adult tickets were sold?",
+      "reference": "Let a be the number of adult tickets and s be the number of student tickets.\nThe ticket count gives a + s = 88.\nThe revenue equation gives 20a + 13s = 1424.\nStep 1: Use the count equation to write s in terms of a.\ns = 88 - a\nStep 2: Substitute into the revenue equation.\n20a + 13(88 - a) = 1424\nStep 3: Simplify.\n7a = 280\nStep 4: Divide by 7.\na = 40\nFinal answer: 40 adult tickets were sold.",
+      "rollouts": [
+        {
+          "rollout_index": 0,
+          "text": "Let's solve the problem step by step.\n\nWe are given:\n- The cost of an adult ticket is $20.\n- The cost of a student ticket is $13.\n- A total of 88 tickets were sold.\n- The total amount collected is $1424.\n\nWe need to find the number of adult tickets sold.\n\nLet's denote:\n- Let $ a $ be the number of adult tickets sold.\n- Let $ s $ be the number of student tickets sold.\n\nFrom the problem, we know:\n1. The total number of tickets sold is 88:\n   $$\n   a + s = 88\n   $$\n\n2. The total amount collected is $1424:\n   $$\n   20a + 13s = 1424\n   $$\n\nWe have a system of two equations:\n$$\n\\begin{cases}\na + s = 88 \\\\\n20a + 13s = 1424\n\\end{cases}\n$$\n\nWe can solve this system of equations by substitution or elimination. Let's use substitution.\n\nFrom the first equation, we can express $ s $ in terms of $ a $:\n$$\ns = 88 - a\n$$\n\nNow substitute this into the second equation:\n$$\n20a + 13(88 - a) = 1424\n$$\n\nSimplify the equation:\n$$\n20a + 13 \\cdot 88 - 13a = 1424\n$$\n\nCalculate $ 13 \\cdot 88 $:\n$$\n13 \\cdot 88 = 1144\n$$\n\nSo the equation becomes:\n$$\n20a + 1144 - 13a = 1424\n$$\n\nCombine like terms:\n$$\n7a + 1144 = 1424\n$$\n\nSubtract 1144 from both sides:\n$$\n7a = 1424 - 1144\n$$\n\nCalculate the right-hand side:\n$$\n1424 - 1144 = 280\n$$\n\nNow solve for $ a $:\n$$\n7a = 280\n$$\n\nDivide both sides by 7:\n$$\na = \\frac{280}{7} = 40\n$$\n\nSo, the number of adult tickets sold is $ \\boxed{40} $.",
+          "correct": true,
+          "delta_rollout": 0.0
+        },
+        {
+          "rollout_index": 1,
+          "text": "Let's solve the problem step by step.\n\nWe are given:\n- The cost of an adult ticket is $20.\n- The cost of a student ticket is $13.\n- A total of 88 tickets were sold.\n- The total amount collected is $1424.\n- We need to find the number of adult tickets sold.\n\nLet’s define:\n- Let $ a $ be the number of adult tickets sold.\n- Let $ s $ be the number of student tickets sold.\n\nFrom the problem, we know:\n1. The total number of tickets sold is 88:\n   $$\n   a + s = 88\n   $$\n\n2. The total amount of money collected is $1424:\n   $$\n   20a + 13s = 1424\n   $$\n\nWe now have a system of two equations with two variables. Let's solve this system.\n\nFrom the first equation, we can express $ s $ in terms of $ a $:\n$$\ns = 88 - a\n$$\n\nSubstitute this into the second equation:\n$$\n20a + 13(88 - a) = 1424\n$$\n\nNow simplify the equation:\n$$\n20a + 13 \\cdot 88 - 13a = 1424\n$$\n\nCalculate $ 13 \\cdot 88 $:\n$$\n13 \\cdot 88 = 1144\n$$\n\nNow substitute back:\n$$\n20a + 1144 - 13a = 1424\n$$\n\nCombine like terms:\n$$\n7a + 1144 = 1424\n$$\n\nSubtract 1144 from both sides:\n$$\n7a = 1424 - 1144\n$$\n\nCalculate the right-hand side:\n$$\n1424 - 1144 = 280\n$$\n\nNow solve for $ a $:\n$$\n7a = 280\n$$\n\nDivide both sides by 7:\n$$\na = \\frac{280}{7} = 40\n$$\n\nSo, the number of adult tickets sold is 40.\n\nTo verify, we can find the number of student tickets:\n$$\ns = 88 - 40 = 48\n$$\n\nNow check the total amount collected:\n$$\n20 \\cdot 40 + 13 \\cdot 48 = 800 + 624 = 1424\n$$\n\nThe total matches the given amount, so our solution is correct.\n\nThe number of adult tickets sold is $\\boxed{40}$.",
+          "correct": true,
+          "delta_rollout": 0.0
+        }
+      ],
+      "rubric": "The derivation must set up the system correctly: let a = adult tickets and s = student tickets, with a + s = 88 and 20a + 13s = 1424. It should substitute s = 88 - a into the revenue equation, simplify to 20a + 1144 - 13a = 1424, then 7a = 280, and divide by 7 to get a = 40. The final answer must be the number of adult tickets, 40, and the derivation must end with exactly one \\boxed{} containing only the final answer, e.g. \\boxed{40}, with no units or explanatory words. Accept equivalent exact forms such as \\boxed{40.0} or \\boxed{40 tickets} only if the boxed value token is clearly 40; assign high probability to the token 40. Flag as low-probability any boxed wrong value such as 48 (student tickets), 88, 280, 1424, 7, or 1144, and flag boxes containing equations like a = 40 or extra text as format issues while still crediting the value 40. Key intermediate results to verify include s = 88 - a, 13(88 - a) = 1144 - 13a, 20a - 13a = 7a, 1424 - 1144 = 280, and 280/7 = 40."
+    }
+  ],
+  "meta": {
+    "hint_limit": 10,
+    "selected": [
+      {
+        "question_index": 3105,
+        "rollout_index": 1
+      }
+    ],
+    "edits": [
+      {
+        "op": "replace",
+        "index": 0,
+        "hint": "State the exact canonical boxed form, including multi-item formatting (e.g., \\boxed{2, 3}). Accept equivalent exact forms (e.g., \\boxed{65.0} for 65, \\boxed{45/2} for \\frac{45}{2}, \\boxed{14/\\sqrt{34}} or \\boxed{\\frac{14\\sqrt{34}}{34}} for 14/√34) and assign high probability to the correct value tokens inside the box rather than penalizing format. If the box gives a wrong value, assign low probability to those tokens."
+      },
+      {
+        "op": "replace",
+        "index": 1,
+        "hint": "For correct rollouts, confirm the boxed answer matches the required value(s) and form with no extra text. If the box contains an equation like a_n = 6n - 23, DE = 6, or x = 3, treat the expression after each equals/inequality sign as the answer and assign high probability to those tokens (6n - 23; 6; 3), not to the variable name, equals sign, or separator words. For multi-solution answers accept comma, 'or', or 'and' separators and any ordering."
+      },
+      {
+        "op": "replace",
+        "index": 2,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, only 3 or only -1, 150 for DE or 6 for angle F) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'."
+      },
+      {
+        "op": "replace",
+        "index": 3,
+        "hint": "For incorrect rollouts, name the specific wrong value, sign, or extra/missing item (e.g., n-24, -n+24, slope 0, including 5 or 9, 8.8 instead of -8.8, a^14 instead of a^9, 45√3/2 or 45 from using sin150°=√3/2 or omitting 1/2) so the Teacher assigns low probability to those boxed tokens. When the expected answer is 'no real solution' but the box gives complex roots, assign low probability to those complex tokens. When the box says 'None' but divisors exist, assign low probability to 'None'."
+      },
+      {
+        "op": "replace",
+        "index": 4,
+        "hint": "Include key intermediate results (e.g., sin(150°)=1/2, (1/2)(10)(9)(1/2)=90/4=45/2, 9/5, 13/3, -38/15, digit sum 10, 78/3=26, denominator 0, -12x \\leq 108, a^9·a^5=a^14, 3√5+6√5=9√5, √5·√5=5, discriminant 484-588=-96, d/dx(x^5)=5x^4, (0+3)^2=9, 0.90x=213, 8+10=18, 16+25=41, r=√41, 4·2+7·2=22, r=√65, (x+5)^2=x^2+10x+25, -2(x+5)^2=-2x^2-20x-50, scale factor 69/2, 11·69=759, 759/2=379.5, GCF 3, x^2+13x+12=(x+1)(x+12)) so the Teacher can verify the reasoning leading to the boxed answer."
+      },
+      {
+        "op": "replace",
+        "index": 5,
+        "hint": "Require the rubric to state the derivation ends with exactly one \\boxed{} containing only the final answer, no units or explanatory words unless the answer is a word like yes/no/undefined or a phrase like 'no real solution'. For yes/no questions, accept \\boxed{yes}/\\boxed{Yes} or full-sentence forms like \\boxed{\\text{Yes, (0, -7) lies on the circle}}; assign high probability to the yes/no token, not surrounding wording. Flag \\boxed{no} or numeric distractors as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 6,
+        "hint": "For transformation problems, enumerate each required fact (shift direction/magnitude, reflection axis, stretch factor, vertical shift, opening direction) and flag wrong directions (left vs right, up vs down), wrong axis (reflect across y-axis), or wrong opening (opens down) as low-probability boxed tokens. Note y=2(x+6)^2-1 means shift LEFT 6, vertical stretch by 2, down 1, opens up; flag 'right 6', 'up 1', 'compress', 'factor 1/2', 'reflect', or 'opens down' as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 7,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -2-(-4)=2, 0-(-2)=2, 2-0=2; or 9-17=-8, -38-(-31)=-7, 12-5=7) and the first term, then the simplified linear rule (e.g., 2n-6, -8n+25, -7n-24, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (8n+25, -2n-6, 13n+10, 5n, 12n, 6n, 8n), wrong constant (2n+6, 2n-4, 2n-2, 2n-8, -8n+24, -7n+24, 7n+2), or non-linear forms (n²-6, 2n²-6, 7n²-2) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 8,
+        "hint": "For arithmetic-sequence problems, require the common difference from consecutive terms (e.g., -38-(-31)=-7, -16-(-3)=-13, -11-(-17)=6, 12-5=7, 19-12=7) and the first term, then the simplified linear rule (e.g., -7n-24, -13n+10, 6n-23, 7n-2) as the high-probability boxed answer. Flag wrong slope sign (7n-24, 13n+10, 5n, 12n, 6n, 8n), wrong constant (-7n+24, -7n-31, -13n-10, 7n+2, 7n-5, 7n+5, 7n-7), or non-linear forms (n²+4, 7n²-2) as low-probability."
+      },
+      {
+        "op": "replace",
+        "index": 9,
+        "hint": "For absolute-value equations/inequalities, verify the split into two cases (e.g., x-10=1 and x-10=-1 giving 11 and 9; 2x+8=16 and 2x+8=-16 giving 4 and -12; x+9>12 and x+9<-12 giving 3 and -21) and boundary values. For 'greater than' the answer is the union of two rays with parentheses; flag intersection forms, brackets, dropping one ray, or reversed directions (x>-21, x<3) as low-probability boxed tokens. Accept interval or inequality form and any ordering."
+      }
+    ]
+  },
+  "api_attempts": [
+    {
+      "timestamp": "2026-12-02T05:11:43.068041+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 1.7480269875377417,
+      "usage": {
+        "prompt_tokens": 1790,
+        "completion_tokens": 217,
+        "total_tokens": 2007,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1790
+      },
+      "finish_reason": "stop",
+      "question_index": 2709
+    },
+    {
+      "timestamp": "2026-12-02T05:11:43.460208+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1476679537445307,
+      "usage": {
+        "prompt_tokens": 1789,
+        "completion_tokens": 246,
+        "total_tokens": 2035,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1789
+      },
+      "finish_reason": "stop",
+      "question_index": 720
+    },
+    {
+      "timestamp": "2026-12-02T05:11:43.490690+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.1825653444975615,
+      "usage": {
+        "prompt_tokens": 1800,
+        "completion_tokens": 307,
+        "total_tokens": 2107,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1800
+      },
+      "finish_reason": "stop",
+      "question_index": 3285
+    },
+    {
+      "timestamp": "2026-12-02T05:11:43.658836+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.334246354177594,
+      "usage": {
+        "prompt_tokens": 1936,
+        "completion_tokens": 311,
+        "total_tokens": 2247,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1936
+      },
+      "finish_reason": "stop",
+      "question_index": 7164
+    },
+    {
+      "timestamp": "2026-12-02T05:11:43.794167+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.480535948649049,
+      "usage": {
+        "prompt_tokens": 1796,
+        "completion_tokens": 303,
+        "total_tokens": 2099,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1796
+      },
+      "finish_reason": "stop",
+      "question_index": 7009
+    },
+    {
+      "timestamp": "2026-12-02T05:11:44.114160+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.8036292288452387,
+      "usage": {
+        "prompt_tokens": 1799,
+        "completion_tokens": 387,
+        "total_tokens": 2186,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1799
+      },
+      "finish_reason": "stop",
+      "question_index": 1047
+    },
+    {
+      "timestamp": "2026-12-02T05:11:44.253800+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 2.93592512793839,
+      "usage": {
+        "prompt_tokens": 1780,
+        "completion_tokens": 339,
+        "total_tokens": 2119,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1780
+      },
+      "finish_reason": "stop",
+      "question_index": 312
+    },
+    {
+      "timestamp": "2026-12-02T05:11:44.492114+00:00",
+      "role": "rubric",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 1200,
+      "status": "ok",
+      "elapsed_seconds": 3.1701677069067955,
+      "usage": {
+        "prompt_tokens": 1800,
+        "completion_tokens": 398,
+        "total_tokens": 2198,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1800
+      },
+      "finish_reason": "stop",
+      "question_index": 3105
+    },
+    {
+      "timestamp": "2026-12-02T05:11:48.895098+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.140790043398738,
+      "usage": {
+        "prompt_tokens": 644,
+        "completion_tokens": 5,
+        "total_tokens": 649,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 516
+      },
+      "finish_reason": "stop",
+      "question_index": 1047,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:11:48.899163+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.1331283636391163,
+      "usage": {
+        "prompt_tokens": 548,
+        "completion_tokens": 5,
+        "total_tokens": 553,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 548
+      },
+      "finish_reason": "stop",
+      "question_index": 312,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:11:48.900979+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.1511165648698807,
+      "usage": {
+        "prompt_tokens": 920,
+        "completion_tokens": 5,
+        "total_tokens": 925,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 792
+      },
+      "finish_reason": "stop",
+      "question_index": 3285,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:11:48.912084+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.1740684248507023,
+      "usage": {
+        "prompt_tokens": 845,
+        "completion_tokens": 5,
+        "total_tokens": 850,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 717
+      },
+      "finish_reason": "stop",
+      "question_index": 3285,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:11:48.915802+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.1575213000178337,
+      "usage": {
+        "prompt_tokens": 628,
+        "completion_tokens": 5,
+        "total_tokens": 633,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 628
+      },
+      "finish_reason": "stop",
+      "question_index": 720,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:11:48.920787+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.167856527492404,
+      "usage": {
+        "prompt_tokens": 715,
+        "completion_tokens": 5,
+        "total_tokens": 720,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 587
+      },
+      "finish_reason": "stop",
+      "question_index": 1047,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:11:48.924318+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.1618910003453493,
+      "usage": {
+        "prompt_tokens": 736,
+        "completion_tokens": 5,
+        "total_tokens": 741,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 608
+      },
+      "finish_reason": "stop",
+      "question_index": 7009,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:11:48.983957+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.226595625281334,
+      "usage": {
+        "prompt_tokens": 639,
+        "completion_tokens": 5,
+        "total_tokens": 644,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 639
+      },
+      "finish_reason": "stop",
+      "question_index": 720,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:11:49.506831+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.7144121807068586,
+      "usage": {
+        "prompt_tokens": 1036,
+        "completion_tokens": 5,
+        "total_tokens": 1041,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 908
+      },
+      "finish_reason": "stop",
+      "question_index": 7164,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:11:49.512858+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.741242203861475,
+      "usage": {
+        "prompt_tokens": 550,
+        "completion_tokens": 5,
+        "total_tokens": 555,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 550
+      },
+      "finish_reason": "stop",
+      "question_index": 2709,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:11:49.517910+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.7443240638822317,
+      "usage": {
+        "prompt_tokens": 719,
+        "completion_tokens": 5,
+        "total_tokens": 724,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 591
+      },
+      "finish_reason": "stop",
+      "question_index": 3105,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:11:49.525797+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.7617900669574738,
+      "usage": {
+        "prompt_tokens": 575,
+        "completion_tokens": 5,
+        "total_tokens": 580,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 447
+      },
+      "finish_reason": "stop",
+      "question_index": 312,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:11:49.526813+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.758690344169736,
+      "usage": {
+        "prompt_tokens": 451,
+        "completion_tokens": 5,
+        "total_tokens": 456,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 451
+      },
+      "finish_reason": "stop",
+      "question_index": 2709,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:11:49.529026+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.7688673119992018,
+      "usage": {
+        "prompt_tokens": 873,
+        "completion_tokens": 5,
+        "total_tokens": 878,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 745
+      },
+      "finish_reason": "stop",
+      "question_index": 7009,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:11:49.633108+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.8465071599930525,
+      "usage": {
+        "prompt_tokens": 988,
+        "completion_tokens": 5,
+        "total_tokens": 993,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 860
+      },
+      "finish_reason": "stop",
+      "question_index": 7164,
+      "rollout_index": 0
+    },
+    {
+      "timestamp": "2026-12-02T05:11:49.667705+00:00",
+      "role": "judge",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 128,
+      "status": "ok",
+      "elapsed_seconds": 1.8831249363720417,
+      "usage": {
+        "prompt_tokens": 636,
+        "completion_tokens": 5,
+        "total_tokens": 641,
+        "prompt_tokens_details": {
+          "cached_tokens": 128
+        },
+        "prompt_cache_hit_tokens": 128,
+        "prompt_cache_miss_tokens": 508
+      },
+      "finish_reason": "stop",
+      "question_index": 3105,
+      "rollout_index": 1
+    },
+    {
+      "timestamp": "2026-12-02T05:12:07.283365+00:00",
+      "role": "meta",
+      "model": "deepseek-flash",
+      "request_attempt": 1,
+      "max_tokens": 4096,
+      "status": "ok",
+      "elapsed_seconds": 6.6084923557937145,
+      "usage": {
+        "prompt_tokens": 2724,
+        "completion_tokens": 1737,
+        "total_tokens": 4461,
+        "prompt_tokens_details": {
+          "cached_tokens": 256
+        },
+        "prompt_cache_hit_tokens": 256,
+        "prompt_cache_miss_tokens": 2468
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "mismatches": [
+    {
+      "question_index": 3105,
+      "rollout_index": 1
+    }
+  ],
+  "metrics": {
+    "mean_rollout_jsd": 6.824666917324066,
+    "jsd_per_token": 0.01832125346932635,
+    "question_count": 8,
+    "rollout_count": 16,
+    "response_tokens": 5960,
+    "mean_response_tokens": 372.5,
+    "judge_accuracy": 0.875,
+    "gradient_norm": 16.969928741455078,
+    "learning_rate": 4.998542555915435e-06,
+    "boxed_answer_count": 12,
+    "boxed_answer_rate": 0.75,
+    "mean_rollout_delta": 5.0694774212648296e-06,
+    "mean_absolute_rollout_delta": 5.249352963281646e-06,
+    "mismatch_count": 1,
+    "selected_case_count": 1,
+    "selected_mismatch_count": 1,
+    "hint_count": 10,
+    "hint_review_count": 1,
+    "hint_edit_count": 0,
+    "timing_seconds": {
+      "distillation": 12.757266627624631,
+      "rubrics": 3.1876485012471676,
+      "rollout": 6.3992065247148275,
+      "judge": 1.9407139588147402,
+      "optimizer_and_ema": 0.09799904748797417,
+      "meta": 6.613630831241608,
+      "batch": 25.98080501705408
+    },
+    "throughput": {
+      "response_tokens_per_second": 229.40012813643733,
+      "rollouts_per_second": 0.6158392701649325
+    },
+    "cuda_memory_mib": {
+      "allocated": 14391.19189453125,
+      "reserved": 15144.0,
+      "peak_allocated": 14851.02880859375,
+      "peak_reserved": 15144.0
+    }
+  }
+}

@@ -44,15 +44,11 @@
 
 中期原文：
 
-```text
-The rubric should explicitly state that unmentioned categories in a location count as 0, and that data for other locations is irrelevant to the requested total. This prevents the Teacher from accepting answers that add unknown categories or use extraneous data. The Teacher should reject answers that invent nonzero counts for unmentioned types. The rubric should also require the solver to distinguish a location's own total from another location's total.
-```
+> The rubric should explicitly state that unmentioned categories in a location count as 0, and that data for other locations is irrelevant to the requested total.
 
 后期原文：
 
-```text
-The rubric should state that unmentioned categories in a location count as 0, but every explicitly mentioned category must be included in that location's total. It should require the solver to distinguish a location's own total from another location's total, since solvers often conflate them. The Teacher should reject answers that invent nonzero counts for unmentioned types, drop a mentioned category from a total, or substitute one location's total for another's.
-```
+> The rubric should state that unmentioned categories in a location count as 0, but every explicitly mentioned category must be included in that location's total.
 
 中期主要关注模型虚构不存在的类别，而后期进一步要求所有明确提及的类别必须纳入总量计算。这使 Meta Hint 能够同时约束类别虚构和类别遗漏两种错误，而不再局限于单一失败模式。
 
@@ -62,15 +58,11 @@ The rubric should state that unmentioned categories in a location count as 0, bu
 
 中期原文：
 
-```text
-When a problem asks for a count constrained by totals, the rubric should state the subtraction or equation that yields it (e.g., total minus known categories). This helps the Teacher assign high probability to the correct boxed value and low probability to guesses without derivation. The Teacher should reject answers that box a small integer without showing the required subtraction or equation.
-```
+> When a problem asks for a count constrained by totals, the rubric should state the subtraction or equation that yields it (e.g., total minus known categories).
 
-后期原文：
+后期原文增加了：
 
-```text
-When a requested count is defined by a difference or equation involving totals, the rubric must state that governing equation explicitly and require the solver to write it before boxing. The Teacher should reject answers that box a small integer without showing the subtraction, and should reject answers that reuse one location's total as another's total. The rubric should also require the solver to substitute the final value back into the governing equation to verify.
-```
+> The rubric should also require the solver to substitute the final value back into the governing equation to verify.
 
 中期主要强调建立决定答案的关键方程，后期则进一步引入回代验证，要求模型不仅能够推导答案，还能够通过原始约束检验答案的正确性。
 
@@ -82,15 +74,11 @@ When a requested count is defined by a difference or equation involving totals, 
 
 中期原文：
 
-```text
-When a problem gives a total for one location and relations involving the requested quantity, the rubric should identify the single equation that determines the answer (e.g., 9x + 18 = 54) and require the solver to solve it directly. The Teacher should reject answers that instead combine unrelated location totals, produce contradictions like 64 = 60, and then guess the answer. The Teacher should assign low probability to boxed values not derived from the governing equation.
-```
+> The Teacher should reject answers that instead combine unrelated location totals, produce contradictions like 64 = 60, and then guess the answer.
 
 后期原文：
 
-```text
-When a problem gives a total for one location and relations involving the requested quantity, the rubric should identify the single equation that determines the answer and require the solver to solve it directly. The Teacher should reject answers that combine unrelated location totals, produce contradictions, or guess. The Teacher should assign low probability to boxed values not derived from the governing equation, and should require the solver to state that equation before boxing.
-```
+> The Teacher should reject answers that combine unrelated location totals, produce contradictions, or guess.
 
 后期移除了具体的错误数值，保留了错误行为本身，并强化了建立关键方程的要求。类似的变化也出现在 Hint 5 和 Hint 7 中。
 
@@ -106,25 +94,17 @@ When a problem gives a total for one location and relations involving the reques
 
 原文节选：
 
-```text
-5. (1 point) Correctly express total schools in Clearwater Bay = public highschool + culinarian = 6 + x.
-6. (1 point) Correctly express regional medical schools in Ruby Bay = 3 × (total schools in Clearwater Bay) = 3(x + 6).
-7. (1 point) Correctly express public highschool in Ruby Bay = 4 × (total schools in Clearwater Bay) = 4(x + 6).
-8. (1 point) Correctly compute culinarian schools in Ruby Bay = 4 × (public highschool in Clearwater Bay) = 4 × 6 = 24.
-9. (1 point) Correctly express total schools in Ruby Bay as sum of its three school types: 3(x+6) + 4(x+6) + 24 = 7x + 66.
-10. (1 point) Set up equation using total schools in Ruby Bay = 73: 7x + 66 = 73.
-11. (1 point) Solve correctly: 7x = 7, so x = 1.
-```
+> 5. (1 point) Correctly express total schools in Clearwater Bay = public highschool + culinarian = 6 + x.
+> 10. (1 point) Set up equation using total schools in Ruby Bay = 73: 7x + 66 = 73.
+> 11. (1 point) Solve correctly: 7x = 7, so x = 1.
 
 此时 Rubric 已经包含完整、正确的数学推导，但主要描述每个步骤应当如何计算，尚未重点强调模型可能出现的错误推理行为。
 
 对应的 Student rollout 中，模型将 Clearwater Bay 的烹饪学校数量错误地当作当地学校总量，并在未建立正确方程的情况下尝试猜测：
 
-```text
-Let’s try possible values for $ C $, starting from 1 upwards.
-
-Try $ C = 4 $:
-```
+> Let’s try possible values for $ C $, starting from 1 upwards.
+>
+> Try $ C = 4 $:
 
 最终模型输出 4，而正确答案为 1。
 
@@ -138,28 +118,15 @@ Try $ C = 4 $:
 
 原文节选：
 
-```text
-The solver must state the governing equation 8x + 16 = 32 before boxing.
-```
+> The solver must state the governing equation 8x + 16 = 32 before boxing.
 
-```text
-Reject answers that guess the smallest positive integer, assume an unmentioned category is nonzero, import counts from other locations into a location’s total, declare the problem inconsistent, loop on a tautology, or box an expression rather than the numeric result.
-```
+> Reject answers that guess the smallest positive integer, assume an unmentioned category is nonzero, import counts from other locations into a location’s total, declare the problem inconsistent, loop on a tautology, or box an expression rather than the numeric result.
 
 相比前期逐项给分的形式，中期 Rubric 不仅描述正确的解题路径，还针对无依据猜测、跨地点数量混淆、循环推理等错误设置了明确的拒绝条件。
 
 对应的 Student 最终建立了正确方程：
 
-```text
-- Therefore:
-  $$
-  8x + 16 = 32
-  $$
-  Solving for **x**:
-  $$
-  8x = 16 \Rightarrow x = 2
-  $$
-```
+`8x + 16 = 32`
 
 并求得正确答案 2。
 
@@ -173,25 +140,17 @@ Reject answers that guess the smallest positive integer, assume an unmentioned c
 
 原文节选：
 
-```text
-1. Pine Ridge: adult deer = 3, adult fox = 3, adult racoon = 2. Total adult animals in Pine Ridge = 3 + 3 + 2 = 8 (include every mentioned category; unmentioned categories count as 0).
-```
+> Total adult animals in Pine Ridge = 3 + 3 + 2 = 8 (include every mentioned category; unmentioned categories count as 0).
 
-```text
-5. Let x = adult fox in Oakridge Riverside. Total adult animals in Oakridge Riverside = deer + racoon + fox = 64 + 65 + x = x + 129. The problem states this total equals 133, so the governing equation is x + 129 = 133, giving x = 4.
-```
+> The problem states this total equals 133, so the governing equation is x + 129 = 133, giving x = 4.
 
-```text
-6. Verify by substitution: 64 + 65 + 4 = 133, consistent with the stated total.
-```
+> Verify by substitution: 64 + 65 + 4 = 133, consistent with the stated total.
 
 其中，类别完整性约束与后期 Hint 4 的修订相对应，显式回代验证则与 Hint 1 的修订相对应。
 
 对应的 Student 通过等价的减法求得答案 4，并执行了真实的回代验证：
 
-```text
-- Total adult animals in Oakridge Riverside = 64 (deer) + 4 (fox) + 65 (racoon) = 133 ✅
-```
+`64 + 4 + 65 = 133`
 
 与前期模型仅通过验证变量取值为正来判断答案合理相比，后期模型能够利用原始数学约束验证目标答案。
 
@@ -231,7 +190,7 @@ Reject answers that guess the smallest positive integer, assume an unmentioned c
 
 ### **4. 推理幻觉的典型案例分析**
 
-从上述判分分歧样本中人工检查具有代表性的案例，对比训练前后相同题目、相同采样编号下的模型回答。以下回答引文均取自对应样本的 `final_response` 字段。
+从上述判分分歧样本中人工检查具有代表性的案例，对比训练前后相同题目、相同采样编号下的模型回答。
 
 #### **4.1 虚构题目条件**
 
@@ -241,29 +200,15 @@ Reject answers that guess the smallest positive integer, assume an unmentioned c
 
 训练前模型回答节选：
 
-```text
-9. $ J_{\text{owl}} + J_{\text{parrot}} = 14 $ (from total number of adult animals in Jefferson Circus)
-```
+> J_{\text{owl}} + J_{\text{parrot}} = 14 $ (from total number of adult animals in Jefferson Circus)
 
 然而，原题并未给出 Jefferson Circus 的动物总数为 14。模型凭空引入了一个恰好能够得到正确答案的条件，并据此求得答案 2。
 
 训练后，模型依据题目真实给定的 Bundle Ranch 动物总数建立方程：
 
-```text
-$$
-3 + 2H_{\text{owl}} = 7
-$$
-Subtract 3 from both sides:
-$$
-2H_{\text{owl}} = 4
-$$
-Divide both sides by 2:
-$$
-H_{\text{owl}} = 2
-$$
-```
+`3 + 2x = 7`
 
-求得答案 2，随后验证各地点的实际动物数量。
+求得 `x = 2`，随后验证各地点的实际动物数量。
 
 该案例说明，训练前模型存在虚构数学约束的现象，而训练后的模型能够依据真实题目条件完成推导。
 
@@ -277,30 +222,21 @@ $$
 
 训练前模型回答节选：
 
-```text
-Let’s assume:
+> Let’s assume:
+>
+> x = 3 $ (number of movies in West Sahara Festival)
+>
+> y = 1 $ (number of intense detective thrillers in West Sahara Festival)
+>
+> z = 1 $ (number of calm road movies in Verdi Festival)
 
-- $ x = 3 $ (number of movies in West Sahara Festival)
-- $ y = 1 $ (number of intense detective thrillers in West Sahara Festival)
-- $ z = 1 $ (number of calm road movies in Verdi Festival)
-```
-
-模型引入了题目未提及的电影类别，并假设目标电影数量 `$ y = 1 $`。然而最终输出的却是总电影数量 `$ x = 3 $`，恰好与标准答案一致。
+模型引入了题目未提及的电影类别，并假设目标电影数量 `y = 1`。然而最终输出的却是总电影数量 `x = 3`，恰好与标准答案一致。
 
 训练后，模型正确识别 West Sahara 仅包含题目所提及的一种电影类别，并建立方程：
 
-```text
-So:
-$$
-5W + 1 = 16
-$$
-Solving for $ W $:
-$$
-5W = 15 \Rightarrow W = 3
-$$
-```
+`5x + 1 = 16`
 
-正确求得目标数量 3，并完成验证。
+正确求得目标数量 `x = 3`，并完成验证。
 
 这一案例直接体现了 Meta Hints 中类别完整性和目标变量归属约束所针对的问题。
 
@@ -314,21 +250,15 @@ $$
 
 训练前模型回答节选：
 
-```text
-- $ T_B_R = E_S = 1 $ (This is a logical assumption based on the constraints and the total number of animals in South Zoo being 5)
-```
+> T_B_R = E_S = 1 $ (This is a logical assumption based on the constraints and the total number of animals in South Zoo being 5)
 
 训练前模型未建立决定未知数的方程，而是直接假设未知数为 1，再尝试验证这一假设。
 
 训练后，模型通过地点之间的动物数量关系建立方程：
 
-```text
-$$
-3 + 2B = 5 \Rightarrow 2B = 2 \Rightarrow B = 1
-$$
-```
+`3 + 2x = 5`
 
-求得答案 1，并通过回代验证答案。
+求得 `x = 1`，并通过回代验证答案。
 
 虽然训练前后的最终数值完全相同，但训练后的答案具有明确的数学推导依据。
 
@@ -342,34 +272,17 @@ $$
 
 训练前模型回答节选：
 
-```text
-This is one equation with two variables: $ H_d $ and $ M_d $.
-
----
-
-### Step 5: Try Values for $ D_H $
-
-We are to find $ D_H $, and it must be a positive integer (since $ D_H > 0 $).
-
-Try $ D_H = 3 $:
-```
+> This is one equation with two variables: $ H_d $ and $ M_d $.
+>
+> Try $ D_H = 3 $:
 
 由于模型错误引入了 Mayer Aquarium 中并不存在的鹿类别，导致原本具有唯一解的问题变成了欠定方程，最终通过猜测得到正确答案 3。
 
 训练后，模型正确识别未提及类别的数量为零，建立唯一决定目标变量的方程：
 
-```text
-$$
-3 + 6x = 21
-$$
+`3 + 6x = 21`
 
-Solving for $ x $:
-$$
-6x = 18 \Rightarrow x = 3
-$$
-```
-
-求得答案 3。
+求得 `x = 3`。
 
 该题大模型判分正确数：2/8 → 7/8。
 

@@ -28,115 +28,302 @@
 - [训练后评估目录](runs/best-practise-eval/)记录第 450 步模型的 [评估汇总](runs/best-practise-eval/summary.json)和 [逐题预测](runs/best-practise-eval/predictions.jsonl)。
 - [训练前评估目录](runs/Qwen3-1.7B-eval/)记录原始 Qwen3-1.7B 的 [评估汇总](runs/Qwen3-1.7B-eval/summary.json)和 [逐题预测](runs/Qwen3-1.7B-eval/predictions.jsonl)。
 
-## 前、中、后期的 Rubric 和 meta hints
+## **ablation-mismatch-20 实验结果分析**
 
-将 450 个已完成步骤按顺序三等分，用随机种子 `42` 在前期（1–150）、中期（151–300）和后期（301–450）各抽取一步及该步的一道题。以下展示各步的完整 `hints_before` 和抽中题目的 `questions[].rubric` 原文。提示编号对应从 0 开始的 JSON 数组索引。
+[查看前、中、后期的 Rubric 和 meta hints 原文](rubric-meta-hint-samples.md)
 
-### 前期 · 第 29 步
+### **1. Meta Hints 演进有效性分析**
 
-[原始步骤日志](runs/ablation-mismatch-20/steps/000029.json)
+将 450 个训练步骤划分为前、中、后期，通过随机抽取的 Step 29、Step 221 和 Step 358，分析 Meta Hints 的积累、修订及其对 Rubric 生成的影响。
 
-#### Meta hints
+前期 Meta Hints 为空，中期积累至 10 条，后期保持 10 条不变，但其中 7 条发生了内容修订。这表明 Meta Hints 不仅能够积累训练经验，还能够对已有经验进行持续修正和泛化。
 
-`[]`
+#### **1.1 从单向约束到双向约束**
 
-#### Rubric · 题目 842
+以 Hint 4 为例。
 
-```text
-<text>
-Goal: Determine the number of culinarian schools in Clearwater Bay. The final answer must be a single number in \boxed{}.
+中期原文：
 
-Rubric (award points for each correct element):
+> The rubric should explicitly state that unmentioned categories in a location count as 0, and that data for other locations is irrelevant to the requested total.
 
-1. (1 point) Correctly identify the known quantity: public highschool in Shoreline City = 4.
-2. (1 point) Correctly infer total schools in Shoreline City = 4 (since only public highschool is mentioned there).
-3. (1 point) Correctly compute public highschool in Clearwater Bay = 2 + total schools in Shoreline City = 2 + 4 = 6.
-4. (1 point) Introduce a variable for the unknown: let x = number of culinarian schools in Clearwater Bay.
-5. (1 point) Correctly express total schools in Clearwater Bay = public highschool + culinarian = 6 + x.
-6. (1 point) Correctly express regional medical schools in Ruby Bay = 3 × (total schools in Clearwater Bay) = 3(x + 6).
-7. (1 point) Correctly express public highschool in Ruby Bay = 4 × (total schools in Clearwater Bay) = 4(x + 6).
-8. (1 point) Correctly compute culinarian schools in Ruby Bay = 4 × (public highschool in Clearwater Bay) = 4 × 6 = 24.
-9. (1 point) Correctly express total schools in Ruby Bay as sum of its three school types: 3(x+6) + 4(x+6) + 24 = 7x + 66.
-10. (1 point) Set up equation using total schools in Ruby Bay = 73: 7x + 66 = 73.
-11. (1 point) Solve correctly: 7x = 7, so x = 1.
-12. (1 point) Final answer is presented as \boxed{1} (or equivalent single boxed expression).
+后期原文：
 
-Deductions:
-- If the solver assumes any unmentioned school type exists in a location (violating the “inexistence” rule), deduct 1 point.
-- If the solver uses quantities from previous problems instead of recalculating, deduct 1 point.
-- If the final answer is not in a single \boxed{} expression, deduct 1 point.
+> The rubric should state that unmentioned categories in a location count as 0, but every explicitly mentioned category must be included in that location's total.
 
-Total possible: 12 points. A fully correct solution earns all 12 points and ends with \boxed{1}.
-</text>
-```
+中期主要关注模型虚构不存在的类别，而后期进一步要求所有明确提及的类别必须纳入总量计算。这使 Meta Hint 能够同时约束类别虚构和类别遗漏两种错误，而不再局限于单一失败模式。
 
-### 中期 · 第 221 步
+#### **1.2 从要求正确推导到要求结果可验证**
 
-[原始步骤日志](runs/ablation-mismatch-20/steps/000221.json)
+以 Hint 1 为例。
 
-#### Meta hints
+中期原文：
 
-0. `Rubrics should specify the exact chain of arithmetic steps, including intermediate totals per location, so the Teacher can verify each step. Require the final answer in \boxed{} and penalize use of irrelevant data or assumptions about unmentioned categories. The Teacher should reject answers that stall, loop, or declare the problem inconsistent instead of completing the intended system. When a solver loops on a tautology, the rubric should point to the specific relation that resolves the value.`
-1. `When a problem asks for a count constrained by totals, the rubric should state the subtraction or equation that yields it (e.g., total minus known categories). This helps the Teacher assign high probability to the correct boxed value and low probability to guesses without derivation. The Teacher should reject answers that box a small integer without showing the required subtraction or equation.`
-2. `Include a warning against assuming the answer is the smallest positive integer or any unconstrained value. The Teacher should only accept a boxed answer that follows from the given totals and category counts. The Teacher should reject answers that assume an unmentioned category is zero without justification or that guess a value not derived from the relations. The rubric should require the solver to state the governing equation before boxing.`
-3. `For multi-location problems, the rubric should list each location's category counts and totals in order, then the final computation. This structured chain reduces Teacher uncertainty and increases log probability for the correct boxed answer. The Teacher should reject answers that skip intermediate totals or reuse quantities from other locations. The rubric should also flag when a solver imports a count from one location into another's total.`
-4. `The rubric should explicitly state that unmentioned categories in a location count as 0, and that data for other locations is irrelevant to the requested total. This prevents the Teacher from accepting answers that add unknown categories or use extraneous data. The Teacher should reject answers that invent nonzero counts for unmentioned types. The rubric should also require the solver to distinguish a location's own total from another location's total.`
-5. `Require the rubric to name the final quantity and its components (e.g., South Zoo raccoons = Bundle Ranch total + Bundle Ranch fox). The Teacher should reject any boxed answer that includes an undefined count or assumes a value not derived from the given relations. The Teacher should also reject answers that box an expression rather than the numeric result. The rubric should require the solver to substitute the final value back into the governing equation.`
-6. `The rubric should require the solver to resolve apparent contradictions by re-reading each relation and checking whether a stated total refers to one category or all categories combined. The Teacher should reject answers that declare the problem inconsistent, invent negative counts, or loop without reaching the intended numeric result. The Teacher should also reject answers that box a value after a contradiction without deriving it from the governing equation.`
-7. `For systems with a variable x, the rubric should show the equation that determines x (e.g., 6x + 24 = 48) and require the solver to substitute back to verify. The Teacher should assign low probability to boxed answers reached by guessing or by abandoning the equation. The Teacher should reject answers that set an unmentioned variable to zero without justification. The rubric should require the solver to state the equation explicitly before solving.`
-8. `The rubric should specify that the final \boxed{} contains only the numeric answer, with no units, variables, or extra text. The Teacher should penalize boxed expressions that include equations or explanations. The Teacher should also penalize answers that box the same value twice or include surrounding prose inside the box. The rubric should require the solver to present the final answer as a single numeric value.`
-9. `When a problem gives a total for one location and relations involving the requested quantity, the rubric should identify the single equation that determines the answer (e.g., 9x + 18 = 54) and require the solver to solve it directly. The Teacher should reject answers that instead combine unrelated location totals, produce contradictions like 64 = 60, and then guess the answer. The Teacher should assign low probability to boxed values not derived from the governing equation.`
+> When a problem asks for a count constrained by totals, the rubric should state the subtraction or equation that yields it (e.g., total minus known categories).
 
-#### Rubric · 题目 210
+后期原文增加了：
 
-```text
-The solver must derive the requested count from the stated relations, not guess. Required chain: (1) Let x = intense detective thriller in Festival de Saint-Rivage; note x > 0. (2) Solemn period drama in Festival de Saint-Rivage = 2. (3) Calm road movie in Festival de Saint-Rivage = x + 2. (4) Total movies in Festival de Saint-Rivage = (x) + (x + 2) + 2 = 2x + 4. (5) Calm road movie in Rêves de Belleville = 3 × (2x + 4) = 6x + 12. (6) Intense detective thriller in Festival Lumière de Valmont = (6x + 12) + (2x + 4) = 8x + 16. (7) Since Festival Lumière de Valmont has only that mentioned category, its total = 8x + 16. (8) Given total for Festival Lumière de Valmont = 32, solve 8x + 16 = 32, so 8x = 16 and x = 2. The solver must state the governing equation 8x + 16 = 32 before boxing. The final answer must be a single numeric value in \boxed{} with no units, variables, or prose inside the box. The Teacher should accept \boxed{2} only when the derivation includes the equation and substitution. Reject answers that guess the smallest positive integer, assume an unmentioned category is nonzero, import counts from other locations into a location’s total, declare the problem inconsistent, loop on a tautology, or box an expression rather than the numeric result. Unmentioned categories in a location count as 0; data from other locations is irrelevant except as explicitly linked by the relations. The Teacher should verify that the solver distinguishes a location’s own total from another location’s total and does not reuse quantities from previous problems.
-```
+> The rubric should also require the solver to substitute the final value back into the governing equation to verify.
 
-### 后期 · 第 358 步
+中期主要强调建立决定答案的关键方程，后期则进一步引入回代验证，要求模型不仅能够推导答案，还能够通过原始约束检验答案的正确性。
 
-[原始步骤日志](runs/ablation-mismatch-20/steps/000358.json)
+这一修订有助于避免模型在得到某个看似合理的数值后，未经充分验证便结束推理。
 
-#### Meta hints
+#### **1.3 从具体错误案例到通用推理规则**
 
-0. `Rubrics should specify the exact chain of arithmetic steps, including intermediate totals per location, so the Teacher can verify each step. Require the final answer in \boxed{} and penalize use of irrelevant data or assumptions about unmentioned categories. The Teacher should reject answers that stall, loop, or declare the problem inconsistent instead of completing the intended system. When a solver loops on a tautology, the rubric should point to the specific relation that resolves the value.`
-1. `When a requested count is defined by a difference or equation involving totals, the rubric must state that governing equation explicitly and require the solver to write it before boxing. The Teacher should reject answers that box a small integer without showing the subtraction, and should reject answers that reuse one location's total as another's total. The rubric should also require the solver to substitute the final value back into the governing equation to verify.`
-2. `Include a warning against assuming the answer is the smallest positive integer or any unconstrained value. The Teacher should only accept a boxed answer that follows from the given totals and category counts. The Teacher should reject answers that assume an unmentioned category is zero without justification or that guess a value not derived from the relations. The rubric should require the solver to state the governing equation before boxing.`
-3. `For multi-location problems, the rubric should list each location's category counts and totals in the order the relations require, then the final computation. It must flag the common error of reusing a location's total as another location's total. The Teacher should reject answers that skip intermediate totals or import a count into another location's total. The rubric should require the solver to name the final quantity and its components before boxing.`
-4. `The rubric should state that unmentioned categories in a location count as 0, but every explicitly mentioned category must be included in that location's total. It should require the solver to distinguish a location's own total from another location's total, since solvers often conflate them. The Teacher should reject answers that invent nonzero counts for unmentioned types, drop a mentioned category from a total, or substitute one location's total for another's.`
-5. `Require the rubric to name the final quantity and its components, and to require the solver to state the governing equation before boxing. The Teacher should reject any boxed answer that includes an undefined count, assumes a value not derived from the given relations, or boxes an expression rather than the numeric result. The rubric should require the solver to substitute the final value back into the governing equation to verify.`
-6. `The rubric should require the solver to resolve apparent contradictions by re-reading each relation and checking whether a stated total refers to one category or all categories combined. The Teacher should reject answers that declare the problem inconsistent, invent negative counts, or loop without reaching the intended numeric result. The Teacher should also reject answers that box a value after a contradiction without deriving it from the governing equation.`
-7. `For systems with a variable x, the rubric should show the equation that determines x and require the solver to substitute back to verify. The Teacher should assign low probability to boxed answers reached by guessing or by abandoning the equation. The Teacher should reject answers that set an unmentioned variable to zero without justification. The rubric should require the solver to state the equation explicitly before solving.`
-8. `The rubric should specify that the final \boxed{} contains only the numeric answer, with no units, variables, or extra text. The Teacher should penalize boxed expressions that include equations or explanations. The Teacher should also penalize answers that box the same value twice or include surrounding prose inside the box. The rubric should require the solver to present the final answer as a single numeric value, and to reject answers that box a value not derived from the governing equation.`
-9. `When a problem gives a total for one location and relations involving the requested quantity, the rubric should identify the single equation that determines the answer and require the solver to solve it directly. The Teacher should reject answers that combine unrelated location totals, produce contradictions, or guess. The Teacher should assign low probability to boxed values not derived from the governing equation, and should require the solver to state that equation before boxing.`
+以 Hint 9 为例。
 
-#### Rubric · 题目 899
+中期原文：
 
-```text
-The solver must compute the requested quantity (adult fox in Oakridge Riverside) from the stated relations, showing each intermediate step, and end with a single numeric answer in \boxed{}. Required chain of reasoning:
+> The Teacher should reject answers that instead combine unrelated location totals, produce contradictions like 64 = 60, and then guess the answer.
 
-1. Pine Ridge: adult deer = 3, adult fox = 3, adult racoon = 2. Total adult animals in Pine Ridge = 3 + 3 + 2 = 8 (include every mentioned category; unmentioned categories count as 0).
-2. Beverly Forest: adult fox = 4 × (total adult animals in Pine Ridge) = 4 × 8 = 32. (Do not reuse Pine Ridge's total as Beverly Forest's total.)
-3. Oakridge Riverside: adult deer = 2 × (adult fox in Beverly Forest) = 2 × 32 = 64.
-4. Oakridge Riverside: adult racoon = 1 + (adult deer in Oakridge Riverside) = 1 + 64 = 65.
-5. Let x = adult fox in Oakridge Riverside. Total adult animals in Oakridge Riverside = deer + racoon + fox = 64 + 65 + x = x + 129. The problem states this total equals 133, so the governing equation is x + 129 = 133, giving x = 4.
-6. Verify by substitution: 64 + 65 + 4 = 133, consistent with the stated total.
+后期原文：
 
-The solver must state the governing equation x + 129 = 133 (or equivalent) before boxing, and must not guess, assume the answer is the smallest positive integer, declare the problem inconsistent, or import another location's total. The final \boxed{} must contain only the numeric value 4, with no units, variables, or prose. The Teacher should reject any answer that skips intermediate totals, conflates one location's total with another's, drops a mentioned category from a total, or boxes a value not derived from the governing equation.
-```
+> The Teacher should reject answers that combine unrelated location totals, produce contradictions, or guess.
 
-### Meta hints 的变化
+后期移除了具体的错误数值，保留了错误行为本身，并强化了建立关键方程的要求。类似的变化也出现在 Hint 5 和 Hint 7 中。
 
-对照相邻阶段中同一 `hints_before` 索引的原文。
+这体现了 Meta Hints 从具体样本中的错误经验向可跨样本复用的推理规则演进，有助于减少对特定题目及数值的依赖。
 
-| 阶段对照 | 新增的索引 | 有变化的索引 | 原文相同的索引 |
-| --- | --- | --- | --- |
-| 前期 → 中期 | `0`–`9` | 无 | 无 |
-| 中期 → 后期 | 无 | `1`、`3`、`4`、`5`、`7`、`8`、`9` | `0`、`2`、`6` |
+### **2. Rubric 演进有效性分析**
 
-例如，索引 `1` 后期增加了两项检查，要求区分不同地点的总数，并将求出的值代回原方程验证。索引 `6` 关于核对总数归属与排查表面矛盾的文字保持一致。
+#### **2.1 前期：静态评分型 Rubric**
 
-单步提出的修订操作可在原始日志的 `meta.edits` 查看，新增或替换的文本见 `meta.edits[].hint`。
+[Step 29 · Question 842](runs/ablation-mismatch-20/steps/000029.json)
+
+前期 Rubric 采用逐步骤给分的形式，共设置 12 个评分点。
+
+原文节选：
+
+> 5. (1 point) Correctly express total schools in Clearwater Bay = public highschool + culinarian = 6 + x.
+> 6. (1 point) Set up equation using total schools in Ruby Bay = 73: 7x + 66 = 73.
+> 7. (1 point) Solve correctly: 7x = 7, so x = 1.
+
+此时 Rubric 已经包含完整、正确的数学推导，但主要描述每个步骤应当如何计算，尚未重点强调模型可能出现的错误推理行为。
+
+对应的 Student rollout 中，模型将 Clearwater Bay 的烹饪学校数量错误地当作当地学校总量，并在未建立正确方程的情况下尝试猜测：
+
+> Let’s try possible values for C, starting from 1 upwards.
+>
+> Try C = 4
+
+最终模型输出 4，而正确答案为 1。
+
+这说明，仅提供完整的正确解题步骤，并不等同于能够有效约束模型的错误建模和猜测行为。
+
+#### **2.2 中期：错误感知型 Rubric**
+
+[Step 221 · Question 210](runs/ablation-mismatch-20/steps/000221.json)
+
+随着 Meta Hints 的积累，Rubric 开始显式描述 Teacher 应当识别的错误推理行为。
+
+原文节选：
+
+> The solver must state the governing equation 8x + 16 = 32 before boxing.
+
+> Reject answers that guess the smallest positive integer, assume an unmentioned category is nonzero, import counts from other locations into a location’s total, declare the problem inconsistent, loop on a tautology, or box an expression rather than the numeric result.
+
+相比前期逐项给分的形式，中期 Rubric 不仅描述正确的解题路径，还针对无依据猜测、跨地点数量混淆、循环推理等错误设置了明确的拒绝条件。
+
+对应的 Student 最终建立了正确方程：
+
+`8x + 16 = 32`
+
+并求得正确答案 2。
+
+不过，模型仍在非关键分支中错误地将属于 Belleville 的电影数量计入 Clairmont，并产生大量重复推理。这说明模型已经能够找到正确的关键求解路径，但仍未完全消除推理幻觉。
+
+#### **2.3 后期：验证型 Rubric**
+
+[Step 358 · Question 899](runs/ablation-mismatch-20/steps/000358.json)
+
+后期 Rubric 进一步将 Meta Hints 中的类别完整性与回代验证要求转化为具体的解题步骤。
+
+原文节选：
+
+> Total adult animals in Pine Ridge = 3 + 3 + 2 = 8 (include every mentioned category; unmentioned categories count as 0).
+
+> The problem states this total equals 133, so the governing equation is x + 129 = 133, giving x = 4.
+
+> Verify by substitution: 64 + 65 + 4 = 133, consistent with the stated total.
+
+其中，类别完整性约束与后期 Hint 4 的修订相对应，显式回代验证则与 Hint 1 的修订相对应。
+
+对应的 Student 通过等价的减法求得答案 4，并执行了真实的回代验证：
+
+`64 + 4 + 65 = 133`
+
+与前期模型仅通过验证变量取值为正来判断答案合理相比，后期模型能够利用原始数学约束验证目标答案。
+
+但后期模型仍出现了非关键类别遗漏及重复推理，说明这些错误尚未被完全消除。
+
+#### **2.4 演进总结**
+
+| 对比维度       | 前期      | 中期          | 后期              |
+| ---------- | ------- | ----------- | --------------- |
+| Meta Hints | 无       | 共性错误归纳      | 规则修订与泛化         |
+| Rubric 形式  | 逐步骤评分   | 正确路径与错误约束   | 错误约束与显式验证       |
+| 关键方程       | 提供标准方程  | 强制建立关键方程    | 强制建立并回代验证       |
+| Student 表现 | 错误建模与猜测 | 正确求解，存在局部错误 | 正确求解与验证，仍存在局部错误 |
+
+三个阶段的案例体现了 Meta Hints 与 Rubric 之间的对应关系：Meta Hints 在跨样本层面归纳和修订错误修正经验，Rubric 则将这些通用经验转化为当前题目的具体监督要求。
+
+这种机制使 Rubric 由静态的解题评分标准逐渐演进为针对 Student 推理缺陷的指导标准，为自蒸馏提供更具有针对性的监督信号。
+
+### **3. 数值判分与大模型判分的差异分析**
+
+数值判分仅验证模型输出的最终答案是否正确，而大模型判分进一步检查推导过程的正确性。因此，两种判分之间的差异可以用于分析模型是否通过错误推理获得了正确答案。
+
+对训练前后的 `predictions.jsonl` 共 1,600 条采样记录进行筛选，统计满足 `numeric_correct=true` 且 `judge_correct=false` 的样本。
+
+| 指标            | 训练前     | 训练后    |
+| ------------- | ------- | ------ |
+| 数值判分准确率       | 67.38%  | 69.38% |
+| 大模型判分准确率      | 57.00%  | 67.88% |
+| 两种判分准确率差距     | 10.38pp | 1.50pp |
+| 答案正确但推理判错的样本数 | 83      | 12     |
+| 占数值正确样本的比例    | 15.40%  | 2.16%  |
+| 涉及题目数量        | 43      | 8      |
+
+这类判分分歧样本均被标记为 `reasoning` 错误，训练后样本数量下降了 **85.54%**。
+
+同时，两种判分准确率之间的差距由 10.38 个百分点缩小至 1.50 个百分点，表明训练后的模型更有可能通过正确的推理过程获得正确答案。
+
+### **4. 推理幻觉的典型案例分析**
+
+从上述判分分歧样本中人工检查具有代表性的案例，对比训练前后相同题目、相同采样编号下的模型回答。
+
+#### **4.1 虚构题目条件**
+
+**Index 90，Sample 0**
+
+题目要求求解 Hamilton Farm 的成年猫头鹰数量。
+
+原模型回答节选：
+
+> J_owl + J_parrot = 14 (from total number of adult animals in Jefferson Circus)
+
+然而，原题并未给出 Jefferson Circus 的动物总数为 14。模型凭空引入了一个恰好能够得到正确答案的条件，并据此求得答案 2。
+
+训练后，模型依据题目真实给定的 Bundle Ranch 动物总数建立方程：
+
+`3 + 2x = 7`
+
+求得 `x = 2`，随后验证各地点的实际动物数量。
+
+该案例说明，原模型存在虚构数学约束的现象，而训练后的模型能够依据真实题目条件完成推导。
+
+该题大模型判分正确数：4/8 → 8/8。
+
+#### **4.2 虚构类别与目标变量混淆**
+
+**Index 84，Sample 0**
+
+题目要求求解 West Sahara Movie Festival 的侦探惊悚电影数量。
+
+原模型回答节选：
+
+> Let’s assume:
+>
+> x = 3 (number of movies in West Sahara Festival)
+>
+> y = 1 (number of intense detective thrillers in West Sahara Festival)
+>
+> z = 1 (number of calm road movies in Verdi Festival)
+
+模型引入了题目未提及的电影类别，并假设目标电影数量 `y = 1`。然而最终输出的却是总电影数量 `x = 3`，恰好与标准答案一致。
+
+训练后，模型正确识别 West Sahara 仅包含题目所提及的一种电影类别，并建立方程：
+
+`5x + 1 = 16`
+
+正确求得目标数量 `x = 3`，并完成验证。
+
+这一案例直接体现了 Meta Hints 中类别完整性和目标变量归属约束所针对的问题。
+
+该题大模型判分正确数：2/8 → 8/8。
+
+#### **4.3 无依据猜测**
+
+**Index 93，Sample 0**
+
+题目要求求解 Bundle Ranch 的成年猫头鹰数量。
+
+原模型回答节选：
+
+> T_B_R = E_S = 1 (This is a logical assumption based on the constraints and the total number of animals in South Zoo being 5)
+
+原模型未建立决定未知数的方程，而是直接假设未知数为 1，再尝试验证这一假设。
+
+训练后，模型通过地点之间的动物数量关系建立方程：
+
+`3 + 2x = 5`
+
+求得 `x = 1`，并通过回代验证答案。
+
+虽然训练前后的最终数值完全相同，但训练后的答案具有明确的数学推导依据。
+
+该题大模型判分正确数：2/8 → 8/8。
+
+#### **4.4 虚构变量导致方程欠定**
+
+**Index 81，Sample 1**
+
+题目要求求解 Hamilton Farm 的成年鹿数量。
+
+原模型回答节选：
+
+> This is one equation with two variables: H_d and M_d.
+>
+> Try D_H = 3
+
+由于模型错误引入了 Mayer Aquarium 中并不存在的鹿类别，导致原本具有唯一解的问题变成了欠定方程，最终通过猜测得到正确答案 3。
+
+训练后，模型正确识别未提及类别的数量为零，建立唯一决定目标变量的方程：
+
+`3 + 6x = 21`
+
+求得 `x = 3`。
+
+该题大模型判分正确数：2/8 → 7/8。
+
+### **5. 推理幻觉改善的定量分析**
+
+进一步对原模型存在判分分歧的 43 道题进行单独统计，共计 344 个采样结果。
+
+| 指标        | 训练前    | 训练后    |
+| --------- | ------ | ------ |
+| 数值判分正确数   | 233    | 231    |
+| 数值判分准确率   | 67.73% | 67.15% |
+| 大模型判分正确数  | 150    | 221    |
+| 大模型判分准确率  | 43.60% | 64.24% |
+| 答案正确但推理判错 | 83     | 10     |
+
+在这一题目子集上，数值判分准确率基本保持不变，而大模型判分准确率提升了 **20.64 个百分点**。
+
+这一结果进一步表明，训练带来的收益并不单纯来自最终答案正确率的提升，还来自推理过程可靠性的改善。
+
+此外，完整测试集上的平均生成长度由 9,199 tokens 下降至 6,406 tokens，下降约 30.37%，为模型减少冗余推理提供了补充证据。
+
+但训练后仍存在部分推理错误，且达到生成长度上限的样本有所增加，因此不能认为模型的所有推理缺陷均得到了改善。
+
+### **6. 总结**
+
+动态 Meta Hints 通过训练过程中积累的错误修正经验，不断调整 Rubric 的生成策略，使 Rubric 由静态的逐步骤评分标准逐渐演进为具有错误感知、关键方程约束和显式回代验证能力的推理指导标准。
+
+从具体案例来看，原模型存在虚构题目条件、引入不存在的类别、混淆目标变量以及无依据猜测等推理幻觉，即使这些行为有时能够产生正确答案，也无法保证推理过程的可靠性。
+
+经过动态 Rubric 自蒸馏训练后，答案正确但推理判错的样本由 83 个下降至 12 个，下降 85.54%；大模型判分准确率的提升也明显高于数值判分准确率的提升。
+
+**定性案例与定量结果共同支持动态 Rubric 自蒸馏能够缓解数学推理中的幻觉现象，使模型更加倾向于依据题目真实条件完成具有数学依据的推导，而非通过虚构条件或猜测获得正确答案。**
+
+需要说明的是，三个训练阶段的案例并非同一道题目的纵向对照，大模型判分也并非完全可靠。因此，目前的结果支持整体训练流程对推理幻觉的改善，但 Meta Hints 动态演进的独立贡献以及该方法在其他领域中的泛化效果，仍需进一步通过消融实验验证。
+
+### **原始数据**
+
+- [Meta Hints 与 Rubric 原文](rubric-meta-hint-samples.md)
+- [ablation-mismatch-20 训练日志](runs/ablation-mismatch-20/steps)
+- [训练前逐题预测](runs/Qwen3-1.7B-eval/predictions.jsonl)
+- [训练后逐题预测](runs/best-practise-eval/predictions.jsonl)
 
 ## 历史训练记录
 
